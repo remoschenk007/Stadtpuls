@@ -183,8 +183,11 @@ import json as _j
 _links={k:[] for k in KATEGORIEN}
 import glob as _g2
 for p in _g2.glob('*/kreis-*/index.html'):
-    kat,kr=p.split('/')[0], int(p.split('kreis-')[1].split('/')[0])
-    if kat in _links: _links[kat].append(kr)
+    kat=p.split('/')[0]
+    if kat not in _links: continue
+    seg=p.split('kreis-')[1].split('/')[0]
+    if not seg.isdigit(): continue
+    _links[kat].append(int(seg))
 for k in _links: _links[k].sort()
 open('kreis-links.js','w',encoding='utf-8').write('window.SP_KREIS_LINKS='+_j.dumps(_links)+';')
 print('OK kreis-links.js:', {k:len(v) for k,v in _links.items()})
