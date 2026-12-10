@@ -258,11 +258,12 @@ document.addEventListener('DOMContentLoaded',function(){try{
 <div id="login-screen">
   <div class="login-logo bc">STADTPULS<span>KOMMANDOZENTRALE</span></div>
   <div class="login-box">
-    <h2>Zugang</h2>
-    <input type="password" class="login-input" id="pw-input" placeholder="Passwort" onkeydown="if(event.key==='Enter')doLogin()">
+    <h2>Operator-Zugang</h2>
+    <input type="email" class="login-input" id="email-input" placeholder="E-Mail" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    <input type="password" class="login-input" id="pw-input" placeholder="Passwort" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     <button class="login-btn" onclick="doLogin()">Eintreten</button>
-    <div class="login-error" id="login-error">Falsches Passwort</div>
-    <div class="login-hint">Erstes Mal? Passwort frei wählen — wird lokal gesetzt.</div>
+    <div class="login-error" id="login-error">Login fehlgeschlagen</div>
+    <div class="login-hint">Nur fuer Operatoren.</div>
   </div>
 </div>
 
@@ -509,20 +510,34 @@ document.addEventListener('DOMContentLoaded',function(){try{
 
 <div id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
-const H={'apikey':SK,'Authorization':'Bearer '+SK};
+let H={'apikey':SK,'Authorization':'Bearer '+SK};
+const sb=supabase.createClient(SU,SK);
 const TIERS={featured:{label:'Featured',wo:20,col:'#c8ff00'},boost:{label:'Boost',wo:50,col:'#00f5ff'},premium:{label:'Premium',wo:100,col:'#ff2d00'}};
 
 /* LOGIN */
-function doLogin(){const pw=document.getElementById('pw-input').value.trim();if(!pw)return;const s=localStorage.getItem('sp_pw');
-  if(!s){localStorage.setItem('sp_pw',btoa(pw));localStorage.setItem('sp_kz_auth','1');enter();}
-  else if(btoa(pw)===s){localStorage.setItem('sp_kz_auth','1');enter();}
-  else{document.getElementById('login-error').style.display='block';document.getElementById('pw-input').value='';}}
-function enter(){document.getElementById('login-screen').style.display='none';boot();}
-function doLogout(){localStorage.removeItem('sp_kz_auth');location.reload();}
-window.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('sp_kz_auth')==='1')enter();tickClock();setInterval(tickClock,1000);});
+let KZ_IN=false;
+async function doLogin(){
+  const email=document.getElementById('email-input').value.trim();
+  const pw=document.getElementById('pw-input').value.trim();
+  if(!email||!pw)return;
+  const err=document.getElementById('login-error');err.style.display='none';
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pw});
+  if(error||!data||!data.session){err.textContent='Login fehlgeschlagen';err.style.display='block';document.getElementById('pw-input').value='';return;}
+  H.Authorization='Bearer '+data.session.access_token;
+  enter();
+}
+function enter(){document.getElementById('login-screen').style.display='none';KZ_IN=true;boot();}
+async function doLogout(){await sb.auth.signOut();location.reload();}
+sb.auth.onAuthStateChange((_e,session)=>{if(session&&session.access_token)H.Authorization='Bearer '+session.access_token;});
+window.addEventListener('DOMContentLoaded',async()=>{
+  tickClock();setInterval(tickClock,1000);
+  const {data:{session}}=await sb.auth.getSession();
+  if(session&&session.access_token){H.Authorization='Bearer '+session.access_token;enter();}
+});
 
 /* HELPERS */
 async function sget(p){const r=await fetch(SU+'/rest/v1/'+p,{headers:H});if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e;}return r.json();}
@@ -906,7 +921,7 @@ async function newsBlock(id,uid,autor){if(!confirm('User sperre? Beitrag wird gs
 async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitrag »'+((n&&n.titel)||'')+'« ändgültig lösche? Cha nöd rückgängig gmacht werde.'))return;const r=await fetch(SU+'/rest/v1/news_stories?id=eq.'+id,{method:'DELETE',headers:H});if(r.ok){toast('Glöscht','ok');audit('news glöscht','news_stories',id,(n&&n.titel)||'');NEWS=NEWS.filter(x=>x.id!=id);setCnt('t-news',NEWS.filter(x=>x.status==='pruefig').length,NEWS.some(x=>x.status==='pruefig')?'alert':'');renderNewsMod();}else toast('Fehler — Lösch-Policy fehlt (SQL)?');}
 /* ═══════════════════════════════════════════════════════════ */
 function setCnt(id,n,cls){const e=document.getElementById(id);if(!e)return;e.textContent=n;e.className='cnt'+(n&&cls?(' '+cls):'');}
-setInterval(()=>{if(localStorage.getItem('sp_kz_auth')==='1'){loadBoosts().then(()=>{loadOverview();renderBoost();});loadModeration();loadAnfragen();loadVerkauf();}},120000);
+setInterval(()=>{if(KZ_IN){loadBoosts().then(()=>{loadOverview();renderBoost();});loadModeration();loadAnfragen();loadVerkauf();}},120000);
 </script>
 </body>
 </html>
