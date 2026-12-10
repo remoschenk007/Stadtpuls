@@ -370,7 +370,7 @@ const kn = n => n===0 ? 'Züri' : kObj(n).name;
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 function slugify(s){return (s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[«»"'’‘.,:;!?()]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 const hubUrl   = k => `/kreis-${k}/news/`;
-const storyUrl = s => `/kreis-${s.k}/news/${slugify(s.t)}`;
+const storyUrl = s => `/kreis-${s.k}/news/${s.slug||slugify(s.t)}`;
 const altText  = s => `${s.t} / Stadtpuls Kreis ${s.k} Zürich`;
 const imgPlaceholder = s => {const col=(kObj(s.k)||{c:'#c8ff00'}).c;const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#160b06"/><stop offset="1" stop-color="#0a0a12"/></linearGradient></defs><rect width="400" height="240" fill="url(#g)"/><circle cx="330" cy="50" r="130" fill="${col}" opacity="0.10"/><text x="24" y="205" font-family="Arial" font-weight="900" font-style="italic" font-size="150" fill="${col}" opacity="0.15">${s.k}</text></svg>`;return 'data:image/svg+xml,'+encodeURIComponent(svg);};
 
@@ -399,7 +399,7 @@ function renderFeatured(){
   if(!list.length){f.style.display='none';return;}
   f.style.display='grid';const s=list[0];
   f.innerHTML=`<div class="imgside" style="--kc:${kc(s.k)}"><img class="fimg" src="${s.img||imgPlaceholder(s)}" alt="${altText(s)}" loading="lazy"><div class="bignum">${s.k}</div><div class="ovl"><div class="flabel">◉ Top-Story · Kreis ${s.k}</div></div></div>
-    <div class="body"><div class="crumb"><a href="https://depuls.ch">Stadtpuls</a> › <a href="/news">News</a> › <a href="${hubUrl(s.k)}">Kreis ${s.k}</a> › <span>${slugify(s.t)}</span></div>
+    <div class="body"><div class="crumb"><a href="https://depuls.ch">Stadtpuls</a> › <a href="/news">News</a> › <a href="${hubUrl(s.k)}">Kreis ${s.k}</a> › <span>${s.slug||slugify(s.t)}</span></div>
     <div><a class="kreistag" href="${hubUrl(s.k)}" style="background:${kc(s.k)}22;color:${kc(s.k)}">Kreis ${s.k} · ${kn(s.k)}</a></div>
     <h3><a href="${storyUrl(s)}">${s.t}</a></h3><p>${s.x}</p><div class="cleanurl">depuls.ch${storyUrl(s)}</div>
     <div class="row-meta"><span class="status ${s.st}"><span class="d"></span>${s.st==='live'?'Live':'In Prüfig'}</span><span>${s.cat}</span><span>${s.a}</span><span>${s.time}</span>${s.link?`<a class="link-chip" href="${s.linkUrl||'#'}">${pin}${s.link}</a>`:''}</div></div>`;
@@ -454,6 +454,7 @@ async function loadStories(){
       const st=(o.status||o.ki_urteil||'live').toString().toLowerCase();
       return {
         k:parseInt(o.kreis)||1,
+        slug:(o.slug||'').toString(),
         t:o.titel||o.title||o.headline||'Ohni Titel',
         x:o.teaser||o.excerpt||o.text||o.inhalt||o.beschreibung||'',
         cat:o.kategorie||o.category||'Quartier',
