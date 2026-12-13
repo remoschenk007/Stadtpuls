@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitmache · Dis Lokal uf Stadtpuls · depuls.ch</title>
+<meta name="description" content="Leg dis Lokal, dis Gschäft oder dini Galerie uf Stadtpuls aa — gratis, in 2 Minute. Mir prüefed's und schalted's frei.">
+<link rel="canonical" href="https://depuls.ch/mitmache/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:.5px}
+.topbar{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.topbar .d{width:10px;height:10px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00}
+.topbar .t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;letter-spacing:2px;color:#ff2d00}
+.topbar a{margin-left:auto;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;text-decoration:none}
+.topbar a:hover{color:#ff2d00}
+.eye{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#6c6a63;margin:26px 0 4px}
+.big{font-size:clamp(28px,7vw,46px);margin:6px 0 6px}
+.big .v{color:#c8ff00}
+.sub{font-size:12px;color:#8a877f;margin-bottom:10px;line-height:1.6}
+label.f{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;margin:18px 0 7px}
+label.f .req{color:#ff2d00}
+.inp,textarea,select{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:13px;padding:12px 13px;outline:none;transition:.15s}
+.inp:focus,textarea:focus,select:focus{border-color:#ff2d00;background:rgba(255,255,255,.05)}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+select{appearance:none;-webkit-appearance:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:9px;color:#6c6a63;margin-top:6px;line-height:1.5}
+.hint b{color:#c8ff00;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#ff2d00;color:#fff;border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:1.5px;text-transform:uppercase;padding:15px;cursor:pointer;margin-top:26px;transition:.15s}
+.btn:hover{filter:brightness(1.1);box-shadow:0 0 24px rgba(255,45,0,.35)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.up{border:1.5px dashed rgba(255,255,255,.18);border-radius:10px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#8a877f;font-size:10px;letter-spacing:1px;text-transform:uppercase;overflow:hidden;position:relative;background-size:cover;background-position:center}
+.up:hover{border-color:#c8ff00;color:#c8ff00}
+.up.has{border-style:solid;border-color:rgba(200,255,0,.5)}
+.up .ic{font-size:26px;line-height:1}
+#up0-pos{accent-color:#c8ff00;width:100%;margin-top:9px;display:none}
+#up0-poslbl{display:none}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.gal .g{height:62px;border:1px dashed rgba(255,255,255,.14);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#55534e;font-size:20px;cursor:pointer;background-size:cover;background-position:center}
+.hrs{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.hr{display:grid;grid-template-columns:40px 56px 1fr 1fr;gap:8px;align-items:center;font-size:11px}
+.hr .day{color:#9a9890;letter-spacing:1px}
+.hr .tog{font-size:8px;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:5px 0;text-align:center;cursor:pointer;color:#6c6a63}
+.hr .tog.open{color:#c8ff00;border-color:rgba(200,255,0,.5);background:rgba(200,255,0,.08)}
+.hr input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:11px;padding:7px 8px;width:100%}
+.hr.closed input{opacity:.25;pointer-events:none}
+.seo{background:rgba(0,224,255,.04);border:1px solid rgba(0,224,255,.18);border-radius:9px;padding:13px 14px;margin-top:10px}
+.seo .l{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#00e0ff;margin-bottom:8px}
+.seo .t{color:#8ab4f8;font-size:13px;margin-bottom:3px}
+.seo .u{color:#3fae4f;font-size:10px;margin-bottom:5px}
+.seo .d{color:#9a9890;font-size:10.5px;line-height:1.5}
+.seo .k{margin-top:9px;font-size:9px;color:#6c6a63}
+.seo .k b{color:#00e0ff;font-weight:500}
+.owner{border:1px solid rgba(0,224,255,.25);background:rgba(0,224,255,.03);border-radius:11px;padding:14px 15px;margin-top:22px}
+.owner-h{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#00e0ff;margin-bottom:2px}
+.owner-s{font-size:8.5px;color:#6c6a63;letter-spacing:.5px;line-height:1.5;margin-bottom:4px}
+.flag{font-size:9px;color:#6c6a63;border-left:2px solid rgba(255,45,0,.4);padding:4px 0 4px 11px;margin-top:16px;line-height:1.6}
+.msg{font-size:11px;border-radius:8px;padding:12px 13px;margin-top:14px;line-height:1.5;display:none}
+.msg.err{display:block;background:rgba(255,45,0,.08);border:1px solid rgba(255,45,0,.4);color:#ffb3a6}
+.hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
+/* done */
+.done{display:none;text-align:center;padding:40px 0}
+.done.on{display:block}
+.done-ic{width:62px;height:62px;border-radius:50%;background:rgba(200,255,0,.12);border:1.5px solid #c8ff00;color:#c8ff00;display:flex;align-items:center;justify-content:center;font-size:30px;margin:12px auto 18px}
+.done p{font-size:12px;color:#9a9890;line-height:1.7;max-width:420px;margin:0 auto}
+.done a{display:inline-block;margin-top:22px;font-size:12px;color:#c8ff00;text-decoration:none;border:1px solid rgba(200,255,0,.4);border-radius:8px;padding:11px 20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="d"></span><span class="t">STADTPULS</span><a href="/">← zrugg zur Startsyte</a></div>
+
+  <!-- FORM -->
+  <section id="form">
+    <div class="eye">MITMACHE · DIS LOKAL UF STADTPULS</div>
+    <h1 class="big">LEG DIS <span class="v">PROFIL</span> AA</h1>
+    <div class="sub">Lokal, Gschäft, Galerie, Studio — egal welki Sparte. Kei Login nötig. Alles wo du iigisch, wird automatisch SEO- & KI-such-fertig gmacht. Mir prüefed's und schalted's frei.</div>
+
+    <label class="f">Sparte <span class="req">*</span></label>
+    <select class="inp" id="f-sparte" onchange="updSeo()">
+      <option value="Gastro">Gastro — Restaurant, Café, Bar</option>
+      <option value="Nachtleben">Nachtleben — Club, Bar, Afterhour</option>
+      <option value="Shopping">Shopping — Lade, Boutique</option>
+      <option value="Kultur">Kultur — Galerie, Museum, Theater</option>
+      <option value="Gwärb & Service">Gwärb & Service (Coiffeur, Studio, Handwärch…)</option>
+    </select>
+
+    <label class="f">Was gnau? (Unterkategorie)</label>
+    <input class="inp" id="f-sub" placeholder="z.B. Café · Galerie · Coiffeur" oninput="updSeo()">
+
+    <label class="f">Lokal-Name <span class="req">*</span></label>
+    <input class="inp" id="f-name" placeholder="z.B. Kafi Morgeroot" oninput="updSeo()">
+
+    <label class="f">Adrässe</label>
+    <div style="display:grid;grid-template-columns:3fr 1fr;gap:12px">
+      <input class="inp" id="f-street" placeholder="Strass">
+      <input class="inp" id="f-nr" placeholder="Nr.">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div><label class="f">PLZ</label><input class="inp" id="f-plz" placeholder="8004" inputmode="numeric" maxlength="4" oninput="plzKreis()"></div>
+      <div><label class="f">Ort</label><input class="inp" id="f-ort" value="Zürich"></div>
+    </div>
+    <div class="hint" id="kreis-auto">▸ Kreis wird automatisch us dä PLZ zuegordnet.</div>
+
+    <label class="f">Titelbild</label>
+    <div class="up" id="up0" onclick="pick(0)"><div class="ic" id="up0ic">⬆</div><span id="up0tx">Bild hochlade (Titelbild)</span></div>
+    <input type="range" id="up0-pos" min="0" max="100" value="50" oninput="repos()">
+    <div class="hint" id="up0-poslbl">↕ Ausschnitt verschiebe — zieh de Regler ufe/abe für de beste Uschnitt</div>
+    <div class="gal">
+      <div class="g" id="up1" onclick="pick(1)">+</div>
+      <div class="g" id="up2" onclick="pick(2)">+</div>
+      <div class="g" id="up3" onclick="pick(3)">+</div>
+    </div>
+    <div class="hint">▸ 1 Titelbild + bis zu 3 witeri. Max 5 MB, JPG/PNG/WebP.</div>
+    <input type="file" accept="image/*" id="file" style="display:none" onchange="onFile()">
+
+    <label class="f">Öffnigsziite</label>
+    <div class="hrs" id="hrs"></div>
+
+    <div class="row" style="margin-top:4px">
+      <div><label class="f">Telefon (öffentlich)</label><input class="inp" id="f-tel" placeholder="044 123 45 67" inputmode="tel"></div>
+      <div><label class="f">E-Mail (öffentlich)</label><input class="inp" id="f-email" placeholder="mail@lokal.ch" inputmode="email"></div>
+    </div>
+    <label class="f">Website / Domain</label>
+    <input class="inp" id="f-web" placeholder="https://…">
+
+    <label class="f">Beschrieb</label>
+    <textarea id="f-desc" placeholder="Was macht dis Lokal uus? (wird für Google & KI-Sueche ufbereitet)" oninput="updSeo()"></textarea>
+    <div class="hint" id="cc">0 Zeiche</div>
+
+    <div class="seo" id="seo">
+      <div class="l">● SEO & KI-Sueche · Vorschau</div>
+      <div class="t" id="seo-t">Titel erschiint da…</div>
+      <div class="u" id="seo-u">depuls.ch/…</div>
+      <div class="d" id="seo-d">Dini Beschribig wird da als Meta-Text für Google & ChatGPT gnoh.</div>
+      <div class="k" id="seo-k"></div>
+    </div>
+
+    <div class="owner">
+      <div class="owner-h">🔒 Kontakt · nur für de Betreiber</div>
+      <div class="owner-s">Das gseht nur de Stadtpuls-Betreiber — nöd öffentlich uf em Profil.</div>
+      <label class="f">Dini Rolle <span class="req">*</span></label>
+      <select class="inp" id="p-role"><option>Besitzer:in</option><option>Geschäftsführer:in</option><option>Agentur</option><option>Mitarbeiter:in</option></select>
+      <div class="row"><div><label class="f">Vorname <span class="req">*</span></label><input class="inp" id="p-vn" placeholder="Vorname"></div><div><label class="f">Name <span class="req">*</span></label><input class="inp" id="p-nn" placeholder="Nachname"></div></div>
+      <label class="f">Telefon (für Rückfrage) <span class="req">*</span></label><input class="inp" id="p-tel" placeholder="079 123 45 67" inputmode="tel">
+    </div>
+
+    <!-- Honeypot gäge Bots: mensch lat's leer -->
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Dini Website">
+
+    <div class="msg err" id="err"></div>
+    <button class="btn" id="submit" onclick="submitProfile()">PROFIL IIREICHE →</button>
+    <div class="flag">Dis Profil gaht <b style="color:#e8e4d9">i Prüefig</b> und poppt i de Kommandozentrale uf — de Betreiber schaltet's frei. Denn isch's live, mit SEO & Schema.</div>
+  </section>
+
+  <!-- DONE -->
+  <section class="done" id="done">
+    <div class="done-ic">✓</div>
+    <h2 class="big" style="text-align:center">MERCI! <span class="v">IIGREICHT.</span></h2>
+    <p id="done-txt">Dis Profil isch bi öis iigange und i Prüefig. Mir lueged's aa und schalted's bald frei — denn isch dis Lokal live uf Stadtpuls.</p>
+    <a href="/">← zrugg zur Startsyte</a>
+  </section>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const sb=createClient(SU,SK);
+
+/* Zürcher PLZ → Stadtkreis (wie import_locations.py) */
+const PLZK={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12};
+const ST={kreis:'',imgPos:50,files:{0:null,1:null,2:null}};
+
+function esc(s){return String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
+function slug(s){return (s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+
+window.plzKreis=function(){
+  const p=val('f-plz');const k=PLZK[p];ST.kreis=k||'';
+  const el=document.getElementById('kreis-auto');
+  if(p.length===4&&k){el.innerHTML='▸ PLZ '+p+' → <b>Kreis '+k+'</b> · automatisch zuegordnet';}
+  else if(p.length===4){el.innerHTML='▸ PLZ '+esc(p)+' · das isch kei Zürcher Stadt-PLZ — chasch trotzdem iireiche, mir ordned de Kreis zue.';}
+  else{el.innerHTML='▸ Kreis wird automatisch us dä PLZ zuegordnet.';}
+  updSeo();
+};
+
+window.updSeo=function(){
+  const name=val('f-name')||'Dis Lokal';const sp=val('f-sparte');const sub=val('f-sub');const desc=val('f-desc');
+  document.getElementById('cc').textContent=desc.length+' Zeiche';
+  const kr=ST.kreis?('Kreis '+ST.kreis):'Zürich';
+  document.getElementById('seo-t').textContent=name+' — '+(sub||sp)+' '+kr+' | Stadtpuls Zürich';
+  document.getElementById('seo-u').textContent='depuls.ch/'+slug(sp)+'/'+slug(name);
+  document.getElementById('seo-d').textContent=desc?(desc.slice(0,155)+(desc.length>155?'…':'')):'Dini Beschribig wird da als Meta-Text für Google & ChatGPT gnoh.';
+  const kw=[sp+' Zürich',(sub||sp)+' '+kr,name].filter(Boolean);
+  document.getElementById('seo-k').innerHTML='Keywords & Schema: <b>'+kw.map(esc).join('</b> · <b>')+'</b>';
+};
+
+/* ---- Öffnigsziite ---- */
+const DAYS=['Mä','Zi','Mi','Do','Fr','Sa','So'];
+const DKEY=['mo','di','mi','do','fr','sa','so'];
+(function(){
+  const h=document.getElementById('hrs');
+  h.innerHTML=DAYS.map((d,i)=>{
+    const cl=(i>5)?' closed':'';const tg=(i>5)?'':' open';const lbl=(i>5)?'Zue':'Offe';
+    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>';
+  }).join('');
+})();
+window.togDay=function(i){const r=document.getElementById('hr'+i);const t=r.querySelector('.tog');const o=r.classList.toggle('closed');t.classList.toggle('open',!o);t.textContent=o?'Zue':'Offe';};
+function gatherHours(){
+  const out={};
+  for(let i=0;i<7;i++){
+    const closed=document.getElementById('hr'+i).classList.contains('closed');
+    out[DKEY[i]]=closed?{open:false}:{open:true,von:val('hrf'+i),bis:val('hrt'+i)};
+  }
+  return out;
+}
+
+/* ---- Bild-Uploads (lokal merke, bim Iireiche hochlade) ---- */
+let curSlot=0;
+window.pick=function(n){curSlot=n;document.getElementById('file').click();};
+window.onFile=function(){
+  const f=document.getElementById('file').files[0];if(!f)return;
+  if(f.size>5*1024*1024){showErr('Bild isch z gross (max 5 MB).');document.getElementById('file').value='';return;}
+  ST.files[curSlot]=f;
+  const url=URL.createObjectURL(f);
+  if(curSlot===0){const u=document.getElementById('up0');u.style.backgroundImage='url('+url+')';u.style.backgroundPositionY=ST.imgPos+'%';u.classList.add('has');document.getElementById('up0ic').style.display='none';document.getElementById('up0tx').textContent='';document.getElementById('up0-pos').style.display='block';document.getElementById('up0-poslbl').style.display='block';}
+  else{const g=document.getElementById('up'+curSlot);g.style.backgroundImage='url('+url+')';g.textContent='';}
+  document.getElementById('file').value='';
+};
+window.repos=function(){ST.imgPos=document.getElementById('up0-pos').value;document.getElementById('up0').style.backgroundPositionY=ST.imgPos+'%';};
+
+async function uploadImg(file){
+  const ext=((file.name.split('.').pop())||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path='profile/'+(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'.'+ext;
+  const {error}=await sb.storage.from('self-serve').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'image/jpeg'});
+  if(error) throw error;
+  return sb.storage.from('self-serve').getPublicUrl(path).data.publicUrl;
+}
+
+function showErr(t){const e=document.getElementById('err');e.textContent=t;e.className='msg err';}
+function clearErr(){const e=document.getElementById('err');e.className='msg';}
+
+window.submitProfile=async function(){
+  clearErr();
+  const name=val('f-name');
+  if(!name){showErr('Gib bitte de Lokal-Name aa.');return;}
+  if(!val('p-vn')||!val('p-nn')||!val('p-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon) — das gseht nur de Betreiber.');return;}
+  const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
+  try{
+    // Bilder hochlade
+    let bildUrl=null;const bildUrls=[];
+    if(ST.files[0]){bildUrl=await uploadImg(ST.files[0]);bildUrls.push(bildUrl);}
+    for(const n of [1,2,3]){if(ST.files[n]){bildUrls.push(await uploadImg(ST.files[n]));}}
+    const adresse=[val('f-street'),val('f-nr')].filter(Boolean).join(' ');
+    const row={
+      name:name,
+      kategorie:val('f-sparte'),
+      subkategorie:val('f-sub')||null,
+      adresse:adresse||null,
+      plz:val('f-plz')||null,
+      kreis:ST.kreis||null,
+      stadt:val('f-ort')||'Zürich',
+      telefon:val('f-tel')||null,
+      email:val('f-email')||null,
+      website:val('f-web')||null,
+      oeffnungszeiten:gatherHours(),
+      beschreibung:val('f-desc')||null,
+      bild_url:bildUrl,
+      bild_urls:bildUrls.length?bildUrls:null,
+      bild_pos:parseInt(ST.imgPos,10)||50,
+      kontakt_rolle:val('p-role'),
+      kontakt_vorname:val('p-vn'),
+      kontakt_name:val('p-nn'),
+      kontakt_tel:val('p-tel'),
+      hp:val('hp'),
+      status:'pruefig',
+      quelle:'self-serve'
+    };
+    const {error}=await sb.from('self_serve_profile').insert(row);
+    if(error) throw error;
+    document.getElementById('form').style.display='none';
+    document.getElementById('done').classList.add('on');
+    document.getElementById('done-txt').textContent='„'+name+'" isch bi öis iigange und i Prüefig. Mir lueged\'s aa und schalted\'s bald frei — denn isch dis Lokal live uf Stadtpuls.';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+    showErr('Oops — het nöd klappt: '+(e.message||e)+'. Versuech\'s bitte nomal.');
+    btn.disabled=false;btn.textContent='PROFIL IIREICHE →';
+  }
+};
+
+updSeo();
+</script>
+</body>
+</html>
