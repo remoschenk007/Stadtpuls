@@ -285,6 +285,7 @@ document.addEventListener('DOMContentLoaded',function(){try{
   <div class="tab active" data-s="ov" onclick="tab('ov',this)">Übersicht</div>
   <div class="tab" data-s="mod" onclick="tab('mod',this)">Moderation <span class="cnt" id="t-mod">0</span></div>
   <div class="tab" data-s="news" onclick="tab('news',this);loadNewsMod()">📰 News & Story <span class="cnt" id="t-news">0</span></div>
+  <div class="tab" data-s="free" onclick="tab('free',this);loadFree()">🆕 Freischalte <span class="cnt" id="t-free">0</span></div>
   <div class="tab" data-s="inbox" onclick="tab('inbox',this)">📥 Inbox <span class="cnt" id="t-inbox">0</span></div>
   <div class="tab" data-s="anf" onclick="tab('anf',this)">Anfragen <span class="cnt" id="t-anf">0</span></div>
   <div class="tab" data-s="verk" onclick="tab('verk',this)">Verkauf <span class="cnt" id="t-verk">0</span></div>
@@ -334,6 +335,17 @@ document.addEventListener('DOMContentLoaded',function(){try{
       <div class="chip" data-f="gsperrt" onclick="newsFilter('gsperrt',this)">⛔ Gsperrt</div>
     </div>
     <div id="news-list"><div class="loading">Lade…</div></div>
+  </div>
+
+  <!-- FREISCHALTE (Self-Serve) -->
+  <div class="section" id="s-free">
+    <div class="section-head bc">FREISCHALTE <span class="badge">Self-Serve Iiträg</span></div>
+    <div class="section-sub">Nöii Profil & Events, wo Lüt über <b>/mitmache/</b> und <b>/events/iigeh/</b> iigriicht händ. Prüefe → <b>Freischalte</b> macht's live (Profil → locations, Event → eventfrog_events). De <b>interni Kontakt</b> (🔒) gseht nur du.</div>
+    <div class="filterbar" id="free-filter">
+      <div class="chip active" data-f="profil" onclick="freeFilter('profil',this)">🏪 Profil</div>
+      <div class="chip" data-f="event" onclick="freeFilter('event',this)">🎪 Events</div>
+    </div>
+    <div id="free-list"><div class="loading">Lade…</div></div>
   </div>
 
   <!-- ANFRAGEN -->
@@ -556,14 +568,14 @@ function tickClock(){const d=new Date();const D=d.toLocaleDateString('de-CH',{we
 
 /* TABS */
 function tab(s,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById('s-'+s).classList.add('active');
-  if(s==='inbox')loadInbox();if(s==='fin')loadFinanzen();if(s==='usr')loadUsers();if(s==='inh')loadInhalte();if(s==='sys')loadSystem();if(s==='ki')loadKI();if(s==='aud')loadAudit();if(s==='boost')renderBoost();if(s==='verk')loadVerkauf();}
+  if(s==='inbox')loadInbox();if(s==='fin')loadFinanzen();if(s==='usr')loadUsers();if(s==='inh')loadInhalte();if(s==='sys')loadSystem();if(s==='ki')loadKI();if(s==='aud')loadAudit();if(s==='boost')renderBoost();if(s==='verk')loadVerkauf();if(s==='free')loadFree();}
 
 /* STATE */
 let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadNewsMod();}
+async function boot(){await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -866,7 +878,7 @@ function bars(o,col,kreis){const e=Object.entries(o);if(!e.length)return'<div cl
 /* SYSTEM */
 let sysLoaded=false;
 async function loadSystem(){if(sysLoaded)return;sysLoaded=true;
-  const t=[['locations','locations?aktiv=eq.true'],['eventfrog_events','eventfrog_events?aktiv=eq.true'],['users','users'],['dating_votes','dating_votes'],['feedback','feedback'],['kontakt_submissions','kontakt_submissions'],['comments','comments'],['partner_anfragen','partner_anfragen'],['boosts','boosts'],['user_sperren','user_sperren'],['audit_log','audit_log'],['news_stories','news_stories'],['inserate','inserate']];
+  const t=[['locations','locations?aktiv=eq.true'],['eventfrog_events','eventfrog_events?aktiv=eq.true'],['users','users'],['dating_votes','dating_votes'],['feedback_submissions','feedback_submissions'],['kontakt_submissions','kontakt_submissions'],['comments','comments'],['partner_anfragen','partner_anfragen'],['boosts','boosts'],['user_sperren','user_sperren'],['audit_log','audit_log'],['news_stories','news_stories'],['inserate','inserate']];
   const res=await Promise.all(t.map(x=>scount(x[1])));
   document.getElementById('sys-tables').innerHTML=t.map((x,i)=>{const n=res[i],miss=(n===null);return `<div class="supa-node ${miss?'missing':'active'}"><div class="supa-name">${x[0]}</div><div class="supa-count">${miss?'fehlt':n}</div><div class="supa-desc">${miss?'nicht angelegt':'live'}</div></div>`;}).join('');
 }
@@ -921,6 +933,67 @@ async function newsBlock(id,uid,autor){if(!confirm('User sperre? Beitrag wird gs
 async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitrag »'+((n&&n.titel)||'')+'« ändgültig lösche? Cha nöd rückgängig gmacht werde.'))return;const r=await fetch(SU+'/rest/v1/news_stories?id=eq.'+id,{method:'DELETE',headers:H});if(r.ok){toast('Glöscht','ok');audit('news glöscht','news_stories',id,(n&&n.titel)||'');NEWS=NEWS.filter(x=>x.id!=id);setCnt('t-news',NEWS.filter(x=>x.status==='pruefig').length,NEWS.some(x=>x.status==='pruefig')?'alert':'');renderNewsMod();}else toast('Fehler — Lösch-Policy fehlt (SQL)?');}
 /* ═══════════════════════════════════════════════════════════ */
 function setCnt(id,n,cls){const e=document.getElementById(id);if(!e)return;e.textContent=n;e.className='cnt'+(n&&cls?(' '+cls):'');}
+
+/* FREISCHALTE — Self-Serve Profil & Events */
+let SSP=[],SSE=[],freeF='profil';
+async function loadFree(){
+  try{SSP=await sget('self_serve_profile?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSP=[];}
+  try{SSE=await sget('self_serve_event?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSE=[];}
+  const n=SSP.length+SSE.length;setCnt('t-free',n,n?'alert':'');
+  renderFree();
+}
+function freeFilter(f,el){freeF=f;document.querySelectorAll('#free-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderFree();}
+function kontaktLine(r){return '🔒 '+esc([r.kontakt_rolle,((r.kontakt_vorname||'')+' '+(r.kontakt_name||'')).trim(),r.kontakt_tel].filter(Boolean).join(' · '));}
+function renderFree(){
+  const el=document.getElementById('free-list');if(!el)return;
+  if(freeF==='profil'){
+    if(!SSP.length){el.innerHTML='<div class="empty">Kei wartende Profil. 🟢</div>';return;}
+    el.innerHTML=SSP.map(renderProfilCard).join('');
+  }else{
+    if(!SSE.length){el.innerHTML='<div class="empty">Kei wartende Events. 🟢</div>';return;}
+    el.innerHTML=SSE.map(renderEventCard).join('');
+  }
+}
+function renderProfilCard(r){
+  const img=r.bild_url?`<img src="${esc(r.bild_url)}" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:8px 0">`:'';
+  const adr=esc([r.adresse,(r.plz||'')+(r.stadt?(' '+r.stadt):'')].filter(Boolean).join(', '));
+  const kon=[r.telefon?('☎ '+esc(r.telefon)):'',r.email?esc(r.email):'',r.website?esc(r.website):''].filter(Boolean).join(' · ');
+  const lbl=esc((r.name||'').replace(/'/g,'’'));
+  return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">🏪 ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${ago(r.created_at)}${r.subkategorie?(' · '+esc(r.subkategorie)):''}</div></div><span class="kibadge wait">◷ Wartend</span></div>
+    <div class="mrow-text"><b>${esc(r.name||'(kein Name)')}</b><br>${adr}<br>${esc(r.beschreibung||'')}${kon?('<br>'+kon):''}</div>
+    ${img}
+    <div class="ki-reason">${kontaktLine(r)}</div>
+    <div class="mrow-actions">
+      <button class="btn btn-ok" onclick="ssAct('profil','${r.id}','live','${lbl}')">✓ Freischalte → live</button>
+      <button class="btn btn-no" onclick="ssAct('profil','${r.id}','abglehnt','${lbl}')">Ablehne</button>
+    </div></div>`;
+}
+function renderEventCard(r){
+  const img=r.bild_url?`<img src="${esc(r.bild_url)}" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:8px 0">`:'';
+  const when=esc([r.datum_start,r.uhrzeit_start].filter(Boolean).join(' '))+(r.datum_ende?(' – '+esc([r.datum_ende,r.uhrzeit_ende].filter(Boolean).join(' '))):'');
+  const paid=r.budget&&r.budget!=='Gratis';
+  const badge=paid?`<span class="kibadge warn">💰 ${esc(r.budget)} · ${r.push_wochen||1} Wuche · CHF ${r.preis_chf||0} · ${esc(r.zahlart||'')}</span>`:'<span class="kibadge wait">◷ Wartend</span>';
+  const age=r.alterslimit&&r.alterslimit!=='Alli Alter'?(' · <b style="color:#ff2d00">'+esc(r.alterslimit)+'</b>'):'';
+  const lbl=esc((r.titel||'').replace(/'/g,'’'));
+  return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">🎪 ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${when} · ${ago(r.created_at)}</div></div>${badge}</div>
+    <div class="mrow-text"><b>${esc(r.titel||'(kein Titel)')}</b>${r.veranstalter?(' · '+esc(r.veranstalter)):''}<br>${esc([r.adresse,r.plz].filter(Boolean).join(', '))}${age}${r.eintritt?(' · '+esc(r.eintritt)):''}<br>${esc(r.beschreibung||'')}</div>
+    ${img}
+    <div class="ki-reason">${kontaktLine(r)}${paid?' · ⚠ Boost/Zahlig separat (Boosts-Tab / Stripe)':''}</div>
+    <div class="mrow-actions">
+      <button class="btn btn-ok" onclick="ssAct('event','${r.id}','live','${lbl}')">✓ Freischalte → live</button>
+      <button class="btn btn-no" onclick="ssAct('event','${r.id}','abglehnt','${lbl}')">Ablehne</button>
+    </div></div>`;
+}
+async function ssAct(type,id,action,label){
+  if(action==='live'&&!confirm((type==='profil'?'Profil':'Event')+' »'+label+'« live schalte?'))return;
+  if(action==='abglehnt'&&!confirm('»'+label+'« ablehne?'))return;
+  const fn=type==='profil'?'stadtpuls_ss_profil_action':'stadtpuls_ss_event_action';
+  try{
+    const r=await fetch(SU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_action:action})});
+    if(r.ok){toast(action==='live'?'Freigschalte — live! 🟢':'Abglehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,type==='profil'?'self_serve_profile':'self_serve_event',id,label);loadFree();}
+    else{let m='';try{m=(await r.json()).message||'';}catch(e){}toast('Fehler: '+(m||('http '+r.status)));}
+  }catch(e){toast('Fehler: '+(e.message||e));}
+}
 setInterval(()=>{if(KZ_IN){loadBoosts().then(()=>{loadOverview();renderBoost();});loadModeration();loadAnfragen();loadVerkauf();}},120000);
 </script>
 </body>
