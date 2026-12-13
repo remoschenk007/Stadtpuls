@@ -344,6 +344,7 @@ document.addEventListener('DOMContentLoaded',function(){try{
     <div class="filterbar" id="free-filter">
       <div class="chip active" data-f="profil" onclick="freeFilter('profil',this)">🏪 Profil</div>
       <div class="chip" data-f="event" onclick="freeFilter('event',this)">🎪 Events</div>
+      <div class="chip" data-f="edit" onclick="freeFilter('edit',this)">✎ Edits</div>
     </div>
     <div id="free-list"><div class="loading">Lade…</div></div>
   </div>
@@ -935,13 +936,15 @@ async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitra
 function setCnt(id,n,cls){const e=document.getElementById(id);if(!e)return;e.textContent=n;e.className='cnt'+(n&&cls?(' '+cls):'');}
 
 /* FREISCHALTE — Self-Serve Profil & Events */
-let SSP=[],SSE=[],freeF='profil';
+let SSP=[],SSE=[],SSEDIT=[],freeF='profil';
 async function loadFree(){
   try{SSP=await sget('self_serve_profile?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSP=[];}
   try{SSE=await sget('self_serve_event?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSE=[];}
-  const n=SSP.length+SSE.length;setCnt('t-free',n,n?'alert':'');
+  try{SSEDIT=await sget('self_serve_edit?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSEDIT=[];}
+  const n=SSP.length+SSE.length+SSEDIT.length;setCnt('t-free',n,n?'alert':'');
   renderFree();
 }
+function profilPage(kat){const k=(kat||'').toLowerCase();if(k.indexOf('shop')>-1)return'shopping-profil.html';if(k.indexOf('kultur')>-1)return'kultur-profil.html';if(k.indexOf('nacht')>-1)return'nachtleben-profil.html';return'gastro-profil.html';}
 function freeFilter(f,el){freeF=f;document.querySelectorAll('#free-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderFree();}
 function kontaktLine(r){return '🔒 '+esc([r.kontakt_rolle,((r.kontakt_vorname||'')+' '+(r.kontakt_name||'')).trim(),r.kontakt_tel].filter(Boolean).join(' · '));}
 function renderFree(){
@@ -949,10 +952,28 @@ function renderFree(){
   if(freeF==='profil'){
     if(!SSP.length){el.innerHTML='<div class="empty">Kei wartende Profil. 🟢</div>';return;}
     el.innerHTML=SSP.map(renderProfilCard).join('');
-  }else{
+  }else if(freeF==='event'){
     if(!SSE.length){el.innerHTML='<div class="empty">Kei wartende Events. 🟢</div>';return;}
     el.innerHTML=SSE.map(renderEventCard).join('');
+  }else{
+    if(!SSEDIT.length){el.innerHTML='<div class="empty">Kei wartende Profil-Änderige. 🟢</div>';return;}
+    el.innerHTML=SSEDIT.map(renderEditCard).join('');
   }
+}
+function renderEditCard(r){
+  const img=r.bild_url?`<img src="${esc(r.bild_url)}" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:8px 0">`:'';
+  const adr=esc([r.adresse,(r.plz||'')+(r.stadt?(' '+r.stadt):'')].filter(Boolean).join(', '));
+  const kon=[r.telefon?('☎ '+esc(r.telefon)):'',r.email?esc(r.email):'',r.website?esc(r.website):''].filter(Boolean).join(' · ');
+  const lbl=esc((r.name||'').replace(/'/g,'’'));
+  const link=profilPage(r.kategorie)+'?id='+esc(r.location_id||'');
+  return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">✎ EDIT · ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${ago(r.created_at)} · ersetzt bestehends Profil</div></div><span class="kibadge warn">✎ Änderig</span></div>
+    <div class="mrow-text"><b>${esc(r.name||'')}</b><br>${adr}<br>${esc(r.beschreibung||'')}${kon?('<br>'+kon):''}</div>
+    ${img}
+    <div class="ki-reason">${kontaktLine(r)} · <a href="/${link}" target="_blank" rel="noopener" style="color:#00f5ff">alts Profil vergliche ↗</a></div>
+    <div class="mrow-actions">
+      <button class="btn btn-ok" onclick="ssAct('edit','${r.id}','live','${lbl}')">✓ Übernäh → live</button>
+      <button class="btn btn-no" onclick="ssAct('edit','${r.id}','abglehnt','${lbl}')">Ablehne</button>
+    </div></div>`;
 }
 function renderProfilCard(r){
   const img=r.bild_url?`<img src="${esc(r.bild_url)}" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:8px 0">`:'';
@@ -987,10 +1008,11 @@ function renderEventCard(r){
 async function ssAct(type,id,action,label){
   if(action==='live'&&!confirm((type==='profil'?'Profil':'Event')+' »'+label+'« live schalte?'))return;
   if(action==='abglehnt'&&!confirm('»'+label+'« ablehne?'))return;
-  const fn=type==='profil'?'stadtpuls_ss_profil_action':'stadtpuls_ss_event_action';
+  const fn=type==='profil'?'stadtpuls_ss_profil_action':type==='event'?'stadtpuls_ss_event_action':'stadtpuls_ss_edit_action';
+  const tbl=type==='profil'?'self_serve_profile':type==='event'?'self_serve_event':'self_serve_edit';
   try{
     const r=await fetch(SU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_action:action})});
-    if(r.ok){toast(action==='live'?'Freigschalte — live! 🟢':'Abglehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,type==='profil'?'self_serve_profile':'self_serve_event',id,label);loadFree();}
+    if(r.ok){toast(action==='live'?'Freigschalte — live! 🟢':'Abglehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,tbl,id,label);loadFree();}
     else{let m='';try{m=(await r.json()).message||'';}catch(e){}toast('Fehler: '+(m||('http '+r.status)));}
   }catch(e){toast('Fehler: '+(e.message||e));}
 }
