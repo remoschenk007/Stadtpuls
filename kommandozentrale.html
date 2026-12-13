@@ -563,7 +563,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();}
+async function boot(){await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadNewsMod();}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -866,7 +866,7 @@ function bars(o,col,kreis){const e=Object.entries(o);if(!e.length)return'<div cl
 /* SYSTEM */
 let sysLoaded=false;
 async function loadSystem(){if(sysLoaded)return;sysLoaded=true;
-  const t=[['locations','locations?aktiv=eq.true'],['eventfrog_events','eventfrog_events?aktiv=eq.true'],['users','users'],['dating_votes','dating_votes'],['feedback_submissions','feedback_submissions'],['kontakt_submissions','kontakt_submissions'],['comments','comments'],['partner_anfragen','partner_anfragen'],['boosts','boosts'],['user_sperren','user_sperren'],['audit_log','audit_log'],['news_stories','news_stories'],['inserate','inserate']];
+  const t=[['locations','locations?aktiv=eq.true'],['eventfrog_events','eventfrog_events?aktiv=eq.true'],['users','users'],['dating_votes','dating_votes'],['feedback','feedback'],['kontakt_submissions','kontakt_submissions'],['comments','comments'],['partner_anfragen','partner_anfragen'],['boosts','boosts'],['user_sperren','user_sperren'],['audit_log','audit_log'],['news_stories','news_stories'],['inserate','inserate']];
   const res=await Promise.all(t.map(x=>scount(x[1])));
   document.getElementById('sys-tables').innerHTML=t.map((x,i)=>{const n=res[i],miss=(n===null);return `<div class="supa-node ${miss?'missing':'active'}"><div class="supa-name">${x[0]}</div><div class="supa-count">${miss?'fehlt':n}</div><div class="supa-desc">${miss?'nicht angelegt':'live'}</div></div>`;}).join('');
 }
