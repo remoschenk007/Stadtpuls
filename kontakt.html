@@ -223,7 +223,7 @@ main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
     <div class="success-sub">
       Dini Nachricht isch bi öis.<br>
       Mir melde öis innert 48 Stunde.<br>
-      <span style="color:rgba(232,228,217,.15);font-size:.55rem;letter-spacing:.2em;">byraimondo@gmail.com</span>
+      <span style="color:rgba(232,228,217,.15);font-size:.55rem;letter-spacing:.2em;">r@byraimondo.com</span>
     </div>
   </div>
 
@@ -379,7 +379,7 @@ function sendContact(){
   /* 3. Mailto als Backup */
   var body='WER: '+answers.who+'\nWAS: '+answers.what+'\n\nNACHRICHT:\n'+answers.msg+'\n\nE-MAIL: '+answers.email;
   setTimeout(function(){
-    window.location.href='mailto:byraimondo@gmail.com?subject=Stadtpuls Kontakt: '+encodeURIComponent(answers.who)+'&body='+encodeURIComponent(body);
+    window.location.href='mailto:r@byraimondo.com?subject=Stadtpuls Kontakt: '+encodeURIComponent(answers.who)+'&body='+encodeURIComponent(body);
   },600);
 }
 
