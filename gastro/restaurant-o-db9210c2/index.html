@@ -233,12 +233,16 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 </style>
 <div class="sp-claim" id="sp-claim" style="display:none">
   <div class="sp-claim-txt">Bisch du de Inhaber? Hol dir dini Platzierig — ganz obe i dinere Kategorie.</div>
-  <a class="sp-claim-btn" id="sp-claim-link" href="/platzierung.html">DAS ISCH MIS LOKAL →</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="sp-claim-btn" id="sp-edit-link" href="/mein-lokal/">✎ DAS ISCH MIS LOKAL →</a>
+    <a class="sp-claim-btn" id="sp-claim-link" href="/platzierung.html" style="background:transparent;border:1px solid #c8ff00;color:#c8ff00">★ SICHTBARKEIT</a>
+  </div>
 </div>
 <script>
 function spClaim(id,typ,name,kreis){try{
   const a=document.getElementById('sp-claim-link');
   a.href='/platzierung.html?id='+encodeURIComponent(id||'')+'&typ='+encodeURIComponent(typ||'location')+'&name='+encodeURIComponent(name||'')+'&kreis='+encodeURIComponent(kreis||'');
+  var ed=document.getElementById('sp-edit-link');if(ed)ed.href='/mein-lokal/?id='+encodeURIComponent(id||'');
   document.getElementById('sp-claim').style.display='flex';
 }catch(e){}}
 </script>
@@ -479,7 +483,7 @@ function renderProfil(l,similar){
     +'<div>'
     +'<div style="font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,45,0,.4);margin-bottom:4px;display:flex;align-items:center;gap:5px"><span style="width:5px;height:5px;border-radius:50%;background:#ff2d00;display:inline-block;animation:blink 1s infinite"></span>LIVE · KREIS '+(l.kreis||'?')+'</div>'
     +'<div style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;color:#ff2d00">STADTPULS SCORE</div>'
-    +'<div style="font-size:10px;color:rgba(232,228,217,.3);margin-top:4px">'+(l.featured?'Top Pick · Empfohlen von Stadtpuls':'Verifiziertes Lokal · Zürich Tourismus')+'</div>'
+    +'<div style="font-size:10px;color:rgba(232,228,217,.3);margin-top:4px">'+(l.featured?'Top Pick · Empfohlen von Stadtpuls':(l.quelle==='self-serve'?'Vom Betrieb gpflegt':'Verifiziertes Lokal · Zürich Tourismus'))+'</div>'
     +'</div>'
     +'<div style="display:flex;gap:16px">'
     +'<div style="text-align:center"><div style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:36px;color:'+scoreColor+';line-height:1">'+score+'</div><div style="font-size:7px;letter-spacing:2px;color:rgba(232,228,217,.2);text-transform:uppercase;margin-top:2px">SCORE</div></div>'
@@ -516,7 +520,7 @@ function renderProfil(l,similar){
     +(oeffnig!=='—'?'<strong style="color:#e8e4d9">Öffnungszeiten</strong><br>'+oeffnig+'<br><br>':'')
     +(l.website?'<strong style="color:#e8e4d9">Website</strong><br><a href="'+l.website+'" target="_blank" style="color:#00f5ff">'+l.website.replace(/^https?:\/\//,'').split('/')[0]+'</a><br><br>':'')
     +(l.telefon?'<strong style="color:#e8e4d9">Telefon</strong><br>'+l.telefon+'<br><br>':'')
-    +'Quelle: Zürich Tourismus · zuerich.com · CC BY-SA'
+    +(l.quelle==='self-serve'?'Vom Betrieb selber gpflegt':'Quelle: Zürich Tourismus · zuerich.com · CC BY-SA')
     +'</div>'
 
     // REVIEWS
