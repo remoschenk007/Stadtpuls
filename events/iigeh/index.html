@@ -154,6 +154,8 @@ function evBlockHTML(i){
    +'<label class="f">Wo (Ort / Adrässe)</label><input class="inp" id="e'+i+'-where" placeholder="z.B. Aemtlerstrass 16, 8003 Zürich">'
    +'<div class="row"><div><label class="f">PLZ</label><input class="inp" id="e'+i+'-plz" placeholder="8003" inputmode="numeric" maxlength="4"></div>'
    +'<div><label class="f">Iitritt / Preis</label><input class="inp" id="e'+i+'-eintritt" placeholder="gratis · CHF 20 · Kollekte"></div></div>'
+   +'<label class="f">Alterslimit</label><select class="inp" id="e'+i+'-age"><option>Alli Alter</option><option>ab 16</option><option>ab 18</option><option>ab 20</option></select>'
+   +'<div class="hint">▸ Zeigt a, ab welem Alter de Event isch — schützt vor Minderjährige.</div>'
    +'<label class="f">Beschrieb</label><textarea id="e'+i+'-desc" placeholder="Was lauft? (wird SEO-fertig für /events/)"></textarea>'
    +'<label class="f">Flyer / Bild</label><div class="up" id="e'+i+'-up" onclick="pickEv('+i+')"><div class="ic">⬆</div><span>Flyer oder Bild hochlade</span></div>'
    +'<label class="f">Budget für das Event</label><div class="ebud">'
@@ -237,6 +239,7 @@ window.submitEvents=async function(){
         beschreibung:evVal(e.i,'desc')||null,
         bild_url:bild,
         eintritt:evVal(e.i,'eintritt')||null,
+        alterslimit:evVal(e.i,'age')||'Alli Alter',
         budget:e.budget,
         push_wochen:e.budget==='Gratis'?null:e.weeks,
         preis_chf:e.price,
