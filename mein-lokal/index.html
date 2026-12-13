@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis Lokal bearbeite · Stadtpuls · depuls.ch</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:.5px}
+.topbar{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.topbar .d{width:10px;height:10px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00}
+.topbar .t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;letter-spacing:2px;color:#ff2d00}
+.topbar a{margin-left:auto;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;text-decoration:none}
+.topbar a:hover{color:#ff2d00}
+.eye{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#6c6a63;margin:26px 0 4px}
+.big{font-size:clamp(28px,7vw,46px);margin:6px 0 6px}
+.big .v{color:#c8ff00}
+.sub{font-size:12px;color:#8a877f;margin-bottom:10px;line-height:1.6}
+.sub b{color:#c8ff00;font-weight:500}
+label.f{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;margin:18px 0 7px}
+label.f .req{color:#ff2d00}
+.inp,textarea,select{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:13px;padding:12px 13px;outline:none;transition:.15s}
+.inp:focus,textarea:focus,select:focus{border-color:#ff2d00;background:rgba(255,255,255,.05)}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+select{appearance:none;-webkit-appearance:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:9px;color:#6c6a63;margin-top:6px;line-height:1.5}
+.hint b{color:#c8ff00;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#ff2d00;color:#fff;border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:1.5px;text-transform:uppercase;padding:15px;cursor:pointer;margin-top:26px;transition:.15s}
+.btn:hover{filter:brightness(1.1);box-shadow:0 0 24px rgba(255,45,0,.35)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.up{border:1.5px dashed rgba(255,255,255,.18);border-radius:10px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#8a877f;font-size:10px;letter-spacing:1px;text-transform:uppercase;overflow:hidden;position:relative;background-size:cover;background-position:center}
+.up:hover{border-color:#c8ff00;color:#c8ff00}
+.up.has{border-style:solid;border-color:rgba(200,255,0,.5)}
+.up .ic{font-size:26px;line-height:1}
+#up0-pos{accent-color:#c8ff00;width:100%;margin-top:9px;display:none}
+.owner{border:1px solid rgba(0,224,255,.25);background:rgba(0,224,255,.03);border-radius:11px;padding:14px 15px;margin-top:22px}
+.owner-h{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#00e0ff;margin-bottom:2px}
+.owner-s{font-size:8.5px;color:#6c6a63;letter-spacing:.5px;line-height:1.5;margin-bottom:4px}
+.seo{background:rgba(0,224,255,.04);border:1px solid rgba(0,224,255,.18);border-radius:9px;padding:13px 14px;margin-top:10px}
+.seo .l{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#00e0ff;margin-bottom:8px}
+.seo .t{color:#8ab4f8;font-size:13px;margin-bottom:3px}
+.seo .d{color:#9a9890;font-size:10.5px;line-height:1.5}
+.flag{font-size:9px;color:#6c6a63;border-left:2px solid rgba(255,45,0,.4);padding:4px 0 4px 11px;margin-top:16px;line-height:1.6}
+.msg{font-size:11px;border-radius:8px;padding:12px 13px;margin-top:14px;line-height:1.5;display:none}
+.msg.err{display:block;background:rgba(255,45,0,.08);border:1px solid rgba(255,45,0,.4);color:#ffb3a6}
+.hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
+.load{text-align:center;color:#8a877f;font-size:12px;padding:60px 0}
+/* done + upsell */
+.done{display:none;text-align:center;padding:40px 0}
+.done.on{display:block}
+.done-ic{width:62px;height:62px;border-radius:50%;background:rgba(200,255,0,.12);border:1.5px solid #c8ff00;color:#c8ff00;display:flex;align-items:center;justify-content:center;font-size:30px;margin:12px auto 18px}
+.done p{font-size:12px;color:#9a9890;line-height:1.7;max-width:440px;margin:0 auto}
+.upsell{max-width:440px;margin:24px auto 0;border:1px solid rgba(200,255,0,.4);background:rgba(200,255,0,.05);border-radius:12px;padding:18px}
+.upsell .uh{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;color:#c8ff00}
+.upsell .ut{font-size:11px;color:#c7c4ba;line-height:1.6;margin:6px 0 14px}
+.upsell a{display:inline-flex;align-items:center;justify-content:center;width:100%;background:#c8ff00;color:#04040a;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:13px;text-decoration:none}
+.done .home{display:inline-block;margin-top:16px;font-size:11px;color:#6c6a63;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="d"></span><span class="t">STADTPULS</span><a href="/">← zrugg</a></div>
+
+  <div class="load" id="load">Lade dis Profil…</div>
+
+  <section id="form" style="display:none">
+    <div class="eye">MIS LOKAL · SELBER PFLEGE</div>
+    <h1 class="big">BEARBEITE <span class="v" id="h-name">DIS PROFIL</span></h1>
+    <div class="sub">Korrigier oder ergänz dini Date — Bild, Beschrieb, Öffnigsziite, Kontakt. Mir prüefed's und <b>ersetzed demit s alte Profil</b>. So wird's <b>dis eigete, frische Profil</b> uf Stadtpuls.</div>
+
+    <label class="f">Sparte</label>
+    <select class="inp" id="f-sparte" onchange="updSeo()">
+      <option value="Gastro">Gastro</option>
+      <option value="Nachtleben">Nachtleben</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Kultur">Kultur</option>
+      <option value="Gwärb &amp; Service">Gwärb &amp; Service</option>
+    </select>
+
+    <label class="f">Was gnau? (Unterkategorie)</label>
+    <input class="inp" id="f-sub" placeholder="z.B. Café · Galerie · Coiffeur" oninput="updSeo()">
+
+    <label class="f">Lokal-Name <span class="req">*</span></label>
+    <input class="inp" id="f-name" oninput="updSeo()">
+
+    <label class="f">Adrässe</label>
+    <input class="inp" id="f-adr" placeholder="Strass & Nummere">
+    <div class="row" style="margin-top:12px">
+      <div><label class="f">PLZ</label><input class="inp" id="f-plz" inputmode="numeric" maxlength="4" oninput="plzKreis()"></div>
+      <div><label class="f">Ort</label><input class="inp" id="f-ort" value="Zürich"></div>
+    </div>
+    <div class="hint" id="kreis-auto">▸ Kreis wird us dä PLZ zuegordnet.</div>
+
+    <label class="f">Titelbild</label>
+    <div class="up" id="up0" onclick="pick()"><div class="ic" id="up0ic">⬆</div><span id="up0tx">Bild hochlade</span></div>
+    <input type="range" id="up0-pos" min="0" max="100" value="50" oninput="repos()">
+    <div class="hint">▸ Neus Bild ersetzt s alte. Leer la = s bestehende blibt. Max 5 MB.</div>
+    <input type="file" accept="image/*" id="file" style="display:none" onchange="onFile()">
+
+    <div class="row" style="margin-top:4px">
+      <div><label class="f">Telefon (öffentlich)</label><input class="inp" id="f-tel" inputmode="tel"></div>
+      <div><label class="f">E-Mail (öffentlich)</label><input class="inp" id="f-email" inputmode="email"></div>
+    </div>
+    <label class="f">Website / Domain</label>
+    <input class="inp" id="f-web" placeholder="https://…">
+
+    <label class="f">Beschrieb</label>
+    <textarea id="f-desc" placeholder="Was macht dis Lokal uus?" oninput="updSeo()"></textarea>
+    <div class="hint" id="cc">0 Zeiche</div>
+
+    <div class="seo" id="seo">
+      <div class="l">● So gseht's bi Google & KI uus</div>
+      <div class="t" id="seo-t">Titel…</div>
+      <div class="d" id="seo-d">Beschrieb…</div>
+    </div>
+
+    <div class="owner">
+      <div class="owner-h">🔒 Kontakt · nur für de Betreiber</div>
+      <div class="owner-s">Zur Verifizierig vo dinere Aafrog — nöd öffentlich.</div>
+      <label class="f">Dini Rolle <span class="req">*</span></label>
+      <select class="inp" id="p-role"><option>Besitzer:in</option><option>Geschäftsführer:in</option><option>Agentur</option><option>Mitarbeiter:in</option></select>
+      <div class="row"><div><label class="f">Vorname <span class="req">*</span></label><input class="inp" id="p-vn" placeholder="Vorname"></div><div><label class="f">Name <span class="req">*</span></label><input class="inp" id="p-nn" placeholder="Nachname"></div></div>
+      <label class="f">Telefon (für Rückfrage) <span class="req">*</span></label><input class="inp" id="p-tel" placeholder="079 123 45 67" inputmode="tel">
+    </div>
+
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Website">
+
+    <div class="msg err" id="err"></div>
+    <button class="btn" id="submit" onclick="submitEdit()">ÄNDERIGE IIREICHE →</button>
+    <div class="flag">Dini Änderige gönd <b style="color:#e8e4d9">i Prüefig</b> → de Betreiber git frei → denn isch dis frische Profil live.</div>
+  </section>
+
+  <section class="done" id="done">
+    <div class="done-ic">✓</div>
+    <h2 class="big" style="text-align:center">MERCI! <span class="v">IIGREICHT.</span></h2>
+    <p>Dini Änderige sind bi öis und i Prüefig. Mir schalted's bald frei — denn ersetzed sie s alte Profil.</p>
+    <div class="upsell">
+      <div class="uh">Wottsch ganz obe?</div>
+      <div class="ut">Du häsch dis Profil grad gpflegt — jetzt lass es au gseh. E Platzierig bringt di ganz obe i dinere Kategorie und uf d Startsite.</div>
+      <a id="up-link" href="/platzierung.html">★ Jetzt gseh wärde →</a>
+    </div>
+    <a class="home" href="/">← zrugg zur Startsyte</a>
+  </section>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const sb=createClient(SU,SK);
+const PLZK={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12};
+const ST={locId:'',kreis:'',imgPos:50,file:null,img:null};
+
+function esc(s){return String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function setv(id,v){const e=document.getElementById(id);if(e)e.value=(v==null?'':v);}
+
+function qid(){const m=location.search.match(/[?&]id=([^&]+)/);return m?decodeURIComponent(m[1]):'';}
+
+async function boot(){
+  const id=qid();
+  if(!id){document.getElementById('load').innerHTML='Kei Lokal-ID. Öffne die Syte über de „Das isch mis Lokal"-Knopf uf dim Profil.';return;}
+  try{
+    const {data,error}=await sb.from('locations').select('*').eq('id',id).single();
+    if(error||!data)throw error||new Error('nöd gfunde');
+    ST.locId=data.id;
+    document.getElementById('h-name').textContent=(data.name||'DIS PROFIL').toUpperCase();
+    setv('f-name',data.name); setv('f-sub',data.subkategorie); setv('f-adr',data.adresse);
+    setv('f-plz',data.plz); setv('f-ort',data.stadt||'Zürich');
+    setv('f-tel',data.telefon); setv('f-email',data.email); setv('f-web',data.website);
+    setv('f-desc',data.beschreibung);
+    // Sparte vorwähle (susch dezue)
+    const sp=document.getElementById('f-sparte');const want=(data.kategorie||'Gastro');
+    let found=false;[...sp.options].forEach(o=>{if(o.value===want)found=true;});
+    if(!found&&want){const o=document.createElement('option');o.value=want;o.textContent=want;sp.appendChild(o);}
+    sp.value=want;
+    ST.kreis=data.kreis||'';
+    if(data.bild_url){ST.img=data.bild_url;const u=document.getElementById('up0');u.style.backgroundImage='url('+data.bild_url+')';u.classList.add('has');document.getElementById('up0ic').style.display='none';document.getElementById('up0tx').textContent='';document.getElementById('up0-pos').style.display='block';}
+    plzKreis();updSeo();
+    document.getElementById('load').style.display='none';
+    document.getElementById('form').style.display='block';
+  }catch(e){
+    document.getElementById('load').innerHTML='Profil nöd gfunde. Prüef de Link oder gang über dis Profil uf „Das isch mis Lokal".';
+  }
+}
+
+window.plzKreis=function(){
+  const p=val('f-plz');const k=PLZK[p];if(k)ST.kreis=k;
+  const el=document.getElementById('kreis-auto');
+  if(p.length===4&&k)el.innerHTML='▸ PLZ '+p+' → <b>Kreis '+k+'</b>';
+  else el.innerHTML='▸ Kreis wird us dä PLZ zuegordnet.';
+};
+window.updSeo=function(){
+  const name=val('f-name')||'Dis Lokal';const sp=val('f-sparte');const sub=val('f-sub');const desc=val('f-desc');
+  document.getElementById('cc').textContent=desc.length+' Zeiche';
+  const kr=ST.kreis?('Kreis '+ST.kreis):'Zürich';
+  document.getElementById('seo-t').textContent=name+' — '+(sub||sp)+' '+kr+' | Stadtpuls Zürich';
+  document.getElementById('seo-d').textContent=desc?(desc.slice(0,155)+(desc.length>155?'…':'')):'Dini Beschribig wird da als Meta-Text gnoh.';
+};
+window.pick=function(){document.getElementById('file').click();};
+window.onFile=function(){
+  const f=document.getElementById('file').files[0];if(!f)return;
+  if(f.size>5*1024*1024){showErr('Bild isch z gross (max 5 MB).');document.getElementById('file').value='';return;}
+  ST.file=f;const url=URL.createObjectURL(f);
+  const u=document.getElementById('up0');u.style.backgroundImage='url('+url+')';u.style.backgroundPositionY=ST.imgPos+'%';u.classList.add('has');
+  document.getElementById('up0ic').style.display='none';document.getElementById('up0tx').textContent='';document.getElementById('up0-pos').style.display='block';
+  document.getElementById('file').value='';
+};
+window.repos=function(){ST.imgPos=document.getElementById('up0-pos').value;document.getElementById('up0').style.backgroundPositionY=ST.imgPos+'%';};
+
+async function uploadImg(file){
+  const ext=((file.name.split('.').pop())||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path='profile/'+(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'.'+ext;
+  const {error}=await sb.storage.from('self-serve').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'image/jpeg'});
+  if(error) throw error;
+  return sb.storage.from('self-serve').getPublicUrl(path).data.publicUrl;
+}
+function showErr(t){const e=document.getElementById('err');e.textContent=t;e.className='msg err';}
+function clearErr(){document.getElementById('err').className='msg';}
+
+window.submitEdit=async function(){
+  clearErr();
+  if(!val('f-name')){showErr('De Lokal-Name darf nöd leer sii.');return;}
+  if(!val('p-vn')||!val('p-nn')||!val('p-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon).');return;}
+  const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
+  try{
+    let bild=ST.img;
+    if(ST.file){bild=await uploadImg(ST.file);}
+    const row={
+      location_id:ST.locId,
+      name:val('f-name'),
+      kategorie:val('f-sparte'),
+      subkategorie:val('f-sub')||null,
+      adresse:val('f-adr')||null,
+      plz:val('f-plz')||null,
+      kreis:ST.kreis||null,
+      stadt:val('f-ort')||'Zürich',
+      telefon:val('f-tel')||null,
+      email:val('f-email')||null,
+      website:val('f-web')||null,
+      beschreibung:val('f-desc')||null,
+      bild_url:bild,
+      bild_pos:parseInt(ST.imgPos,10)||50,
+      kontakt_rolle:val('p-role'),
+      kontakt_vorname:val('p-vn'),
+      kontakt_name:val('p-nn'),
+      kontakt_tel:val('p-tel'),
+      hp:val('hp'),
+      status:'pruefig'
+    };
+    const {error}=await sb.from('self_serve_edit').insert(row);
+    if(error) throw error;
+    // Upsell-Link mit Lokal-Kontext
+    document.getElementById('up-link').href='/platzierung.html?id='+encodeURIComponent(ST.locId)+'&typ=location&name='+encodeURIComponent(val('f-name'))+'&kreis='+encodeURIComponent(ST.kreis||'');
+    document.getElementById('form').style.display='none';
+    document.getElementById('done').classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+    showErr('Oops — het nöd klappt: '+(e.message||e)+'. Versuech\'s bitte nomal.');
+    btn.disabled=false;btn.textContent='ÄNDERIGE IIREICHE →';
+  }
+};
+
+boot();
+</script>
+</body>
+</html>
