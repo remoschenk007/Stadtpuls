@@ -191,8 +191,8 @@ const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
   const h=document.getElementById('hrs');if(!h)return;
   h.innerHTML=DAYS.map((d,i)=>{
     const cl=(i>5)?' closed':'';const tg=(i>5)?'':' open';const lbl=(i>5)?'Zue':'Offe';
-    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>'
-      +'<div class="hr2" id="hr2'+i+'"><span class="lbl">+ 2. Fänschter</span><input id="hrf2'+i+'" placeholder="—:—"><input id="hrt2'+i+'" placeholder="—:—"></div>';
+    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input type="time" id="hrf'+i+'" value="09:00"><input type="time" id="hrt'+i+'" value="18:00"></div>'
+      +'<div class="hr2" id="hr2'+i+'"><span class="lbl">+ 2. Fänschter</span><input type="time" id="hrf2'+i+'"><input type="time" id="hrt2'+i+'"></div>';
   }).join('');
 })();
 window.togDay=function(i){const r=document.getElementById('hr'+i);const t=r.querySelector('.tog');const o=r.classList.toggle('closed');t.classList.toggle('open',!o);t.textContent=o?'Zue':'Offe';};
