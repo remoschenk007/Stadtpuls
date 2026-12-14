@@ -425,7 +425,7 @@ function renderProfil(l,similar){
 
   let oeffnig='—';
   if(l.oeffnungszeiten){
-    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.slice(0,2).join('<br>');
+    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>');
     else oeffnig=String(l.oeffnungszeiten);
   }
 
