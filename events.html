@@ -594,17 +594,19 @@ function td(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zur
 function uhr(s){return s?s.substring(0,5):'--:--';}
 
 function gk(ev){
-  const t=((ev.titel||'')+(ev.beschreibung||'')).toLowerCase();
-  if(/konzert|band|jazz|orchestra|chor|oper|musical|gig/.test(t))return'konzert';
-  if(/comedy|kabarett|stand.?up|impro/.test(t))return'comedy';
-  if(/party|disco|dj|rave|techno|house|hip.?hop/.test(t))return'party';
-  if(/food|essen|kulinar|degustation|dinner|brunch|kochen|restaurant|wein|bier/.test(t))return'food';
-  if(/outdoor|natur|park|wandern|open.?air|draussen|see|berg|wald/.test(t))return'outdoor';
-  if(/kinder|familie|family|kids|jugend|schule|eltern/.test(t))return'kinder';
-  if(/workshop|kurs|vortrag|lesung|führung|tour|yoga|seminar/.test(t))return'workshop';
-  if(/sport|lauf|marathon|turnier|swim|climb|fussball|basketball/.test(t))return'sport';
-  if(/markt|flohmarkt|messe|brocki|secondhand/.test(t))return'markt';
-  if(/museum|galerie|ausstellung|theater|kino|vernissage|kunst/.test(t))return'kultur';
+  const t=((ev.titel||'')+' '+(ev.beschreibung||'')).toLowerCase();
+  /* Reihenfolge = Priorität: spezifische & verwechslungsgfährdeti Kategorie zerscht,
+     "Party" streng und als letzti vo de spezifische. */
+  if(/\byoga\b|pilates|fitness|work.?out|crossfit|zumba|bootcamp|\bhiit\b|spinning|\bgym\b|marathon|\blauf\b|triathlon|turnier|tournament|fussball|football|basketball|volleyball|\bhockey\b|tennis|kletter|\bclimb|schwimm|\bswim\b|dance.?fitness|dance.?workout|tanz.?workout/.test(t))return'sport';
+  if(/comedy|kabarett|stand.?up|\bimpro\b|late.?night.?show/.test(t))return'comedy';
+  if(/workshop|master.?class|\bkurs\b|seminar|webinar|schulung|vortrag|lesung|f[üu]hrung|guided.?tour|coaching|tanz.?kurs|dance.?class|dance.?course|koch.?kurs|cooking.?class|degustation|tasting|verkostung/.test(t))return'workshop';
+  if(/konzert|concert|live.?musik|live.?music|\bband\b|jazz|klassik|classical|orchest|sinfoni|symphon|\bchor\b|choir|\bgig\b|recital|unplugged|songwriter|liedermacher/.test(t))return'konzert';
+  if(/museum|galerie|gallery|ausstellung|exhibition|theater|theatre|\bkino\b|cinema|\bfilm\b|vernissage|\bkunst\b|ballett|ballet|literatur/.test(t))return'kultur';
+  if(/flohmarkt|flea.?market|\bmarkt\b|\bmesse\b|\bfair\b|brocki|secondhand|b[öo]rse|basar|bazaar/.test(t))return'markt';
+  if(/\bfood\b|kulinar|culinary|dinner|brunch|\bapero\b|ap[ée]ro|aperitif|\bwein\b|\bwine\b|\bbier\b|\bbeer\b|cocktail|street.?food|dining|dessert|schoko/.test(t))return'food';
+  if(/kinder|familie|\bfamily\b|\bkids\b|m[äa]rchen|basteln|spielgruppe|eltern.?kind/.test(t))return'kinder';
+  if(/outdoor|open.?air|\bnatur|\bsee\b|\blake\b|\bberg\b|\bwald\b|forest|draussen|wander|\bhike|hiking|velotour/.test(t))return'outdoor';
+  if(/\bparty\b|clubbing|\bclub\b|club.?night|nightlife|\brave\b|techno|disco|discothek|\bdj\b|dj.?set|electro|afterparty|dancefloor|\bvinyl\b|\blounge\b|boiler.?room|open.?decks/.test(t))return'party';
   return'event';
 }
 
