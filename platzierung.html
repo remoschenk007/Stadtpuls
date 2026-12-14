@@ -132,6 +132,13 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
     <div class="big bc" id="done-big">MERCI!</div>
     <p id="done-txt"></p>
   </div>
+
+  <div class="done" id="gatewrap" style="display:none">
+    <div class="big bc" style="color:#c8ff00">ZERSCHT PFLEGE</div>
+    <p id="gate-txt">Dis Profil isch no vo üs importiert und no nöd vom Inhaber beansprucht. Pfleg es churz (Name, Ziite, Beschriebig) — sobald mir's freigäh, chasch do d'Sichtbarkeit buche.</p>
+    <a class="cta" id="gate-btn" href="#" style="display:inline-block;text-decoration:none;margin-top:6px">✎ Jetzt mis Profil pflege →</a>
+    <div class="note" style="margin-top:14px">So isch sichergstellt, dass nur echti Inhaber ihres Profil booste — kei gspiderte Karteileiche.</div>
+  </div>
 </div>
 
 <script>
@@ -153,6 +160,26 @@ let sel={tier:'featured',dur:7};
 document.getElementById('t-name').textContent=LISTING.name;
 document.getElementById('t-meta').textContent=(LISTING.typ?LISTING.typ:'')+(LISTING.kreis?(' · Kreis '+LISTING.kreis):'')+(LISTING.id?'':' · (kei ID — bitte übers Lokal-Profil öffne)');
 upd();
+
+/* ============ SP_GATE v1 ============
+   Gespiderti Lokal-Profile müend zerscht gepflegt sii (quelle='self-serve'),
+   bevor Sichtbarkeit buchbar isch. Events werdet (no) nöd gegatet. */
+const ALLOW_QUELLE=['self-serve']; // was als "gepflegt" gilt — bi Bedarf erwiitere
+async function checkGate(){
+  if(LISTING.typ!=='location'||!LISTING.id) return; // nur Lokale mit ID
+  const fw=document.getElementById('formwrap');
+  fw.style.display='none'; // bis d'Prüefig fertig isch
+  try{
+    const r=await fetch(SU+'/rest/v1/locations?id=eq.'+encodeURIComponent(LISTING.id)+'&select=quelle,name&limit=1',{headers:H});
+    const j=await r.json();
+    const loc=j&&j[0];
+    if(loc&&loc.name)document.getElementById('t-name').textContent=loc.name;
+    if(loc&&ALLOW_QUELLE.includes(loc.quelle)){ fw.style.display=''; return; } // gepflegt -> Formular
+    document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(LISTING.id);
+    document.getElementById('gatewrap').style.display='block'; // gespidert -> Gate
+  }catch(e){ fw.style.display=''; } // im Zwiifel durchlah, Operator isch letzti Instanz
+}
+checkGate();
 
 function pickTier(t,el){sel.tier=t;document.querySelectorAll('#seg-tier .opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');upd();}
 function pickDur(d,el){sel.dur=d;document.querySelectorAll('#seg-dur .opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');upd();}
