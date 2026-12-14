@@ -571,7 +571,7 @@ function render(ev,similar,venueEvs=[]){
       <div class="np-claim-t">Bisch du de Veranstalter?</div>
       <div class="np-claim-s">Push dis Event ganz nach obe — meh Sichtbarkeit i de Event-Liste.</div>
       <div class="np-claim-b">
-        <a class="np-cb red" href="/platzierung.html?id=${encodeURIComponent(eid)}&typ=event&name=${encodeURIComponent(ev.titel)}&kreis=${encodeURIComponent(ev.kreis||'')}">★ Event pushe</a>
+        <a class="np-cb red" href="/platzierung.html?id=${encodeURIComponent(ev.id)}&typ=event&name=${encodeURIComponent(ev.titel)}&kreis=${encodeURIComponent(ev.kreis||'')}">★ Event pushe</a>
       </div>
     </div>
     <a class="np-back" href="/events.html">← Zrugg zu de Events</a>
