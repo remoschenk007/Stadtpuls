@@ -61,6 +61,13 @@ select{appearance:none;-webkit-appearance:none}
 .upsell .ut{font-size:11px;color:#c7c4ba;line-height:1.6;margin:6px 0 14px}
 .upsell a{display:inline-flex;align-items:center;justify-content:center;width:100%;background:#c8ff00;color:#04040a;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:13px;text-decoration:none}
 .done .home{display:inline-block;margin-top:16px;font-size:11px;color:#6c6a63;text-decoration:none}
+.hrs{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.hr{display:grid;grid-template-columns:40px 56px 1fr 1fr;gap:8px;align-items:center;font-size:11px}
+.hr .day{color:#9a9890;letter-spacing:1px}
+.hr .tog{font-size:8px;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:5px 0;text-align:center;cursor:pointer;color:#6c6a63}
+.hr .tog.open{color:#c8ff00;border-color:rgba(200,255,0,.5);background:rgba(200,255,0,.08)}
+.hr input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:11px;padding:7px 8px;width:100%}
+.hr.closed input{opacity:.25;pointer-events:none}
 </style>
 </head>
 <body>
@@ -102,6 +109,10 @@ select{appearance:none;-webkit-appearance:none}
     <input type="range" id="up0-pos" min="0" max="100" value="50" oninput="repos()">
     <div class="hint">▸ Neus Bild ersetzt s alte. Leer la = s bestehende blibt. Max 5 MB.</div>
     <input type="file" accept="image/*" id="file" style="display:none" onchange="onFile()">
+
+    <label class="f">Öffnigsziite</label>
+    <div class="hrs" id="hrs"></div>
+    <div class="hint" id="oz-alt"></div>
 
     <div class="row" style="margin-top:4px">
       <div><label class="f">Telefon (öffentlich)</label><input class="inp" id="f-tel" inputmode="tel"></div>
@@ -161,6 +172,33 @@ function esc(s){return String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;
 function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
 function setv(id,v){const e=document.getElementById(id);if(e)e.value=(v==null?'':v);}
 
+function stripHtml(s){
+  if(!s)return '';
+  let t=String(s).replace(/<\s*br\s*\/?>/gi,'\n').replace(/<\/(p|div|li)>/gi,'\n').replace(/<[^>]+>/g,'');
+  const ta=document.createElement('textarea');ta.innerHTML=t;t=ta.value;
+  return t.replace(/\n{3,}/g,'\n\n').replace(/[ \t]+\n/g,'\n').trim();
+}
+
+/* ---- Öffnigsziite (Array-Format wie d Profilsyte erwartet: "Mo 09:00-18:00") ---- */
+const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
+(function(){
+  const h=document.getElementById('hrs');if(!h)return;
+  h.innerHTML=DAYS.map((d,i)=>{
+    const cl=(i>5)?' closed':'';const tg=(i>5)?'':' open';const lbl=(i>5)?'Zue':'Offe';
+    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>';
+  }).join('');
+})();
+window.togDay=function(i){const r=document.getElementById('hr'+i);const t=r.querySelector('.tog');const o=r.classList.toggle('closed');t.classList.toggle('open',!o);t.textContent=o?'Zue':'Offe';};
+function gatherHours(){
+  const out=[];
+  for(let i=0;i<7;i++){
+    if(!document.getElementById('hr'+i).classList.contains('closed')){
+      out.push(DAYS[i]+' '+val('hrf'+i)+':00-'+val('hrt'+i)+':00');
+    }
+  }
+  return out.length?out:null;
+}
+
 function qid(){const m=location.search.match(/[?&]id=([^&]+)/);return m?decodeURIComponent(m[1]):'';}
 
 async function boot(){
@@ -174,7 +212,8 @@ async function boot(){
     setv('f-name',data.name); setv('f-sub',data.subkategorie); setv('f-adr',data.adresse);
     setv('f-plz',data.plz); setv('f-ort',data.stadt||'Zürich');
     setv('f-tel',data.telefon); setv('f-email',data.email); setv('f-web',data.website);
-    setv('f-desc',data.beschreibung);
+    setv('f-desc',stripHtml(data.beschreibung));
+    if(data.oeffnungszeiten){const alt=Array.isArray(data.oeffnungszeiten)?data.oeffnungszeiten.join(' · '):String(data.oeffnungszeiten);const e=document.getElementById('oz-alt');if(e&&alt&&alt!=='[object Object]')e.innerHTML='▸ Aktuell hinterlegt: <b>'+esc(alt)+'</b> — stell dini richtige Ziite unten ii.';}
     // Sparte vorwähle (susch dezue)
     const sp=document.getElementById('f-sparte');const want=(data.kategorie||'Gastro');
     let found=false;[...sp.options].forEach(o=>{if(o.value===want)found=true;});
@@ -245,6 +284,7 @@ window.submitEdit=async function(){
       email:val('f-email')||null,
       website:val('f-web')||null,
       beschreibung:val('f-desc')||null,
+      oeffnungszeiten:gatherHours(),
       bild_url:bild,
       bild_pos:parseInt(ST.imgPos,10)||50,
       kontakt_rolle:val('p-role'),
