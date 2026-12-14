@@ -177,15 +177,23 @@ def render_page(template, loc, cat_key, cfg):
         r'<link rel="canonical" id="page-canonical" href="[^"]*">',
         f'<link rel="canonical" id="page-canonical" href="{canonical}">', out, count=1)
 
-    # OG/Twitter (per-Kategorie Platzhalter -> echte Werte)
-    out = out.replace(f'<meta id="og-title" property="og:title" content="{cfg["og_title"]}">',
-                       f'<meta id="og-title" property="og:title" content="{title}">', 1)
-    out = out.replace(f'<meta id="og-desc" property="og:description" content="{cfg["og_desc"]}">',
-                       f'<meta id="og-desc" property="og:description" content="{desc_esc}">', 1)
-    out = out.replace(f'<meta id="og-url" property="og:url" content="{cfg["og_url_old"]}">',
-                       f'<meta id="og-url" property="og:url" content="{canonical}">', 1)
-    out = out.replace(f'<meta id="tw-title" name="twitter:title" content="{cfg["og_title"]}">',
-                       f'<meta id="tw-title" name="twitter:title" content="{title}">', 1)
+    # OG/Twitter — robust per Property/Name (unabhaengig von id/Reihenfolge),
+    # funktioniert fuer alle 4 Kategorien. WhatsApp/Social lesen nur dieses
+    # statische <head> (kein JS), darum MUSS es hier gesetzt werden.
+    def _set_meta(html, kind, key, value):
+        val = _html.escape(value)
+        pat = re.compile(r'(<meta[^>]*\b' + kind + r'="' + re.escape(key) +
+                         r'"[^>]*\bcontent=")[^"]*(")')
+        return pat.sub(lambda m: m.group(1) + val + m.group(2), html, count=1)
+
+    out = _set_meta(out, 'property', 'og:title',       title)
+    out = _set_meta(out, 'property', 'og:description',  desc_short)
+    out = _set_meta(out, 'property', 'og:url',          canonical)
+    out = _set_meta(out, 'property', 'og:image',        bild)
+    out = _set_meta(out, 'name',     'twitter:title',       title)
+    out = _set_meta(out, 'name',     'twitter:description', desc_short)
+    out = _set_meta(out, 'name',     'twitter:image',       bild)
+    # Fallback: falls ein Template og:image noch als Platzhalter-String haelt
     out = out.replace('content="https://depuls.ch/og-image.png">', f'content="{bild}">')
 
     # JSON-LD id="schema-ld" (leeres <script> in der Vorlage -> befuellt)
