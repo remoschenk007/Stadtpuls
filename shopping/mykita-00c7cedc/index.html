@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title id="page-title">Mykita — mode Kreis 5 | Stadtpuls Zürich</title>
-<meta name="description" id="page-desc" content="Einzigartige handgefertigte Seh- und Sonnenbrillen kauft man bei Mykita am Rande des trendigen Langstrassen-Quartiers in Zürich.">
+<meta name="description" id="page-desc" content="Mykita steht für einzigartige Designs und handgefertigte Brillen aus Berlin. In der hell erstrahlenden Zürcher Filiale von Mykita können sowohl Seh- und Sonnenb">
 <link rel="canonical" id="page-canonical" href="https://depuls.ch/shopping/mykita-00c7cedc/">
-<script type="application/ld+json" id="schema-ld">{"@context": "https://schema.org", "@type": "Store", "name": "Mykita", "description": "Einzigartige handgefertigte Seh- und Sonnenbrillen kauft man bei Mykita am Rande des trendigen Langstrassen-Quartiers in Zürich.", "url": "https://depuls.ch/shopping/mykita-00c7cedc/", "address": {"@type": "PostalAddress", "streetAddress": "Langstrasse 187", "postalCode": "8005", "addressLocality": "Zürich", "addressCountry": "CH"}, "telephone": "+41 43 818 27 30", "image": "https://www.zuerich.com/sites/default/files/keyvisual/web_zurich_shopping_mykita_02.jpg", "openingHours": ["Mo,Tu,We,Th,Fr 10:00-19:00", "Sa 10:00-17:00"]}</script>
+<script type="application/ld+json" id="schema-ld">{"@context": "https://schema.org", "@type": "Store", "name": "Mykita", "description": "Mykita steht für einzigartige Designs und handgefertigte Brillen aus Berlin. In der hell erstrahlenden Zürcher Filiale von Mykita können sowohl Seh- und Sonnenb", "url": "https://depuls.ch/shopping/mykita-00c7cedc/", "address": {"@type": "PostalAddress", "streetAddress": "Langstrasse 187", "postalCode": "8005", "addressLocality": "Zürich", "addressCountry": "CH"}, "telephone": "+41 43 818 27 30", "image": "https://www.zuerich.com/sites/default/files/keyvisual/web_zurich_shopping_mykita_02.jpg", "openingHours": ["Mo 09:00-18:00", "Mo 11:06-13:06", "Tu 09:00-18:00", "We 09:00-18:00", "Th 09:00-18:00", "Fr 09:00-18:00", "Sa 09:00-18:00"]}</script>
 <script src="/location-links.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -261,7 +261,7 @@ nav{padding:0 16px;height:48px}.nav-links{display:none}.sp-burger{display:flex}
   <span id="bc-name">—</span>
 </div>
 
-<div id="main-content"><div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;font-family:'DM Mono',monospace;color:#e8e4d9"><h1 style="font-size:22px;margin-bottom:8px">Mykita</h1><h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">mode · Kreis 5 · Langstrasse 187</h2><p style="font-size:13px;line-height:1.6">Einzigartige handgefertigte Seh- und Sonnenbrillen kauft man bei Mykita am Rande des trendigen Langstrassen-Quartiers in Zürich.</p></div></div>
+<div id="main-content"><div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;font-family:'DM Mono',monospace;color:#e8e4d9"><h1 style="font-size:22px;margin-bottom:8px">Mykita</h1><h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">mode · Kreis 5 · Langstrasse 187</h2><p style="font-size:13px;line-height:1.6">Mykita steht für einzigartige Designs und handgefertigte Brillen aus Berlin. In der hell erstrahlenden Zürcher Filiale von Mykita können sowohl Seh- und Sonnenb</p></div></div>
 
 <div class="btw">
   <div class="tr"><div class="tick l" id="ta"></div></div>
@@ -396,6 +396,7 @@ function isOffe(oz){
 function buildOzGrid(oz){
   const today=new Date().getDay();
   const list=oz||[];
+  const toMin=(h,m)=>parseInt(h,10)*60+parseInt(m,10);
   return '<div class="oz-grid">'+DAYS.map((d,i)=>{
     const en=DAYS_EN[i];
     const wins=list.filter(function(o){
@@ -404,10 +405,19 @@ function buildOzGrid(oz){
       return dp.indexOf(d)>=0||dp.indexOf(en)>=0;
     }).map(function(o){
       const m=String(o).match(/(\d{2}):(\d{2})(?::\d{2})?-(\d{2}):(\d{2})(?::\d{2})?/);
-      return m?m[1]+':'+m[2]+' – '+m[3]+':'+m[4]:null;
-    }).filter(Boolean);
+      return m?{s:m[1]+':'+m[2],e:m[3]+':'+m[4],sMin:toMin(m[1],m[2]),eMin:toMin(m[3],m[4])}:null;
+    }).filter(Boolean).sort((a,b)=>a.sMin-b.sMin);
     const isToday=i===today;
-    const txt=wins.length?wins.join(', '):'GESCHLOSSEN';
+    let txt;
+    if(!wins.length){txt='GESCHLOSSEN';}
+    else{
+      txt=wins.map(w=>w.s+' – '+w.e).join('<span style="color:#6c6a63"> · </span>');
+      for(let j=0;j<wins.length-1;j++){
+        if(wins[j].eMin<wins[j+1].sMin){
+          txt+='<span style="color:#6c6a63;font-size:.85em"> · Pause '+wins[j].e+'–'+wins[j+1].s+'</span>';
+        }
+      }
+    }
     return`<div class="oz-row${isToday?' today':''}"><div class="oz-day">${d}${isToday?' ◀':''}</div><div class="oz-time${!wins.length?' oz-closed':''}\">${txt}</div></div>`;
   }).join('')+'</div>';
 }

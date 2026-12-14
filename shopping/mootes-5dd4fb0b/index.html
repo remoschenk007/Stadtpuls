@@ -399,6 +399,7 @@ function isOffe(oz){
 function buildOzGrid(oz){
   const today=new Date().getDay();
   const list=oz||[];
+  const toMin=(h,m)=>parseInt(h,10)*60+parseInt(m,10);
   return '<div class="oz-grid">'+DAYS.map((d,i)=>{
     const en=DAYS_EN[i];
     const wins=list.filter(function(o){
@@ -407,10 +408,19 @@ function buildOzGrid(oz){
       return dp.indexOf(d)>=0||dp.indexOf(en)>=0;
     }).map(function(o){
       const m=String(o).match(/(\d{2}):(\d{2})(?::\d{2})?-(\d{2}):(\d{2})(?::\d{2})?/);
-      return m?m[1]+':'+m[2]+' – '+m[3]+':'+m[4]:null;
-    }).filter(Boolean);
+      return m?{s:m[1]+':'+m[2],e:m[3]+':'+m[4],sMin:toMin(m[1],m[2]),eMin:toMin(m[3],m[4])}:null;
+    }).filter(Boolean).sort((a,b)=>a.sMin-b.sMin);
     const isToday=i===today;
-    const txt=wins.length?wins.join(', '):'GESCHLOSSEN';
+    let txt;
+    if(!wins.length){txt='GESCHLOSSEN';}
+    else{
+      txt=wins.map(w=>w.s+' – '+w.e).join('<span style="color:#6c6a63"> · </span>');
+      for(let j=0;j<wins.length-1;j++){
+        if(wins[j].eMin<wins[j+1].sMin){
+          txt+='<span style="color:#6c6a63;font-size:.85em"> · Pause '+wins[j].e+'–'+wins[j+1].s+'</span>';
+        }
+      }
+    }
     return`<div class="oz-row${isToday?' today':''}"><div class="oz-day">${d}${isToday?' ◀':''}</div><div class="oz-time${!wins.length?' oz-closed':''}\">${txt}</div></div>`;
   }).join('')+'</div>';
 }
