@@ -349,6 +349,25 @@ function spNavToggle(){document.getElementById('spNavOv').classList.toggle('open
 // SP_PRETTY_LOC v1 -- huebsche URLs aus location-links.js (naechtlich generiert)
 function spLocPath(id){return (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[id])||('/nachtleben-profil.html?id='+id);}
 
+function fmtOzLine(arr){
+  if(!Array.isArray(arr))return String(arr||'—');
+  const toMin=function(h,m){return parseInt(h,10)*60+parseInt(m,10);};
+  const groups={},seen=[];
+  arr.forEach(function(o){
+    const str=String(o);
+    const day=(str.split(/\s+/)[0]||'');
+    const m=str.match(/(\d{2}):(\d{2})(?::\d{2})?-(\d{2}):(\d{2})(?::\d{2})?/);
+    if(!groups[day]){groups[day]=[];seen.push(day);}
+    if(m)groups[day].push({s:m[1]+':'+m[2],e:m[3]+':'+m[4],sMin:toMin(m[1],m[2]),eMin:toMin(m[3],m[4])});
+  });
+  return seen.map(function(day){
+    const w=groups[day].sort(function(a,b){return a.sMin-b.sMin;});
+    if(!w.length)return day;
+    let t=day+' '+w.map(function(x){return x.s+'–'+x.e;}).join(' · ');
+    for(let j=0;j<w.length-1;j++){if(w[j].eMin<w[j+1].sMin){t+=' <span style="color:#6c6a63">(Pause '+w[j].e+'–'+w[j+1].s+')</span>';}}
+    return t;
+  }).join('<br>');
+}
 function isOffe(oeffnungszeiten){
   if(!oeffnungszeiten||!oeffnungszeiten.length)return null;
   const now=new Date();
@@ -447,7 +466,7 @@ function renderProfil(l,similar){
 
   let oeffnig='—';
   if(l.oeffnungszeiten){
-    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>').replace(/(\d{2}:\d{2}):\d{2}/g,'$1');
+    if(Array.isArray(l.oeffnungszeiten))oeffnig=fmtOzLine(l.oeffnungszeiten);
     else oeffnig=String(l.oeffnungszeiten);
   }
 
