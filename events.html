@@ -589,6 +589,7 @@ const KB={konzert:'k',comedy:'co',party:'p',kultur:'ku',workshop:'w',sport:'s',m
 const KE={konzert:'🎵',comedy:'😂',party:'🎉',workshop:'🎯',sport:'⚡',markt:'🛍',kultur:'🎨',food:'🍽',outdoor:'🌿',kinder:'👨‍👩‍👧',event:'⚡'};
 
 let A=[],aD=null,aF='alle',sEv=null;
+const HIDE_UNCAT=true; // SP_CLASS v1: uncat. Events usblände (false = wieder zeige)
 
 function td(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})}
 function uhr(s){return s?s.substring(0,5):'--:--';}
@@ -629,6 +630,9 @@ async function load(){
     let r=await fetch(SU+'/rest/v1/eventfrog_events?select=id,ef_id,titel,datum_start,uhrzeit_start,kreis,venue_name,adresse,eintritt_typ,ticket_url,bild_url,sold_out,little_tickets_left,aktiv,featured,boost_tier,boost_until&aktiv=eq.true&datum_start=gte.'+td()+'&datum_start=lte.'+_end+'&order=datum_start.asc,uhrzeit_start.asc&limit=1500',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'count=none'}});
     if(!r.ok)r=await fetch(SU+'/rest/v1/eventfrog_events?aktiv=eq.true&datum_start=gte.'+td()+'&order=datum_start.asc,uhrzeit_start.asc&limit=2500',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Range-Unit':'items','Range':'0-2499','Prefer':'count=none'}});
     A=(await r.json()).map(e=>({...e,_k:gk(e)}));
+    /* SP_CLASS v1: lieber weniger, dafür sauber — Events ohni sicheri Kategorie usblände.
+       Zum zrugg: HIDE_UNCAT = false setze. */
+    if(typeof HIDE_UNCAT==='undefined'||HIDE_UNCAT)A=A.filter(e=>e._k!=='event');
     A.sort((a,b)=>spTier(b)-spTier(a)||String(a.datum_start||'').localeCompare(String(b.datum_start||''))||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||''))); // SP_BOOST
     bStats();bKreis();buildDateTabs();render();
     // SP_KREIS_FIX v1: ?kreis= aus URL uebernehmen (z.B. vom Kreis-Universum auf der Startseite)
