@@ -68,6 +68,11 @@ select{appearance:none;-webkit-appearance:none}
 .hr .tog.open{color:#c8ff00;border-color:rgba(200,255,0,.5);background:rgba(200,255,0,.08)}
 .hr input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:11px;padding:7px 8px;width:100%}
 .hr.closed input{opacity:.25;pointer-events:none}
+.hr2{display:grid;grid-template-columns:40px 56px 1fr 1fr;gap:8px;align-items:center;font-size:11px;margin-top:-2px}
+.hr2 .lbl{grid-column:1 / 3;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#6c6a63;text-align:right;padding-right:4px}
+.hr2 input{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:11px;padding:7px 8px;width:100%}
+.hr2 input::placeholder{color:#44423d}
+.hr.closed + .hr2{opacity:.25;pointer-events:none}
 </style>
 </head>
 <body>
@@ -112,6 +117,7 @@ select{appearance:none;-webkit-appearance:none}
 
     <label class="f">Öffnigsziite</label>
     <div class="hrs" id="hrs"></div>
+    <div class="hint">▸ Zwöi Zile pro Tag = Mittagspause (z.B. 11:30–14:00 &amp; 17:30–22:30). 2. Zile leer la = kei Pause.</div>
     <div class="hint" id="oz-alt"></div>
 
     <div class="row" style="margin-top:4px">
@@ -185,16 +191,18 @@ const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
   const h=document.getElementById('hrs');if(!h)return;
   h.innerHTML=DAYS.map((d,i)=>{
     const cl=(i>5)?' closed':'';const tg=(i>5)?'':' open';const lbl=(i>5)?'Zue':'Offe';
-    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>';
+    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>'
+      +'<div class="hr2" id="hr2'+i+'"><span class="lbl">+ 2. Fänschter</span><input id="hrf2'+i+'" placeholder="—:—"><input id="hrt2'+i+'" placeholder="—:—"></div>';
   }).join('');
 })();
 window.togDay=function(i){const r=document.getElementById('hr'+i);const t=r.querySelector('.tog');const o=r.classList.toggle('closed');t.classList.toggle('open',!o);t.textContent=o?'Zue':'Offe';};
 function gatherHours(){
   const out=[];
   for(let i=0;i<7;i++){
-    if(!document.getElementById('hr'+i).classList.contains('closed')){
-      out.push(DAYS[i]+' '+val('hrf'+i)+':00-'+val('hrt'+i)+':00');
-    }
+    if(document.getElementById('hr'+i).classList.contains('closed'))continue;
+    out.push(DAYS[i]+' '+val('hrf'+i)+':00-'+val('hrt'+i)+':00');
+    const v2=val('hrf2'+i),b2=val('hrt2'+i);
+    if(v2&&b2)out.push(DAYS[i]+' '+v2+':00-'+b2+':00');
   }
   return out.length?out:null;
 }
