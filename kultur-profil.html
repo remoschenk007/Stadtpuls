@@ -363,7 +363,7 @@ function spNavToggle(){document.getElementById('spNavOv').classList.toggle('open
 
 function isOffe(oz){
   if(!oz||!Array.isArray(oz)||!oz.length)return null;
-  const now=new Date();const h=now.getHours();
+  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
   const days=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const dayEnArr=["Su","Mo","Tu","We","Th","Fr","Sa"];
   const day=days[now.getDay()];
@@ -372,33 +372,38 @@ function isOffe(oz){
   const wkEn=['Mo','Tu','We','Th','Fr','Sa','Su'];
   const todayIdx=now.getDay()===0?6:now.getDay()-1;
 
-  // 1) Zerscht Einzeltag-Zile probiere (z.B. "Mo: 09:00-18:00")
-  let s=oz.find(function(o){return o&&(o.includes(day)||o.includes(dayE));});
-
-  // 2) Falls nüt gfunde: Tages-Bereich probiere (z.B. "Di-So: 10:00-17:00")
-  //    -- vill Museen/Theater gee ihri Zite so a, statt pro Tag ei eigeni Zile.
-  if(!s){
-    const rangePat=/(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)\s*-\s*(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)/;
-    s=oz.find(function(o){
-      if(!o)return false;
-      const m=o.match(rangePat);
-      if(!m)return false;
+  // SP_OFFE v2: Alli hütige Fänschter sammle -- Einzeltäg/Komma-Liste ODER Tages-Bereich (z.B. "Di-So"),
+  // denn JEDES Fänschter prüefe (Mittagspause/Split).
+  const rangePat=/(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)\s*-\s*(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)/;
+  const todays=oz.filter(function(o){
+    if(!o)return false;
+    const dp=(String(o).split(/\s+/)[0]||'').split(',').map(function(t){return t.trim();});
+    if(dp.indexOf(day)>=0||dp.indexOf(dayE)>=0)return true;
+    const m=String(o).match(rangePat);
+    if(m){
       const idx=function(x){var i=wk.indexOf(x);if(i>=0)return i;return wkEn.indexOf(x);};
       const startIdx=idx(m[1]),endIdx=idx(m[2]);
-      if(startIdx<0||endIdx<0)return false;
-      if(startIdx<=endIdx)return todayIdx>=startIdx&&todayIdx<=endIdx;
-      return todayIdx>=startIdx||todayIdx<=endIdx; // Bereich gaht übers Wuchenend (z.B. Fr-Mo)
-    });
+      if(startIdx>=0&&endIdx>=0){
+        if(startIdx<=endIdx)return todayIdx>=startIdx&&todayIdx<=endIdx;
+        return todayIdx>=startIdx||todayIdx<=endIdx; // übers Wuchenend (z.B. Fr-Mo)
+      }
+    }
+    return false;
+  });
+  if(!todays.length)return null;
+  let known=false;
+  for(let i=0;i<todays.length;i++){
+    const o=todays[i];
+    if(/geschlossen|closed|ruhetag/i.test(o))continue;
+    const m=o.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
+    if(!m)continue;
+    known=true;
+    let openMin=parseInt(m[1],10)*60+parseInt(m[2],10);
+    let closeMin=parseInt(m[3],10)*60+parseInt(m[4],10);
+    if(closeMin===0)closeMin=24*60; // Mitternacht = Änd vom Tag
+    if(nowMin>=openMin&&nowMin<closeMin)return true;
   }
-
-  if(!s)return null;
-  if(/geschlossen|closed|ruhetag/i.test(s))return false;
-  const m=s.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
-  if(!m)return null;
-  const openH=parseInt(m[1],10);
-  let closeH=parseInt(m[3],10);
-  if(closeH===0)closeH=24; // SP_OFFE_FIX v1: Mitternacht = Änd vom Tag, nid Stund null
-  return h>=openH&&h<closeH;
+  return known?false:null;
 }
 
 function updateSEO(l,sub){
@@ -455,7 +460,7 @@ function renderProfil(l,similar,venueEvents){
 
   let oeffnig='—';
   if(l.oeffnungszeiten){
-    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>');
+    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>').replace(/(\d{2}:\d{2}):\d{2}/g,'$1');
     else oeffnig=String(l.oeffnungszeiten);
   }
 
