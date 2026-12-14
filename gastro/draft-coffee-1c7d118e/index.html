@@ -337,31 +337,33 @@ function spLocPath(id){return (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINK
 function isOffe(oeffnungszeiten){
   if(!oeffnungszeiten||!oeffnungszeiten.length)return null;
   const now=new Date();
-  const h=now.getHours();
+  const nowMin=now.getHours()*60+now.getMinutes();
   const daysDe=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const daysEn=['Su','Mo','Tu','We','Th','Fr','Sa'];
   const dayDe=daysDe[now.getDay()];
   const dayEn=daysEn[now.getDay()];
   const list=Array.isArray(oeffnungszeiten)?oeffnungszeiten:[String(oeffnungszeiten)];
-  // SP_OFFE_FIX v1: Tag-Teil VOR de Ziit trenne (au bi Komma-Liste wie "Mo,Tu,We,Th 08:00-18:00")
-  // und exakt met Tag-Token vergliiche, nid nume als Teilstring -- suscht hät "Mo,Tu..." immer
-  // zerscht gmatcht, egal wele Tag hüt wirklich isch.
-  const todayStr=list.find(function(o){
+  // SP_OFFE v2: ALLI hütige Fänschter prüefe (Mittagspause/Split), nid nume s erste.
+  const todays=list.filter(function(o){
     if(!o)return false;
     const dayPart=(String(o).split(/\s+/)[0]||'');
     const tokens=dayPart.split(',').map(function(t){return t.trim();});
     return tokens.indexOf(dayDe)>=0||tokens.indexOf(dayEn)>=0;
   });
-  if(!todayStr)return null;
-  if(/geschlossen|closed|ruhetag/i.test(todayStr))return false;
-  const match=todayStr.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
-  if(!match)return null;
-  const openH=parseInt(match[1],10);
-  let closeH=parseInt(match[3],10);
-  // SP_OFFE_FIX v1: "00:00" als Schliesszit heisst Mitternacht (Änd vom Tag), nid "schliesst
-  // scho um Stund null" -- suscht isch h<0 nie wahr und's Lokal zeigt IMMER als gschlosse.
-  if(closeH===0)closeH=24;
-  return h>=openH&&h<closeH;
+  if(!todays.length)return null;
+  let known=false;
+  for(let i=0;i<todays.length;i++){
+    const o=todays[i];
+    if(/geschlossen|closed|ruhetag/i.test(o))continue;
+    const m=o.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
+    if(!m)continue;
+    known=true;
+    let openMin=parseInt(m[1],10)*60+parseInt(m[2],10);
+    let closeMin=parseInt(m[3],10)*60+parseInt(m[4],10);
+    if(closeMin===0)closeMin=24*60; // Mitternacht = Änd vom Tag
+    if(nowMin>=openMin&&nowMin<closeMin)return true;
+  }
+  return known?false:null;
 }
 
 function updateSEO(l,sub){
@@ -420,7 +422,7 @@ function renderProfil(l,similar){
 
   let oeffnig='—';
   if(l.oeffnungszeiten){
-    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>');
+    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>').replace(/(\d{2}:\d{2}):\d{2}/g,'$1');
     else oeffnig=String(l.oeffnungszeiten);
   }
 
