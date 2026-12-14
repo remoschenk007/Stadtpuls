@@ -210,6 +210,18 @@ main{max-width:1180px;margin:0 auto;padding:24px;}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#ff2d00;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:11px 26px;border-radius:6px;z-index:500;opacity:0;transition:all .3s;pointer-events:none;}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 #toast.ok{background:#c8ff00;}#toast.cyan{background:#00f5ff;}
+.ediff{margin:10px 0;border:1px solid rgba(200,255,0,.3);background:rgba(200,255,0,.04);border-radius:10px;padding:10px 12px}
+.ediff-none{color:#6c6a63;font-size:11px;border-color:rgba(255,255,255,.1);background:transparent}
+.ediff-h{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c8ff00;margin-bottom:8px;font-weight:bold}
+.ediff-row{padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ediff-row:first-of-type{border-top:none;padding-top:0}
+.ediff-lab{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#8a877f;margin-bottom:5px}
+.ediff-ab{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.45;margin:3px 0}
+.ediff-tag{flex:none;font-size:8px;letter-spacing:1px;padding:2px 6px;border-radius:4px;font-weight:bold;margin-top:1px}
+.ediff-tag-old{background:rgba(255,45,0,.15);color:#ff7a5c}
+.ediff-tag-new{background:rgba(200,255,0,.15);color:#c8ff00}
+.ediff-old{color:#9a8a8a;text-decoration:line-through;word-break:break-word}
+.ediff-new{color:#e8e4d9;word-break:break-word}
 </style>
 <script>/* SP_BOOST v1 */function spBoostTable(t){return t==='event'?'eventfrog_events':'locations';}</script>
 <script>/* SP_TUUSCHE Zentrale */
@@ -958,12 +970,12 @@ function fmtOz(a){
   if(!arr.length)return '';
   return arr.map(function(s){return String(s).replace(/(\d{2}:\d{2}):\d{2}/g,'$1');}).join(' · ');
 }
-function diffRow(lab,ov,nv){
-  function cut(s){s=String(s||'');return s.length>90?esc(s.slice(0,90))+'…':esc(s);}
-  return '<div class="ediff-row"><span class="ediff-lab">'+esc(lab)+'</span>'
-    +'<span class="ediff-old">'+(String(ov||'').trim()?cut(ov):'—')+'</span>'
-    +'<span class="ediff-arr">→</span>'
-    +'<span class="ediff-new">'+(String(nv||'').trim()?cut(nv):'—')+'</span></div>';
+function diffRow(lab,ov,nv,full){
+  function cut(s){s=String(s||'');if(full||s.length<=120)return esc(s);return esc(s.slice(0,60))+' … '+esc(s.slice(-55));}
+  const o=String(ov||'').trim(),n=String(nv||'').trim();
+  return '<div class="ediff-row"><div class="ediff-lab">'+esc(lab)+'</div>'
+    +'<div class="ediff-ab"><span class="ediff-tag ediff-tag-old">ALT</span><span class="ediff-old">'+(o?cut(o):'—')+'</span></div>'
+    +'<div class="ediff-ab"><span class="ediff-tag ediff-tag-new">NEU</span><span class="ediff-new">'+(n?cut(n):'—')+'</span></div></div>';
 }
 function editDiff(r){
   const o=EDIT_OLD[r.location_id];
@@ -978,7 +990,7 @@ function editDiff(r){
   });
   const noz=JSON.stringify(r.oeffnungszeiten||[]);
   const ooArr=Array.isArray(o.oeffnungszeiten)?o.oeffnungszeiten:(o.oeffnungszeiten?[o.oeffnungszeiten]:[]);
-  if(noz!==JSON.stringify(ooArr))rows.push(diffRow('Öffnigsziite',fmtOz(ooArr),fmtOz(r.oeffnungszeiten)));
+  if(noz!==JSON.stringify(ooArr))rows.push(diffRow('Öffnigsziite',fmtOz(ooArr),fmtOz(r.oeffnungszeiten),true));
   if((r.bild_url||'')!==(o.bild_url||''))rows.push(diffRow('Bild',o.bild_url?'(bestehend)':'(kes)',r.bild_url?'(neus Bild)':'(kes)'));
   if(!rows.length)return '<div class="ediff ediff-none">Kei Fäld gänderet (nur neu iigreicht).</div>';
   return '<div class="ediff"><div class="ediff-h">✎ Gänderet ('+rows.length+')</div>'+rows.join('')+'</div>';
