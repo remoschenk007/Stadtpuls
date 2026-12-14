@@ -745,9 +745,14 @@ function toggleAnf(id){document.getElementById('anf-'+id).classList.toggle('open
 async function anfStatus(id,st){const ok=await spatch('partner_anfragen',id,{status:st});if(ok){toast('Anfrage → '+st.replace('_',' '),st==='angenommen'?'ok':'');audit('anfrage '+st,'partner_anfragen',id,'');const a=ANF.find(x=>x.id==id);if(a)a.status=st;loadAnfragen();}else toast('Fehler — RLS?');}
 
 /* VERKAUF / CLAIMS (boost_requests von platzierung.html) */
+let QUELLE_MAP={};
+function verkGepflegt(r){if((r.listing_typ||'location')!=='location'||!r.listing_id)return null;const q=QUELLE_MAP[r.listing_id];if(q===undefined)return null;return q==='self-serve';}
 async function loadVerkauf(){
   try{VERKAUF=await sget('boost_requests?order=created_at.desc&limit=200');TBL['boost_requests']=true;}
   catch(e){VERKAUF=[];TBL['boost_requests']=false;}
+  // SP_GATE v1: quelle vo de Lokal-Profile lade (gepflegt=self-serve vs gespidert)
+  try{const ids=[...new Set(VERKAUF.filter(r=>(r.listing_typ||'location')==='location'&&r.listing_id).map(r=>r.listing_id))];
+    if(ids.length){const q=await sget('locations?id=in.('+ids.join(',')+')&select=id,quelle');QUELLE_MAP={};q.forEach(x=>{QUELLE_MAP[x.id]=x.quelle;});}}catch(e){}
   const offen=VERKAUF.filter(r=>r.status==='neu'||r.status==='bezahlt').length;
   setCnt('t-verk',offen, VERKAUF.some(r=>r.status==='bezahlt')?'cyan':'warn');
   renderVerkauf();renderAttention();
@@ -766,7 +771,7 @@ function renderVerkauf(){
       <div class="anf-top"><span class="tier-badge tier-${r.tier}">${tier.label} · ${r.tage} Tage</span>
         <span style="display:flex;gap:6px;align-items:center"><span class="paybadge ${r.bezahlt?'pay-yes':'pay-no'}">${r.bezahlt?'bezahlt':'offen'}</span><span class="anf-status s-${sCls}">${r.status}</span></span></div>
       <div class="anf-name">${esc(r.listing_name||'—')} <span class="price-tag" style="font-size:16px">${chf(r.preis_chf)}</span></div>
-      <div class="anf-line">${esc(rolleLabel(r.rolle))} · ${esc(r.name||'')}${r.email?(' · '+esc(r.email)):''}${r.telefon?(' · '+esc(r.telefon)):''}${r.kreis?(' · Kreis '+r.kreis):''} · ${ago(r.created_at)}${r.listing_id?'':' · <span style="color:#ff6600">⚠ kei listing_id</span>'}</div>
+      <div class="anf-line">${esc(rolleLabel(r.rolle))} · ${esc(r.name||'')}${r.email?(' · '+esc(r.email)):''}${r.telefon?(' · '+esc(r.telefon)):''}${r.kreis?(' · Kreis '+r.kreis):''} · ${ago(r.created_at)}${(()=>{const g=verkGepflegt(r);return g===true?' · <span style="color:#c8ff00">✓ gepflegt</span>':g===false?' · <span style="color:#ff3b1d;font-weight:700">⚠ gespidert — Gate umgange?</span>':'';})()}${r.listing_id?'':' · <span style="color:#ff6600">⚠ kei listing_id</span>'}</div>
       ${r.nachricht?`<div class="anf-msg" style="display:block">${esc(r.nachricht)}</div>`:''}
       <div class="anf-actions" style="display:flex">
         ${r.status!=='freigeschaltet'?`<button class="btn btn-ok" onclick="freischaltenRequest('${r.id}')">✓ Verifiziert &amp; Freischalten</button>`:''}
@@ -778,6 +783,7 @@ function renderVerkauf(){
 }
 async function freischaltenRequest(id){
   const r=VERKAUF.find(x=>x.id==id);if(!r)return;
+  if(verkGepflegt(r)===false && !confirm('⚠ Dieses Profil ist NICHT gepflegt (gespidert) — das Gate wurde vermutlich umgangen. Wirklich eine bezahlte Platzierung freischalten?'))return;
   if(!r.bezahlt && !confirm('Achtung: noch NICHT als bezahlt markiert. Trotzdem freischalten?'))return;
   if(!confirm('»'+r.listing_name+'« als berechtigt bestätigt & Platzierung freischalten?'))return;
   const start=new Date(),ende=new Date(Date.now()+(r.tage||7)*864e5);
@@ -821,7 +827,7 @@ function renderBoost(){const el=document.getElementById('boost-list');
       </div></div>`;
   }).join('');
 }
-async function extendBoost(id,tage){const b=BOOSTS.find(x=>x.id==id);if(!b)return;const ende=new Date(new Date(b.ende).getTime()+tage*864e5);const preis=(+b.preis_chf||0)+Math.round((TIERS[b.tier]?.wo||0)*tage/7);const ok=await spatch('boosts',id,{ende:ende.toISOString(),preis_chf:preis});if(b.ziel_typ==='location'&&b.ziel_id)await spatch('locations',b.ziel_id,{boost_until:ende.toISOString()});if(ok){toast('+'+tage+' Tage verlängert','cyan');audit('boost verlängert','boosts',id,b.ziel_name+' +'+tage+'d');loadBoosts().then(renderBoost);loadOverview();}}
+async function extendBoost(id,tage){const b=BOOSTS.find(x=>x.id==id);if(!b)return;const ende=new Date(new Date(b.ende).getTime()+tage*864e5);const preis=(+b.preis_chf||0)+Math.round((TIERS[b.tier]?.wo||0)*tage/7);const ok=await spatch('boosts',id,{ende:ende.toISOString(),preis_chf:preis});if(b.ziel_id)await spatch(spBoostTable(b.ziel_typ),b.ziel_id,{boost_until:ende.toISOString()});if(ok){toast('+'+tage+' Tage verlängert','cyan');audit('boost verlängert','boosts',id,b.ziel_name+' +'+tage+'d');loadBoosts().then(renderBoost);loadOverview();}}
 async function stopBoost(id){if(!confirm('Boost jetzt stoppen? Eintrag fällt sofort zurück.'))return;const b=BOOSTS.find(x=>x.id==id);const ok=await spatch('boosts',id,{status:'gestoppt'});if(b&&b.ziel_id)await spatch(spBoostTable(b.ziel_typ),b.ziel_id,{featured:false,boost_until:null,boost_tier:null});if(ok){toast('Boost gestoppt');audit('boost gestoppt','boosts',id,b?.ziel_name);loadBoosts().then(renderBoost);loadOverview();}}
 async function markPaid(id){const ok=await spatch('boosts',id,{bezahlt:true});if(ok){const b=BOOSTS.find(x=>x.id==id);if(b)b.bezahlt=true;toast('Als bezahlt markiert','ok');audit('boost bezahlt','boosts',id,b?.ziel_name);renderBoost();loadOverview();}}
 async function renewBoost(id){const b=BOOSTS.find(x=>x.id==id);if(!b)return;preBoost={ziel_name:b.ziel_name,ziel_id:b.ziel_id,ziel_typ:b.ziel_typ};openBoost(b.ziel_name,b.ziel_id);}
