@@ -936,13 +936,52 @@ async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitra
 function setCnt(id,n,cls){const e=document.getElementById(id);if(!e)return;e.textContent=n;e.className='cnt'+(n&&cls?(' '+cls):'');}
 
 /* FREISCHALTE — Self-Serve Profil & Events */
-let SSP=[],SSE=[],SSEDIT=[],freeF='profil';
+let SSP=[],SSE=[],SSEDIT=[],EDIT_OLD={},freeF='profil';
 async function loadFree(){
   try{SSP=await sget('self_serve_profile?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSP=[];}
   try{SSE=await sget('self_serve_event?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSE=[];}
   try{SSEDIT=await sget('self_serve_edit?status=eq.pruefig&order=created_at.desc&limit=200');}catch(e){SSEDIT=[];}
+  EDIT_OLD={};
+  try{
+    const ids=[...new Set(SSEDIT.map(e=>e.location_id).filter(Boolean))];
+    if(ids.length){
+      const olds=await sget('locations?id=in.('+ids.join(',')+')&select=id,name,kategorie,subkategorie,adresse,plz,kreis,stadt,telefon,email,website,beschreibung,oeffnungszeiten,bild_url');
+      olds.forEach(o=>{EDIT_OLD[o.id]=o;});
+    }
+  }catch(e){}
   const n=SSP.length+SSE.length+SSEDIT.length;setCnt('t-free',n,n?'alert':'');
   renderFree();
+}
+function fmtOz(a){
+  if(!a)return '';
+  const arr=Array.isArray(a)?a:[String(a)];
+  if(!arr.length)return '';
+  return arr.map(function(s){return String(s).replace(/(\d{2}:\d{2}):\d{2}/g,'$1');}).join(' · ');
+}
+function diffRow(lab,ov,nv){
+  function cut(s){s=String(s||'');return s.length>90?esc(s.slice(0,90))+'…':esc(s);}
+  return '<div class="ediff-row"><span class="ediff-lab">'+esc(lab)+'</span>'
+    +'<span class="ediff-old">'+(String(ov||'').trim()?cut(ov):'—')+'</span>'
+    +'<span class="ediff-arr">→</span>'
+    +'<span class="ediff-new">'+(String(nv||'').trim()?cut(nv):'—')+'</span></div>';
+}
+function editDiff(r){
+  const o=EDIT_OLD[r.location_id];
+  if(!o)return '<div class="ediff ediff-none">⚠ Kei Vergliich möglich (alts Profil nöd gfunde).</div>';
+  const F=[['name','Name'],['kategorie','Sparte'],['subkategorie','Unterkat.'],['adresse','Adräss'],['plz','PLZ'],['kreis','Kreis'],['stadt','Stadt'],['telefon','Telefon'],['email','E-Mail'],['website','Website'],['beschreibung','Beschrieb']];
+  const rows=[];
+  F.forEach(function(p){
+    const k=p[0],lab=p[1];
+    const nv=(r[k]==null?'':String(r[k])).trim();
+    const ov=(o[k]==null?'':String(o[k])).trim();
+    if(nv!==ov)rows.push(diffRow(lab,ov,nv));
+  });
+  const noz=JSON.stringify(r.oeffnungszeiten||[]);
+  const ooArr=Array.isArray(o.oeffnungszeiten)?o.oeffnungszeiten:(o.oeffnungszeiten?[o.oeffnungszeiten]:[]);
+  if(noz!==JSON.stringify(ooArr))rows.push(diffRow('Öffnigsziite',fmtOz(ooArr),fmtOz(r.oeffnungszeiten)));
+  if((r.bild_url||'')!==(o.bild_url||''))rows.push(diffRow('Bild',o.bild_url?'(bestehend)':'(kes)',r.bild_url?'(neus Bild)':'(kes)'));
+  if(!rows.length)return '<div class="ediff ediff-none">Kei Fäld gänderet (nur neu iigreicht).</div>';
+  return '<div class="ediff"><div class="ediff-h">✎ Gänderet ('+rows.length+')</div>'+rows.join('')+'</div>';
 }
 function profilPage(kat){const k=(kat||'').toLowerCase();if(k.indexOf('shop')>-1)return'shopping-profil.html';if(k.indexOf('kultur')>-1)return'kultur-profil.html';if(k.indexOf('nacht')>-1)return'nachtleben-profil.html';return'gastro-profil.html';}
 function freeFilter(f,el){freeF=f;document.querySelectorAll('#free-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderFree();}
@@ -969,6 +1008,7 @@ function renderEditCard(r){
   return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">✎ EDIT · ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${ago(r.created_at)} · ersetzt bestehends Profil</div></div><span class="kibadge warn">✎ Änderig</span></div>
     <div class="mrow-text"><b>${esc(r.name||'')}</b><br>${adr}<br>${esc(r.beschreibung||'')}${kon?('<br>'+kon):''}</div>
     ${img}
+    ${editDiff(r)}
     <div class="ki-reason">${kontaktLine(r)} · <a href="/${link}" target="_blank" rel="noopener" style="color:#00f5ff">alts Profil vergliche ↗</a></div>
     <div class="mrow-actions">
       <button class="btn btn-ok" onclick="ssAct('edit','${r.id}','live','${lbl}')">✓ Übernäh → live</button>
