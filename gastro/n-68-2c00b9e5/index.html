@@ -262,6 +262,13 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 .sim-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#e8e4d9;padding:14px 16px 0}
 .sim-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;padding:6px 16px 0}
 .sim-kreis{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6c6a63;padding:3px 16px 15px}
+.np-claim{flex-direction:column;border:1px dashed rgba(200,255,0,.4);border-radius:14px;padding:16px;margin-top:2px}
+.np-claim-t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#c8ff00;line-height:1}
+.np-claim-s{font-size:11px;color:#8a877f;margin:7px 0 13px;line-height:1.6}
+.np-claim-b{display:flex;gap:8px;flex-wrap:wrap}
+.np-cb{flex:1;text-align:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.5px;padding:11px 8px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.np-cb.red{background:#c8ff00;color:#04040a}
+.np-cb.out{border:1px solid #c8ff00;color:#c8ff00}
 </style>
 </head>
 <body data-location-id="2c00b9e5-199b-4025-8dfc-ad0328dfd8ed">
@@ -305,20 +312,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
   <div class="ticker-row"><div class="tick l" id="ticker"></div></div>
 </div>
 
-<!-- SP_BOOST v1: CLAIM — "Das isch mis Lokal" (Verkaufseinstieg) -->
-<style>
-.sp-claim{max-width:1100px;margin:28px auto;padding:16px 18px;border:1px dashed rgba(200,255,0,.35);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.sp-claim-txt{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#888;text-transform:uppercase;line-height:1.7}
-.sp-claim-btn{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;letter-spacing:1.5px;color:#04040a;background:#c8ff00;padding:10px 20px;text-decoration:none;white-space:nowrap;transition:background .15s}
-.sp-claim-btn:hover{background:#e8e4d9}
-</style>
-<div class="sp-claim" id="sp-claim" style="display:none">
-  <div class="sp-claim-txt">Bisch du de Inhaber? Hol dir dini Platzierig — ganz obe i dinere Kategorie.</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="sp-claim-btn" id="sp-edit-link" href="/mein-lokal/">✎ DAS ISCH MIS LOKAL →</a>
-    <a class="sp-claim-btn" id="sp-claim-link" href="/platzierung.html" style="background:transparent;border:1px solid #c8ff00;color:#c8ff00">★ SICHTBARKEIT</a>
-  </div>
-</div>
+
 <script>
 function spClaim(id,typ,name,kreis){try{
   const a=document.getElementById('sp-claim-link');
@@ -608,7 +602,6 @@ function renderProfil(l,similar){
   +'</div></section>'
 
   +'<div class="np-wrap"><div class="np-grid"><main>'
-    +'<div class="np-bot"><div class="np-bot-l">🤖 Züri-Bot sait</div><div class="np-bot-q">&laquo;&laquo;'+npBotQuote(l.id)+'&raquo;&raquo;</div></div>'
     +'<div class="np-gps"><div class="np-gps-ic">🧭</div><div class="np-gps-tx"><div class="np-gps-t1">Wie chum ich hi?</div><div class="np-gps-t2">Live Fussweg + ÖV ab dim Standort</div></div><div class="np-gps-btn" id="jnyGoBtn" onclick="'+jnyOnclick+'">📍 GPS an</div></div><div id="jnyResult"></div>'
     +((l.beschreibung||l.beschreibung_kurz)?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Über '+sub.n+'</h2></div><p class="np-about">'+(l.beschreibung||l.beschreibung_kurz)+'</p></section>':'')
     +'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Öffnigsziite</h2></div>'+npHours(l.oeffnungszeiten,offeStatus)+'</section>'
@@ -632,6 +625,7 @@ function renderProfil(l,similar){
       +'<a onclick="alert(\'Bewertige chunnt bald!\')"><span class="np-mic">★</span>Bewerte</a>'
       +'<a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert(\'Link kopiert!\')}"><span class="np-mic">✈</span>Teile</a>'
     +'</div>'
+    +'<div class="np-claim" id="sp-claim" style="display:none">'      +'<div class="np-claim-t">Bisch du de Inhaber?</div>'      +'<div class="np-claim-s">Pfleg dis Profil selber — oder hol dir meh Sichtbarkeit, ganz obe i dinere Kategorie.</div>'      +'<div class="np-claim-b">'        +'<a class="np-cb red" id="sp-edit-link" href="/mein-lokal/">✎ Mis Lokal</a>'        +'<a class="np-cb out" id="sp-claim-link" href="/platzierung.html">★ Sichtbarkeit</a>'      +'</div>'    +'</div>'
     +'<a class="np-back" href="/gastro.html">← Alli Lokal i Züri</a>'
   +'</aside>'
   +'</div></div>'
