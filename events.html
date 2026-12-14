@@ -421,10 +421,52 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   gtag('js', new Date());
   gtag('config', 'G-R1B1HL5W61');
 </script>
+<style id="np-ev">
+.npe-hero{position:relative;background:#04040a;border-bottom:1px solid #14141f;padding:34px 22px 22px;overflow:hidden}
+.npe-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(255,45,0,.14),transparent 70%);pointer-events:none}
+.npe-hin{position:relative;max-width:1180px;margin:0 auto}
+.npe-eye{display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;margin-bottom:14px}
+.npe-eye i{width:7px;height:7px;border-radius:50%;background:#ff2d00;box-shadow:0 0 8px #ff2d00;animation:npePing 1.6s infinite}
+@keyframes npePing{0%,100%{opacity:1}50%{opacity:.3}}
+.npe-h1{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,9vw,76px);line-height:.9;letter-spacing:-1px;color:#e8e4d9;text-transform:uppercase;margin:0}
+.npe-h1 b{color:#ff2d00}
+.npe-sub{font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;color:rgba(232,228,217,.5);max-width:560px;margin:12px 0 0}
+.npe-stats{display:flex;flex-wrap:wrap;margin-top:20px;border:1px solid #14141f;border-radius:10px;overflow:hidden}
+.npe-stat{flex:1;min-width:84px;padding:12px 14px;border-right:1px solid #14141f}
+.npe-stat:last-child{border-right:none}
+.npe-stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;color:#c8ff00;line-height:1}
+.npe-stat span{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.5px;color:#8a8778;text-transform:uppercase}
+.npe-wrap{max-width:1180px;margin:0 auto;padding:22px}
+.npe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.npe-load{grid-column:1/-1;text-align:center;padding:60px 0;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:#444}
+.npe-card{display:flex;flex-direction:column;background:#0a0a14;border:1px solid #14141f;border-radius:12px;overflow:hidden;text-decoration:none;transition:border-color .2s,transform .2s}
+.npe-card:hover{border-color:#ff2d00;transform:translateY(-2px)}
+.npe-card.boost{border-color:rgba(200,255,0,.35)}
+.npe-ph{position:relative;aspect-ratio:16/10;background:#06060e;overflow:hidden}
+.npe-ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.npe-em{position:absolute;z-index:0;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.5}
+.npe-date{position:absolute;z-index:2;top:10px;left:10px;background:rgba(4,4,10,.85);backdrop-filter:blur(4px);border:1px solid #1a1a2e;border-radius:7px;padding:5px 9px;text-align:center;line-height:1}
+.npe-date b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;color:#fff}
+.npe-date span{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1px;color:#c8ff00;text-transform:uppercase}
+.npe-tb{position:absolute;z-index:2;bottom:10px;right:10px;font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+.npe-tb.g{background:#c8ff00;color:#04040a}
+.npe-tb.t{background:rgba(4,4,10,.85);color:#e8e4d9;border:1px solid #333}
+.npe-tb.sold{background:#ff2d00;color:#fff}
+.npe-tb.few{background:#ff8a00;color:#04040a}
+.npe-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.npe-chips{display:flex;flex-wrap:wrap;gap:5px}
+.npe-chip{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:5px;border:1px solid #1a1a2e;color:#b7b3a8}
+.npe-chip.cat{border-color:rgba(255,45,0,.4);color:#ff6a4d}
+.npe-chip.boost{border-color:#c8ff00;color:#c8ff00}
+.npe-tit{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;line-height:1.02;color:#e8e4d9;letter-spacing:-.3px}
+.npe-time{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#c8ff00}
+.npe-ven{font-family:'DM Mono',monospace;font-size:10px;color:#8a8778;display:flex;align-items:center;gap:6px;margin-top:auto}
+.npe-ven i{width:5px;height:5px;border-radius:50%;background:#ff2d00;flex-shrink:0}
+.npe-kb{margin-left:auto;font-size:8px;letter-spacing:1px;color:#00e0ff;border:1px solid rgba(0,224,255,.3);border-radius:4px;padding:2px 6px}
+</style>
 </head>
 <body>
 <script src="/event-links.js"></script>
-<div id="cur"></div><div id="cur2"></div>
 <div class="scan"></div>
 
 <!-- NAV -->
@@ -455,47 +497,20 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   </div>
 </div>
 
-<!-- HERO -->
-<div class="hero">
-  <canvas id="hc"></canvas>
-  <div class="ho"></div>
-
-  <!-- KREISRIVALITÄT STRIP -->
-  <div class="kreis-strip" id="kreis-strip"></div>
-
-  <!-- HERO TEXT -->
-  <div class="hero-txt" style="position:absolute;bottom:0;left:0;right:0;z-index:2;padding:0 28px">
-    <div class="live-dot">
-      <div class="live-dot-inner"></div>
-      <span class="live-txt">ZÜRICH — EVENTS LIVE</span>
+<!-- HERO (NP) -->
+<section class="npe-hero">
+  <div class="npe-hin">
+    <div class="npe-eye"><i></i> ZÜRICH — EVENTS LIVE</div>
+    <h1 class="npe-h1">WAS LAUFT <b>HÜT?</b></h1>
+    <p class="npe-sub">Konzerte, Partys, Kultur und Ausgang — hüt und di nächste 7 Täg, Kreis für Kreis.</p>
+    <div class="npe-stats">
+      <div class="npe-stat"><b id="s-tot">--</b><span>Events</span></div>
+      <div class="npe-stat"><b id="s-hut">--</b><span>Hüt</span></div>
+      <div class="npe-stat"><b id="s-gra">--</b><span>Gratis</span></div>
+      <div class="npe-stat"><b id="s-wk">--</b><span>Die Woche</span></div>
     </div>
-    <h1 class="hl-main">
-      <span class="hl-was">WAS</span>
-      <span class="hl-lauft">LAUFT</span>
-      <span class="hl-hut">HÜT?</span>
-    </h1>
-    <h2 style="font-family:'DM Mono',monospace;font-weight:400;font-size:12.5px;letter-spacing:.4px;line-height:1.5;color:rgba(232,228,217,.5);text-transform:none;margin:12px auto 0;max-width:620px">Events in Zürich: Konzerte, Partys, Kultur und Ausgang — heute und diese Woche, Kreis für Kreis.</h2>
   </div>
-
-  <!-- STATS -->
-  <div class="hero-stats" style="position:relative;z-index:2">
-    <div class="hst"><div class="hst-n" id="s-tot">--</div><div class="hst-l">Events</div></div>
-    <div class="hst"><div class="hst-n" id="s-hut">--</div><div class="hst-l">Hüt</div></div>
-    <div class="hst"><div class="hst-n" id="s-gra">--</div><div class="hst-l">Gratis</div></div>
-    <div class="hst"><div class="hst-n" id="s-wk">--</div><div class="hst-l">Diese Woche</div></div>
-    <div class="hst"><div class="hst-n" id="s-pop">--</div><div class="hst-l">Pop-Ups</div></div>
-  </div>
-
-  <!-- TICKER -->
-  <div class="tkw"><div class="tki" id="tki">
-    <span class="tkit">⚡ ZÜRI EVENTS LIVE</span>
-    <span class="tkit">KONZERTE · PARTYS · KULTUR · COMEDY · SPORT · MÄRKTE</span>
-    <span class="tkit">TÄGLICH AKTUELL — EVENTFROG API</span>
-    <span class="tkit">⚡ ZÜRI EVENTS LIVE</span>
-    <span class="tkit">KONZERTE · PARTYS · KULTUR · COMEDY · SPORT · MÄRKTE</span>
-    <span class="tkit">TÄGLICH AKTUELL — EVENTFROG API</span>
-  </div></div>
-</div>
+</section>
 
 <!-- KREISRIVALITÄT -->
 <div style="display:flex;align-items:center;background:#04040a;border-bottom:1px solid #0d0d1e">
@@ -524,23 +539,11 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   </div>
 </div>
 
-<!-- MAIN -->
-<div class="main-layout">
-
-  <!-- LEFT — TIMELINE -->
-  <div class="timeline-col">
-    <div class="date-tabs" id="date-tabs"></div>
-    <div class="timeline-body" id="timeline-body">
-      <div class="load-w"><div class="load-b">ZÜRI</div><div style="font-size:7px;letter-spacing:3px;color:#111;margin-top:8px">LADED EVENTS...</div></div>
-    </div>
-  </div>
-
-  <!-- RIGHT — DETAIL PANEL -->
-  <div class="dp" id="dp">
-    <div class="dp-empty">
-      <div class="dp-empty-icon">⚡</div>
-      <div class="dp-empty-sub">Event wählen</div>
-    </div>
+<!-- MAIN (NP) -->
+<div class="npe-wrap">
+  <div class="date-tabs" id="date-tabs"></div>
+  <div class="npe-grid" id="event-grid">
+    <div class="npe-load">EVENTS LADED…</div>
   </div>
 </div>
 
@@ -576,90 +579,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
 function spEventPath(id){return (window.SP_EVENT_LINKS&&window.SP_EVENT_LINKS[id])||('/event-profil.html?id='+id);}
-
-/* ── CURSOR ── */
-const c1=document.getElementById('cur'),c2=document.getElementById('cur2');
-document.addEventListener('mousemove',e=>{
-  c1.style.left=e.clientX+'px';c1.style.top=e.clientY+'px';
-  setTimeout(()=>{c2.style.left=e.clientX+'px';c2.style.top=e.clientY+'px'},80);
-});
-
-/* ── UNIVERSE CANVAS ── */
-(function(){
-  const c=document.getElementById('hc');
-  const ctx=c.getContext('2d');
-  let W,H,stars=[],mouse={x:-999,y:-999};
-  const MAX_DIST=230,MOUSE_DIST=280;
-
-  function resize(){
-    W=c.width=c.offsetWidth;
-    H=c.height=c.offsetHeight||window.innerHeight;
-    const n=W<768?160:200;
-    stars=Array.from({length:n},()=>({
-      x:Math.random()*W,y:Math.random()*H,
-      vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,
-      r:Math.random()*2.8+.6,
-      pulse:Math.random()*Math.PI*2,
-      ps:Math.random()*.08+.02,
-      bright:Math.random()*.6+.35
-    }));
-  }
-  resize();
-  window.addEventListener('resize',resize);
-  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
-  c.addEventListener('mouseleave',()=>{mouse.x=-999;mouse.y=-999;});
-
-  function draw(){
-    ctx.fillStyle='rgba(4,4,10,.11)';ctx.fillRect(0,0,W,H);
-    stars.forEach(s=>{
-      const dx=s.x-mouse.x,dy=s.y-mouse.y,md=Math.hypot(dx,dy);
-      if(md<MOUSE_DIST&&md>1){const f=((MOUSE_DIST-md)/MOUSE_DIST)*.025;s.vx+=dx/md*f*6;s.vy+=dy/md*f*6;}
-      const sp=Math.hypot(s.vx,s.vy);
-      if(sp>2.2){s.vx=s.vx/sp*2.2;s.vy=s.vy/sp*2.2;}
-      s.x+=s.vx;s.y+=s.vy;
-      if(s.x<-10)s.x=W+10;if(s.x>W+10)s.x=-10;
-      if(s.y<-10)s.y=H+10;if(s.y>H+10)s.y=-10;
-      s.pulse+=s.ps;
-      const g=Math.max(.05,s.bright+Math.sin(s.pulse)*.45+Math.sin(s.pulse*2.7+1.3)*.2);
-      const gr=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*7);
-      gr.addColorStop(0,`rgba(255,80,10,${g*.75})`);
-      gr.addColorStop(.3,`rgba(255,45,0,${g*.3})`);
-      gr.addColorStop(1,'rgba(255,20,0,0)');
-      ctx.beginPath();ctx.arc(s.x,s.y,s.r*7,0,Math.PI*2);ctx.fillStyle=gr;ctx.fill();
-      const core=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);
-      core.addColorStop(0,`rgba(255,240,200,${g})`);
-      core.addColorStop(.4,`rgba(255,120,40,${g*.9})`);
-      core.addColorStop(1,`rgba(255,45,0,${g*.5})`);
-      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=core;ctx.fill();
-    });
-    for(let i=0;i<stars.length;i++){
-      for(let j=i+1;j<stars.length;j++){
-        const a=stars[i],b=stars[j];
-        const d=Math.hypot(a.x-b.x,a.y-b.y);
-        if(d<MAX_DIST){
-          const ratio=1-d/MAX_DIST;
-          const alpha=ratio*ratio*.28*(a.bright+b.bright)*.8;
-          const green=Math.floor(25+ratio*100);
-          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-          ctx.strokeStyle=`rgba(255,${green},0,${alpha})`;
-          ctx.lineWidth=ratio*1.6;ctx.stroke();
-          if(d<MAX_DIST*.3){
-            ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-            ctx.strokeStyle=`rgba(255,180,80,${ratio*ratio*.4})`;
-            ctx.lineWidth=ratio*.5;ctx.stroke();
-          }
-        }
-      }
-    }
-    if(mouse.x>-900){
-      const mg=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,MOUSE_DIST*.7);
-      mg.addColorStop(0,'rgba(255,45,0,.07)');mg.addColorStop(1,'rgba(255,45,0,0)');
-      ctx.beginPath();ctx.arc(mouse.x,mouse.y,MOUSE_DIST*.7,0,Math.PI*2);ctx.fillStyle=mg;ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
 
 /* ── CONSTANTS ── */
 const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -709,7 +628,7 @@ async function load(){
     if(!r.ok)r=await fetch(SU+'/rest/v1/eventfrog_events?aktiv=eq.true&datum_start=gte.'+td()+'&order=datum_start.asc,uhrzeit_start.asc&limit=2500',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Range-Unit':'items','Range':'0-2499','Prefer':'count=none'}});
     A=(await r.json()).map(e=>({...e,_k:gk(e)}));
     A.sort((a,b)=>spTier(b)-spTier(a)||String(a.datum_start||'').localeCompare(String(b.datum_start||''))||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||''))); // SP_BOOST
-    bStats();bTicker();bKreis();buildDateTabs();render();
+    bStats();bKreis();buildDateTabs();render();
     // SP_KREIS_FIX v1: ?kreis= aus URL uebernehmen (z.B. vom Kreis-Universum auf der Startseite)
     try{
       const _k=parseInt(new URLSearchParams(location.search).get('kreis'),10);
@@ -727,7 +646,7 @@ async function load(){
       A.forEach(e=>{if(m3[e.id]!=null)e.beschreibung=m3[e.id];});
     }catch(_e){}})();
   }catch(e){
-    document.getElementById('timeline-body').innerHTML='<div class="ev-empty"><div class="ev-empty-big">OOPS</div><div class="ev-empty-s">Verbindung prüfen</div></div>';
+    document.getElementById('event-grid').innerHTML='<div class="npe-load">OOPS — Verbindig prüfe</div>';
   }
 }
 
@@ -737,7 +656,6 @@ function bStats(){
   document.getElementById('s-hut').textContent=A.filter(e=>e.datum_start===t).length;
   document.getElementById('s-gra').textContent=A.filter(e=>e.eintritt_typ==='kostenlos').length;
   document.getElementById('s-wk').textContent=A.filter(e=>e.datum_start<=wS).length;
-  document.getElementById('s-pop').textContent=A.filter(e=>e.popup).length;
 }
 
 function bTicker(){
@@ -804,229 +722,43 @@ function sf(f,el){
   render();
 }
 
-/* ── RENDER TIMELINE ── */
+/* ── RENDER (NP Karten-Grid) ── */
 function render(){
   let evs=A;
-  if(aK)evs=evs.filter(e=>e.kreis===aK); // SP_KREIS_FIX v1
+  if(aK)evs=evs.filter(e=>e.kreis===aK);
   if(aD)evs=evs.filter(e=>e.datum_start===aD);
+  /* 'ab jetzt': hüt scho gloffeni Events usblände (kei alti Liiche) */
+  if(aD===td()){var _n=new Date();var _hm=String(_n.getHours()).padStart(2,'0')+':'+String(_n.getMinutes()).padStart(2,'0');evs=evs.filter(e=>!e.uhrzeit_start||e.uhrzeit_start.substring(0,5)>=_hm);}
   if(aF==='gratis')evs=evs.filter(e=>e.eintritt_typ==='kostenlos');
   else if(aF==='popup')evs=evs.filter(e=>e.popup);
   else if(aF==='abend')evs=evs.filter(e=>{const h=e.uhrzeit_start?parseInt(e.uhrzeit_start):0;return h>=17&&h<22;});
   else if(aF==='nacht')evs=evs.filter(e=>{const h=e.uhrzeit_start?parseInt(e.uhrzeit_start):0;return h>=22||h<4;});
   else if(aF!=='alle')evs=evs.filter(e=>e._k===aF);
-
-  const body=document.getElementById('timeline-body');
-
-  if(!evs.length){
-    body.innerHTML='<div class="ev-empty"><div class="ev-empty-big">NÜÜT</div><div class="ev-empty-s">Anderen Filter wähle</div></div>';
-    return;
-  }
-
-  // Group by hour
-  const now=new Date();
-  const currentH=now.getHours();
-  const isToday=aD===td();
-  const hours={};
-  evs.forEach(e=>{
-    const h=e.uhrzeit_start?parseInt(e.uhrzeit_start.substring(0,2)):0;
-    if(!hours[h])hours[h]=[];
-    hours[h].push(e);
-  });
-
-  const sortedHours=Object.keys(hours).map(Number).sort((a,b)=>a-b);
-
-  body.innerHTML=sortedHours.map(h=>{
-    const isActive=isToday&&h===currentH;
-    const isPast=isToday&&h<currentH;
-    const evList=hours[h];
-    return`<div class="hour-block has-events${isActive?' active':''}${isPast?' past':''}">
-      <div class="hour-label">
-        <div class="hl-h" style="${isPast?'opacity:.25':''}">${String(h).padStart(2,'0')}</div>
-        <div class="hl-m">:00</div>
-        ${isActive?'<div style="width:4px;height:4px;background:#ff2d00;border-radius:50%;animation:ping 1.5s infinite;margin-top:4px"></div>':''}
-      </div>
-      <div class="hour-events">
-        ${evList.map(ev=>evCard(ev,isPast)).join('')}
-      </div>
-    </div>`;
-  }).join('');
+  const grid=document.getElementById('event-grid');
+  if(!evs.length){grid.innerHTML='<div class="npe-load">NÜÜT — anderen Filter wähle</div>';return;}
+  evs=evs.slice().sort((a,b)=>spTier(b)-spTier(a)||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||'')));
+  grid.innerHTML=evs.map(evCard).join('');
 }
 
-function isDatesEvent(ev){
-  const t=((ev.titel||'')+(ev.beschreibung||'')).toLowerCase();
-  return/single|date|flirt|kennenlernen|speed.?dating|afterwork|apéro|aperitif|tanzen|salsa|tango|yoga|meditation|workshop/.test(t);
-}
-
-function evCard(ev,isPast){
-  const k=ev._k||'event';const isG=ev.eintritt_typ==='kostenlos';
-  const isSel=sEv&&sEv.id===ev.id;const em=KE[k];
-  const isKi=Math.random()<.08;
-  const showDates=isDatesEvent(ev);
-  return`<div class="ev-card${isSel?' sel':''}${isKi?' ki-pick':''}${spTier(ev)>1?' sp-t'+spTier(ev):''}" onclick="selEv(${JSON.stringify(ev).replace(/"/g,'&quot;')})" style="${isPast?'opacity:.35':''}">
-    <div class="ki-badge">⚡ KI TIPP</div>
-    <div class="p5-mini"><button class="p5-mini-btn" onclick="event.stopPropagation();alert('Phase 5 — Login kommt!')">♥ ICH GEH</button></div>
-    <div class="ev-card-body">
-      <div class="ev-chips">
-        ${spBadgeE(ev)}<span class="ec ${KC[k]}">${KN[k]}</span>
-        ${isG?'<span class="ec egr">Gratis</span>':''}
-        ${ev.popup?'<span class="ec epo">Pop-Up</span>':''}
-        ${showDates?'<span class="ec" style="border:1px solid rgba(236,72,153,.5);color:#ec4899">💘 DATES</span>':''}
-      </div>
-      <div class="ev-title">${ev.titel}</div>
-      <div class="ev-venue">
-        <span class="ev-dot"></span>${ev.venue_name||'Zürich'}
-        ${ev.kreis?`<span class="ev-kb">K${ev.kreis}</span>`:''}
-      </div>
-      ${showDates?`<div style="margin-top:6px"><a href="dating.html" onclick="event.stopPropagation()" style="font-size:7px;letter-spacing:1px;color:#ec4899;text-decoration:none;border:1px solid rgba(236,72,153,.2);padding:2px 8px;transition:all .2s">💘 PEOPLE & DATES →</a></div>`:''}
-    </div>
-    <div class="ev-img">
-      ${ev.bild_url
-        ?`<img src="${ev.bild_url}" alt="${ev.titel}" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<div class=ev-ph>${em}</div>'">`
-        :`<div class="ev-ph">${em}</div>`}
-      ${isG?'<div class="badge-g">GRATIS</div>':ev.sold_out?'<div class="badge-sold">AUSVERKAUFT</div>':ev.little_tickets_left?'<div class="badge-few">FAST WEG!</div>':ev.ticket_url?'<div class="badge-t">TICKET</div>':''}
-    </div>
-  </div>`;
-}
-
-function selEv(ev){
-  sEv=ev;
-  document.querySelectorAll('.ev-card').forEach(r=>r.classList.remove('sel'));
-  event.currentTarget.classList.add('sel');
-  if(window.innerWidth<=960){
-    showMobilePreview(ev);
-    return;
-  }
-  showDetail(ev);
-}
-
-function showMobilePreview(ev){
-  const k=ev._k||gk(ev);const isG=ev.eintritt_typ==='kostenlos';
-  const eid=ev.ef_id||ev.id;const em=KE[k];
+function evCard(ev){
+  const k=ev._k||'event';const isG=ev.eintritt_typ==='kostenlos';const em=KE[k]||'⚡';
   const d=new Date(ev.datum_start+'T12:00:00');
-  const dStr=DAYS[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()];
-
-  let sheet=document.getElementById('mob-preview');
-  if(!sheet){
-    sheet=document.createElement('div');
-    sheet.id='mob-preview';
-    sheet.style.cssText='position:fixed;inset:0;z-index:500;background:rgba(4,4,10,.88);backdrop-filter:blur(4px)';
-    sheet.onclick=function(e){if(e.target===sheet)closeMobilePreview();};
-    document.body.appendChild(sheet);
-  }
-
-  sheet.innerHTML=`
-    <div style="position:absolute;bottom:0;left:0;right:0;background:#04040a;border-top:1px solid #1a1a2e;border-radius:16px 16px 0 0;max-height:80vh;overflow-y:auto">
-      <div style="width:36px;height:3px;background:#333;border-radius:2px;margin:12px auto 0"></div>
-
-      ${ev.bild_url?`<img src="${ev.bild_url}" alt="${ev.titel}" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:grayscale(10%);margin-top:12px" onerror="this.style.display='none'">`:''}
-
-      <div style="padding:20px">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-          <span style="padding:3px 8px;font-size:7px;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,45,0,.4);color:#ff2d00">${KN[k]}</span>
-          ${isG?'<span style="padding:3px 8px;font-size:7px;letter-spacing:1px;text-transform:uppercase;background:#c8ff00;color:#000">GRATIS</span>':''}
-          ${ev.popup?'<span style="padding:3px 8px;font-size:7px;letter-spacing:1px;text-transform:uppercase;background:#9333ea;color:#fff">POP-UP</span>':''}
-        </div>
-
-        <div style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:clamp(24px,6vw,36px);line-height:1;color:#fff;margin-bottom:14px;letter-spacing:-1px">${ev.titel}</div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a2e;margin-bottom:20px">
-          <div style="background:#04040a;padding:12px 14px">
-            <div style="font-size:7px;letter-spacing:2px;color:#aaa;text-transform:uppercase;margin-bottom:4px">DATUM</div>
-            <div style="font-size:11px;color:#e8e4d9">${dStr}</div>
-          </div>
-          <div style="background:#04040a;padding:12px 14px">
-            <div style="font-size:7px;letter-spacing:2px;color:#aaa;text-transform:uppercase;margin-bottom:4px">UHRZEIT</div>
-            <div style="font-size:11px;color:#e8e4d9">${uhr(ev.uhrzeit_start)} Uhr</div>
-          </div>
-          <div style="background:#04040a;padding:12px 14px">
-            <div style="font-size:7px;letter-spacing:2px;color:#aaa;text-transform:uppercase;margin-bottom:4px">ORT</div>
-            <div style="font-size:11px;color:#e8e4d9">${ev.venue_name||'Zürich'}</div>
-          </div>
-          <div style="background:#04040a;padding:12px 14px">
-            <div style="font-size:7px;letter-spacing:2px;color:#aaa;text-transform:uppercase;margin-bottom:4px">EINTRITT</div>
-            <div style="font-size:11px;color:${isG?'#c8ff00':'#e8e4d9'}">${isG?'KOSTENLOS':'KOSTENPFLICHTIG'}</div>
-          </div>
-        </div>
-
-        ${ev.beschreibung?`<div style="font-size:10px;line-height:1.8;color:#aaa;margin-bottom:20px">${ev.beschreibung.substring(0,200)}${ev.beschreibung.length>200?'...':''}</div>`:''}
-
-        <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:24px">
-          ${ev.ticket_url&&!isG?`<a href="${ev.ticket_url}" target="_blank" style="background:#ff2d00;color:#fff;height:56px;line-height:56px;text-align:center;font-family:\'DM Mono\',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;display:block">🎟 TICKET KAUFE</a>`:''}
-          ${isG?`<div style="background:#c8ff00;color:#000;height:56px;line-height:56px;text-align:center;font-family:\'DM Mono\',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase">✓ GRATIS EINTRITT</div>`:''}
-          <a href="${spEventPath(eid)}" style="background:transparent;color:#e8e4d9;border:1px solid #333;height:52px;line-height:52px;text-align:center;font-family:\'DM Mono\',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:block">📄 VOLLSTÄNDIGES PROFIL →</a>
-          <button onclick="closeMobilePreview()" style="background:transparent;color:#aaa;border:1px solid #1a1a2e;height:44px;font-family:\'DM Mono\',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;width:100%">✕ SCHLIESSE</button>
-        </div>
-      </div>
-    </div>`;
-
-  sheet.style.display='block';
-  document.body.style.overflow='hidden';
-}
-
-function closeMobilePreview(){
-  const sheet=document.getElementById('mob-preview');
-  if(sheet){sheet.style.display='none';}
-  document.body.style.overflow='';
-}
-
-function showDetail(ev){
-  const k=ev._k||gk(ev);const isG=ev.eintritt_typ==='kostenlos';
-  const d=new Date(ev.datum_start+'T12:00:00');
-  const dStr=DAYS[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()]+' 2026';
-  const em=KE[k];const eid=ev.ef_id||ev.id;
-
-  document.getElementById('dp').innerHTML=`
-    ${ev.bild_url
-      ?`<img class="dp-img" src="${ev.bild_url}" alt="${ev.titel}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=dp-iph>${em}</div>'">`
-      :`<div class="dp-iph">${em}</div>`}
-    <div class="dp-top">
-      <div class="dp-chips">
-        ${spBadgeE(ev)}<span class="ec ${KC[k]}">${KN[k]}</span>
-        ${isG?'<span class="ec egr">Gratis</span>':''}
-        ${ev.popup?'<span class="ec epo">Pop-Up</span>':''}
-      </div>
-      <div class="dp-title">${ev.titel}</div>
-      <div class="dp-meta">
-        <div class="dp-mc"><div class="dp-ml">DATUM</div><div class="dp-mv">${dStr}</div></div>
-        <div class="dp-mc"><div class="dp-ml">UHRZEIT</div><div class="dp-mv">${uhr(ev.uhrzeit_start)} Uhr</div></div>
-        <div class="dp-mc"><div class="dp-ml">ORT</div><div class="dp-mv">${ev.venue_name||'Zürich'}</div></div>
-        <div class="dp-mc"><div class="dp-ml">KREIS</div><div class="dp-mv red">${ev.kreis?'Kreis '+ev.kreis:'--'}</div></div>
-        ${ev.adresse?`<div class="dp-mc" style="grid-column:1/-1"><div class="dp-ml">ADRESSE</div><div class="dp-mv">${ev.adresse}</div></div>`:''}
-        <div class="dp-mc"><div class="dp-ml">EINTRITT</div><div class="dp-mv ${isG?'volt':''}">${isG?'KOSTENLOS':'KOSTENPFLICHTIG'}</div></div>
-      </div>
-    </div>
-    ${ev.beschreibung?`<div class="dp-desc">${ev.beschreibung.substring(0,320)}${ev.beschreibung.length>320?'...':''}</div>`:''}
-    <div class="dp-acts">
-      ${ev.ticket_url&&!isG?`<a href="${ev.ticket_url}" target="_blank" class="dp-main">🎟 TICKET KAUFE</a>`:''}
-      ${isG?'<div class="dp-main gr">✓ GRATIS EINTRITT</div>':''}
-      <a href="${spEventPath(eid)}" class="dp-s" style="display:block;text-decoration:none;text-align:center;line-height:48px;cursor:pointer" onclick="window.location.href='${spEventPath(eid)}'">📄 VOLLSTÄNDIGES PROFIL</a>
-      <button class="dp-s" onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(ev.adresse||ev.venue_name||'Zürich')}','_blank')">📍 AUF KARTE</button>
-      <button class="dp-s" onclick="navigator.share?navigator.share({title:'${(ev.titel||'').replace(/'/g,'').substring(0,40)}',url:location.origin+spEventPath(eid)}):navigator.clipboard&&navigator.clipboard.writeText(location.origin+spEventPath(eid))">↗ TEILE</button>
-    </div>
-
-    <div class="dp-p5">
-      <div class="dp-p5-l">⚡ PHASE 5 — COMMUNITY</div>
-      <div class="dp-p5-title">WER GEHT NOCH?</div>
-      <div class="dp-p5-desc">Speichere Events · Sieh wer noch hingeht · Spontan-Gruppe · Kreis-Freunde finden</div>
-      <div class="dp-p5-avatars">
-        <div class="dp-p5-av">🦊</div>
-        <div class="dp-p5-av">🐺</div>
-        <div class="dp-p5-av">🦋</div>
-        <div class="dp-p5-av">🦁</div>
-        <div class="dp-p5-av" style="background:rgba(0,245,255,.1);color:#00f5ff;font-size:8px;font-family:'DM Mono',monospace">+?</div>
-      </div>
-      <div class="dp-p5-cnt">? Stadtpulser gehen — Login um zu sehen</div>
-      <button class="dp-p5-btn" onclick="alert('Phase 5 — Login kommt bald!')">♥ ICH GEHE — LOGIN NÖTIG</button>
-      <button class="dp-p5-btn" style="border-color:rgba(0,245,255,.3);color:#00f5ff;cursor:pointer" onclick="alert('Phase 5 — Community kommt!')">👥 WER GEHT NOCH?</button>
-    </div>
-
-    <div class="dp-p6">
-      <div class="dp-p6-l">🔮 PHASE 6 — KI FEATURES</div>
-      <div class="dp-p6-row"><div class="dp-p6-icon">🎯</div><div>Personalisierte Empfehlungen — KI lernt deine Vorlieben</div></div>
-      <div class="dp-p6-row"><div class="dp-p6-icon">⚡</div><div>Spontan-Modus — «2h · Kreis 4 · gratis» → KI baut deinen Abend</div></div>
-      <div class="dp-p6-row"><div class="dp-p6-icon">🎟</div><div>Ticketcorner direkt — ohne Stadtpuls zu verlassen</div></div>
-      <div class="dp-p6-row"><div class="dp-p6-icon">🗺</div><div>GPS → Events in 500m Radius — live</div></div>
-    </div>`;
+  const dd=d.getDate(),dm=DAYS[d.getDay()];const t=spTier(ev);
+  const tb=isG?'<div class="npe-tb g">GRATIS</div>':ev.sold_out?'<div class="npe-tb sold">AUSVERKAUFT</div>':ev.little_tickets_left?'<div class="npe-tb few">FAST WEG</div>':ev.ticket_url?'<div class="npe-tb t">TICKET</div>':'';
+  const tn={3:'PREMIUM',2:'BOOST',1:'FEATURED'};
+  return '<a class="npe-card'+(t>0?' boost':'')+'" href="'+spEventPath(ev.ef_id||ev.id)+'">'
+   +'<div class="npe-ph">'
+     +'<div class="npe-em">'+em+'</div>'
+     +(ev.bild_url?'<img src="'+ev.bild_url+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':'')
+     +'<div class="npe-date"><b>'+dd+'</b><span>'+dm+'</span></div>'+tb
+   +'</div>'
+   +'<div class="npe-body">'
+     +'<div class="npe-chips">'+(t>0?'<span class="npe-chip boost">'+tn[t]+'</span>':'')+'<span class="npe-chip cat">'+(KN[k]||'Event')+'</span>'+(isG?'<span class="npe-chip">Gratis</span>':'')+'</div>'
+     +'<div class="npe-tit">'+(ev.titel||'')+'</div>'
+     +'<div class="npe-time">'+uhr(ev.uhrzeit_start)+' Uhr</div>'
+     +'<div class="npe-ven"><i></i>'+(ev.venue_name||'Zürich')+(ev.kreis?'<span class="npe-kb">K'+ev.kreis+'</span>':'')+'</div>'
+   +'</div>'
+  +'</a>';
 }
 
 function openSheet(){
