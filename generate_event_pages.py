@@ -48,6 +48,14 @@ def fmt_date(ev):
         return ev.get('datum_start') or ''
 
 
+def _smart_trunc(t, n=160):
+    t = (t or '').strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n]; sp = cut.rfind(' ')
+    return (cut[:sp] if sp > 60 else cut).rstrip(' ,;:–-') + '…'
+
+
 def render_page(template, ev):
     slug = event_slug(ev)
     url_path = f"/events/{slug}/"
@@ -56,7 +64,7 @@ def render_page(template, ev):
     titel_esc = _html.escape(titel)
     beschreibung_html = (ev.get('beschreibung') or '').strip()
     _plain = re.sub(r'\\s{2,}', ' ', re.sub(r'(?is)<[^>]+>', ' ', beschreibung_html).replace('&nbsp;',' ')).strip()
-    desc_short = _plain[:160] if _plain else f"{titel} — {fmt_date(ev)} in Zürich. Tickets und Details auf Stadtpuls."
+    desc_short = _smart_trunc(_plain) if _plain else f"{titel} — {fmt_date(ev)} in Zürich. Tickets und Details auf Stadtpuls."
     desc_esc = _html.escape(desc_short)
     bild = ev.get('bild_url') or 'https://depuls.ch/og-events.jpg'
     full_title = f"{titel_esc} — Event Zürich | Stadtpuls"
