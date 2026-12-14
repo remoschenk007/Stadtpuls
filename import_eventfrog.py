@@ -124,6 +124,33 @@ def _clean_html(raw):
     s = re.sub(r'\s{2,}', ' ', s)
     return s.strip()
 
+# ── SP_CLASS v1: saubere Kategorie-Erkennung (Spiegel vo events.html gk()) ──
+_CLS = [
+ ('sport',    r'\byoga\b|pilates|fitness|work.?out|crossfit|zumba|bootcamp|\bhiit\b|spinning|\bgym\b|marathon|\blauf\b|triathlon|turnier|tournament|fussball|football|basketball|volleyball|\bhockey\b|tennis|kletter|\bclimb|schwimm|\bswim\b|dance.?fitness|dance.?workout|tanz.?workout'),
+ ('comedy',   r'comedy|kabarett|stand.?up|\bimpro\b|late.?night.?show'),
+ ('workshop', r'workshop|master.?class|\bkurs\b|seminar|webinar|schulung|vortrag|lesung|f[üu]hrung|guided.?tour|coaching|tanz.?kurs|dance.?class|dance.?course|koch.?kurs|cooking.?class|degustation|tasting|verkostung'),
+ ('konzert',  r'konzert|concert|live.?musik|live.?music|\bband\b|jazz|klassik|classical|orchest|sinfoni|symphon|\bchor\b|choir|\bgig\b|recital|unplugged|songwriter|liedermacher'),
+ ('kultur',   r'museum|galerie|gallery|ausstellung|exhibition|theater|theatre|\bkino\b|cinema|\bfilm\b|vernissage|\bkunst\b|ballett|ballet|literatur'),
+ ('markt',    r'flohmarkt|flea.?market|\bmarkt\b|\bmesse\b|\bfair\b|brocki|secondhand|b[öo]rse|basar|bazaar'),
+ ('food',     r'\bfood\b|kulinar|culinary|dinner|brunch|\bapero\b|ap[ée]ro|aperitif|\bwein\b|\bwine\b|\bbier\b|\bbeer\b|cocktail|street.?food|dining|dessert|schoko'),
+ ('kinder',   r'kinder|familie|\bfamily\b|\bkids\b|m[äa]rchen|basteln|spielgruppe|eltern.?kind'),
+ ('outdoor',  r'outdoor|open.?air|\bnatur|\bsee\b|\blake\b|\bberg\b|\bwald\b|forest|draussen|wander|\bhike|hiking|velotour'),
+ ('party',    r'\bparty\b|clubbing|\bclub\b|club.?night|nightlife|\brave\b|techno|disco|discothek|\bdj\b|dj.?set|electro|afterparty|dancefloor|\bvinyl\b|\blounge\b|boiler.?room|open.?decks'),
+]
+_CLS = [(k, re.compile(p, re.I)) for k, p in _CLS]
+KAT_SECTION = {'party':'nachtleben','konzert':'kultur','kultur':'kultur','comedy':'kultur',
+               'workshop':'kultur','sport':'sport','markt':'event','food':'event',
+               'kinder':'event','outdoor':'event','event':'event'}
+
+def classify(title, desc=''):
+    t = ((title or '') + ' ' + (desc or '')).lower()
+    t = re.sub(r'<[^>]+>', ' ', t)
+    for key, pat in _CLS:
+        if pat.search(t):
+            return key
+    return 'event'
+
+
 def map_item(item, loc_lookup):
     title = item.get('title') or {}
     name = title.get('de') or title.get('en') or title.get('fr') or ''
@@ -162,14 +189,12 @@ def map_item(item, loc_lookup):
             is_popup = diff < 3
         except Exception:
             pass
+    beschreibung = (_clean_html(((item.get('descriptionAsHTML') or {}).get('de')) or ((item.get('descriptionAsHTML') or {}).get('en')))
+                    or ((item.get('shortDescription') or {}).get('de') or (item.get('shortDescription') or {}).get('en') or ''))
     rubric = item.get('rubricId') or 0
-    kategorie, subkategorie = 'event', 'allgemein'
-    if rubric in (1, 2, 3):
-        kategorie, subkategorie = 'nachtleben', 'party'
-    elif rubric in (4, 5):
-        kategorie, subkategorie = 'kultur', 'konzert'
-    elif rubric in (6, 7):
-        kategorie, subkategorie = 'sport', 'sport'
+    # SP_CLASS v1: fein kategorisiere us Titel+Beschriebig; Sektion ableite
+    subkategorie = classify(name, beschreibung)
+    kategorie = KAT_SECTION.get(subkategorie, 'event')
     emblem = item.get('emblemToShow') or {}
     bild = emblem.get('url')
     if not isinstance(bild, str):   # SP_LOC_FIX v1: Sicherheitsnetz, falls doch mal kein reiner String kommt
@@ -186,8 +211,8 @@ def map_item(item, loc_lookup):
         'datum_start': datum_start, 'datum_ende': datum_ende,
         'uhrzeit_start': begin[11:16] if len(begin) > 10 else None,
         'uhrzeit_ende': end[11:16] if len(end) > 10 else None,
-        'beschreibung': (_clean_html(((item.get('descriptionAsHTML') or {}).get('de')) or ((item.get('descriptionAsHTML') or {}).get('en')))
-                        or ((item.get('shortDescription') or {}).get('de') or (item.get('shortDescription') or {}).get('en') or '')),
+        'beschreibung': beschreibung,
+        'rubric_id': rubric,
         'veranstalter': (item.get('organizerName') or '').strip(),
         'bild_credit': (item.get('emblemCredits') or '').strip(),
         'bild_url': bild,               # nur die URL (für <img>), nicht das ganze Objekt
