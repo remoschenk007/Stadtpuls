@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # STADTPULS · generate_event_pages.py — SP_PRETTY v2 (SP_SERIE v1)
+# NEU SP_TEMPO v1 (15.12.2026): events-data.json + fertigs HTML in events.html (schnell + Google)
 # NEU v2 (15.12.2026):
 #  - EINE Seite pro Event-Serie (gleicher Titel + gleicher Ort) statt eine pro Tag
 #    -> kein doppelter Inhalt mehr (Google). Alle Termine stehen auf der Seite.
@@ -222,6 +223,63 @@ def redirect_stub(target_url, titel):
             f'<body><a href="{u}">{t}</a></body></html>')
 
 
+# SP_TEMPO v1: schnelli Event-Liste fuer events.html + Startsiite.
+#  - events-data.json: naechschti 7 Taeg, nur Events mit Kategorie (sp_kat),
+#    schlanki Felder -> 1 statischi Datei vom GitHub-CDN statt grossi DB-Abfrag.
+#  - events.html: die gliiche Events als fertigs HTML (fuer Google & ohni JS).
+SSR_START, SSR_END = '<!--SP_SSR_START-->', '<!--SP_SSR_END-->'
+FAST_FIELDS = ('id,titel,datum_start,uhrzeit_start,kreis,venue_name,eintritt_typ,'
+               'ticket_url,bild_url,featured,boost_tier,boost_until,sp_kat')
+
+
+def write_fast_list(links):
+    end = (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=6)).isoformat()
+    q = (f"/rest/v1/eventfrog_events?select={FAST_FIELDS}&aktiv=eq.true&sp_kat=not.is.null"
+         f"&datum_start=gte.{TODAY}&datum_start=lte.{end}&order=datum_start.asc,uhrzeit_start.asc")
+    try:
+        rows = fetch_all(q)
+    except Exception as e:
+        print(f"generate_event_pages.py: events-data.json NICHT erneuert ({e}) — events.html laedt direkt aus der DB.")
+        return
+    out = []
+    for r in rows:
+        u = links.get(r.get('id'))
+        if u:
+            r['u'] = u
+        out.append({k: v for k, v in r.items() if v not in (None, '', False)})
+    with open('events-data.json', 'w', encoding='utf-8') as f:
+        json.dump({'datum': TODAY, 'bis': end, 'events': out}, f, ensure_ascii=False, separators=(',', ':'))
+
+    # Fertigs HTML in events.html (jedi Serie 1x, chronologisch)
+    try:
+        page = open('events.html', encoding='utf-8').read()
+    except OSError:
+        return
+    if SSR_START not in page or SSR_END not in page:
+        print("generate_event_pages.py: events.html ohne SP_SSR-Marker — HTML-Liste uebersprungen.")
+        return
+    seen, items = set(), []
+    for r in out:
+        k = ((r.get('titel') or '').strip().lower(), (r.get('venue_name') or '').strip().lower())
+        if k in seen:
+            continue
+        seen.add(k)
+        d = datetime.date.fromisoformat(r['datum_start'])
+        when = f"{DAYS[(d.weekday() + 1) % 7]} {d.day}. {MONTHS[d.month - 1]}"
+        if r.get('uhrzeit_start'):
+            when += f" · {r['uhrzeit_start'][:5]}"
+        meta = ' · '.join(x for x in [when, r.get('venue_name'), f"Kreis {r['kreis']}" if r.get('kreis') else None] if x)
+        href = r.get('u') or f"/event-profil.html?id={r['id']}"
+        items.append(f'<li><a href="{_html.escape(href)}">{_html.escape(r.get("titel") or "Event")}</a>'
+                     f'<span>{_html.escape(meta)}</span></li>')
+    block = (f'{SSR_START}<ul class="sp-ssr" aria-label="Events in Zürich, nächste 7 Tage">'
+             + ''.join(items) + f'</ul>{SSR_END}')
+    a, b = page.index(SSR_START), page.index(SSR_END) + len(SSR_END)
+    open('events.html', 'w', encoding='utf-8').write(page[:a] + block + page[b:])
+    print(f"generate_event_pages.py: events-data.json ({len(out)} Termine, {TODAY}–{end}), "
+          f"{len(items)} Events als HTML in events.html.")
+
+
 def main():
     base = (f"/rest/v1/eventfrog_events?select=id,ef_id,titel,beschreibung,datum_start,datum_ende,"
             f"uhrzeit_start,uhrzeit_ende,veranstalter,bild_credit,venue_name,adresse,plz,kreis,eintritt_typ,ticket_url,bild_url,aktiv,sp_kat"
@@ -282,6 +340,7 @@ def main():
 
     open('event-links.js', 'w', encoding='utf-8').write('window.SP_EVENT_LINKS=' + json.dumps(links, ensure_ascii=False) + ';')
     open('event-links.json', 'w', encoding='utf-8').write(json.dumps(links, ensure_ascii=False))
+    write_fast_list(links)
 
     print(f"generate_event_pages.py: {len(series)} Event-Seiten (Serien) aus {len(evs)} Terminen, "
           f"{stubs} Weiterleitungen, {removed} veraltete entfernt, Kategorie-Filter {'aktiv' if has_kat else 'AUS (sp_kat fehlt)'}.")
