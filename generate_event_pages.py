@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-# STADTPULS · generate_event_pages.py — SP_PRETTY v1
+# STADTPULS · generate_event_pages.py — SP_PRETTY v2 (SP_SERIE v1)
+# NEU v2 (15.12.2026):
+#  - EINE Seite pro Event-Serie (gleicher Titel + gleicher Ort) statt eine pro Tag
+#    -> kein doppelter Inhalt mehr (Google). Alle Termine stehen auf der Seite.
+#  - Stabile URL pro Serie (aendert nicht mehr jeden Tag).
+#  - Nur Events mit sauberer Kategorie (sp_kat aus der offiziellen Eventfrog-Kategorie).
+#  - Schema: echter Veranstalter statt "Stadtpuls", kein leerer Preis mehr,
+#    ein Event-Eintrag pro Termin (max. 10).
+#  - Alte Tages-URLs bleiben als Weiterleitung (noindex + canonical) erreichbar.
 # Baut fuer jedes kommende Event eine eigene, fertig vorgerenderte Seite:
 #   /events/<slug>/index.html   statt   event-profil.html?id=<uuid>
 # Liest event-profil.html als Vorlage (Layout/CSS/JS bleiben identisch, nur
@@ -8,7 +16,7 @@
 # generate_sitemap.py). Alte, nicht mehr aktuelle Event-Ordner werden entfernt.
 # Nur Standardbibliothek. Reihenfolge im nightly Job: DIESES Skript zuerst,
 # danach generate_sitemap.py.
-import json, re, urllib.request, os, re, shutil, unicodedata, datetime, html as _html
+import json, re, urllib.request, urllib.error, os, shutil, unicodedata, datetime, hashlib, html as _html
 
 SU = "https://pnynkzrqnfoshojqfqxn.supabase.co"
 SK = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ"
@@ -20,10 +28,38 @@ DAYS = ['So','Mo','Di','Mi','Do','Fr','Sa']
 MONTHS = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']
 
 
-def fetch(path):
-    req = urllib.request.Request(SU + path, headers={"apikey": SK, "Authorization": "Bearer " + SK})
-    with urllib.request.urlopen(req, timeout=30) as r:
+def fetch(path, start=0, end=999):
+    req = urllib.request.Request(SU + path, headers={"apikey": SK, "Authorization": "Bearer " + SK,
+                                                     "Range-Unit": "items", "Range": f"{start}-{end}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode())
+
+
+def fetch_all(path, page=1000):
+    out, start = [], 0
+    while True:
+        chunk = fetch(path, start, start + page - 1)
+        out += chunk
+        if len(chunk) < page:
+            return out
+        start += page
+
+
+def series_key(ev):
+    t = re.sub(r'\s+', ' ', (ev.get('titel') or '').strip().lower())
+    v = re.sub(r'\s+', ' ', (ev.get('venue_name') or '').strip().lower())
+    return t + '|' + v
+
+
+def series_slug(ev):
+    base = slugify(ev.get('titel') or 'event') or 'event'
+    h = hashlib.sha1(series_key(ev).encode('utf-8')).hexdigest()[:8]
+    return f"{base}-{h}"
+
+
+def fmt_term(ev):
+    _us = (ev.get("uhrzeit_start") or "")[:5]
+    return fmt_date(ev) + (f' · {_us} Uhr' if _us and _us != '00:00' else '')
 
 
 def slugify(text):
@@ -56,8 +92,8 @@ def _smart_trunc(t, n=160):
     return (cut[:sp] if sp > 60 else cut).rstrip(' ,;:–-') + '…'
 
 
-def render_page(template, ev):
-    slug = event_slug(ev)
+def render_page(template, ev, termine):
+    slug = series_slug(ev)
     url_path = f"/events/{slug}/"
     canonical = f"https://depuls.ch{url_path}"
     titel = ev.get('titel') or 'Event'
@@ -97,25 +133,33 @@ def render_page(template, ev):
         '<meta id="tw-desc" name="twitter:description" content="Event in Zürich auf Stadtpuls.">',
         f'<meta id="tw-desc" name="twitter:description" content="{desc_esc}">', 1)
 
-    schema = {
-        "@context": "https://schema.org", "@type": "Event",
-        "name": titel, "description": desc_short, "url": canonical,
-        "startDate": ev['datum_start'] + (f"T{ev['uhrzeit_start']}" if ev.get('uhrzeit_start') else ''),
-        "endDate": ev.get('datum_ende') or ev['datum_start'],
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "inLanguage": "de-CH",
-        "isAccessibleForFree": ev.get('eintritt_typ') == 'kostenlos',
-        "location": {"@type": "Place", "name": ev.get('venue_name') or 'Zürich',
-                     "address": {"@type": "PostalAddress", "streetAddress": ev.get('adresse') or '',
-                                 "postalCode": ev.get('plz') or '', "addressLocality": "Zürich", "addressCountry": "CH"}},
-        "organizer": {"@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch"},
-        "image": bild,
-        "offers": {"@type": "Offer",
-                   "price": "0" if ev.get('eintritt_typ') == 'kostenlos' else "",
-                   "priceCurrency": "CHF", "availability": "https://schema.org/InStock",
-                   "url": ev.get('ticket_url') or canonical}
-    }
+    def _ev_schema(x):
+        sd = x['datum_start'] + (f"T{x['uhrzeit_start'][:5]}" if x.get('uhrzeit_start') and x['uhrzeit_start'][:5] != '00:00' else '')
+        o = {
+            "@context": "https://schema.org", "@type": "Event",
+            "name": titel, "description": desc_short, "url": canonical,
+            "startDate": sd,
+            "endDate": x.get('datum_ende') or x['datum_start'],
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "inLanguage": "de-CH",
+            "isAccessibleForFree": x.get('eintritt_typ') == 'kostenlos',
+            "location": {"@type": "Place", "name": x.get('venue_name') or 'Zürich',
+                         "address": {"@type": "PostalAddress", "streetAddress": x.get('adresse') or '',
+                                     "postalCode": x.get('plz') or '', "addressLocality": "Zürich", "addressCountry": "CH"}},
+            "image": bild,
+        }
+        if x.get('veranstalter'):
+            o["organizer"] = {"@type": "Organization", "name": x['veranstalter']}
+        if x.get('ticket_url'):
+            off = {"@type": "Offer", "url": x['ticket_url'], "availability": "https://schema.org/InStock"}
+            if x.get('eintritt_typ') == 'kostenlos':
+                off.update({"price": "0", "priceCurrency": "CHF"})
+            o["offers"] = off
+        return o
+    schema = [_ev_schema(x) for x in termine[:10]]
+    if len(schema) == 1:
+        schema = schema[0]
     schema_json = json.dumps(schema, ensure_ascii=False).replace('</', '<\\/')
     # Event-Schema (JSON-LD) sauber in de <head> iifüege — direkt vor </head>
     out = out.replace(
@@ -129,6 +173,13 @@ def render_page(template, ev):
     _zeit = (f' · {_html.escape(_us)}' + (f'–{_html.escape(_ue)}' if _ue and _ue != _us else '') + ' Uhr') if _us else ''
     _veranst = f'<p style="color:#999;font-size:12px;margin-bottom:14px">Veranstalter: {_html.escape(ev.get("veranstalter"))}</p>' if ev.get("veranstalter") else ''
     _body = beschreibung_html if beschreibung_html else f'<p>{desc_esc}</p>'
+    _termine_html = ''
+    if len(termine) > 1:
+        _li = ''.join(f'<li>{_html.escape(fmt_term(x))}</li>' for x in termine[:30])
+        _mehr = f'<li>… und {len(termine) - 30} wiitere Termin</li>' if len(termine) > 30 else ''
+        _termine_html = (f'<p style="color:#c8ff00;font-size:11px;letter-spacing:2px;margin:10px 0 6px">'
+                         f'{len(termine)} TERMIN</p><ul style="font-size:12px;color:#ccc;line-height:1.8;'
+                         f'margin:0 0 16px;padding-left:18px">{_li}{_mehr}</ul>')
     _credit = f'<p style="color:#666;font-size:10px;margin-top:10px">Bild © {_html.escape(ev.get("bild_credit"))}</p>' if (ev.get("bild_credit") and ev.get("bild_url")) else ''
     fallback = (
         f'<div class="ssr-fallback" style="max-width:640px;margin:40px auto;padding:0 20px;'
@@ -138,6 +189,7 @@ def render_page(template, ev):
         f'{_html.escape(fmt_date(ev))}{_zeit}'
         f' · {_html.escape(ev.get("venue_name") or "Zürich")}</p>'
         f'{_veranst}'
+        f'{_termine_html}'
         f'<div style="font-size:13px;line-height:1.7">{_body}</div>'
         f'{_credit}'
         f'</div>'
@@ -159,41 +211,80 @@ def render_page(template, ev):
     return out, slug, url_path
 
 
+def redirect_stub(target_url, titel):
+    t = _html.escape(titel or 'Event')
+    u = _html.escape(target_url)
+    return ('<!DOCTYPE html><html lang="de-CH"><head><meta charset="UTF-8">'
+            f'<title>{t} | Stadtpuls</title><meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="https://depuls.ch{u}">'
+            f'<meta http-equiv="refresh" content="0; url={u}">'
+            f'<script>location.replace("{u}")</script></head>'
+            f'<body><a href="{u}">{t}</a></body></html>')
+
+
 def main():
-    evs = fetch(
-        f"/rest/v1/eventfrog_events?select=id,ef_id,titel,beschreibung,datum_start,datum_ende,"
-        f"uhrzeit_start,uhrzeit_ende,veranstalter,bild_credit,venue_name,adresse,plz,kreis,eintritt_typ,ticket_url,bild_url,aktiv"
-        f"&datum_start=gte.{TODAY}&aktiv=eq.true&order=datum_start.asc&limit=3000"
-    )
+    base = (f"/rest/v1/eventfrog_events?select=id,ef_id,titel,beschreibung,datum_start,datum_ende,"
+            f"uhrzeit_start,uhrzeit_ende,veranstalter,bild_credit,venue_name,adresse,plz,kreis,eintritt_typ,ticket_url,bild_url,aktiv,sp_kat"
+            f"&or=(datum_start.gte.{TODAY},datum_ende.gte.{TODAY})&aktiv=eq.true&order=datum_start.asc,uhrzeit_start.asc")
+    try:
+        evs = fetch_all(base)
+        has_kat = True
+    except urllib.error.HTTPError:
+        # Spalte sp_kat no nöd aagleit -> alli Events (alts Verhalte), aber trotzdem Serie
+        evs = fetch_all(base.replace(',sp_kat', ''))
+        has_kat = False
     template = open(TEMPLATE_FILE, encoding='utf-8').read()
 
-    links = {}
-    valid_slugs = set()
-    for ev in evs:
+    # Nur saubere Events: offizielli Kategorie, oder kei Eventfrog-Event (z.B. Self-Serve)
+    def ok(ev):
         if not ev.get('id') or not ev.get('datum_start'):
-            continue
-        html_out, slug, url_path = render_page(template, ev)
-        valid_slugs.add(slug)
+            return False
+        if not has_kat:
+            return True
+        return bool(ev.get('sp_kat')) or 'eventfrog.ch' not in (ev.get('ticket_url') or '')
+    evs = [e for e in evs if ok(e)]
+
+    series = {}
+    for ev in evs:
+        series.setdefault(series_key(ev), []).append(ev)
+
+    links = {}
+    valid = set()
+    stubs = 0
+    for key, termine in series.items():
+        termine.sort(key=lambda x: (x.get('datum_start') or '', x.get('uhrzeit_start') or ''))
+        main_ev = termine[0]
+        html_out, slug, url_path = render_page(template, main_ev, termine)
+        valid.add(slug)
         d = os.path.join(OUT_DIR, slug)
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html_out)
-        links[ev['id']] = url_path
-        if ev.get('ef_id') and ev['ef_id'] != ev['id']:
-            links[ev['ef_id']] = url_path
+        for x in termine:
+            links[x['id']] = url_path
+            if x.get('ef_id') and x['ef_id'] != x['id']:
+                links[x['ef_id']] = url_path
+            # alti Tages-URL als Wiiterleitig (kei 404 für bestehendi Links)
+            old = event_slug(x)
+            if old != slug and old not in valid:
+                od = os.path.join(OUT_DIR, old)
+                os.makedirs(od, exist_ok=True)
+                open(os.path.join(od, 'index.html'), 'w', encoding='utf-8').write(redirect_stub(url_path, x.get('titel')))
+                valid.add(old)
+                stubs += 1
 
-    # veraltete Event-Ordner aufraeumen (Event ist vorbei / nicht mehr aktiv)
     removed = 0
     if os.path.isdir(OUT_DIR):
         for name in os.listdir(OUT_DIR):
             full = os.path.join(OUT_DIR, name)
-            if os.path.isdir(full) and name not in valid_slugs:
+            if os.path.isdir(full) and name not in valid and name != 'iigeh':
                 shutil.rmtree(full)
                 removed += 1
 
     open('event-links.js', 'w', encoding='utf-8').write('window.SP_EVENT_LINKS=' + json.dumps(links, ensure_ascii=False) + ';')
     open('event-links.json', 'w', encoding='utf-8').write(json.dumps(links, ensure_ascii=False))
 
-    print(f"generate_event_pages.py: {len(valid_slugs)} Seiten geschrieben, {removed} veraltete entfernt, {len(links)} Links-Einträge.")
+    print(f"generate_event_pages.py: {len(series)} Event-Seiten (Serien) aus {len(evs)} Terminen, "
+          f"{stubs} Weiterleitungen, {removed} veraltete entfernt, Kategorie-Filter {'aktiv' if has_kat else 'AUS (sp_kat fehlt)'}.")
 
 
 if __name__ == '__main__':
