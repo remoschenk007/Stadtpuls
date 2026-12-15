@@ -819,7 +819,7 @@ async function loadLiveData(){
   const [gastroCount, nachtlebenCount, eventsTotal, shoppingCount, kulturCount] = await Promise.all([
     sbCount('locations?kategorie=eq.gastro&aktiv=eq.true'),
     sbCount('locations?kategorie=eq.nachtleben&aktiv=eq.true'),
-    sbCount('eventfrog_events?aktiv=eq.true&subkategorie=not.in.(event,allgemein)&or=(datum_start.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+',datum_ende.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+')'),
+    sbCount('eventfrog_events?aktiv=eq.true&sp_kat=not.is.null&or=(datum_start.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+',datum_ende.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+')'),
     sbCount('locations?kategorie=eq.shopping&aktiv=eq.true'),
     sbCount('locations?kategorie=eq.kultur&aktiv=eq.true')
   ]);
@@ -863,7 +863,10 @@ function gk(ev){
   if(/\bparty\b|clubbing|\bclub\b|club.?night|nightlife|\brave\b|techno|disco|discothek|\bdj\b|dj.?set|electro|afterparty|dancefloor|\bvinyl\b|\blounge\b|boiler.?room|open.?decks/.test(t))return'party';
   return'event';
 }
-const GK_LABEL={party:'Party',konzert:'Konzert',comedy:'Comedy',kultur:'Kultur',food:'Food',workshop:'Workshop',sport:'Sport',markt:'Markt',outdoor:'Outdoor'};
+const GK_LABEL={party:'Party',konzert:'Konzert',klassik:'Klassik & Oper',comedy:'Comedy',buehne:'Theater & Show',kunst:'Kunst & Usstellig',fuehrig:'Füehrige & Vorträg',kurs:'Kurs & Workshop',food:'Ässe & Trinke',sport:'Sport & Gsundheit',familie:'Familie & Kids',freiziit:'Freiziit & Lüt'};
+/* SP_KAT v1: offizielli Eventfrog-Kategorie (sp_kat); Wort-Erkennig nur für Events ohni Eventfrog-Link */
+const OLD2NEW={konzert:'konzert',party:'party',comedy:'comedy',kultur:'kunst',workshop:'kurs',sport:'sport',markt:'freiziit',food:'food',kinder:'familie',outdoor:'freiziit'};
+function spKat(e){if(e.sp_kat)return e.sp_kat;if(/eventfrog\.ch/.test(e.ticket_url||''))return null;return OLD2NEW[gk(e)]||null;}
 
 async function loadTonight(){
   const tz={timeZone:'Europe/Zurich'};
@@ -878,9 +881,9 @@ async function loadTonight(){
 
   async function holen(tag){
     const {data}=await sb.from('eventfrog_events')
-      .select('id,ef_id,titel,beschreibung,venue_name,uhrzeit_start,datum_start,kreis,boost_tier,boost_until')
+      .select('id,ef_id,titel,beschreibung,venue_name,uhrzeit_start,datum_start,kreis,boost_tier,boost_until,ticket_url,sp_kat')
       .eq('aktiv',true).eq('datum_start',tag).limit(400);
-    return (data||[]).map(e=>({...e,_k:gk(e)})).filter(e=>e._k!=='event');
+    return (data||[]).map(e=>({...e,_k:spKat(e)})).filter(e=>!!e._k);
   }
 
   let tag=td, rows=[];
@@ -889,11 +892,11 @@ async function loadTonight(){
   document.getElementById('ls-today').textContent=rows.length||'–';
 
   // Fürs Abig-Programm kei Kinder-/Sport-Aktivitäte am Morge
-  let pick=rows.filter(e=>e._k!=='kinder');
+  let pick=rows.filter(e=>e._k!=='familie');
   const jetzt=new Date().toLocaleTimeString('de-CH',{...tz,hour:'2-digit',minute:'2-digit'});
   // scho verbi? (Start mehr als 2h her) -> usblände
   pick=pick.filter(e=>{const t=String(e.uhrzeit_start||'').slice(0,5);if(!t||t==='00:00')return true;const [h,m]=t.split(':').map(Number);const [H,M]=jetzt.split(':').map(Number);return (h*60+m)>=(H*60+M)-120;});
-  if(pick.length<3){ try{ const morn=(await holen(tm)).filter(e=>e._k!=='kinder'); pick=pick.concat(morn); if(!rows.length)tag=tm; }catch(e){} }
+  if(pick.length<3){ try{ const morn=(await holen(tm)).filter(e=>e._k!=='familie'); pick=pick.concat(morn); if(!rows.length)tag=tm; }catch(e){} }
 
   pick.sort((a,b)=>live(b)-live(a)||String(a.datum_start).localeCompare(String(b.datum_start))||rank(a)-rank(b)||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||'')));
   // Abwechslig: max. 1 Event pro Kategorie, wenn möglich
