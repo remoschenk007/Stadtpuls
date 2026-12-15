@@ -171,7 +171,7 @@ def render_page(template, ev, termine):
 
     _us = (ev.get("uhrzeit_start") or "")[:5]
     _ue = (ev.get("uhrzeit_ende") or "")[:5]
-    _zeit = (f' · {_html.escape(_us)}' + (f'–{_html.escape(_ue)}' if _ue and _ue != _us else '') + ' Uhr') if _us else ''
+    _zeit = (f' · {_html.escape(_us)}' + (f'–{_html.escape(_ue)}' if _ue and _ue != _us else '') + ' Uhr') if _us and _us != '00:00' else ''  # 00:00 = ganztägig
     _veranst = f'<p style="color:#999;font-size:12px;margin-bottom:14px">Veranstalter: {_html.escape(ev.get("veranstalter"))}</p>' if ev.get("veranstalter") else ''
     _body = beschreibung_html if beschreibung_html else f'<p>{desc_esc}</p>'
     _termine_html = ''
@@ -266,7 +266,7 @@ def write_fast_list(links):
         seen.add(k)
         d = datetime.date.fromisoformat(r['datum_start'])
         when = f"{DAYS[(d.weekday() + 1) % 7]} {d.day}. {MONTHS[d.month - 1]}"
-        if r.get('uhrzeit_start'):
+        if r.get('uhrzeit_start') and r['uhrzeit_start'][:5] != '00:00':
             when += f" · {r['uhrzeit_start'][:5]}"
         meta = ' · '.join(x for x in [when, r.get('venue_name'), f"Kreis {r['kreis']}" if r.get('kreis') else None] if x)
         href = r.get('u') or f"/event-profil.html?id={r['id']}"
