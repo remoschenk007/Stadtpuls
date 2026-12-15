@@ -410,7 +410,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:14px 2
 /* SP_BOOST v1: aktivi Boosts (boost_until >= jetzt) — Ablauf-Check direkt im Client */
 function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
 function spBadge(l){const t=spTier(l);if(t===3)return'<span class="mcb sp-prem">PREMIUM</span>';if(t===2)return'<span class="mcb sp-boost">BOOST</span>';if(t===1)return'<span class="mcb volt">FEATURED</span>';return(l&&l.featured)?'<span class="mcb volt">TOP</span>':'';}
-function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">PREMIUM</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">⚡ TOP</div>':'';}
+function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">PREMIUM</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">TOP</div>':'';}
 function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">PREMIUM</span>';if(t===2)return'<span class="ec sp-boost">BOOST</span>';if(t===1)return'<span class="ec sp-feat">FEATURED</span>';return'';}
 </script>
 <!-- Google tag (gtag.js) -->
@@ -521,21 +521,22 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <!-- FILTER -->
 <div class="filter-zone">
   <div class="filter-inner">
-    <button class="fchip on" onclick="sf('alle',this)">ALLES</button>
-    <button class="fchip" onclick="sf('konzert',this)">KONZERT</button>
-    <button class="fchip" onclick="sf('party',this)">PARTY</button>
-    <button class="fchip" onclick="sf('kultur',this)">KULTUR</button>
-    <button class="fchip" onclick="sf('comedy',this)">COMEDY</button>
-    <button class="fchip" onclick="sf('sport',this)">SPORT</button>
-    <button class="fchip" onclick="sf('workshop',this)">WORKSHOP</button>
-    <button class="fchip" onclick="sf('markt',this)">MARKT</button>
-    <button class="fchip" onclick="sf('food',this)">FOOD</button>
-    <button class="fchip" onclick="sf('outdoor',this)">OUTDOOR</button>
-    <button class="fchip" onclick="sf('kinder',this)">FAMILIE</button>
-    <button class="fchip volt" onclick="sf('gratis',this)">GRATIS</button>
-    <button class="fchip cyan" onclick="sf('popup',this)">POP-UP</button>
-    <button class="fchip" onclick="sf('abend',this)" style="color:#9333ea;border-bottom-color:transparent" id="chip-abend">ABEND</button>
-    <button class="fchip" onclick="sf('nacht',this)" style="color:#ec4899;border-bottom-color:transparent" id="chip-nacht">NACHT</button>
+    <button class="fchip on" data-f="alle" onclick="sf('alle',this)">ALLES</button>
+    <button class="fchip" data-f="party" onclick="sf('party',this)">PARTY</button>
+    <button class="fchip" data-f="konzert" onclick="sf('konzert',this)">KONZERT</button>
+    <button class="fchip" data-f="klassik" onclick="sf('klassik',this)">KLASSIK & OPER</button>
+    <button class="fchip" data-f="comedy" onclick="sf('comedy',this)">COMEDY</button>
+    <button class="fchip" data-f="buehne" onclick="sf('buehne',this)">THEATER & SHOW</button>
+    <button class="fchip" data-f="kunst" onclick="sf('kunst',this)">KUNST & USSTELLIG</button>
+    <button class="fchip" data-f="fuehrig" onclick="sf('fuehrig',this)">FÜEHRIGE & VORTRÄG</button>
+    <button class="fchip" data-f="kurs" onclick="sf('kurs',this)">KURS & WORKSHOP</button>
+    <button class="fchip" data-f="food" onclick="sf('food',this)">ÄSSE & TRINKE</button>
+    <button class="fchip" data-f="sport" onclick="sf('sport',this)">SPORT & GSUNDHEIT</button>
+    <button class="fchip" data-f="familie" onclick="sf('familie',this)">FAMILIE & KIDS</button>
+    <button class="fchip" data-f="freiziit" onclick="sf('freiziit',this)">FREIZIIT & LÜT</button>
+    <button class="fchip volt" data-f="gratis" onclick="sf('gratis',this)">GRATIS</button>
+    <button class="fchip" data-f="abend" onclick="sf('abend',this)" style="color:#9333ea;border-bottom-color:transparent">ABEND</button>
+    <button class="fchip" data-f="nacht" onclick="sf('nacht',this)" style="color:#ec4899;border-bottom-color:transparent">NACHT</button>
   </div>
 </div>
 
@@ -547,7 +548,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   </div>
 </div>
 
-<button class="mob-fab" onclick="openSheet()" style="display:none;position:fixed;bottom:24px;right:16px;background:#ff2d00;border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;letter-spacing:2px;padding:14px 22px;cursor:pointer;z-index:300;animation:ring 2s infinite;align-items:center;gap:8px" id="mob-fab">⚡ FILTER</button>
+<button class="mob-fab" onclick="openSheet()" style="display:none;position:fixed;bottom:24px;right:16px;background:#ff2d00;border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;letter-spacing:2px;padding:14px 22px;cursor:pointer;z-index:300;animation:ring 2s infinite;align-items:center;gap:8px" id="mob-fab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg> FILTER</button>
 
 <!-- MOBILE BOTTOM SHEET -->
 <div class="mob-sheet" id="mob-sheet" onclick="closeSheet(event)">
@@ -555,21 +556,22 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <div class="mob-sheet-handle"></div>
     <div class="mob-sheet-title">EVENTS FILTERN</div>
     <div class="mob-filter-grid">
-      <button class="mob-fchip on" onclick="mf('alle',this)">ALLES</button>
-      <button class="mob-fchip" onclick="mf('konzert',this)">KONZERT</button>
-      <button class="mob-fchip" onclick="mf('party',this)">PARTY</button>
-      <button class="mob-fchip" onclick="mf('kultur',this)">KULTUR</button>
-      <button class="mob-fchip" onclick="mf('comedy',this)">COMEDY</button>
-      <button class="mob-fchip" onclick="mf('sport',this)">SPORT</button>
-      <button class="mob-fchip" onclick="mf('workshop',this)">WORKSHOP</button>
-      <button class="mob-fchip" onclick="mf('markt',this)">MARKT</button>
-      <button class="mob-fchip" onclick="mf('food',this)">FOOD</button>
-      <button class="mob-fchip" onclick="mf('outdoor',this)">OUTDOOR</button>
-      <button class="mob-fchip" onclick="mf('kinder',this)">FAMILIE</button>
-      <button class="mob-fchip volt" onclick="mf('gratis',this)">GRATIS</button>
-      <button class="mob-fchip cyan" onclick="mf('popup',this)">POP-UP</button>
-      <button class="mob-fchip" onclick="mf('abend',this)" style="color:#9333ea">ABEND</button>
-      <button class="mob-fchip" onclick="mf('nacht',this)" style="color:#ec4899">NACHT</button>
+      <button class="mob-fchip on" data-f="alle" onclick="mf('alle',this)">ALLES</button>
+      <button class="mob-fchip" data-f="party" onclick="mf('party',this)">PARTY</button>
+      <button class="mob-fchip" data-f="konzert" onclick="mf('konzert',this)">KONZERT</button>
+      <button class="mob-fchip" data-f="klassik" onclick="mf('klassik',this)">KLASSIK & OPER</button>
+      <button class="mob-fchip" data-f="comedy" onclick="mf('comedy',this)">COMEDY</button>
+      <button class="mob-fchip" data-f="buehne" onclick="mf('buehne',this)">THEATER & SHOW</button>
+      <button class="mob-fchip" data-f="kunst" onclick="mf('kunst',this)">KUNST & USSTELLIG</button>
+      <button class="mob-fchip" data-f="fuehrig" onclick="mf('fuehrig',this)">FÜEHRIGE & VORTRÄG</button>
+      <button class="mob-fchip" data-f="kurs" onclick="mf('kurs',this)">KURS & WORKSHOP</button>
+      <button class="mob-fchip" data-f="food" onclick="mf('food',this)">ÄSSE & TRINKE</button>
+      <button class="mob-fchip" data-f="sport" onclick="mf('sport',this)">SPORT & GSUNDHEIT</button>
+      <button class="mob-fchip" data-f="familie" onclick="mf('familie',this)">FAMILIE & KIDS</button>
+      <button class="mob-fchip" data-f="freiziit" onclick="mf('freiziit',this)">FREIZIIT & LÜT</button>
+      <button class="mob-fchip volt" data-f="gratis" onclick="mf('gratis',this)">GRATIS</button>
+      <button class="mob-fchip" data-f="abend" onclick="mf('abend',this)" style="color:#9333ea">ABEND</button>
+      <button class="mob-fchip" data-f="nacht" onclick="mf('nacht',this)" style="color:#ec4899">NACHT</button>
     </div>
     <button class="mob-sheet-apply" onclick="applyAndClose()">ANWENDE →</button>
   </div>
@@ -583,10 +585,14 @@ function spEventPath(id){return (window.SP_EVENT_LINKS&&window.SP_EVENT_LINKS[id
 /* ── CONSTANTS ── */
 const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MONTHS=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const KN={konzert:'Konzert',comedy:'Comedy',party:'Party',workshop:'Workshop',sport:'Sport',markt:'Markt',kultur:'Kultur',food:'Food',outdoor:'Outdoor',kinder:'Familie',event:'Event'};
+const KN={party:'Party',konzert:'Konzert',klassik:'Klassik & Oper',comedy:'Comedy',buehne:'Theater & Show',kunst:'Kunst & Usstellig',fuehrig:'Füehrige & Vorträg',kurs:'Kurs & Workshop',food:'Ässe & Trinke',sport:'Sport & Gsundheit',familie:'Familie & Kids',freiziit:'Freiziit & Lüt'};
+/* SP_KAT v1: Kategorie chunnt us dä DB (sp_kat = offizielli Eventfrog-Kategorie).
+   Fallback nur für Events ohni Eventfrog-Link (z.B. Self-Serve): Wort-Erkennig gk(). */
+const OLD2NEW={konzert:'konzert',party:'party',comedy:'comedy',kultur:'kunst',workshop:'kurs',sport:'sport',markt:'freiziit',food:'food',kinder:'familie',outdoor:'freiziit'};
+function kat(e,noCol){if(e.sp_kat)return e.sp_kat;const ef=/eventfrog\.ch/.test(e.ticket_url||'');if(ef&&!noCol)return null;return OLD2NEW[gk(e)]||null;}
 const KC={konzert:'ek',comedy:'eco',party:'ep',kultur:'eku',workshop:'ew',sport:'es',markt:'em',food:'ef',outdoor:'eo',kinder:'efd',event:'ee'};
 const KB={konzert:'k',comedy:'co',party:'p',kultur:'ku',workshop:'w',sport:'s',markt:'m',food:'fo',outdoor:'ou',kinder:'ki',event:'e'};
-const KE={konzert:'🎵',comedy:'😂',party:'🎉',workshop:'🎯',sport:'⚡',markt:'🛍',kultur:'🎨',food:'🍽',outdoor:'🌿',kinder:'👨‍👩‍👧',event:'⚡'};
+const KE_SVG='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#e8e4d9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>';
 
 let A=[],aD=null,aF='alle',sEv=null;
 const HIDE_UNCAT=true; // SP_CLASS v1: uncat. Events usblände (false = wieder zeige)
@@ -627,13 +633,17 @@ async function load(){
   try{
     // SP_PERF v1: schlanki Spalte + 28-Täg-Fänschter (statt alles) — Fallback uf die alti Query
     const _end=(function(){const d=new Date(Date.now()+8*864e5);return d.toISOString().slice(0,10);})();
-    let r=await fetch(SU+'/rest/v1/eventfrog_events?select=id,ef_id,titel,datum_start,uhrzeit_start,kreis,venue_name,adresse,eintritt_typ,ticket_url,bild_url,sold_out,little_tickets_left,aktiv,featured,boost_tier,boost_until&aktiv=eq.true&datum_start=gte.'+td()+'&datum_start=lte.'+_end+'&order=datum_start.asc,uhrzeit_start.asc&limit=1500',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'count=none'}});
+    let r=await fetch(SU+'/rest/v1/eventfrog_events?select=id,ef_id,titel,datum_start,uhrzeit_start,kreis,venue_name,adresse,eintritt_typ,ticket_url,bild_url,sold_out,little_tickets_left,aktiv,featured,boost_tier,boost_until,sp_kat&aktiv=eq.true&datum_start=gte.'+td()+'&datum_start=lte.'+_end+'&order=datum_start.asc,uhrzeit_start.asc&limit=1500',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'count=none'}});
     if(!r.ok)r=await fetch(SU+'/rest/v1/eventfrog_events?aktiv=eq.true&datum_start=gte.'+td()+'&order=datum_start.asc,uhrzeit_start.asc&limit=2500',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Range-Unit':'items','Range':'0-2499','Prefer':'count=none'}});
-    A=(await r.json()).map(e=>({...e,_k:gk(e)}));
+    const _raw=await r.json();
+    const _noCol=!_raw.some(e=>'sp_kat' in e); /* Spalte no nöd aagleit -> alles per Wort-Erkennig */
+    A=_raw.map(e=>({...e,_k:kat(e,_noCol)}));
     /* SP_CLASS v1: lieber weniger, dafür sauber — Events ohni sicheri Kategorie usblände.
        Zum zrugg: HIDE_UNCAT = false setze. */
-    if(typeof HIDE_UNCAT==='undefined'||HIDE_UNCAT)A=A.filter(e=>e._k!=='event');
+    if(typeof HIDE_UNCAT==='undefined'||HIDE_UNCAT)A=A.filter(e=>!!e._k);
     A.sort((a,b)=>spTier(b)-spTier(a)||String(a.datum_start||'').localeCompare(String(b.datum_start||''))||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||''))); // SP_BOOST
+    /* SP_KAT v1: ?kat=party usw. direkt aawähle (Links vo Startsiite & Google) */
+    try{const _q=new URLSearchParams(location.search).get('kat');if(_q&&KN[_q]){aF=_q;document.querySelectorAll('.fchip,.mob-fchip').forEach(c=>c.classList.toggle('on',c.dataset.f===_q));}}catch(_e){}
     bStats();bKreis();buildDateTabs();render();
     // SP_KREIS_FIX v1: ?kreis= aus URL uebernehmen (z.B. vom Kreis-Universum auf der Startseite)
     try{
@@ -667,7 +677,7 @@ function bStats(){
 function bTicker(){
   const te=A.filter(e=>e.datum_start===td());
   if(!te.length)return;
-  const items=[`⚡ ${te.length} EVENTS HÜT IN ZÜRI`,...te.slice(0,8).map(e=>`${uhr(e.uhrzeit_start)} — ${(e.titel||'').toUpperCase().substring(0,30)}`)];
+  const items=[`● ${te.length} EVENTS HÜT IN ZÜRI`,...te.slice(0,8).map(e=>`${uhr(e.uhrzeit_start)} — ${(e.titel||'').toUpperCase().substring(0,30)}`)];
   const h=items.map(i=>`<span class="tkit">${i}</span>`).join('');
   document.getElementById('tki').innerHTML=h+h;
 }
@@ -736,10 +746,11 @@ function render(){
   /* 'ab jetzt': hüt scho gloffeni Events usblände (kei alti Liiche) */
   if(aD===td()){var _n=new Date();var _hm=String(_n.getHours()).padStart(2,'0')+':'+String(_n.getMinutes()).padStart(2,'0');evs=evs.filter(e=>!e.uhrzeit_start||e.uhrzeit_start.substring(0,5)>=_hm);}
   if(aF==='gratis')evs=evs.filter(e=>e.eintritt_typ==='kostenlos');
-  else if(aF==='popup')evs=evs.filter(e=>e.popup);
   else if(aF==='abend')evs=evs.filter(e=>{const h=e.uhrzeit_start?parseInt(e.uhrzeit_start):0;return h>=17&&h<22;});
   else if(aF==='nacht')evs=evs.filter(e=>{const h=e.uhrzeit_start?parseInt(e.uhrzeit_start):0;return h>=22||h<4;});
   else if(aF!=='alle')evs=evs.filter(e=>e._k===aF);
+  /* SP_SERIE v1: ohni Datums-Filter jedi Serie (gliiche Titel + Ort) nur 1x — die nächschti Durchfüehrig */
+  if(!aD){const _s=new Set();evs=evs.filter(e=>{const key=(e.titel||'').trim().toLowerCase()+'|'+(e.venue_name||'').trim().toLowerCase();if(_s.has(key))return false;_s.add(key);return true;});}
   const grid=document.getElementById('event-grid');
   if(!evs.length){grid.innerHTML='<div class="npe-load">NÜÜT — anderen Filter wähle</div>';return;}
   evs=evs.slice().sort((a,b)=>spTier(b)-spTier(a)||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||'')));
@@ -747,7 +758,7 @@ function render(){
 }
 
 function evCard(ev){
-  const k=ev._k||'event';const isG=ev.eintritt_typ==='kostenlos';const em=KE[k]||'⚡';
+  const k=ev._k||'';const isG=ev.eintritt_typ==='kostenlos';const em=KE_SVG;
   const d=new Date(ev.datum_start+'T12:00:00');
   const dd=d.getDate(),dm=DAYS[d.getDay()];const t=spTier(ev);
   const tb=isG?'<div class="npe-tb g">GRATIS</div>':ev.sold_out?'<div class="npe-tb sold">AUSVERKAUFT</div>':ev.little_tickets_left?'<div class="npe-tb few">FAST WEG</div>':ev.ticket_url?'<div class="npe-tb t">TICKET</div>':'';
@@ -789,12 +800,7 @@ function mf(f,el){
   document.querySelectorAll('.mob-fchip').forEach(c=>c.classList.remove('on'));
   if(el)el.classList.add('on');
   // Desktop chips sync
-  document.querySelectorAll('.fchip').forEach(c=>{
-    c.classList.remove('on');
-    const txt=c.textContent.trim().toLowerCase();
-    if(txt===f||(f==='alle'&&txt==='alles')||(f==='gratis'&&txt==='gratis')||(f==='popup'&&txt==='pop-up'))
-      c.classList.add('on');
-  });
+  document.querySelectorAll('.fchip').forEach(c=>{c.classList.toggle('on',c.dataset.f===f);});
   render();
 }
 
