@@ -1,5 +1,5 @@
 # STADTPULS — BRIEFING FÜR NEUEN CHAT
-**Stand: 15.12.2026, 23:00 · Dieses Dokument ersetzt alle älteren Briefings. Zuerst komplett lesen.**
+**Stand: 15.12.2026, 23:25 · Dieses Dokument ersetzt alle älteren Briefings. Zuerst komplett lesen.**
 
 ---
 
@@ -74,6 +74,18 @@
 - Fix (`oeffnungszeiten_fix.sql` + `freischalten_fix.sql` ✅ ausgeführt): Funktion `sp_hours_norm()` wandelt um; Trigger auf `self_serve_profile` + `self_serve_edit` normalisieren beim Speichern; Trigger `sp_ss_profil_live` übernimmt Zeiten beim Freischalten. Bestehende repariert (Galerie Reitz + testgallerie).
 - Nicht übernommen (bewusst, wird nirgends angezeigt): Zusatzbilder `bild_urls`, Bildausschnitt `bild_pos`.
 
+### 3.7 Kategorie + saubere URLs für Formular-Profile ✅
+- **Fehler:** /mitmache/ speicherte die Sparte gross („Kultur"), die Website sucht klein („kultur"). Folge: Profil fehlte in der Liste, keine eigene Seite, Anzeige im Gastro-Layout unter `kultur-profil.html?id=<uuid>`, Story-Link ins Leere.
+- **Fix `kategorie_fix.sql` ✅ ausgeführt:** Trigger `sp_kategorie_set` auf `locations` schreibt die Kategorie immer klein; „Gwärb & Service" → `gewerbe`. Bestehende korrigiert.
+- **Fix `generate_location_pages.py` ✅ im Repo (SP_CLEAN_URL v1):** Self-Serve-Profile (`quelle='self-serve'`) bekommen eine saubere URL ohne Code-Anhang (`/kultur/galerie-reitz/`), sofern der Name in der Kategorie eindeutig ist. Alle anderen ~900 Lokale behalten `name-<8 Zeichen id>` (keine toten Google-Links).
+- Live geprüft: `depuls.ch/kultur/galerie-reitz/` existiert, Canonical korrekt. Alte `?id=`-Adresse leitet per JS auf die saubere um (über `location-links.js`, die der Sync schreibt).
+- Google: Sitemap wird nachts neu gebaut und enthält neue URLs automatisch. Nichts manuell melden (optional „Indexierung beantragen" in der Search Console).
+- **Wichtig für Remo:** Neue Seiten entstehen nur durch den **Daten-Sync**, nicht durch den Deploy. Und alte Tabs am iPad neu laden (Zwischenspeicher).
+
+### 3.8 Inbox: Anfrage Dr. Fabian Brändle (offen)
+- Historiker/Buchautor, Buch über Zürcher Lithograph Hermann Guggenheim (Atelier Kreis 4, Postkartenverlag), erscheint Mai 2027. Fragt nach Vorstellung auf Stadtpuls. Nachricht war 23 Tage alt.
+- Antwort-Entwurf geliefert: Gastbeitrag/Interview in News Kreis 4 jetzt + Buchpremiere als Event im Mai 2027; Bildrechte für historische Postkarten klären. **Prüfen, ob Remo geantwortet hat.** Bei Zusage: Beitrag als News-Story Kreis 4 einsetzen.
+
 ## 4. GESCHÄFTSMODELL — STATUS: IN PRÜFUNG, NICHT FINAL
 
 - **Alt (noch live in Kommandozentrale):** Featured CHF 20 / Boost 50 / Premium 100 **pro Woche**.
@@ -88,17 +100,24 @@
 - Danach: Kommandozentrale auf neue Stufen + „+1 Mt / +1 Jahr", dann Stripe-Abos (mode subscription, 6 Price-IDs). Stripe-Konto macht Remo selbst.
 - Wichtigster Geschäftspunkt überhaupt: Umsatz ist CHF 0 → erste zahlende Lokale aktiv holen.
 
-## 5. OFFENE PUNKTE (Priorität)
+## 5. OFFENE PUNKTE (Priorität, Stand 15.12. 23:25)
 
-1. **Prüfen, ob alles live ist:** zweite events.html + generate_event_pages.py hochgeladen? Sync gelaufen? Auf events.html: Gratis-Zahl > 0, „De ganz Tag" statt 00:00, Wochenend-Zahl.
-2. **End-to-End-Test Self-Serve:** „Test-Café Stadtpuls" über /mitmache/ mit Öffnungszeiten einreichen → freischalten → Profilseite zeigt Zeiten → danach `update locations set aktiv=false where name='Test-Café Stadtpuls';`
-3. **`testgallerie` deaktivieren** (alter Test, vermutlich öffentlich): `update locations set aktiv=false where name='testgallerie';`
-4. Gratis-Regel bei Club-Nächten prüfen (Thursday Crash/Flamingo, Friday Bash/Barizi).
-5. Profilseite Galerie: bei „Kategorie: Galerie" steht Teller-Icon (Gastro) → richtiges Icon.
-6. Story-Skript: `location_id` als uuid senden (nur relevant mit API-Key).
-7. Geschäftsmodell final klären → platzierung.html + abo_modell.sql hochladen → Zentrale anpassen → Stripe.
-8. Kleinkram: Footer „Blogger werde" (falsches Versprechen, auf allen Seiten) entfernen; noindex für Platzhalter-Seiten jobs/marktplatz/partners + Sitemap; Edit-Knopf für Story-Entwürfe in der Zentrale; `news_operator_read`-Policy + `users.geburtsjahr`.
-9. Backlog: Event-Formular Datum/Zeit übersichtlicher; Adress-Autocomplete (gratis: Photon/OSM oder Swiss Post).
+1. **Formular /mitmache/ umbauen (beschlossen, morgen):** Sparte als grosse Kacheln (Ässe & Trinke · Nachtlebe · Shopping · Kultur · ggf. Gwärb), danach feste Unterkategorie-Knöpfe je Sparte (max. 2, z. B. Kultur: Galerie/Museum/Theater/Kino/Atelier/Konzertlokal), Knopf „Andersch" statt Freitext. Grund: Freitext erzeugte „Galerie Kunst Kultur Gallerie" im Google-Titel. **Vor dem Bauen prüfen, welche Unterkategorie-Begriffe die Listen-Seiten (gastro/kultur/shopping/nachtleben.html, classifyKultur usw.) heute filtern — Knöpfe müssen genau diese Werte liefern.**
+2. **Gwärb & Service (Coiffeur, Studio, Handwerk) entscheiden:** Kategorie `gewerbe` existiert in der DB, aber es gibt keine Liste und keine Profilseite (Generator kennt nur gastro/shopping/nachtleben/kultur). Optionen: eigene Gwärb-Seite + Template bauen ODER Option aus dem Formular nehmen.
+3. **177 Zürich-Tourismus-Lokale ohne Profilseite:** Kategorien sightseeing (63), sport (57), recreation (30), wellness (27). Prüfen, ob/wo sie auf der Website erscheinen; ggf. zuordnen oder eigene Seiten.
+4. **End-to-End-Test Self-Serve** mit „Test-Café Stadtpuls": einreichen (mit Öffnungszeiten) → freischalten → Sync → Profil unter sauberer URL mit Zeiten + richtiger Kategorie → Story-Entwurf → danach `update locations set aktiv=false where name='Test-Café Stadtpuls';`. Auch eine Änderung über /mein-lokal/ testen.
+5. **`testgallerie` deaktivieren** (alter Test, öffentlich): `update locations set aktiv=false where name='testgallerie';`
+6. Events live prüfen: Gratis-Zahl > 0, „De ganz Tag" statt 00:00, Wochenend-Zahl. Gratis-Regel bei Club-Nächten („free entry before 23:00": Thursday Crash/Flamingo, Friday Bash/Barizi) ggf. verschärfen.
+7. Antwort an Dr. Fabian Brändle (siehe 3.8).
+8. Story-Skript: `location_id` als uuid senden (nur relevant mit API-Key).
+9. Geschäftsmodell final klären → platzierung.html + abo_modell.sql hochladen → Zentrale anpassen → Stripe.
+10. Kleinkram: Footer „Blogger werde" entfernen; noindex für Platzhalter jobs/marktplatz/partners + Sitemap; Edit-Knopf für Story-Entwürfe in der Zentrale; `news_operator_read`-Policy + `users.geburtsjahr`.
+11. Backlog: Event-Formular Datum/Zeit übersichtlicher; Adress-Autocomplete (gratis: Photon/OSM oder Swiss Post).
+
+### Was ab jetzt für JEDES neue Profil automatisch funktioniert
+- Kategorie klein geschrieben (Trigger) · Öffnungszeiten beim Freischalten übernommen (Trigger) · Öffnungszeiten-Änderung über „Mis Lokal" bricht nicht mehr ab · saubere URL nach dem Sync · story_status 'faellig' (Story-Text schreibt Claude im Chat).
+- **Nur für die Galerie von Hand:** Story-Text, Premium-Platz, Benjamin Vogel im Text, Unterkategorie „Galerie".
+- **Beim Freischalten weiterhin von Hand kontrollieren:** Unterkategorie (Freitext, bis Formular umgebaut ist), Sparte Gwärb.
 
 ## 6. WICHTIGE DATEN-REGELN (nicht vergessen)
 
@@ -107,6 +126,8 @@
 - `news_stories.location_id` = **uuid**.
 - `eventfrog_events.sp_kat` = Kategorie; ohne sp_kat wird ein Event nirgends gezeigt.
 - `eventfrog_events.eintritt_typ` = 'kostenlos' / 'kostenpflichtig'.
+- `locations.kategorie` = immer klein: gastro, nachtleben, shopping, kultur, gewerbe (+ ZT: sightseeing, sport, recreation, wellness). Nur die ersten 4 haben Listen + Profilseiten.
+- Profil-URLs: `/<kategorie>/<name>-<8 Zeichen id>/`, Self-Serve mit eindeutigem Namen: `/<kategorie>/<name>/`. Nachtleben nutzt eigenen `slug`. Ersatz ohne Seite: `<kategorie>-profil.html?id=<uuid>` (leitet um, sobald Seite existiert).
 - `locations.boost_tier` = 'premium' (= Sponsor) + `boost_until`.
 - Supabase-Max-Rows ~1000 pro Abfrage → bei grossen Abfragen paginieren.
 - Self-Serve-Fluss: Formular → `self_serve_profile` (status 'pruefig') → Zentrale „Freischalte" → RPC legt `locations`-Eintrag an (quelle 'self-serve') → Trigger setzt story_status 'faellig' + übernimmt Öffnungszeiten.
