@@ -815,11 +815,19 @@ async function sbCount(path){
   }catch(e){return 0;}
 }
 
+/* SP_TEMPO v1: Events = nächschti 7 Täg mit Kategorie — exakt d Zahl vo events.html */
+async function spEvents7(){
+  const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+  try{const r=await fetch('/events-data.json?d='+t,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.datum===t&&Array.isArray(j.events))return j.events.length;}}catch(_e){}
+  const d=new Date(t+'T12:00:00');d.setDate(d.getDate()+6);const e=d.toISOString().slice(0,10);
+  return sbCount('eventfrog_events?aktiv=eq.true&sp_kat=not.is.null&datum_start=gte.'+t+'&datum_start=lte.'+e);
+}
+
 async function loadLiveData(){
   const [gastroCount, nachtlebenCount, eventsTotal, shoppingCount, kulturCount] = await Promise.all([
     sbCount('locations?kategorie=eq.gastro&aktiv=eq.true'),
     sbCount('locations?kategorie=eq.nachtleben&aktiv=eq.true'),
-    sbCount('eventfrog_events?aktiv=eq.true&sp_kat=not.is.null&or=(datum_start.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+',datum_ende.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+')'),
+    spEvents7(), /* SP_TEMPO v1: gliichi Zahl wie events.html (nächschti 7 Täg) */
     sbCount('locations?kategorie=eq.shopping&aktiv=eq.true'),
     sbCount('locations?kategorie=eq.kultur&aktiv=eq.true')
   ]);
