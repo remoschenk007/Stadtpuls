@@ -28,6 +28,11 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       - name: Event-Seiten generieren
         run: python generate_event_pages.py
+      - name: Koordinaten für neue Lokale ergänzen (geo.admin.ch)
+        run: python geocode_locations.py
+        continue-on-error: true
+        env:
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       - name: Lokal-Seiten generieren
         run: python generate_location_pages.py
       - name: KI-Story-Entwürfe für neue Lokale (nur Entwurf — Freigabe in der Kommandozentrale)
