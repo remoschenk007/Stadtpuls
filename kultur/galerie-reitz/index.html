@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title id="page-title">Galerie Reitz — Galerie Kreis 1 | Stadtpuls Zürich</title>
+<meta name="description" id="page-desc" content="Die Galerie Reitz ist eine renommierte Galerie für zeitgenössische und moderne Kunst im Herzen der Zürcher Altstadt. Sie wird von der erfahrenen Kunstmanagerin">
+<link rel="canonical" id="page-canonical" href="https://depuls.ch/kultur/galerie-reitz/">
+<script type="application/ld+json" id="schema-ld">{"@context": "https://schema.org", "@type": "ArtGallery", "name": "Galerie Reitz", "description": "Die Galerie Reitz ist eine renommierte Galerie für zeitgenössische und moderne Kunst im Herzen der Zürcher Altstadt. Sie wird von der erfahrenen Kunstmanagerin", "url": "https://depuls.ch/kultur/galerie-reitz/", "address": {"@type": "PostalAddress", "streetAddress": "St. Peterhofstatt 10", "postalCode": "8001", "addressLocality": "Zürich", "addressCountry": "CH"}, "telephone": "044 545 00 20", "image": "https://pnynkzrqnfoshojqfqxn.supabase.co/storage/v1/object/public/self-serve/profile/2ea9540b-7e9a-48e2-9f9f-0b290059aa44.jpeg", "openingHours": ["We,Th,Fr 11:00-18:30", "Sa 11:00-18:00"]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px);pointer-events:none;z-index:9997}
+#cur{position:fixed;width:8px;height:8px;background:#ff2d00;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur2{position:fixed;width:34px;height:34px;border:1px solid rgba(255,45,0,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0s,top 0s}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:54px;border-bottom:1px solid rgba(255,45,0,.1);position:sticky;top:0;background:#04040a;z-index:300}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#e8e4d9;letter-spacing:4px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.ldot{width:7px;height:7px;border-radius:50%;background:#ff2d00;animation:blink 2s infinite}
+.nav-links{display:flex;gap:28px}
+.nl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.2);text-decoration:none;transition:.15s}
+.nl:hover{color:#e8e4d9}
+.nl.on{color:#ff2d00}
+.btn-mm{background:#ff2d00;color:#e8e4d9;border:none;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:10px 18px;cursor:none;text-decoration:none}
+.sp-burger{display:none;background:none;border:1px solid rgba(232,228,217,.15);width:48px;height:48px;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;z-index:1001}
+.sp-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.sp-nav-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:1000;display:none;flex-direction:column;justify-content:center;padding:40px;gap:2px}
+.sp-nav-ov.open{display:flex}
+.sp-nav-ov a{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:32px;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(232,228,217,.06);cursor:pointer}
+.sp-nav-ov a:hover{color:#ff2d00}
+.sp-nav-ov .sp-nav-cta{color:#ff2d00}
+.sp-nav-x{position:absolute;top:22px;right:22px;background:none;border:none;color:#e8e4d9;font-size:26px;cursor:pointer;font-family:'DM Mono',monospace}
+.breadcrumb{padding:14px 40px;border-bottom:1px solid rgba(255,45,0,.06);display:flex;align-items:center;gap:8px}
+.bc-link{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.25);text-decoration:none;transition:.15s;cursor:none}
+.bc-link:hover{color:#ff2d00}
+.bc-sep{font-size:9px;color:rgba(232,228,217,.1)}
+.bc-current{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.5)}
+.hero-img{width:100%;height:420px;object-fit:cover;display:block}
+.hero-wrap{position:relative;overflow:hidden}
+.hero-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,#04040a,transparent);pointer-events:none}
+.hero-placeholder{width:100%;height:420px;background:linear-gradient(135deg,#07070f,#0a0a18);display:flex;align-items:center;justify-content:center;font-size:80px;opacity:.3}
+.profil-header{padding:28px 40px 0}
+.ph-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.typ-badge{font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;background:#c8ff00;color:#04040a}
+.typ-badge.red{background:#ff2d00;color:#e8e4d9}
+.ph-addr{font-size:10px;color:rgba(232,228,217,.3);letter-spacing:1px}
+.profil-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(60px,10vw,120px);line-height:.85;text-transform:uppercase;color:#e8e4d9;margin-bottom:8px}
+.profil-subname{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(28px,5vw,48px);line-height:.9;text-transform:uppercase;color:#c8ff00;margin-bottom:20px}
+.content-grid{display:grid;grid-template-columns:1fr 380px;gap:40px;padding:28px 40px 0;align-items:start}
+.profil-desc{font-size:13px;color:rgba(232,228,217,.55);line-height:2;margin-bottom:28px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;text-transform:uppercase;color:#e8e4d9;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'—';color:#ff2d00}
+.section-body{font-size:12px;color:rgba(232,228,217,.4);line-height:1.9;margin-bottom:28px}
+.reviews-wrap{margin-bottom:40px}
+.rev-count{font-size:9px;letter-spacing:2px;color:rgba(232,228,217,.2);margin-bottom:14px}
+.rev-item{border:1px solid rgba(255,45,0,.07);padding:16px 18px;margin-bottom:6px;background:#07070f;transition:.15s}
+.rev-item:hover{background:#0a0a14;border-color:rgba(255,45,0,.15)}
+.rev-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rev-user{font-size:9px;color:#c8ff00;letter-spacing:1px}
+.rev-stars{color:#c8ff00;font-size:11px;letter-spacing:2px}
+.rev-text{font-size:11px;color:rgba(232,228,217,.35);line-height:1.8}
+.details-box{border:1px solid rgba(255,45,0,.1);background:#07070f;position:sticky;top:70px}
+.db-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;padding:16px 20px;border-bottom:1px solid rgba(255,45,0,.08)}
+.db-row{display:flex;align-items:flex-start;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,45,0,.05);gap:12px}
+.db-lbl{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.2);flex-shrink:0;padding-top:1px}
+.db-val{font-size:10px;color:#e8e4d9;text-align:right;line-height:1.6}
+.db-val a{color:#00f5ff;text-decoration:none}
+.db-val a:hover{color:#e8e4d9}
+.db-actions{padding:16px 20px;border-top:1px solid rgba(255,45,0,.08)}
+.btn-back{display:block;border:1px solid rgba(232,228,217,.08);color:rgba(232,228,217,.3);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:12px;text-align:center;cursor:none;transition:.15s;text-decoration:none;margin-top:8px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.btn-back:hover{border-color:rgba(255,45,0,.3);color:#ff2d00}
+.score-box{padding:16px 20px;border-bottom:1px solid rgba(255,45,0,.08);background:rgba(255,45,0,.03)}
+.sb-score{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:48px;color:#ff2d00;line-height:1}
+.sb-lbl{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.2);margin-top:2px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px 20px}
+.act-btn{min-height:52px;padding:12px 8px;border:1px solid rgba(255,45,0,.12);color:rgba(232,228,217,.5);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-align:center;cursor:none;transition:.15s;background:#0a0a14;display:flex;align-items:center;justify-content:center;gap:6px}
+.act-btn:hover{color:#e8e4d9;border-color:rgba(255,45,0,.4);background:#0f0f1a}
+.similar-section{padding:40px 40px;border-top:1px solid rgba(255,45,0,.06)}
+.similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px}
+.sim-card{border:1px solid rgba(255,45,0,.07);border-top:none;border-left:none;padding:0;cursor:none;transition:.15s;text-decoration:none;display:block;overflow:hidden}
+.sim-card:nth-child(3n+1){border-left:1px solid rgba(255,45,0,.07)}
+.sim-card:first-child,.sim-card:nth-child(2),.sim-card:nth-child(3){border-top:1px solid rgba(255,45,0,.07)}
+.sim-card:hover{background:#06060e}
+.sim-img{width:100%;height:100px;object-fit:cover;opacity:.7;display:block}
+.sim-img-ph{width:100%;height:80px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#07070f;opacity:.3}
+.sim-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;color:#e8e4d9;padding:10px 14px 4px}
+.sim-sub{font-size:9px;color:#c8ff00;text-transform:uppercase;letter-spacing:.5px;padding:0 14px 10px}
+.ticker-wrap{border-top:1px solid rgba(255,45,0,.07);overflow:hidden}
+.ticker-row{padding:6px 0;overflow:hidden;border-bottom:1px solid rgba(255,45,0,.04)}
+.tick{display:flex;white-space:nowrap}
+.tick.l{animation:tL 28s linear infinite}
+.tick.r{animation:tR 28s linear infinite}
+.ti{font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:0 28px;color:rgba(255,45,0,.28)}
+.ti b{color:#ff2d00;font-weight:400}
+
+.fc-title{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#ff2d00;margin-bottom:12px}
+.fc-link{display:block;font-size:10px;color:rgba(232,228,217,.22);margin-bottom:8px;letter-spacing:.3px;transition:.15s;text-decoration:none;cursor:none}
+.fc-link:hover{color:#e8e4d9}
+.fc-desc{font-size:10px;color:rgba(232,228,217,.18);line-height:1.9;margin-top:8px}
+.fc-copy{font-size:8px;color:rgba(232,228,217,.1);margin-top:16px;letter-spacing:.5px}
+.loading-wrap{min-height:60vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.loading-dots{display:flex;gap:8px}
+.loading-dot{width:8px;height:8px;border-radius:50%;background:#ff2d00;animation:bounce 1.2s infinite}
+.loading-dot:nth-child(2){animation-delay:.2s}
+.loading-dot:nth-child(3){animation-delay:.4s}
+.loading-txt{font-size:10px;letter-spacing:2px;color:rgba(232,228,217,.2);text-transform:uppercase}
+.error-wrap{min-height:60vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:40px}
+.error-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:48px;color:rgba(232,228,217,.1);text-transform:uppercase}
+.error-back{display:inline-block;margin-top:16px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#ff2d00;border:1px solid rgba(255,45,0,.3);padding:10px 20px;text-decoration:none;cursor:none}
+.jny-status{margin-top:10px;font-size:10px;color:rgba(232,228,217,.35);line-height:1.7}
+.jny-card{position:relative;border:1px solid rgba(0,245,255,.18);background:linear-gradient(135deg,rgba(0,245,255,.035),rgba(200,255,0,.015));padding:16px 18px;margin-top:10px;overflow:hidden}
+.jny-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#00f5ff,transparent);opacity:.55}
+.jny-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jny-dur{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#00f5ff;line-height:1}
+.jny-dur span{font-size:.32em;letter-spacing:1px;margin-left:5px;color:rgba(232,228,217,.3);font-style:normal}
+.jny-clock{font-size:11px;color:#e8e4d9;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.jny-arrow{color:rgba(232,228,217,.15)}
+.jny-soon{background:rgba(255,45,0,.15);color:#ff2d00;font-size:8px;letter-spacing:1px;padding:3px 6px;text-transform:uppercase}
+.jny-legs{display:flex;align-items:center;gap:0;margin-top:14px;flex-wrap:wrap}
+.jny-leg{display:flex;align-items:center;gap:6px}
+.jny-ico{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(232,228,217,.06);flex-shrink:0}
+.jny-leg.tr .jny-ico{background:rgba(0,245,255,.14);border:1px solid rgba(0,245,255,.35)}
+.jny-lbl{font-size:9px;letter-spacing:.5px;color:#00f5ff;white-space:nowrap}
+.jny-sep{width:16px;height:1px;background:repeating-linear-gradient(90deg,rgba(232,228,217,.15) 0 3px,transparent 3px 6px);margin:0 5px;flex-shrink:0}
+.jny-meta{margin-top:12px;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.3)}
+.jny-walk-hero{display:flex;align-items:center;gap:14px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes tL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+@media(max-width:768px){
+  #cur,#cur2{display:none}
+  body{cursor:auto}
+  nav{padding:0 16px;height:48px}
+  .sp-burger{display:flex}
+  .nav-links{display:none}
+  .breadcrumb{padding:10px 16px}
+  .hero-img,.hero-placeholder{height:260px}
+  .profil-header{padding:20px 16px 0}
+  .profil-name{font-size:clamp(48px,14vw,80px)}
+  .profil-subname{font-size:clamp(22px,6vw,36px)}
+  .content-grid{grid-template-columns:1fr;padding:16px 16px 0}
+  .details-box{position:static;margin-bottom:24px;order:-1}
+  .action-grid{gap:10px;padding:0 16px 20px}
+  .act-btn{min-height:52px;font-size:12px}
+  .similar-section{padding:24px 16px}
+  .similar-grid{grid-template-columns:1fr 1fr}
+  
+}
+</style>
+<!-- SP_SEO v1 -->
+<meta property="og:title" content="Galerie Reitz — Galerie Kreis 1 | Stadtpuls Zürich">
+<meta property="og:description" content="Die Galerie Reitz ist eine renommierte Galerie für zeitgenössische und moderne Kunst im Herzen der Zürcher Altstadt. Sie wird von der erfahrenen Kunstmanagerin">
+<meta property="og:url" content="https://depuls.ch/kultur/galerie-reitz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Stadtpuls">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Galerie Reitz — Galerie Kreis 1 | Stadtpuls Zürich">
+<meta property="og:image" content="https://pnynkzrqnfoshojqfqxn.supabase.co/storage/v1/object/public/self-serve/profile/2ea9540b-7e9a-48e2-9f9f-0b290059aa44.jpeg">
+<meta name="twitter:image" content="https://pnynkzrqnfoshojqfqxn.supabase.co/storage/v1/object/public/self-serve/profile/2ea9540b-7e9a-48e2-9f9f-0b290059aa44.jpeg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R1B1HL5W61');
+</script>
+<style id="np-style">
+.np-hero{position:relative;height:clamp(300px,44vw,460px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+.np-hero-img{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#14141d}
+.np-hero-img.np-noimg{background:radial-gradient(120% 120% at 70% 15%,#2a2130,#14141d 40%,#05050b 80%)}
+.np-hero-ov{position:absolute;inset:0;background:linear-gradient(0deg,#04040a 3%,rgba(4,4,10,.55) 42%,rgba(4,4,10,.1) 100%)}
+.np-hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 24px 30px}
+.np-chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.np-chip{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:30px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.4);color:#e8e4d9;display:inline-flex;align-items:center;gap:6px}
+.np-chip.cat{background:#ff2d00;border-color:#ff2d00;color:#fff}
+.np-chip.open{border-color:rgba(200,255,0,.5);color:#c8ff00;background:rgba(200,255,0,.08)}
+.np-chip.closed{border-color:rgba(255,45,0,.5);color:#ff7a5c;background:rgba(255,45,0,.08)}
+.np-chip.top{border-color:rgba(200,255,0,.4);color:#c8ff00}
+.np-chip .np-dot{width:7px;height:7px;border-radius:50%}
+.np-chip.open .np-dot{background:#c8ff00;box-shadow:0 0 8px #c8ff00}
+.np-chip.closed .np-dot{background:#ff2d00;box-shadow:0 0 8px #ff2d00}
+.np-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.92;font-size:clamp(46px,9vw,104px);color:#fff;margin:0;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.np-sub{margin-top:9px;font-size:13px;color:#e8e4d9;letter-spacing:.5px}
+.np-sub .np-pin{color:#ff2d00}
+.np-sub .np-rate{color:#c8ff00}
+.np-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.np-grid{display:grid;grid-template-columns:1fr 340px;gap:44px;padding:40px 0 70px}
+@media(max-width:900px){.np-grid{grid-template-columns:1fr;gap:30px;padding:30px 0 50px}}
+.np-sec+.np-sec{margin-top:36px}
+.np-sh{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.np-sh .np-bar{width:24px;height:3px;background:#ff2d00}
+.np-sh h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;line-height:1;margin:0}
+.np-bot{border-left:2px solid #ff2d00;padding:2px 0 2px 16px;margin-bottom:26px}
+.np-bot-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;margin-bottom:7px}
+.np-bot-q{font-size:15px;color:#ff2d00;font-style:italic}
+.np-gps{display:flex;align-items:center;gap:15px;border:1px solid rgba(0,224,255,.25);background:rgba(0,224,255,.03);border-radius:12px;padding:15px 17px;margin-bottom:30px}
+.np-gps-ic{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,224,255,.35);display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.np-gps-tx{flex:1}
+.np-gps-t1{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#00e0ff}
+.np-gps-t2{font-size:11px;color:#8a877f}
+.np-gps-btn{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#00e0ff;border:1px solid rgba(0,224,255,.35);padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer}
+.np-about{font-size:14.5px;color:#cdcabf;line-height:1.75}
+.np-hours{border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.np-hrow{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+.np-hrow:first-child{border-top:none}
+.np-hrow.today{background:rgba(200,255,0,.05)}
+.np-hrow .np-day{font-size:11px;letter-spacing:2px;color:#8a877f;text-transform:uppercase}
+.np-hrow.today .np-day{color:#c8ff00}
+.np-time .np-sep,.np-time .np-pause{color:#6c6a63}
+.np-time .np-pause{font-size:11px}
+.np-zu{color:#6c6a63}
+.np-now{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#c8ff00;border:1px solid rgba(200,255,0,.4);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.np-now.np-now-c{color:#ff7a5c;border-color:rgba(255,45,0,.4)}
+.np-map{border:1px solid rgba(0,224,255,.12);border-radius:12px;overflow:hidden}
+.np-map iframe{width:100%;height:260px;border:0;display:block;filter:invert(90%) hue-rotate(180deg)}
+.np-side{align-self:start;position:sticky;top:76px;display:flex;flex-direction:column;gap:13px}
+@media(max-width:900px){.np-side{position:static}}
+.np-cta{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;border-radius:11px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:1px;text-transform:uppercase;transition:.15s;text-decoration:none}
+.np-cta:hover{filter:brightness(1.08)}
+.np-cta.primary{background:#ff2d00;color:#fff}
+.np-info{border:1px solid rgba(255,255,255,.08);background:#0b0b12;border-radius:14px;padding:4px 16px 8px}
+.np-irow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px}
+.np-irow:first-child{border-top:none}
+.np-irow .np-k{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6c6a63}
+.np-irow .np-v{text-align:right;color:#e8e4d9}
+.np-irow .np-v a{color:#ff2d00;text-decoration:none}
+.np-v.np-open{color:#c8ff00;display:inline-flex;align-items:center;gap:6px}
+.np-v.np-open .np-dot{width:6px;height:6px;border-radius:50%;background:#c8ff00;box-shadow:0 0 7px #c8ff00}
+.np-v.np-cl{color:#ff7a5c;display:inline-flex;align-items:center;gap:6px}
+.np-v.np-cl .np-dot{width:6px;height:6px;border-radius:50%;background:#ff2d00;box-shadow:0 0 7px #ff2d00}
+.np-v.np-rate{color:#c8ff00}
+.np-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.np-mini a{border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:13px 10px;text-align:center;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8a877f;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s}
+.np-mini a:hover{border-color:#ff2d00;color:#e8e4d9}
+.np-mini .np-mic{font-size:16px}
+.np-back{display:block;text-align:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6c6a63;padding:10px;text-decoration:none}
+.np-back:hover{color:#ff2d00}
+.np-sim{padding:46px 0;border-top:1px solid rgba(255,255,255,.08)}
+.np-sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+@media(max-width:760px){.np-sim-grid{grid-template-columns:1fr}}
+.sim-card{border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;background:#0b0b12;transition:.15s;text-decoration:none;display:block}
+.sim-card:hover{border-color:rgba(255,45,0,.4);transform:translateY(-3px)}
+.sim-img{width:100%;height:150px;object-fit:cover;display:block;background:#15151d}
+.sim-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#e8e4d9;padding:14px 16px 0}
+.sim-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;padding:6px 16px 0}
+.sim-kreis{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6c6a63;padding:3px 16px 15px}
+.np-claim{flex-direction:column;border:1px dashed rgba(200,255,0,.4);border-radius:14px;padding:16px;margin-top:2px}
+.np-claim-t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#c8ff00;line-height:1}
+.np-claim-s{font-size:11px;color:#8a877f;margin:7px 0 13px;line-height:1.6}
+.np-claim-b{display:flex;gap:8px;flex-wrap:wrap}
+.np-cb{flex:1;text-align:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.5px;padding:11px 8px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.np-cb.red{background:#c8ff00;color:#04040a}
+.np-cb.out{border:1px solid #c8ff00;color:#c8ff00}
+</style>
+</head>
+<body data-location-id="20a80900-f93b-4fb9-9e62-01a37b1f79c1">
+<div id="cur"></div><div id="cur2"></div>
+
+<nav>
+  <a class="logo" href="/index.html"><div class="ldot"></div>STADTPULS</a>
+  <button class="sp-burger" onclick="spNavToggle()" aria-label="Menü"><span></span><span></span><span></span></button>
+  <div class="nav-links">
+    <a class="nl" href="/gastro.html">GASTRO</a>
+    <a class="nl" href="/nachtleben.html">NACHTLEBE</a>
+    <a class="nl" href="/events.html">EVENTS</a>
+    <a class="nl" href="/shopping.html">SHOPPING</a>
+    <a class="nl on" href="/kultur.html">KULTUR</a>
+    <a class="nl" href="/dating.html">DATES</a>
+  </div>
+  <a class="btn-mm" href="/login.html">MITMACHE</a>
+</nav>
+<div class="sp-nav-ov" id="spNavOv">
+  <button class="sp-nav-x" onclick="spNavToggle()" aria-label="Schließe">✕</button>
+  <a href="/gastro.html">GASTRO</a>
+  <a href="/nachtleben.html">NACHTLEBE</a>
+  <a href="/events.html">EVENTS</a>
+  <a href="/shopping.html">SHOPPING</a>
+  <a href="/kultur.html">KULTUR</a>
+  <a href="/dating.html">DATES</a>
+  <a href="/login.html" class="sp-nav-cta">MITMACHE →</a>
+</div>
+
+<div class="breadcrumb">
+  <a class="bc-link" href="/index.html">HOME</a>
+  <span class="bc-sep">›</span>
+  <a class="bc-link" href="/kultur.html">KULTUR</a>
+  <span class="bc-sep">›</span>
+  <span class="bc-current" id="bc-name">—</span>
+</div>
+
+<div id="main-content"><div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;font-family:'DM Mono',monospace;color:#e8e4d9"><h1 style="font-size:22px;margin-bottom:8px">Galerie Reitz</h1><h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">Galerie · Kreis 1 · St. Peterhofstatt 10</h2><p style="font-size:13px;line-height:1.6">Die Galerie Reitz ist eine renommierte Galerie für zeitgenössische und moderne Kunst im Herzen der Zürcher Altstadt. Sie wird von der erfahrenen Kunstmanagerin</p></div></div>
+
+<div class="ticker-wrap">
+  <div class="ticker-row"><div class="tick l" id="ticker-a"></div></div>
+  <div class="ticker-row"><div class="tick r" id="ticker-b"></div></div>
+</div>
+
+<style>
+/* ═══ ORIGINAL STADTPULS FOOTER ═══ */
+footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
+.ftk{background:rgba(255,45,0,.06);padding:.4rem 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,45,0,.1)}
+.fti{display:inline-block;animation:tkr 22s linear infinite}
+.fti span{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;color:rgba(255,45,0,.45);text-transform:uppercase;margin:0 2rem}
+@keyframes tkr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;max-width:1320px;margin:0 auto;padding:2.5rem 1.5rem 2rem}
+@media(max-width:768px){.fg{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}.footer-brand{grid-column:span 2}}
+.fbl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:1.6rem;letter-spacing:.1em;display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;color:#e8e4d9}
+.fbdot{width:8px;height:8px;background:#ff2d00;border-radius:50%;box-shadow:0 0 8px #ff2d00;flex-shrink:0}
+.footer-brand p{font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(232,228,217,0.4);line-height:1.9;max-width:280px}
+.fc h5{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#ff2d00;margin-bottom:1rem;font-weight:500}
+.fc ul{list-style:none;margin:0;padding:0}
+.fc li{font-family:'DM Mono',monospace;font-size:.75rem;margin-bottom:.6rem}
+.fc li a{color:rgba(232,228,217,0.45);text-decoration:none;cursor:pointer;transition:color .2s}
+.fc li a:hover{color:#e8e4d9}
+.fbot{max-width:1320px;margin:0 auto;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,0.05)}
+.fbot p{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:rgba(232,228,217,0.25);text-transform:uppercase;margin:0}
+</style>
+
+
+<script>
+function spClaim(id,typ,name,kreis){try{
+  const a=document.getElementById('sp-claim-link');
+  a.href='/platzierung.html?id='+encodeURIComponent(id||'')+'&typ='+encodeURIComponent(typ||'location')+'&name='+encodeURIComponent(name||'')+'&kreis='+encodeURIComponent(kreis||'');
+  var ed=document.getElementById('sp-edit-link');if(ed)ed.href='/mein-lokal/?id='+encodeURIComponent(id||'');
+  document.getElementById('sp-claim').style.display='flex';
+}catch(e){}}
+</script>
+<footer>
+  <div class="ftk">
+    <div class="fti">
+      <span>STADTPULS 2026</span><span>NEUE ÄRA</span><span>DÄ PULS VO DÄ STADT</span><span>ZÜRICH</span><span>LIFESTYLE & CITY GUIDE</span><span>SOCIAL MEDIA & MARKTPLATTFORM</span><span>DER VIRTUELLE SPIELPLATZ</span><span>by raimondo*</span><span>STADTPULS 2026</span><span>NEUE ÄRA</span><span>DÄ PULS VO DÄ STADT</span><span>ZÜRICH</span><span>LIFESTYLE & CITY GUIDE</span><span>SOCIAL MEDIA & MARKTPLATTFORM</span><span>DER VIRTUELLE SPIELPLATZ</span><span>by raimondo*</span>
+    </div>
+  </div>
+  <div class="fg">
+    <div class="footer-brand"><div class="fbl"><div class="fbdot"></div>STADTPULS</div><p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle & City Guide für Zürich. Social Media & Marktplattform. Der virtuelle Spielplatz für Erwachsene.<br><br>© 2026 by raimondo* — Zürich</p></div>
+    <div class="fc">
+      <h5>Entdecken</h5>
+      <ul>
+        <li><a href="/gastro.html">Gastro & Bars</a></li>
+        <li><a href="/nachtleben.html">Nachtleben</a></li>
+        <li><a href="/shopping.html">Shopping</a></li>
+        <li><a href="/kultur.html">Kultur</a></li>
+        <li><a href="/events.html">Events</a></li>
+        <li><a href="/quartiere.html">Quartiere</a></li>
+        <li><a href="/musik.html">Musik & Sound</a></li>
+        <li><a href="/mobilitaet.html">Mobilität</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Community</h5>
+      <ul>
+        <li><a href="/community.html">Feed & Posts</a></li>
+        <li><a href="/dating.html">People & Dates</a></li>
+        <li><a href="/jobs.html">Jobs Züri</a></li>
+        <li><a href="/news.html">News & Stories</a></li>
+        <li><a href="/gps.html">GPS — Wo bisch du?</a></li>
+        <li><a href="/partners.html">Kooperatione</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Mitmache</h5>
+      <ul>
+        <li><a href="/login.html">Einlogge</a></li>
+        <li><a href="/login.html">Profil aalege</a></li>
+        <li><a href="/community.html">Blogger werde</a></li>
+        <li><a href="/marktplatz.html">Inserat schalte</a></li>
+        <li><a href="/partners.html">Partner werde</a></li>
+        <li><a href="/kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 depuls.ch — by raimondo* — Zürich</p>
+    <p style="display:flex;gap:14px"><span>AGB</span> · <a href="/datenschutz.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Datenschutz</a> · <a href="/impressum.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Impressum</a></p>
+  </div>
+</footer>
+
+
+<script src="/location-links.js"></script>
+<script src="/event-links.js"></script>
+<script>
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+// SP_PRETTY_LOC v1 -- huebsche URLs aus location-links.js (naechtlich generiert)
+function spLocPath(id){return (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[id])||('/kultur-profil.html?id='+id);}
+function spLocUrl(id){return 'https://depuls.ch'+spLocPath(id);}
+
+const KULTUR_DEFS=[
+  {id:'museum',  e:'🏛️', n:'MUSEUM',      schema:'Museum',                words:['museum','sammlung','ausstellungshaus','kunsthaus']},
+  {id:'galerie', e:'🖼️', n:'GALERIE',     schema:'ArtGallery',            words:['galerie','kunstraum','artspace','atelier','skulptur']},
+  {id:'theater', e:'🎭', n:'THEATER',     schema:'PerformingArtsTheater', words:['theater','bühne','schauspiel','kabarett']},
+  {id:'buehne',  e:'🎼', n:'OPER & TANZ', schema:'PerformingArtsTheater', words:['oper','ballett','tanzhaus','tanz','philharmonie','orchester']},
+  {id:'film',    e:'🎬', n:'FILM & KINO', schema:'MovieTheater',          words:['kino','film','lichtspiel']},
+  {id:'musik',   e:'🎵', n:'MUSIK',       schema:'MusicVenue',            words:['konzert','musiksaal','tonhalle','jazz','livemusik']},
+];
+function classifyKultur(l){
+  const sk=(l.subkategorie||'').toLowerCase();
+  const direct=KULTUR_DEFS.find(d=>d.id===sk);
+  if(direct)return direct.id;
+  const text=((l.name||'')+' '+(l.beschreibung||'')+' '+(l.beschreibung_kurz||'')).toLowerCase();
+  const hit=KULTUR_DEFS.find(d=>d.words.some(w=>text.includes(w)));
+  return hit?hit.id:'kultur';
+}
+function subDef(id){return KULTUR_DEFS.find(d=>d.id===id)||{e:'✨',n:'KULTUR',schema:'TouristAttraction'};}
+
+const KREIS_CHAR={
+  1:'BAHNHOFSTRASSE',2:'WOLLISHOFEN',3:'WIEDIKON',4:'LANGSTRASSE',
+  5:'ZÜRICH WEST',6:'UNTERSTRASS',7:'WITIKON',8:'SEEFELD',
+  9:'ALTSTETTEN',10:'HÖNGG',11:'OERLIKON',12:'SCHWAMENDINGEN'
+};
+
+async function sbGet(path){
+  const r=await fetch(SU+'/rest/v1/'+path,{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}
+
+function getIdFromUrl(){
+  if(document.body.dataset.locationId)return document.body.dataset.locationId;
+  const p=new URLSearchParams(window.location.search);
+  return p.get('id')||null;
+}
+function getSlugFromUrl(){
+  const p=new URLSearchParams(window.location.search);
+  return p.get('slug')||null;
+}
+
+function spNavToggle(){document.getElementById('spNavOv').classList.toggle('open');} // SP_NAV_FIX v1
+
+function isOffe(oz){
+  if(!oz||!Array.isArray(oz)||!oz.length)return null;
+  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
+  const days=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const dayEnArr=["Su","Mo","Tu","We","Th","Fr","Sa"];
+  const day=days[now.getDay()];
+  const dayE=dayEnArr[now.getDay()];
+  const wk=['Mo','Di','Mi','Do','Fr','Sa','So'];
+  const wkEn=['Mo','Tu','We','Th','Fr','Sa','Su'];
+  const todayIdx=now.getDay()===0?6:now.getDay()-1;
+
+  // SP_OFFE v2: Alli hütige Fänschter sammle -- Einzeltäg/Komma-Liste ODER Tages-Bereich (z.B. "Di-So"),
+  // denn JEDES Fänschter prüefe (Mittagspause/Split).
+  const rangePat=/(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)\s*-\s*(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)/;
+  const todays=oz.filter(function(o){
+    if(!o)return false;
+    const dp=(String(o).split(/\s+/)[0]||'').split(',').map(function(t){return t.trim();});
+    if(dp.indexOf(day)>=0||dp.indexOf(dayE)>=0)return true;
+    const m=String(o).match(rangePat);
+    if(m){
+      const idx=function(x){var i=wk.indexOf(x);if(i>=0)return i;return wkEn.indexOf(x);};
+      const startIdx=idx(m[1]),endIdx=idx(m[2]);
+      if(startIdx>=0&&endIdx>=0){
+        if(startIdx<=endIdx)return todayIdx>=startIdx&&todayIdx<=endIdx;
+        return todayIdx>=startIdx||todayIdx<=endIdx; // übers Wuchenend (z.B. Fr-Mo)
+      }
+    }
+    return false;
+  });
+  if(!todays.length)return null;
+  let known=false;
+  for(let i=0;i<todays.length;i++){
+    const o=todays[i];
+    if(/geschlossen|closed|ruhetag/i.test(o))continue;
+    const m=o.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
+    if(!m)continue;
+    known=true;
+    let openMin=parseInt(m[1],10)*60+parseInt(m[2],10);
+    let closeMin=parseInt(m[3],10)*60+parseInt(m[4],10);
+    if(closeMin===0)closeMin=24*60; // Mitternacht = Änd vom Tag
+    if(nowMin>=openMin&&nowMin<closeMin)return true;
+  }
+  return known?false:null;
+}
+
+function updateSEO(l,sub){
+  const title=l.name+' — '+sub.n+' Kreis '+(l.kreis||'?')+' | Stadtpuls Zürich';
+  document.title=title;
+  document.getElementById('page-title').textContent=title;
+  if(!document.body.dataset.locationId){
+    const c=document.getElementById('page-canonical'); if(c) c.href=spLocUrl(l.id);
+    const ogt=document.getElementById('og-title'); if(ogt) ogt.content=title;
+    const ogu=document.getElementById('og-url'); if(ogu) ogu.content=spLocUrl(l.id);
+    const twt=document.getElementById('tw-title'); if(twt) twt.content=title;
+  }
+  document.getElementById('page-desc').content=l.beschreibung_kurz||l.beschreibung||l.name+' Kultur-Ort in Zürich';
+  const schema={
+    "@context":"https://schema.org",
+    "@type":sub.schema||"TouristAttraction",
+    "name":l.name||"",
+    "description":l.beschreibung||"",
+    "url":"https://depuls.ch/kultur-profil.html?id="+l.id,
+    "address":{"@type":"PostalAddress","streetAddress":l.adresse||"","postalCode":l.plz||"","addressLocality":"Zürich","addressCountry":"CH"},
+    "telephone":l.telefon||"",
+    "image":l.bild_url||""
+  };
+  document.getElementById('schema-ld').textContent=JSON.stringify(schema);
+}
+
+function npHours(arr,offe){
+  var DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
+  var EN=['Mo','Tu','We','Th','Fr','Sa','Su'];
+  var idxOf=function(t){var i=DAYS.indexOf(t);if(i>=0)return i;return EN.indexOf(t);};
+  var deToday=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date().getDay()];
+  var rangePat=/^(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)\s*-\s*(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)$/;
+  var byDay={};
+  (Array.isArray(arr)?arr:[]).forEach(function(o){
+    var str=String(o);var dayPart=(str.split(/\s+/)[0]||'');
+    var m=str.match(/(\d{2}:\d{2})(?::\d{2})?-(\d{2}:\d{2})(?::\d{2})?/);if(!m)return;
+    var win={s:m[1],e:m[2]};var rm=dayPart.match(rangePat);
+    if(rm){var a=idxOf(rm[1]),b=idxOf(rm[2]);if(a>=0&&b>=0){var i=a;while(true){(byDay[DAYS[i]]=byDay[DAYS[i]]||[]).push(win);if(i===b)break;i=(i+1)%7;}}}
+    else{dayPart.split(',').map(function(t){return t.trim();}).forEach(function(tok){var i=idxOf(tok);if(i>=0)(byDay[DAYS[i]]=byDay[DAYS[i]]||[]).push(win);});}
+  });
+  return '<div class="np-hours">'+DAYS.map(function(d){
+    var w=(byDay[d]||[]).sort(function(a,b){return a.s.localeCompare(b.s);});
+    var isT=(d===deToday);var t;
+    if(!w.length){t='<span class="np-zu">Geschlosse</span>';}
+    else{t=w.map(function(x){return x.s+' – '+x.e;}).join('<span class="np-sep"> · </span>');for(var j=0;j<w.length-1;j++){if(w[j].e<w[j+1].s){t+='<span class="np-pause"> · Pause '+w[j].e+'–'+w[j+1].s+'</span>';}}}
+    var badge=isT?(offe===true?'<span class="np-now">● Jetzt offe</span>':offe===false?'<span class="np-now np-now-c">● Zue</span>':''):'';
+    return '<div class="np-hrow'+(isT?' today':'')+'"><span class="np-day">'+d+'</span><span class="np-time">'+t+'</span>'+badge+'</div>';
+  }).join('')+'</div>';
+}
+function renderProfil(l,similar,venueEvents){
+  const klass=classifyKultur(l);
+  const sub=subDef(klass);
+  const score=l.featured?'TOP':l.rating?Math.round(l.rating*20):'NEU';
+  const scoreColor=l.featured?'#c8ff00':l.rating?'#ff2d00':'rgba(232,228,217,.3)';
+  const offeStatus=isOffe(l.oeffnungszeiten);
+  const kreis=parseInt(l.kreis)||1;
+  const kreisChar=KREIS_CHAR[kreis]||'ZÜRICH';
+
+  document.getElementById('bc-name').textContent=l.name;
+  updateSEO(l,sub);
+
+  // OFFE BANNER
+  const offeBanner='<div style="padding:12px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,45,0,.08);background:rgba(255,45,0,.02)">'
+    +'<div style="display:flex;align-items:center;gap:10px">'
+    +'<div style="width:8px;height:8px;border-radius:50%;background:'+(offeStatus===true?'#c8ff00':'#ff2d00')+';animation:blink 2s infinite;flex-shrink:0;'+(offeStatus===true?'box-shadow:0 0 8px rgba(200,255,0,.6)':'')+'"></div>'
+    +'<div>'
+    +'<div style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:'+(offeStatus===true?'#c8ff00':offeStatus===false?'rgba(255,45,0,.6)':'rgba(232,228,217,.3)')+';text-transform:uppercase">'
+    +'KREIS '+kreis+' · '+(l.adresse||'')+' · '+sub.n
+    +'</div>'
+    +'<div style="font-size:9px;color:rgba(232,228,217,.25);letter-spacing:1px;margin-top:2px">'+sub.e+' '+sub.n+' · Kreis '+kreis+' · '+kreisChar+'</div>'
+    +'</div></div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
+    +(offeStatus===true?'<div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(200,255,0,.3);color:#c8ff00;background:rgba(200,255,0,.05);display:flex;align-items:center;gap:5px"><span style="width:5px;height:5px;border-radius:50%;background:#c8ff00;display:inline-block;animation:blink 1s infinite"></span>JETZT OFFE</div>':'')
+    +(offeStatus===false?'<div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(255,45,0,.3);color:rgba(255,45,0,.6)">● GESCHLOSSEN</div>':'')
+    +(l.featured?'<div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(200,255,0,.2);color:#c8ff00">⭐ TOP PICK</div>':'')
+    +'</div></div>';
+
+  let oeffnig='—';
+  if(l.oeffnungszeiten){
+    if(Array.isArray(l.oeffnungszeiten))oeffnig=l.oeffnungszeiten.join('<br>').replace(/(\d{2}:\d{2}):\d{2}/g,'$1');
+    else oeffnig=String(l.oeffnungszeiten);
+  }
+
+  const adresseVoll=l.adresse&&l.plz?l.adresse+', '+l.plz+' Zürich':l.adresse?l.adresse+', Zürich':'—';
+  const mapQuery=encodeURIComponent((l.adresse||l.name)+' Zürich');
+  const jnyLatArg=(typeof l.lat==='number')?l.lat:'null';
+  const jnyLngArg=(typeof l.lng==='number')?l.lng:'null';
+  const jnyOnclick="jnyStart('"+l.id+"',"+jnyLatArg+","+jnyLngArg+")";
+
+  // GRAD DIS ZIT DA — echti Vorstellige/Usstellige us Eventfrog, kein Fake
+  const now2=new Date();
+  const fmtDate=function(d){const dt=new Date(d);const days=['So','Mo','Di','Mi','Do','Fr','Sa'];const months=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];return days[dt.getDay()]+' '+dt.getDate()+'. '+months[dt.getMonth()];};
+  const veList=(venueEvents||[]);
+  const eventsHTML=veList.length
+    ? '<div style="border:1px solid rgba(200,255,0,.1);background:#07070f;margin-bottom:28px">'
+      +veList.map(function(e){
+        const isToday=e.datum_start===now2.toISOString().split('T')[0];
+        return '<a href="'+(window.SP_EVENT_LINKS&&window.SP_EVENT_LINKS[e.id]||('/event-profil.html?id='+e.id))+'" style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,45,0,.05);gap:14px;text-decoration:none;color:inherit;cursor:pointer">'
+        +'<div style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:'+(isToday?'#c8ff00':'rgba(232,228,217,.4)')+';width:56px;flex-shrink:0">'+fmtDate(e.datum_start)+'</div>'
+        +'<div style="flex:1"><div style="font-size:13px;color:#e8e4d9">'+(e.titel||'')+'</div><div style="font-size:10px;color:rgba(232,228,217,.3);margin-top:2px">'+(e.uhrzeit_start||'')+' Uhr'+(e.eintritt_typ==='gratis'?' · GRATIS':'')+'</div></div>'
+        +(isToday?'<div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;background:#c8ff00;color:#04040a;padding:3px 8px;font-family:\'DM Mono\',monospace;white-space:nowrap">HÜT</div>':'')
+        +'</a>';
+      }).join('')
+      +'</div>'
+    : '<div style="border:1px solid rgba(255,45,0,.07);background:#07070f;padding:20px;margin-bottom:28px;text-align:center">'
+      +'<div style="font-size:11px;color:rgba(232,228,217,.3)">Kei aktuelli Vorstellig oder Usstellig gfunde.</div>'
+      +(l.website?'<div style="font-size:10px;color:rgba(232,228,217,.2);margin-top:6px">Schau uf <a href="'+l.website+'" target="_blank" style="color:#00f5ff">de offizielle Website →</a></div>':'')
+      +'</div>';
+
+  // SIMILAR
+  const simCards=similar.slice(0,3).map(function(s){
+    const ssub=subDef(classifyKultur(s));
+    return '<a class="sim-card" href="'+spLocPath(s.id)+'">'
+      +(s.bild_url?'<img class="sim-img" src="'+s.bild_url+'" alt="'+s.name+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="sim-img-ph">'+ssub.e+'</div>')
+      +'<div class="sim-name">'+s.name+'</div>'
+      +'<div class="sim-sub">'+ssub.e+' '+ssub.n+'</div></a>';
+  }).join('');
+
+  var npAdr=(l.adresse&&l.plz?l.adresse+', '+l.plz+' Zürich':l.adresse?l.adresse+', Zürich':'—');
+  var npMap=encodeURIComponent((l.adresse||l.name)+' Zürich');
+  document.getElementById('main-content').innerHTML=
+   '<section class="np-hero">'
+  +(l.bild_url?'<div class="np-hero-img" style="background-image:url(\''+l.bild_url+'\')"></div>':'<div class="np-hero-img np-noimg"></div>')
+  +'<div class="np-hero-ov"></div>'
+  +'<div class="np-hero-in"><div class="np-chips">'
+    +'<span class="np-chip cat">'+sub.e+' '+sub.n+'</span>'
+    +'<span class="np-chip">Kreis '+(l.kreis||'?')+'</span>'
+    +(offeStatus===true?'<span class="np-chip open"><span class="np-dot"></span>Jetzt offe</span>':'')
+    +(offeStatus===false?'<span class="np-chip closed"><span class="np-dot"></span>Geschlosse</span>':'')
+    +(l.featured?'<span class="np-chip top">★ Top Pick</span>':'')
+  +'</div>'
+  +'<h1 class="np-name">'+l.name+'</h1>'
+  +'<div class="np-sub"><span class="np-pin">◉</span> '+adresseVoll+(l.rating?' &nbsp;·&nbsp; <span class="np-rate">★ '+l.rating+'</span>':'')+'</div>'
+  +'</div></section>'
+  +'<div class="np-wrap"><div class="np-grid"><main>'
+    +'<div class="np-gps"><div class="np-gps-ic">🧭</div><div class="np-gps-tx"><div class="np-gps-t1">Wie chum ich hi?</div><div class="np-gps-t2">Live Fussweg + ÖV ab dim Standort</div></div><div class="np-gps-btn" id="jnyGoBtn" onclick="'+jnyOnclick+'">📍 GPS an</div></div><div id="jnyResult"></div>'
+    +((l.beschreibung||l.beschreibung_kurz)?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Über de Ort</h2></div><p class="np-about">'+(l.beschreibung||l.beschreibung_kurz)+'</p></section>':'')
+    +'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Öffnigsziite</h2></div>'+npHours(l.oeffnungszeiten,offeStatus)+'</section>'
+    +(veList.length?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Events do</h2></div><div class="np-hours">'+veList.map(function(ev){var dt=ev.datum_start?new Date(ev.datum_start).toLocaleDateString("de-CH",{day:"2-digit",month:"short"}):"";var ut=ev.uhrzeit_start?ev.uhrzeit_start.slice(0,5):"";return '<div class="np-hrow"><span class="np-day" style="min-width:78px;color:#c8ff00">'+dt+'</span><span class="np-time">'+(ev.titel||"")+(ut?' <span class="np-sep">·</span> '+ut:"")+'</span></div>';}).join('')+'</div></section>':'')
+    +(l.adresse?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Standort</h2></div><div class="np-map"><iframe src="https://www.google.com/maps?q='+npMap+'&output=embed&z=16&hl=de" loading="lazy" allowfullscreen></iframe></div></section>':'')
+  +'</main>'
+  +'<aside class="np-side">'
+    +(l.website?'<a class="np-cta primary" href="'+l.website+'" target="_blank" rel="noopener">🌐 Website öffne →</a>':'')
+    +'<div class="np-info">'
+      +'<div class="np-irow"><span class="np-k">Adrässe</span><span class="np-v">'+npAdr+'</span></div>'
+      +'<div class="np-irow"><span class="np-k">Kreis</span><span class="np-v">Kreis '+(l.kreis||'?')+'</span></div>'
+      +'<div class="np-irow"><span class="np-k">Kategorie</span><span class="np-v">'+sub.e+' '+sub.n+'</span></div>'
+      +(offeStatus===true?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-open"><span class="np-dot"></span>Jetzt offe</span></div>':offeStatus===false?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-cl"><span class="np-dot"></span>Geschlosse</span></div>':'')
+      +(l.rating?'<div class="np-irow"><span class="np-k">Rating</span><span class="np-v np-rate">'+l.rating+' ★</span></div>':'')
+      +(l.telefon?'<div class="np-irow"><span class="np-k">Telefon</span><span class="np-v">'+l.telefon+'</span></div>':'')
+      +(l.website?'<div class="np-irow"><span class="np-k">Website</span><span class="np-v"><a href="'+l.website+'" target="_blank" rel="noopener">öffne →</a></span></div>':'')
+    +'</div>'
+    +'<div class="np-mini">'
+      +'<a onclick="window.open(\'https://maps.google.com?q='+npMap+'\',\'_blank\')"><span class="np-mic">🗺</span>Karte</a>'
+      +'<a onclick="alert(\'Bookmark chunnt bald!\')"><span class="np-mic">♥</span>Speichere</a>'
+      +'<a onclick="alert(\'Bewertige chunnt bald!\')"><span class="np-mic">★</span>Bewerte</a>'
+      +'<a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert(\'Link kopiert!\')}"><span class="np-mic">✈</span>Teile</a>'
+    +'</div>'
+    +'<div class="np-claim">'
+      +'<div class="np-claim-t">Bisch du de Inhaber?</div>'
+      +'<div class="np-claim-s">Pfleg dis Profil selber — oder hol dir meh Sichtbarkeit, ganz obe i dinere Kategorie.</div>'
+      +'<div class="np-claim-b">'
+        +'<a class="np-cb red" href="/mein-lokal/?id='+encodeURIComponent(l.id)+'">✎ Mis Lokal</a>'
+        +'<a class="np-cb out" href="/platzierung.html?id='+encodeURIComponent(l.id)+'&typ=location&name='+encodeURIComponent(l.name)+'&kreis='+encodeURIComponent(l.kreis||'')+'">★ Sichtbarkeit</a>'
+      +'</div>'
+    +'</div>'
+    +'<a class="np-back" href="/kultur.html">← Zrugg</a>'
+  +'</aside>'
+  +'</div></div>'
+  +(simCards?'<div class="np-wrap"><section class="np-sim"><div class="np-sh"><span class="np-bar"></span><h2>Ähnlichi Kultur-Orte</h2></div><div class="np-sim-grid">'+simCards+'</div></section></div>':'');
+}
+
+async function loadProfil(){
+  const id=getIdFromUrl();
+  const slug=getSlugFromUrl();
+  if(!id&&!slug){
+    document.getElementById('main-content').innerHTML='<div class="error-wrap"><div class="error-title">KÄ KULTUR-ORT GFUNDE</div><a class="error-back" href="/kultur.html">← ZURÜCK ZU KULTUR</a></div>';
+    return;
+  }
+  try{
+    const q=id?'locations?select=*&id=eq.'+id+'&limit=1':'locations?select=*&slug=eq.'+slug+'&limit=1';
+    const data=await sbGet(q);
+    if(!data||!data.length){
+      document.getElementById('main-content').innerHTML='<div class="error-wrap"><div class="error-title">KULTUR-ORT NÖD GFUNDE</div><a class="error-back" href="/kultur.html">← ZURÜCK ZU KULTUR</a></div>';
+      return;
+    }
+    const l=data[0];
+    if(!document.body.dataset.locationId && window.SP_LOCATION_LINKS && window.SP_LOCATION_LINKS[l.id]){
+      location.replace(window.SP_LOCATION_LINKS[l.id]); return; // SP_PRETTY_LOC v1
+    }
+    spClaim(l.id,'location',l.name,l.kreis); // SP_BOOST Claim
+    let similar=[];
+    try{
+      const s1=await sbGet('locations?select=id,name,bild_url,subkategorie,beschreibung,beschreibung_kurz,kreis&kategorie=eq.kultur&aktiv=eq.true&subkategorie=eq.'+encodeURIComponent(l.subkategorie||'kultur')+'&id=neq.'+l.id+'&limit=3');
+      similar=s1||[];
+      if(similar.length<3){
+        const s2=await sbGet('locations?select=id,name,bild_url,subkategorie,beschreibung,beschreibung_kurz,kreis&kategorie=eq.kultur&aktiv=eq.true&kreis=eq.'+l.kreis+'&id=neq.'+l.id+'&limit=3');
+        similar=[...similar,...(s2||[])].slice(0,3);
+      }
+    }catch(e){}
+
+    // GRAD DIS ZIT DA — echti Eventfrog-Events am gliche Ort (erschte Wort vom Name als Match)
+    let venueEvents=[];
+    try{
+      const firstWord=(l.name||'').split(' ')[0];
+      if(firstWord&&firstWord.length>2){
+        const today=new Date().toISOString().split('T')[0];
+        venueEvents=await sbGet('eventfrog_events?select=id,ef_id,titel,datum_start,uhrzeit_start,venue_name,eintritt_typ&aktiv=eq.true&venue_name=ilike.*'+encodeURIComponent(firstWord)+'*&datum_start=gte.'+today+'&order=datum_start.asc&limit=5');
+      }
+    }catch(e){venueEvents=[];}
+
+    renderProfil(l,similar,venueEvents);
+  }catch(e){
+    document.getElementById('main-content').innerHTML='<div class="error-wrap"><div class="error-title">FEHLER</div><div class="error-sub">Verbindung fehlgeschlagen.</div><a class="error-back" href="/kultur.html">← ZURÜCK</a></div>';
+  }
+}
+
+// SP_JNY v1 — "Wie chum ich hi?" Live Fussweg + OeV-Verbindig
+function haversine(lat1,lng1,lat2,lng2){
+  var R=6371000;
+  var toRad=function(d){return d*Math.PI/180;};
+  var dLat=toRad(lat2-lat1), dLng=toRad(lng2-lng1);
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
+  var c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  return R*c;
+}
+var JNY_TR='https://transport.opendata.ch/v1';
+function jnyGet(path){
+  return fetch(JNY_TR+path).then(function(r){ if(!r.ok) throw new Error('http'+r.status); return r.json(); });
+}
+function jnyFmtZeit(iso){
+  if(!iso) return '–';
+  var d=new Date(iso);
+  var hh=('0'+d.getHours()).slice(-2), mm=('0'+d.getMinutes()).slice(-2);
+  return hh+':'+mm;
+}
+function jnyTotalMin(dur){
+  var m=(dur||'').match(/(\d+)d(\d+):(\d+):(\d+)/);
+  if(!m) return null;
+  return parseInt(m[1],10)*1440+parseInt(m[2],10)*60+parseInt(m[3],10);
+}
+var JNY_KAT_CODE={T:'Tram',B:'Bus',S:'S-Bahn',IR:'IR',IC:'IC',RE:'RE',NFB:'Nachtbus',NFT:'Nachttram',BAT:'Schiff',FUN:'Standseilbahn',PB:'Seilbahn',TGV:'TGV',EC:'EC'};
+var JNY_KAT_ICON={T:'🚋',B:'🚌',S:'🚆',IR:'🚆',IC:'🚆',RE:'🚆',NFB:'🌙',NFT:'🌙',BAT:'⛴',FUN:'🚟',PB:'🚡',TGV:'🚄',EC:'🚄'};
+function jnyFmtKat(cat,num){ var label=JNY_KAT_CODE[cat]||cat||''; return (label+' '+(num||'')).replace(/\s+$/,''); }
+function jnyLegIcon(cat){ return JNY_KAT_ICON[cat]||'🚏'; }
+
+function jnyStart(locId,lat,lng){
+  var btn=document.getElementById('jnyGoBtn');
+  var result=document.getElementById('jnyResult');
+  if(!navigator.geolocation){
+    result.innerHTML='<div class="jny-status">Standort wird vo dim Browser nid unterstützt.</div>';
+    return;
+  }
+  if(lat==null||lng==null||isNaN(lat)||isNaN(lng)){
+    result.innerHTML='<div class="jny-status">Standort für dä Ort isch (no) nid hinterlegt.</div>';
+    return;
+  }
+  btn.textContent='… sueched Standort';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    jnyResolve(pos.coords.latitude,pos.coords.longitude,lat,lng,btn,result);
+  }, function(err){
+    btn.textContent='📍 GPS AN';
+    if(err&&err.code===1){ result.innerHTML='<div class="jny-status">Standort-Zugriff verweigeret.</div>'; }
+    else { result.innerHTML='<div class="jny-status">Standort hät nid klappt.</div>'; }
+  }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+}
+
+function jnyResolve(uLat,uLng,dLat,dLng,btn,result){
+  var dist=haversine(uLat,uLng,dLat,dLng);
+  if(dist<400){
+    btn.textContent='📍 GPS AN';
+    var walkMin=Math.max(1,Math.round(dist/75));
+    result.innerHTML='<div class="jny-card"><div class="jny-walk-hero"><div style="font-size:26px">🚶</div><div><div class="jny-dur">'+walkMin+'<span>MIN Z FUESS</span></div><div class="jny-clock">'+Math.round(dist)+' m Luftlinie</div></div></div></div>';
+    return;
+  }
+  btn.textContent='… berechnet Route';
+  Promise.all([
+    jnyGet('/locations?x='+uLat+'&y='+uLng+'&type=station'),
+    jnyGet('/locations?x='+dLat+'&y='+dLng+'&type=station')
+  ]).then(function(res){
+    var fromStations=(res[0]&&res[0].stations)||[];
+    var toStations=(res[1]&&res[1].stations)||[];
+    var fromSt=null,toSt=null;
+    for(var i=0;i<fromStations.length;i++){ if(fromStations[i]&&fromStations[i].id){ fromSt=fromStations[i]; break; } }
+    for(var j=0;j<toStations.length;j++){ if(toStations[j]&&toStations[j].id){ toSt=toStations[j]; break; } }
+    btn.textContent='📍 GPS AN';
+    if(!fromSt||!toSt){
+      result.innerHTML='<div class="jny-status">Kei Haltestell i dr Nöchi gfunde.</div>';
+      return;
+    }
+    if(fromSt.id===toSt.id){
+      var walkMin2=Math.max(1,Math.round(dist/75));
+      result.innerHTML='<div class="jny-card"><div class="jny-walk-hero"><div style="font-size:26px">🚶</div><div><div class="jny-dur">'+walkMin2+'<span>MIN Z FUESS</span></div><div class="jny-clock">'+Math.round(dist)+' m Luftlinie · gliichi Haltestell</div></div></div></div>';
+      return;
+    }
+    return jnyGet('/connections?from='+encodeURIComponent(fromSt.name)+'&to='+encodeURIComponent(toSt.name)+'&limit=1').then(function(cdata){
+      var conns=(cdata&&cdata.connections)||[];
+      if(!conns.length){
+        result.innerHTML='<div class="jny-status">Kei ÖV-Verbindig gfunde grad. Versuechs später nomal.</div>';
+        return;
+      }
+      var c=conns[0];
+      var depIso=c.from&&c.from.departure;
+      var dep=jnyFmtZeit(depIso);
+      var arr=jnyFmtZeit(c.to&&c.to.arrival);
+      var transitMin=jnyTotalMin(c.duration)||0;
+      var walk1=Math.max(1,Math.round((fromSt.distance||0)/75));
+      var walk2=Math.max(1,Math.round((toSt.distance||0)/75));
+      var heroTotal=walk1+transitMin+walk2;
+      var transfers=c.transfers||0;
+      var sections=(c.sections||[]).filter(function(s){ return s&&(s.journey||s.walk); });
+      var legsHtml='<div class="jny-leg"><div class="jny-ico">🚶</div><div class="jny-lbl">'+Math.round(fromSt.distance||0)+' m</div></div>';
+      for(var k=0;k<sections.length;k++){
+        legsHtml+='<div class="jny-sep"></div>';
+        var s=sections[k];
+        if(s.journey){
+          legsHtml+='<div class="jny-leg tr"><div class="jny-ico">'+jnyLegIcon(s.journey.category)+'</div><div class="jny-lbl">'+jnyFmtKat(s.journey.category,s.journey.number)+'</div></div>';
+        } else {
+          legsHtml+='<div class="jny-leg"><div class="jny-ico">🚶</div></div>';
+        }
+      }
+      legsHtml+='<div class="jny-sep"></div><div class="jny-leg"><div class="jny-ico">🚶</div><div class="jny-lbl">'+Math.round(toSt.distance||0)+' m</div></div>';
+      var soonHtml='';
+      if(depIso){
+        var diffMin=Math.round((new Date(depIso).getTime()-Date.now())/60000);
+        if(diffMin>=0&&diffMin<=90){ soonHtml='<span class="jny-soon">IN '+diffMin+' MIN</span>'; }
+      }
+      result.innerHTML='<div class="jny-card">'
+        +'<div class="jny-top"><div class="jny-dur">'+heroTotal+'<span>MIN GSAMT</span></div>'
+        +'<div class="jny-clock">Ab '+fromSt.name+' '+dep+'<span class="jny-arrow">&rarr;</span>'+arr+' i '+toSt.name+soonHtml+'</div></div>'
+        +'<div class="jny-legs">'+legsHtml+'</div>'
+        +'<div class="jny-meta">'+transfers+' Umstieg'+(transfers===1?'':'e')+' · '+fromSt.name+' → '+toSt.name+'</div>'
+        +'</div>';
+    });
+  }).catch(function(){
+    btn.textContent='📍 GPS AN';
+    result.innerHTML='<div class="jny-status">Route-Berechnig hät grad nid klappt — versuechs nomal.</div>';
+  });
+}
+
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+document.addEventListener('mousemove',function(e){
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  cur2.style.left=e.clientX+'px';cur2.style.top=e.clientY+'px';
+});
+
+const T=['ZÜRI KULTUR','MUSEEN & GALERIE','THEATER & OPER','FILM & MUSIK','DÄ PULS VO DÄ STADT'];
+const TB=['KUNSTHAUS','SCHAUSPIELHAUS','OPERNHAUS','BY RAIMONDO*','STADTPULS'];
+document.getElementById('ticker-a').innerHTML=[...T,...T].map(function(i){return '<span class="ti"><b>●</b> '+i+'</span>';}).join('');
+document.getElementById('ticker-b').innerHTML=[...TB,...TB].map(function(i){return '<span class="ti"><b>●</b> '+i+'</span>';}).join('');
+
+loadProfil();
+</script>
+</body>
+</html>
