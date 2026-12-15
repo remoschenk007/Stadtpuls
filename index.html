@@ -450,7 +450,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
       <div id="ga-frei" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff"></div>
     </div>
     <div class="ga-search" id="ga-search">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff;margin-bottom:10px" id="ga-search-t">SUCH DIS LOKAL</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff" id="ga-search-t">SUCH DIS LOKAL</div><button type="button" id="ga-x" aria-label="Schliesse" style="background:none;border:1px solid rgba(255,255,255,.15);color:#e8e4d9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1">×</button></div>
       <input id="ga-q" placeholder="Name vo dim Lokal…" autocomplete="off">
       <div class="ga-res" id="ga-res"></div>
     </div>
@@ -1212,6 +1212,7 @@ loadDatesTeaser();
   function show(){
     const ks=[];for(let i=1;i<=PER;i++)ks.push(r*PER+i);
     grid.innerHTML=ks.map(card).join('');
+    if(grid.scrollLeft)grid.scrollLeft=0;
     [...grid.children].forEach((el,i)=>{el.style.animationDelay=(i*110)+'ms';el.classList.add('ga-enter');
       setTimeout(()=>el.classList.add('ga-in'),120+i*110);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ga-kb')));});
     document.getElementById('ga-lbl').textContent='KREIS '+ks[0]+'–'+ks[PER-1];
@@ -1221,8 +1222,15 @@ loadDatesTeaser();
     [...grid.children].forEach((el,i)=>{el.classList.remove('ga-enter');el.style.animationDelay=(i*80)+'ms';el.classList.add('ga-leave');});
     setTimeout(()=>{r=(r+1)%ROUNDS;show();busy=false;},620);}
   show();
-  grid.addEventListener('mouseenter',()=>hold=true);grid.addEventListener('mouseleave',()=>hold=false);
-  grid.addEventListener('touchstart',()=>hold=true,{passive:true});
+  /* Maus: Pause solang drüber (nur Geräte mit echtem Hover). Touch: kurz pausiere, denn wiiter */
+  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){
+    grid.addEventListener('mouseenter',()=>hold=true);grid.addEventListener('mouseleave',()=>hold=false);
+  }
+  let tHold;
+  const touchPause=()=>{hold=true;clearTimeout(tHold);tHold=setTimeout(()=>{hold=false;},4000);};
+  grid.addEventListener('touchstart',touchPause,{passive:true});
+  grid.addEventListener('touchend',touchPause,{passive:true});
+  grid.addEventListener('scroll',touchPause,{passive:true});
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce)setInterval(()=>{if(!hold&&!document.hidden&&!sbox.classList.contains('on'))next();},MS);
 
@@ -1234,6 +1242,7 @@ loadDatesTeaser();
     sbox.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(()=>q.focus(),300);
   }
   grid.addEventListener('click',e=>{const f=e.target.closest('.ga-free');if(f)openSearch(f.dataset.k);});
+  document.getElementById('ga-x').addEventListener('click',()=>{sbox.classList.remove('on');});
   grid.addEventListener('keydown',e=>{const f=e.target.closest('.ga-free');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSearch(f.dataset.k);}});
   let tmr;
   document.getElementById('ga-q').addEventListener('input',e=>{
