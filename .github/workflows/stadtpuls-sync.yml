@@ -30,6 +30,12 @@ jobs:
         run: python generate_event_pages.py
       - name: Lokal-Seiten generieren
         run: python generate_location_pages.py
+      - name: KI-Story-Entwürfe für neue Lokale (nur Entwurf — Freigabe in der Kommandozentrale)
+        run: python generate_stories.py
+        continue-on-error: true
+        env:
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Kreis-Landingpages generieren
         run: python generate_kreis_pages.py
       - name: Kreis-News-Seiten generieren (Hubs + Artikel aus LIVE-Stories)
