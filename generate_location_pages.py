@@ -138,8 +138,25 @@ def loc_slug(loc, cat_key=None):
         if s:
             return s
     base = slugify(loc.get('name') or 'lokal')
+    # SP_CLEAN_URL v1: neue Self-Serve-Profile kriegen e saubere URL ohni Code-Aahang
+    # (z.B. /kultur/galerie-reitz/), solang de Name i dere Kategorie eimalig isch.
+    # Bestehendi Lokal behaltet ihri URL (kei toti Links bi Google).
+    if base and loc.get('id') in CLEAN_IDS:
+        return base
     short = (loc.get('id') or '')[:8]
     return f"{base}-{short}" if base else short
+
+
+CLEAN_IDS = set()
+
+
+def mark_clean(locs):
+    from collections import Counter
+    cnt = Counter(slugify(l.get('name') or '') for l in locs if l.get('name'))
+    for l in locs:
+        b = slugify(l.get('name') or '')
+        if l.get('quelle') == 'self-serve' and b and cnt[b] == 1:
+            CLEAN_IDS.add(l.get('id'))
 
 
 def render_page(template, loc, cat_key, cfg):
@@ -277,6 +294,7 @@ def main():
             f"/rest/v1/locations?select=*&kategorie=eq.{cat_key}&aktiv=eq.true&limit=3000"
         )
         template = open(cfg['template_file'], encoding='utf-8').read()
+        mark_clean(locs)
 
         valid_slugs = set()
         for loc in locs:
