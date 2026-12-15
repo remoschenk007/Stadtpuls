@@ -819,7 +819,7 @@ async function loadLiveData(){
   const [gastroCount, nachtlebenCount, eventsTotal, shoppingCount, kulturCount] = await Promise.all([
     sbCount('locations?kategorie=eq.gastro&aktiv=eq.true'),
     sbCount('locations?kategorie=eq.nachtleben&aktiv=eq.true'),
-    sbCount('eventfrog_events?aktiv=eq.true&or=(datum_start.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+',datum_ende.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+')'),
+    sbCount('eventfrog_events?aktiv=eq.true&subkategorie=not.in.(event,allgemein)&or=(datum_start.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+',datum_ende.gte.'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})+')'),
     sbCount('locations?kategorie=eq.shopping&aktiv=eq.true'),
     sbCount('locations?kategorie=eq.kultur&aktiv=eq.true')
   ]);
