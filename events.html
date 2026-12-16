@@ -408,10 +408,10 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:14px 2
 </style>
 <script>
 /* SP_BOOST v1: aktivi Boosts (boost_until >= jetzt) — Ablauf-Check direkt im Client */
-function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
-function spBadge(l){const t=spTier(l);if(t===3)return'<span class="mcb sp-prem">PREMIUM</span>';if(t===2)return'<span class="mcb sp-boost">BOOST</span>';if(t===1)return'<span class="mcb volt">FEATURED</span>';return(l&&l.featured)?'<span class="mcb volt">TOP</span>':'';}
-function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">PREMIUM</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">TOP</div>':'';}
-function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">PREMIUM</span>';if(t===2)return'<span class="ec sp-boost">BOOST</span>';if(t===1)return'<span class="ec sp-feat">FEATURED</span>';return'';}
+function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;if(l.push_von&&String(l.push_von)>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}))return 0;/* SP_PUSH v2: Start-Datum */return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
+function spBadge(l){const t=spTier(l);if(t===3)return'<span class="mcb sp-prem">SPONSOR</span>';if(t===2)return'<span class="mcb sp-boost">BOOST</span>';if(t===1)return'<span class="mcb volt">FEATURED</span>';return(l&&l.featured)?'<span class="mcb volt">TOP</span>':'';}
+function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">SPONSOR</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">TOP</div>':'';}
+function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">MEGA</span>';if(t===2)return'<span class="ec sp-boost">TOP</span>';if(t===1)return'<span class="ec sp-feat">HERVORGHOBE</span>';return'';}
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
@@ -644,7 +644,7 @@ async function load(){
   if(!raw){
     try{
       const H={headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'count=none'}};
-      const q='/rest/v1/eventfrog_events?select=id,titel,datum_start,uhrzeit_start,kreis,venue_name,eintritt_typ,ticket_url,bild_url,featured,boost_tier,boost_until,sp_kat&aktiv=eq.true&datum_start=gte.'+t+'&datum_start=lte.'+_end+'&order=datum_start.asc,uhrzeit_start.asc&limit=1000';
+      const q='/rest/v1/eventfrog_events?select=id,titel,datum_start,uhrzeit_start,kreis,venue_name,eintritt_typ,ticket_url,bild_url,featured,boost_tier,boost_until,push_von,push_bis,sp_kat&aktiv=eq.true&datum_start=gte.'+t+'&datum_start=lte.'+_end+'&order=datum_start.asc,uhrzeit_start.asc&limit=1000';
       const r=await fetch(SU+q,H);
       if(!r.ok)throw new Error('db');
       raw=await r.json();
@@ -655,6 +655,10 @@ async function load(){
       return;
     }
   }
+  /* SP_PUSH v2: frischi Pushes live us de DB drüber lege (events-data.json isch nur 1x pro Nacht) */
+  try{const _H={headers:{'apikey':SK,'Authorization':'Bearer '+SK}};
+    const _r=await fetch(SU+'/rest/v1/eventfrog_events?select=id,boost_tier,boost_until,push_von,push_bis,featured&aktiv=eq.true&boost_until=gt.'+encodeURIComponent(new Date().toISOString())+'&limit=200',_H);
+    if(_r.ok){const _p=await _r.json();const _m=Object.fromEntries(_p.map(x=>[x.id,x]));raw=raw.map(e=>_m[e.id]?{...e,..._m[e.id]}:e);}}catch(_e){}
   noCol=!raw.some(e=>'sp_kat' in e);
   A=raw.filter(e=>e.datum_start>=t&&e.datum_start<=_end).map(e=>({...e,_k:kat(e,noCol)}));
   if(typeof HIDE_UNCAT==='undefined'||HIDE_UNCAT)A=A.filter(e=>!!e._k);
@@ -760,7 +764,7 @@ function evCard(ev){
   const d=new Date(ev.datum_start+'T12:00:00');
   const dd=d.getDate(),dm=DAYS[d.getDay()];const t=spTier(ev);
   const tb=isG?'<div class="npe-tb g">GRATIS</div>':ev.sold_out?'<div class="npe-tb sold">AUSVERKAUFT</div>':ev.little_tickets_left?'<div class="npe-tb few">FAST WEG</div>':ev.ticket_url?'<div class="npe-tb t">TICKET</div>':'';
-  const tn={3:'PREMIUM',2:'BOOST',1:'FEATURED'};
+  const tn={3:'MEGA',2:'TOP',1:'HERVORGHOBE'};
   return '<a class="npe-card'+(t>0?' boost':'')+'" href="'+spEventPath(ev.ef_id||ev.id)+'">'
    +'<div class="npe-ph">'
      +'<div class="npe-em">'+em+'</div>'
