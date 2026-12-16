@@ -85,6 +85,16 @@ html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overf
 .cat-card.featured{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:rgba(255,45,0,0.04);border-color:rgba(255,45,0,0.2)}
 .cat-card.featured .cat-card-icon{font-size:38px;margin:0}
 
+/* SP_MEGA v1: Mega-Event-Platz */
+.mega-card{display:flex;gap:16px;align-items:stretch;text-decoration:none;color:#e8e4d9;border:1px solid rgba(255,45,0,.45);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,rgba(255,45,0,.16),rgba(4,4,10,.9));margin-bottom:10px;transition:border-color .2s}
+.mega-card:hover{border-color:#ff2d00}
+.mega-img{width:38%;min-height:150px;background:#111 center/cover no-repeat;flex-shrink:0}
+.mega-body{padding:16px 16px 16px 0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mega-tag{font-size:9px;letter-spacing:2px;color:#ff2d00;font-weight:700;margin-bottom:8px}
+.mega-tit{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(24px,5vw,36px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.mega-meta{font-size:11px;color:rgba(232,228,217,.6);margin-top:8px;line-height:1.5}
+.mega-go{font-size:10px;letter-spacing:2px;color:#c8ff00;margin-top:10px}
+@media(max-width:520px){.mega-card{flex-direction:column}.mega-img{width:100%;min-height:170px}.mega-body{padding:0 16px 16px}}
 /* HÜT ABIG */
 .tonight-list{display:flex;flex-direction:column;gap:8px}
 .tonight-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:13px 16px;text-decoration:none;cursor:pointer;transition:all .2s}
@@ -270,10 +280,10 @@ footer{background:#000;border-top:1px solid rgba(255,45,0,0.1);padding:36px 24px
 </style>
 <script>
 /* SP_BOOST v1: aktivi Boosts (boost_until >= jetzt) — Ablauf-Check direkt im Client */
-function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
-function spBadge(l){const t=spTier(l);if(t===3)return'<span class="mcb sp-prem">PREMIUM</span>';if(t===2)return'<span class="mcb sp-boost">BOOST</span>';if(t===1)return'<span class="mcb volt">FEATURED</span>';return(l&&l.featured)?'<span class="mcb volt">TOP</span>':'';}
-function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">PREMIUM</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">TOP</div>':'';}
-function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">PREMIUM</span>';if(t===2)return'<span class="ec sp-boost">BOOST</span>';if(t===1)return'<span class="ec sp-feat">FEATURED</span>';return'';}
+function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;if(l.push_von&&String(l.push_von)>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}))return 0;/* SP_PUSH v2: Start-Datum */return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
+function spBadge(l){const t=spTier(l);if(t===3)return'<span class="mcb sp-prem">SPONSOR</span>';if(t===2)return'<span class="mcb sp-boost">BOOST</span>';if(t===1)return'<span class="mcb volt">FEATURED</span>';return(l&&l.featured)?'<span class="mcb volt">TOP</span>':'';}
+function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">SPONSOR</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">TOP</div>':'';}
+function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">MEGA</span>';if(t===2)return'<span class="ec sp-boost">TOP</span>';if(t===1)return'<span class="ec sp-feat">HERVORGHOBE</span>';return'';}
 </script>
 <!-- SP_SEO v1 -->
 <meta property="og:locale" content="de_CH">
@@ -383,6 +393,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
       <h2 class="section-title">HÜT <span class="v">ABIG</span></h2>
     </div>
     <div class="tonight-wrap">
+      <div id="mega-slot" style="display:none;margin-bottom:14px"></div>
       <div class="tonight-tag">JETZT LIVE IN ZÜRI</div>
       <div class="tonight-list" id="tonight-list">
         <div style="text-align:center;padding:20px;color:rgba(232,228,217,0.25);font-size:10px;letter-spacing:2px">LADED...</div>
@@ -883,13 +894,13 @@ async function loadTonight(){
   const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const esc=v=>String(v||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
   const list=document.getElementById('tonight-list');
-  const live=e=>{const b=e.boost_tier&&e.boost_until&&new Date(e.boost_until)>new Date();return b?1:0;};
+  const live=e=>spTier(e)>=2?1:0; /* SP_PUSH v2: nur Top + Mega, ab Start-Datum */
   // Abig zerscht: ab 17:00 > Nami > ohni Ziit
   const rank=e=>{const t=String(e.uhrzeit_start||'').slice(0,5);if(!t||t==='00:00')return 2;return t>='17:00'?0:1;};
 
   async function holen(tag){
     const {data}=await sb.from('eventfrog_events')
-      .select('id,ef_id,titel,beschreibung,venue_name,uhrzeit_start,datum_start,kreis,boost_tier,boost_until,ticket_url,sp_kat')
+      .select('id,ef_id,titel,beschreibung,venue_name,uhrzeit_start,datum_start,kreis,boost_tier,boost_until,push_von,ticket_url,sp_kat')
       .eq('aktiv',true).eq('datum_start',tag).limit(400);
     return (data||[]).map(e=>({...e,_k:spKat(e)})).filter(e=>!!e._k);
   }
@@ -935,7 +946,33 @@ async function loadTonight(){
   }).join('')+`<a href="events.html" class="tonight-item" style="justify-content:center;border-style:dashed"><div class="tonight-meta" style="font-size:9px;letter-spacing:2px;color:#c8ff00">ALLI ${rows.length||''} EVENTS VO ${tag===td?'HÜT':'MORN'} →</div></a>`;
 }
 
+/* SP_MEGA v1: max. 2 Mega-Events gross uf de Startsite, vom Start-Datum bis Event-Ändi */
+async function loadMega(){
+  try{
+    const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+    const {data}=await sb.from('eventfrog_events')
+      .select('id,ef_id,titel,venue_name,uhrzeit_start,datum_start,kreis,bild_url,boost_tier,boost_until,push_von')
+      .eq('aktiv',true).eq('boost_tier','premium').gt('boost_until',new Date().toISOString())
+      .order('datum_start',{ascending:true}).limit(6);
+    const rows=(data||[]).filter(e=>spTier(e)===3).slice(0,2);
+    if(!rows.length)return;
+    const esc=v=>String(v||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+    const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+    const el=document.getElementById('mega-slot');
+    el.innerHTML=rows.map(e=>{
+      const d=e.datum_start?new Date(e.datum_start+'T12:00:00'):null;
+      const wann=e.datum_start===td?'Hüt':(d?DAYS[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.':'');
+      const t=e.uhrzeit_start&&String(e.uhrzeit_start).slice(0,5)!=='00:00'?' · '+String(e.uhrzeit_start).slice(0,5):'';
+      const href=(window.SP_EVENT_LINKS&&SP_EVENT_LINKS[e.id])||('event-profil.html?id='+encodeURIComponent(e.ef_id||e.id));
+      return '<a class="mega-card" href="'+href+'">'+(e.bild_url?'<div class="mega-img" style="background-image:url(\''+esc(e.bild_url)+'\')"></div>':'')
+        +'<div class="mega-body"'+(e.bild_url?'':' style="padding:16px"')+'><div class="mega-tag">MEGA-EVENT · GSPONSERT</div><div class="mega-tit">'+esc(e.titel)+'</div>'
+        +'<div class="mega-meta">'+esc(wann+t)+(e.venue_name?' · '+esc(e.venue_name):'')+(e.kreis?' · Kreis '+e.kreis:'')+'</div><div class="mega-go">ZUM EVENT →</div></div></a>';
+    }).join('');
+    el.style.display='';
+  }catch(e){}
+}
 loadLiveData();
+loadMega();
 loadTonight();
 
 // ═══ ZÜRI MOMÄNT — nur freigschalteti (status=approved) ═══
