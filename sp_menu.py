@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""SP_MENU v2 — eis einheitlichs Menü uf ALLNE Siite.
+
+Lauft im Daten-Sync nach allne Generatore (und cha jederziit nomal laufe, idempotent).
+- Sucht de bestehendi Kopfbereich (erschts <nav>, <header>, div.nav oder div.topbar mit "STADTPULS")
+  und ersetzt sin Inhalt dur: Logo · MITMACHE · Burger. S Element sälber (Klass/Position) bliibt,
+  drum verschiebt sich s Layout nöd.
+- Entfernt alti Menü-Overlays (spMenu, sp-nav-ov, spNavOv).
+- Hängt s einheitliche Fullscreen-Menü (echti Links, für Google lesbar) ans Ändi vom <body>.
+Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
+"""
+import os, re, sys
+
+VERSION = "v2"
+ITEMS = [
+    ("/", "Zue", ("index",)),
+    ("/gastro.html", "Gastro", ("gastro",)),
+    ("/kultur.html", "Kultur", ("kultur",)),
+    ("/nachtleben.html", "Nachtlebe", ("nachtleben",)),
+    ("/events.html", "Events", ("events", "event-profil")),
+    ("/shopping.html", "Shopping", ("shopping",)),
+    ("/news/", "News &amp; Storys", ("news",)),
+]
+SKIP_FILES = {"admin.html", "master.html", "zentrale.html", "kommandozentrale.html", "mindmap.html",
+              "onboarding_preview.html", "dashboard.html", "login.html", "google", "404.html"}
+SKIP_DIRS = {".git", ".github", "node_modules", "supabase", "css", "js", "immobilien"}
+
+LOGO_SVG = '<span class="spm-dot"></span><span class="spm-brand">STADTPULS</span>'
+BURGER = ('<button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" '
+          'aria-controls="spm-ov"><span></span><span></span><span></span></button>')
+
+CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
+<style id="spm-css">
+.spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
+.spm-nav .spm-logo{display:flex;align-items:center;gap:9px;text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;background:none!important}
+.spm-nav .spm-dot{width:9px;height:9px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00;flex-shrink:0;animation:spmP 2s ease-in-out infinite}
+@keyframes spmP{0%,100%{opacity:1}50%{opacity:.45}}
+.spm-nav .spm-brand{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;letter-spacing:1px;color:#e8e4d9;line-height:1}
+.spm-nav .spm-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.spm-nav .spm-cta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:500;color:#04040a!important;background:#ff2d00;padding:0 14px;height:44px;display:inline-flex;align-items:center;text-decoration:none!important;border:none!important;border-radius:2px;white-space:nowrap}
+.spm-nav .spm-cta:hover{background:#c8ff00}
+.spm-burger{width:44px;height:44px;border:1px solid rgba(232,228,217,.18)!important;background:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0!important;margin:0!important;border-radius:2px}
+.spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.spm-burger:hover{border-color:#ff2d00!important}
+.spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
+.spm-ov.open{display:flex}
+.spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
+.spm-ov a{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(232,228,217,.07);text-transform:uppercase}
+.spm-ov a:hover{color:#ff2d00}
+.spm-ov a.on{color:#ff2d00}
+.spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
+@media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
+</style>"""
+
+JS = """<script id="spm-js">
+function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':'';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
+window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
+</script>"""
+
+
+def active_key(rel):
+    p = rel.replace("\\", "/")
+    first = p.split("/")[0]
+    base = first[:-5] if first.endswith(".html") else first
+    if p == "index.html":
+        return "index"
+    if "news" in p.split("/") or p == "news.html":
+        return "news"
+    if base.endswith("-profil"):
+        base = base[:-7] if base != "event-profil" else "event-profil"
+    return base
+
+
+def overlay(rel):
+    key = active_key(rel)
+    links = []
+    for href, label, keys in ITEMS:
+        on = any(key == k or (k.endswith("-") and key.startswith(k)) for k in keys)
+        links.append(f'<a href="{href}"{" class=\"on\"" if on else ""}>{label}</a>')
+    links.append('<a href="/login.html" class="spm-octa">Mitmache →</a>')
+    return (f'<!-- SP_MENU {VERSION} -->\n<nav class="spm-ov" id="spm-ov" aria-label="Hauptmenü">'
+            '<button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button>'
+            f'<div class="spm-in">{"".join(links)}</div></nav>\n{CSS}\n{JS}\n<!-- /SP_MENU -->')
+
+
+HEAD_INNER = ('<a class="spm-logo" href="/" aria-label="Stadtpuls Startsite">' + LOGO_SVG + '</a>'
+              '<div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a>' + BURGER + '</div>')
+
+
+def find_element(s, start, tag):
+    """Git (anfang, ändi) vom balanciertä Element ab 'start' (s[start] == '<')."""
+    open_re = re.compile(r'<' + tag + r'(\s|>)', re.I)
+    close_re = re.compile(r'</' + tag + r'\s*>', re.I)
+    depth, i = 0, start
+    while True:
+        o = open_re.search(s, i)
+        c = close_re.search(s, i)
+        if not c:
+            return None
+        if o and o.start() < c.start():
+            depth += 1
+            i = o.end()
+        else:
+            depth -= 1
+            i = c.end()
+            if depth == 0:
+                return start, i
+
+
+HEAD_RE = re.compile(r'<(nav|header|div)\b([^>]*)>', re.I)
+
+
+def find_header(s):
+    b = s.find("<body")
+    if b < 0:
+        return None
+    b = s.find(">", b) + 1
+    limit = b + 20000
+    for m in HEAD_RE.finditer(s, b, limit):
+        tag, attrs = m.group(1).lower(), m.group(2)
+        if 'spm-ov' in attrs:
+            continue
+        if tag == "div" and not re.search(r'class="[^"]*\b(nav|topbar|spm-nav)\b', attrs):
+            continue
+        el = find_element(s, m.start(), tag)
+        if not el:
+            continue
+        inner = s[m.end():el[1]]
+        if "STADTPULS" in inner.upper() or "spm-logo" in inner:
+            return tag, m, el
+    return None
+
+
+def strip_old_overlays(s):
+    changed = True
+    while changed:
+        changed = False
+        for pat in (r'<div[^>]*\bid="(spMenu|sp-nav-ov|spNavOv)"[^>]*>', r'<div[^>]*class="sp-nav-ov"[^>]*>'):
+            m = re.search(pat, s)
+            if m:
+                el = find_element(s, m.start(), "div")
+                if el:
+                    s = s[:el[0]] + s[el[1]:]
+                    changed = True
+    # aleinstehendi alti Burger usserhalb vom Kopf
+    s = re.sub(r'<button class="(sp-burger|sp-nav-burger)"[^>]*>(?:\s*<span></span>){3}\s*</button>', '', s)
+    s = re.sub(r'<button class="(sp-burger|sp-nav-burger)"[^>]*>.*?</button>', '', s, flags=re.S)
+    return s
+
+
+def process(path, rel):
+    s = open(path, encoding="utf-8").read()
+    if "<body" not in s or "http-equiv=\"refresh\"" in s[:3000]:
+        return "skip"
+    orig = s
+    # alte SP_MENU-Block weg (für Updates)
+    s = re.sub(r'<!-- SP_MENU v\d+ -->.*?<!-- /SP_MENU -->\n?', '', s, flags=re.S)
+    h = find_header(s)
+    if not h:
+        return "kein-kopf"
+    tag, m, (a, e) = h
+    attrs = m.group(2)
+    if 'spm-nav' not in attrs:
+        if re.search(r'\bclass="', attrs):
+            attrs = re.sub(r'\bclass="', 'class="spm-nav ', attrs, count=1)
+        else:
+            attrs = ' class="spm-nav"' + attrs
+    new_head = f'<{tag}{attrs}>{HEAD_INNER}</{tag}>'
+    s = s[:a] + new_head + s[e:]
+    s = strip_old_overlays(s)
+    i = s.lower().rfind("</body>")
+    s = s[:i] + overlay(rel) + "\n" + s[i:]
+    if s != orig:
+        open(path, "w", encoding="utf-8").write(s)
+        return "neu"
+    return "gliich"
+
+
+def main(root="."):
+    stats, missing = {}, []
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            rel = os.path.relpath(os.path.join(d, f), root)
+            if rel in SKIP_FILES or f.startswith("google"):
+                continue
+            r = process(os.path.join(d, f), rel)
+            stats[r] = stats.get(r, 0) + 1
+            if r == "kein-kopf":
+                missing.append(rel)
+    print("SP_MENU:", stats)
+    for x in missing[:40]:
+        print("  ohni Kopf:", x)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else ".")
