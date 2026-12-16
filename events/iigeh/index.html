@@ -30,6 +30,10 @@ label.f,.f{display:block;font-size:9px;letter-spacing:2px;text-transform:upperca
 .f .req{color:#ff2d00}
 .inp,textarea,select{width:100%;min-width:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:14px;padding:12px 13px;outline:none;transition:.15s}
 .inp:focus,textarea:focus,select:focus{border-color:#ff2d00;background:rgba(255,255,255,.05)}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;line-height:1.2}
+.datebox{position:relative;margin-top:8px}
+.datebox svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+.datebox .inp{padding-right:42px;border-color:rgba(200,255,0,.45)}
 textarea{min-height:80px;resize:vertical;line-height:1.6}
 select{appearance:none;-webkit-appearance:none}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -192,7 +196,7 @@ function evBlockHTML(i){
    +'<div class="f">Sichtbarkeit</div><div class="stufen">'+st+'</div>'
    +'<div class="push" id="e'+i+'-push" hidden>'
    +'<div class="f">Push startet</div><div class="chips" id="e'+i+'-starts">'+starts+'</div>'
-   +'<input class="inp" id="e'+i+'-own" type="date" style="margin-top:8px;display:none" onchange="calcEv('+i+')" aria-label="Eigets Startdatum">'
+   +'<div class="datebox" id="e'+i+'-ownbox" style="display:none"><div class="hint" style="margin:0 0 6px">▸ Tipp is Fäld — de Kalender gaht uf.</div><input class="inp" id="e'+i+'-own" type="date" onchange="calcEv('+i+')" aria-label="Push-Start: Datum im Kalender wähle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg></div>'
    +'<div class="hint">▸ De Push hört automatisch am Änd vom Event uf. Du zahlsch nur d Täg, wo würkli pusht wird.</div>'
    +'<div class="calc" id="e'+i+'-calc">Zerscht s Start-Datum vom Event iigeh.</div>'
    +'<div class="warn" id="e'+i+'-warn"></div>'
@@ -206,7 +210,10 @@ window.delEvent=function(i){const el=document.getElementById('evb'+i);if(el)el.r
 function renumber(){let n=1;document.querySelectorAll('#ev-list .evblock').forEach(b=>{b.querySelector('.evb-no').textContent='EVENT '+n;n++;});}
 window.pickKat=function(i,el){const e=evObj(i);if(!e)return;e.kat=el.dataset.k;document.querySelectorAll('#e'+i+'-kats .chip').forEach(c=>c.classList.toggle('on',c===el));};
 window.pickStufe=function(i,el){const e=evObj(i);if(!e)return;e.stufe=el.dataset.s;document.querySelectorAll('#evb'+i+' .st').forEach(c=>c.classList.toggle('on',c===el));document.getElementById('e'+i+'-push').hidden=(e.stufe==='gratis');calcEv(i);};
-window.pickStart=function(i,el){const e=evObj(i);if(!e)return;e.vor=parseInt(el.dataset.v,10);document.querySelectorAll('#e'+i+'-starts .chip').forEach(c=>c.classList.toggle('on',c===el));document.getElementById('e'+i+'-own').style.display=(e.vor===-1)?'block':'none';calcEv(i);};
+window.pickStart=function(i,el){const e=evObj(i);if(!e)return;e.vor=parseInt(el.dataset.v,10);document.querySelectorAll('#e'+i+'-starts .chip').forEach(c=>c.classList.toggle('on',c===el));const box=document.getElementById('e'+i+'-ownbox');box.style.display=(e.vor===-1)?'block':'none';
+  if(e.vor===-1){const o=document.getElementById('e'+i+'-own');const st=parseD(evVal(i,'fromd'));o.min=iso(today());if(st)o.max=evVal(i,'tod')||evVal(i,'fromd');
+    if(!o.value){let d=st?new Date(st):today();d.setDate(d.getDate()-7);if(d<today())d=today();o.value=iso(d);}}
+  calcEv(i);};
 
 /* Ziitruum + Priis pro Event */
 window.calcEv=async function(i){
@@ -214,8 +221,9 @@ window.calcEv=async function(i){
   warn.classList.remove('on');e.megaVoll=null;
   if(e.stufe==='gratis'){e.price=0;e.von=e.bis=null;e.tage=0;calcBill();return;}
   const start=parseD(evVal(i,'fromd'));if(!start){box.innerHTML='Zerscht s Start-Datum vom Event iigeh.';e.price=0;calcBill();return;}
-  const ende=parseD(evVal(i,'tod'))||start;
-  if(ende<start){box.innerHTML='S Änd-Datum isch vor em Start — bitte korrigiere.';e.price=0;calcBill();return;}
+  let ende=parseD(evVal(i,'tod'))||start;
+  {const t=document.getElementById('e'+i+'-tod');if(t)t.min=evVal(i,'fromd');}
+  if(ende<start){const t=document.getElementById('e'+i+'-tod');if(t)t.value='';return calcEv(i);}
   if(ende<today()){box.innerHTML='Das Event isch scho verbii.';e.price=0;calcBill();return;}
   let von;
   if(e.vor===-1){von=parseD(val('e'+i+'-own'));if(!von){box.innerHTML='Wähl es eigets Start-Datum für de Push.';e.price=0;calcBill();return;}}
