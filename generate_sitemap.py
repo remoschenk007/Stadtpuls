@@ -27,7 +27,7 @@ PAGES = ['','gastro.html','nachtleben.html','events.html','shopping.html','kultu
  'feedback.html','kontakt.html','platzierung.html','impressum.html','datenschutz.html',
  'quartiere.html','musik.html','jobs.html','wohnungstausch/','mobilitaet.html','community.html','gps.html','partners.html','tuuschi.html']
 import glob as _g
-PAGES += sorted(p.replace('index.html','') for p in _g.glob('*/kreis-*/index.html'))  # nur real existierende Kreis-Seiten
+PAGES += sorted(p.replace('index.html','') for b in ('gastro','nachtleben','kultur','shopping') for p in _g.glob(b+'/kreis-*/index.html'))  # nur real existierende Kreis-Seiten (nöd Events, wo zfällig mit kreis- afanged)
 open('sitemap-pages.xml','w',encoding='utf-8').write(urlset([(BASE+p, TODAY) for p in PAGES]))
 print(f"sitemap-pages.xml: {len(PAGES)} URLs")
 
