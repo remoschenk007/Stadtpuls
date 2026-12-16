@@ -88,6 +88,10 @@ select{appearance:none;-webkit-appearance:none}
 .sps-c.off{opacity:.35}
 .sps-c.and{border-style:dashed}
 #sp-sub-wrap[hidden],#sp-and-wrap[hidden]{display:none}
+
+/* SP_MOBILE_FIX v1: Zeitfelder sprenged uf em Handy nüm de Rand */
+.hr,.hr2{grid-template-columns:34px 52px minmax(0,1fr) minmax(0,1fr)!important}
+.hr input,.hr2 input{min-width:0;box-sizing:border-box;max-width:100%}
 </style>
 </head>
 <body>
@@ -163,7 +167,7 @@ select{appearance:none;-webkit-appearance:none}
 
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Website">
 
-    <div class="msg err" id="err"></div>
+    <div class="msg" id="err"></div>
     <button class="btn" id="submit" onclick="submitEdit()">ÄNDERIGE IIREICHE →</button>
     <div class="flag">Dini Änderige gönd <b style="color:#e8e4d9">i Prüefig</b> → de Betreiber git frei → denn isch dis frische Profil live.</div>
   </section>
@@ -220,6 +224,21 @@ window.spPickCheck=function(){if(!document.getElementById('f-sparte').value)retu
   if(!document.getElementById('f-sub').value)return 'Wähl bitte, was gnau (mindestens 1 Chnopf).';return '';};
 })();
 </script>
+<script>/* SP_HOURS_PREFILL v1: bestehendi Öffnigsziite i d Fälder fülle (inkl. Mittagspause) */
+window.spHoursPrefill=function(arr){
+  if(!arr)return;if(!Array.isArray(arr))arr=[String(arr)];
+  var MAP={mo:0,tu:1,di:1,we:2,mi:2,th:3,do:3,fr:4,sa:5,su:6,so:6};var slots=[[],[],[],[],[],[],[]];var hit=0;
+  arr.forEach(function(s){var m=String(s).match(/^\s*([A-Za-z,\s]+?)\s+(\d{1,2}:\d{2})(?::\d{2})?\s*-\s*(\d{1,2}:\d{2})(?::\d{2})?/);if(!m)return;
+    m[1].split(',').forEach(function(d){var i=MAP[d.trim().toLowerCase().slice(0,2)];if(i===undefined)return;
+      var p=function(t){return t.length===4?'0'+t:t;};slots[i].push([p(m[2]),p(m[3])]);hit++;});});
+  if(!hit)return;
+  for(var i=0;i<7;i++){var r=document.getElementById('hr'+i);if(!r)continue;var t=r.querySelector('.tog');var z=slots[i].sort();
+    var open=z.length>0;r.classList.toggle('closed',!open);if(t){t.classList.toggle('open',open);t.textContent=open?'Offe':'Zue';}
+    if(open){document.getElementById('hrf'+i).value=z[0][0];document.getElementById('hrt'+i).value=z[0][1];}
+    var f2=document.getElementById('hrf2'+i),t2=document.getElementById('hrt2'+i);
+    if(f2&&t2){f2.value=z[1]?z[1][0]:'';t2.value=z[1]?z[1][1]:'';}}
+};
+</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
@@ -250,15 +269,15 @@ const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
   }).join('');
 })();
 window.togDay=function(i){const r=document.getElementById('hr'+i);const t=r.querySelector('.tog');const o=r.classList.toggle('closed');t.classList.toggle('open',!o);t.textContent=o?'Zue':'Offe';};
-function gatherHours(){
-  const out=[];
+function gatherHours(){ /* SP_MITTAGSPAUSE v1: Objekt-Format, sp_hours_norm() in Supabase macht "Mo,Tu 09:00-12:00" draus */
+  const K=['mo','di','mi','do','fr','sa','so'];const out={};let any=false;
   for(let i=0;i<7;i++){
-    if(document.getElementById('hr'+i).classList.contains('closed'))continue;
-    out.push(DAYS[i]+' '+val('hrf'+i)+':00-'+val('hrt'+i)+':00');
-    const v2=val('hrf2'+i),b2=val('hrt2'+i);
-    if(v2&&b2)out.push(DAYS[i]+' '+v2+':00-'+b2+':00');
+    if(document.getElementById('hr'+i).classList.contains('closed')){out[K[i]]={open:false};continue;}
+    const o={open:true,von:val('hrf'+i),bis:val('hrt'+i)};const v2=val('hrf2'+i),b2=val('hrt2'+i);
+    if(v2&&b2){o.von2=v2;o.bis2=b2;}
+    out[K[i]]=o;any=true;
   }
-  return out.length?out:null;
+  return any?out:null;
 }
 
 function qid(){const m=location.search.match(/[?&]id=([^&]+)/);return m?decodeURIComponent(m[1]):'';}
@@ -275,7 +294,8 @@ async function boot(){
     setv('f-plz',data.plz); setv('f-ort',data.stadt||'Zürich');
     setv('f-tel',data.telefon); setv('f-email',data.email); setv('f-web',data.website);
     setv('f-desc',stripHtml(data.beschreibung));
-    if(data.oeffnungszeiten){const alt=Array.isArray(data.oeffnungszeiten)?data.oeffnungszeiten.join(' · '):String(data.oeffnungszeiten);const e=document.getElementById('oz-alt');if(e&&alt&&alt!=='[object Object]')e.innerHTML='▸ Aktuell hinterlegt: <b>'+esc(alt)+'</b> — stell dini richtige Ziite unten ii.';}
+    if(data.oeffnungszeiten){const alt=Array.isArray(data.oeffnungszeiten)?data.oeffnungszeiten.join(' · '):String(data.oeffnungszeiten);const e=document.getElementById('oz-alt');if(e&&alt&&alt!=='[object Object]')e.innerHTML='▸ Aktuell hinterlegt: <b>'+esc(alt)+'</b> — unten scho iitreit — bitte prüefe.';}
+    if(window.spHoursPrefill)window.spHoursPrefill(data.oeffnungszeiten);
     // Sparte + Unterkategorie vorwähle (SP_SPARTE_PICKER)
     if(window.spPickSet)window.spPickSet(data.kategorie||'gastro',data.subkategorie||'');
     ST.kreis=data.kreis||'';
