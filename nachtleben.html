@@ -262,7 +262,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <div class="g-bar" id="g-bar">
   <div class="g-bar-in">
     <label class="g-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Bar, Club, Strass …" autocomplete="off" oninput="onSearch(this.value)"></label>
+      <input id="q" type="search" placeholder="Bar, Club, Kreis oder PLZ …" autocomplete="off" oninput="onSearch(this.value)"></label>
     <button class="g-fbtn" onclick="openSheet()" aria-label="Filter öffne"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>FILTER</span><em id="f-badge" hidden>0</em></button>
   </div>
   <div class="g-chips" id="g-chips">
@@ -511,10 +511,19 @@ async function loadEvents(){try{
   $('tn').hidden=false;
 }catch(e){}}
 
+/* SP_SUECHI v1: PLZ (8003), Kreis (Kreis 3 / K3) und Quartier (Wiedikon) finde — exakt, nöd «Kreis 1» = 10/11/12 */
+var SPQ_PLZ={'8001':1,'8002':2,'8038':2,'8041':2,'8003':3,'8045':3,'8055':3,'8004':4,'8005':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8064':9,'8037':10,'8049':10,'8046':11,'8050':11,'8052':11,'8051':12};
+var SPQ_KN={1:'altstadt city niederdorf',2:'enge wollishofe wollishofen leimbach',3:'wiedike wiedikon',4:'aussersihl langstrasse',5:'industriequartier zürich-west zuerich-west',6:'unterstrass oberstrass',7:'hottinge hottingen hirslande hirslanden fluntern witikon',8:'riesbach seefeld',9:'altstette altstetten albisriede albisrieden',10:'höngg hoengg wipkinge wipkingen',11:'oerlike oerlikon affoltere affoltern seebach',12:'schwamendinge schwamendingen'};
+function spQ(o,q){var t=String(q).toLowerCase().replace(/\b(?:kreis|kr\.?|k)\s*(\d{1,2})\b/g,'kreis:$1').split(/\s+/).filter(Boolean),s=o._s||'',k=+o.kreis;
+  for(var i=0;i<t.length;i++){var w=t[i],m=w.match(/^kreis:(\d{1,2})$/);
+    if(m){if(k!==+m[1])return false;continue;}
+    if(/^80\d\d$/.test(w)){if(o.plz){if(String(o.plz).trim()!==w)return false;continue;}if(String(o.adresse||'').indexOf(w)>=0)continue;if(SPQ_PLZ[w]!==k)return false;continue;}
+    if(s.indexOf(w)<0&&(SPQ_KN[k]||'').indexOf(w)<0)return false;}
+  return true;}
 function list(){return ALL.filter(l=>{
   if(S.art&&l._a!==S.art)return false;
   if(S.kreis&&+l.kreis!==S.kreis)return false;
-  if(S.q&&!S.q.split(/\s+/).every(w=>l._s.includes(w)))return false;
+  if(S.q&&!spQ(l,S.q))return false;
   if(S.offe&&l._o!==true)return false;
   if(S.lang&&!l._lang)return false;
   if(S.top&&!((l.rating||0)>=4.4&&(l.rating_count||0)>=20))return false;
