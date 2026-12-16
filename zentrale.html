@@ -526,6 +526,7 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 </div>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.onerror=function(m,u,l){var e=document.getElementById('login-error');if(e){e.textContent='Script-Fehler: '+m+' (Ziile '+l+')';e.style.display='block';}};if(typeof supabase==='undefined'){document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('login-error');e.textContent='Supabase-Bibliothek nöd glade (Inhaltsblocker?)';e.style.display='block';});}</script>
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
@@ -549,8 +550,8 @@ async function doLogin(){
   const pw=document.getElementById('pw-input').value.trim();
   if(!email||!pw)return;
   const err=document.getElementById('login-error');err.style.display='none';
-  const {data,error}=await sb.auth.signInWithPassword({email,password:pw});
-  if(error||!data||!data.session){err.textContent='Login fehlgeschlagen';err.style.display='block';document.getElementById('pw-input').value='';return;}
+  let data=null,error=null;try{const r=await sb.auth.signInWithPassword({email,password:pw});data=r.data;error=r.error;}catch(ex){error=ex;}
+  if(error||!data||!data.session){err.textContent='Login fehlgschlage: '+((error&&(error.message||String(error)))||'kei Session zrugg');err.style.display='block';document.getElementById('pw-input').value='';return;}
   H.Authorization='Bearer '+data.session.access_token;
   enter();
 }
