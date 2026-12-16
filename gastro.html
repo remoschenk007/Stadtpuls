@@ -566,7 +566,7 @@ function list(skip){
 }
 function sorted(a){
   const q=l=>(l.rating||0)*Math.min(1,(l.rating_count||0)/40);
-  if(S.naehe&&POS)return a.sort((x,y)=>(dist(x)??99)-(dist(y)??99));
+  if(S.naehe&&POS&&S.sort==='empf')return a.sort((x,y)=>(dist(x)??99)-(dist(y)??99));
   if(S.sort==='rating')return a.sort((x,y)=>(y.rating||0)-(x.rating||0)||(y.rating_count||0)-(x.rating_count||0));
   if(S.sort==='az')return a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'de'));
   return a.sort((x,y)=>spTier(y)-spTier(x)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));
