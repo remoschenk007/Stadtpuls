@@ -11,7 +11,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v5"
+VERSION = "v6"
 ITEMS = [
     ("/", "Zue", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -19,6 +19,7 @@ ITEMS = [
     ("/nachtleben.html", "Nachtlebe", ("nachtleben",)),
     ("/events.html", "Events", ("events", "event-profil")),
     ("/shopping.html", "Shopping", ("shopping",)),
+    ("/tuuschi.html", "Tuuschi", ("tuuschi", "marktplatz")),
     ("/news/", "News &amp; Storys", ("news",)),
 ]
 SKIP_FILES = {"admin.html", "master.html", "zentrale.html", "kommandozentrale.html", "mindmap.html",
@@ -203,6 +204,9 @@ def process(path, rel):
     s = s[:a] + new_head + s[e:]
     s = strip_old_overlays(s)
     s = set_icons(s)
+    # Footer: alte Marktplatz-Link → Tuuschi, «Stories» → «Storys» (idempotent)
+    s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tuuschi · tuusche</a>', s)
+    s = s.replace('>News &amp; Stories</a>', '>News &amp; Storys</a>').replace('>News & Stories</a>', '>News & Storys</a>')
     i = s.lower().rfind("</body>")
     s = s[:i] + overlay(rel) + "\n" + s[i:]
     if s != orig:
