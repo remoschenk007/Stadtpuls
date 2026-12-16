@@ -45,6 +45,8 @@ jobs:
         run: python generate_kreis_pages.py
       - name: Kreis-News-Seiten generieren (Hubs + Artikel aus LIVE-Stories)
         run: python generate_kreis_news.py
+      - name: Einheitlichs Menü uf allne Siite (SP_MENU)
+        run: python sp_menu.py
       - name: Sitemap generieren
         run: python generate_sitemap.py
       - name: Änderungen committen & pushen
