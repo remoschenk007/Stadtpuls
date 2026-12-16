@@ -277,17 +277,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px
 </head>
 <body data-event-id="602b42be-5ff5-4d06-8688-46675589d3d4">
 
-<nav>
-  <a href="/index.html" class="logo"><div class="ldot"></div>STADTPULS</a>
-  <div class="nav-links">
-    <a class="nl" href="/gastro.html">GASTRO</a>
-    <a class="nl" href="/kultur.html">KULTUR</a>
-    <a class="nl" href="/nachtleben.html">NACHTLEBE</a>
-    <a class="nl on" href="/events.html">EVENTS</a>
-    <a class="nl" href="/shopping.html">SHOPPING</a>
-    <a class="nl" href="/dating.html">DATES</a>
-  </div>
-</nav>
+<nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
 <div class="breadcrumb">
   <a class="bc-link" href="/index.html">HOME</a><span class="bc-sep">›</span>
@@ -656,5 +646,36 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
   </div>
 </footer>
 
+<!-- SP_MENU v2 -->
+<nav class="spm-ov" id="spm-ov" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></nav>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
+<style id="spm-css">
+.spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
+.spm-nav .spm-logo{display:flex;align-items:center;gap:9px;text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;background:none!important}
+.spm-nav .spm-dot{width:9px;height:9px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00;flex-shrink:0;animation:spmP 2s ease-in-out infinite}
+@keyframes spmP{0%,100%{opacity:1}50%{opacity:.45}}
+.spm-nav .spm-brand{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;letter-spacing:1px;color:#e8e4d9;line-height:1}
+.spm-nav .spm-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.spm-nav .spm-cta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:500;color:#04040a!important;background:#ff2d00;padding:0 14px;height:44px;display:inline-flex;align-items:center;text-decoration:none!important;border:none!important;border-radius:2px;white-space:nowrap}
+.spm-nav .spm-cta:hover{background:#c8ff00}
+.spm-burger{width:44px;height:44px;border:1px solid rgba(232,228,217,.18)!important;background:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0!important;margin:0!important;border-radius:2px}
+.spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.spm-burger:hover{border-color:#ff2d00!important}
+.spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
+.spm-ov.open{display:flex}
+.spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
+.spm-ov a{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(232,228,217,.07);text-transform:uppercase}
+.spm-ov a:hover{color:#ff2d00}
+.spm-ov a.on{color:#ff2d00}
+.spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
+@media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
+</style>
+<script id="spm-js">
+function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':'';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
+window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
+</script>
+<!-- /SP_MENU -->
 </body>
 </html>
