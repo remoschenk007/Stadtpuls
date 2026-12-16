@@ -280,6 +280,23 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 .np-cb{flex:1;text-align:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.5px;padding:11px 8px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .np-cb.red{background:#c8ff00;color:#04040a}
 .np-cb.out{border:1px solid #c8ff00;color:#c8ff00}
+/* SP_EVENT_BTN v2 */
+.np-ev{position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#ff2d00 0%,#e02500 55%,#a81a00 100%);color:#ffffff;border-radius:12px;padding:15px 14px 13px;margin-bottom:8px;text-decoration:none;animation:npEvPuls 2.4s ease-out infinite}
+.np-ev-ekg{position:absolute;left:0;right:0;top:50%;width:100%;height:60px;transform:translateY(-50%);opacity:.18;pointer-events:none}
+.np-ev-ekg path{stroke-dasharray:420;stroke-dashoffset:420;animation:npEvEkg 2.4s linear infinite}
+.np-ev-row{position:relative;display:flex;align-items:center;gap:12px}
+.np-ev-ic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#04040a;display:flex;align-items:center;justify-content:center}
+.np-ev-t{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;letter-spacing:.3px;line-height:.95}
+.np-ev-s{display:block;font-family:'DM Mono',monospace;font-size:10px;color:#ffe0d6;margin-top:4px;line-height:1.3}
+.np-ev-a{margin-left:auto;flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1.5px solid #ffffff;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.np-ev:hover .np-ev-a{transform:translateX(4px)}
+.np-ev-chips{position:relative;display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.np-ev-c{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 7px;border-radius:20px;border:1px solid #ffb8a6;color:#ffffff;line-height:1}
+.np-ev-c.mega{background:#c8ff00;border-color:#c8ff00;color:#04040a;font-weight:700}
+@keyframes npEvPuls{0%{box-shadow:0 0 0 0 #ff2d0099}70%{box-shadow:0 0 0 12px #ff2d0000}100%{box-shadow:0 0 0 0 #ff2d0000}}
+@keyframes npEvEkg{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.np-ev,.np-ev-ekg path{animation:none}.np-ev-ekg path{stroke-dashoffset:0}}
+.np-cb svg{vertical-align:-2px;margin-right:5px}
 </style>
 </head>
 <body data-location-id="4bc01a08-804d-4575-967b-f5cde30f053e">
@@ -638,10 +655,11 @@ function renderProfil(l,similar){
     +'</div>'
     +'<div class="np-claim">'
       +'<div class="np-claim-t">Bisch du de Inhaber?</div>'
-      +'<div class="np-claim-s">Pfleg dis Profil selber — oder hol dir meh Sichtbarkeit, ganz obe i dinere Kategorie.</div>'
+      +'<div class="np-claim-s">Pfleg dis Profil, trag dini Events ii — oder hol dir meh Sichtbarkeit, ganz obe i dinere Kategorie.</div>'
+      +'<a class="np-ev" href="/events/iigeh/?loc='+encodeURIComponent(l.id)+'"><svg class="np-ev-ekg" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h110l8-14 10 30 12-44 10 40 8-12h142" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg><span class="np-ev-row"><span class="np-ev-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span><span><span class="np-ev-t">Event iitrage</span><span class="np-ev-s">Dis Event uf Stadtpuls — mit Push ganz obe</span></span><span class="np-ev-a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="np-ev-chips"><span class="np-ev-c">Gratis</span><span class="np-ev-c">Hervorghobe</span><span class="np-ev-c">Top</span><span class="np-ev-c mega">Mega</span></span></a>'
       +'<div class="np-claim-b">'
-        +'<a class="np-cb red" href="/mein-lokal/?id='+encodeURIComponent(l.id)+'">✎ Mis Lokal</a>'
-        +'<a class="np-cb out" href="/platzierung.html?id='+encodeURIComponent(l.id)+'&typ=location&name='+encodeURIComponent(l.name)+'&kreis='+encodeURIComponent(l.kreis||'')+'">★ Sichtbarkeit</a>'
+        +'<a class="np-cb red" href="/mein-lokal/?id='+encodeURIComponent(l.id)+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Mis Lokal</a>'
+        +'<a class="np-cb out" href="/platzierung.html?id='+encodeURIComponent(l.id)+'&typ=location&name='+encodeURIComponent(l.name)+'&kreis='+encodeURIComponent(l.kreis||'')+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Sichtbarkeit</a>'
       +'</div>'
     +'</div>'
     +'<a class="np-back" href="/gastro.html">← Alli Lokal i Züri</a>'
