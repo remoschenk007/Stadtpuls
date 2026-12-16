@@ -119,404 +119,140 @@
 <meta name="stadtpuls:sprache" content="Zürideutsch">
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style id="spi-css">[class^="spi-"]{display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--spi) center/contain no-repeat;mask:var(--spi) center/contain no-repeat}.spi-fork{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%203v8M5%203v5a2%202%200%200%200%204%200V3M7%2011v10M17%203c-2%201-3%204-3%207h3v11%22%2F%3E%3C%2Fsvg%3E")}.spi-coffee{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h12v6a4%204%200%200%201-4%204H8a4%204%200%200%201-4-4z%22%2F%3E%3Cpath%20d%3D%22M16%2011h2a2%202%200%200%201%200%204h-2M8%203v3M12%203v3%22%2F%3E%3C%2Fsvg%3E")}.spi-glass{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h14l-7%208z%22%2F%3E%3Cpath%20d%3D%22M12%2012v8M8%2020h8%22%2F%3E%3C%2Fsvg%3E")}.spi-music{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018V5l11-2v13%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2216%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}.spi-theater{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v6a8%208%200%200%201-16%200z%22%2F%3E%3Cpath%20d%3D%22M9%2010h.01M15%2010h.01M9%2015a4%204%200%200%200%206%200%22%2F%3E%3C%2Fsvg%3E")}.spi-film{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%204v16M17%204v16M3%209h4M3%2015h4M17%209h4M17%2015h4%22%2F%3E%3C%2Fsvg%3E")}.spi-frame{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M3%2016l5-5%204%204%203-3%206%206%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%228.5%22%20r%3D%221.5%22%2F%3E%3C%2Fsvg%3E")}.spi-building{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021h18M5%2021V8l7-5%207%205v13M9%2021v-6h6v6%22%2F%3E%3C%2Fsvg%3E")}.spi-bag{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%208h14l-1%2013H6z%22%2F%3E%3Cpath%20d%3D%22M9%208a3%203%200%200%201%206%200%22%2F%3E%3C%2Fsvg%3E")}.spi-leaf{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2019C5%2010%2011%205%2020%204c-1%209-6%2015-15%2015z%22%2F%3E%3Cpath%20d%3D%22M5%2019l8-8%22%2F%3E%3C%2Fsvg%3E")}.spi-globe{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203a14%2014%200%200%201%200%2018M12%203a14%2014%200%200%200%200%2018%22%2F%3E%3C%2Fsvg%3E")}.spi-star{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l2.7%205.6%206.1.9-4.4%204.3%201%206.1L12%2017l-5.4%202.9%201-6.1-4.4-4.3%206.1-.9z%22%2F%3E%3C%2Fsvg%3E")}.spi-compass{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M15.5%208.5l-2%205-5%202%202-5z%22%2F%3E%3C%2Fsvg%3E")}.spi-pin{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s-7-6.5-7-12a7%207%200%200%201%2014%200c0%205.5-7%2012-7%2012z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222.5%22%2F%3E%3C%2Fsvg%3E")}.spi-map{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206l6-2%206%202%206-2v14l-6%202-6-2-6%202z%22%2F%3E%3Cpath%20d%3D%22M9%204v14M15%206v14%22%2F%3E%3C%2Fsvg%3E")}.spi-share{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%202L11%2013M22%202l-7%2020-4-9-9-4z%22%2F%3E%3C%2Fsvg%3E")}.spi-tram{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%2212%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M6%2012h12M9%2021l1-3M15%2021l-1-3M10%202h4M12%202v3%22%2F%3E%3C%2Fsvg%3E")}.spi-bus{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M4%2010h16M7%2021v-3M17%2021v-3M8%2014h.01M16%2014h.01%22%2F%3E%3C%2Fsvg%3E")}.spi-train{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M5%2010h14M8%2021l2-4M16%2021l-2-4M9%2014h.01M15%2014h.01%22%2F%3E%3C%2Fsvg%3E")}.spi-boat{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2015l2%205h14l2-5zM6%2015V8h12v7M12%208V4%22%2F%3E%3C%2Fsvg%3E")}.spi-cable{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%204l20%204M12%206v5%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M6%2015h12%22%2F%3E%3C%2Fsvg%3E")}.spi-moon{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2014A8%208%200%201%201%2010%204a7%207%200%200%200%2010%2010z%22%2F%3E%3C%2Fsvg%3E")}.spi-stop{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021V11%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%228%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E")}.spi-walk{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2021l2-6%203%203v3M10%2012l1-5%204%203%203%201M11%207L7%2010v3%22%2F%3E%3C%2Fsvg%3E")}</style>
 <style>
+/* SP_GASTRO v3 */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px);pointer-events:none;z-index:9997}
-#cur{position:fixed;width:8px;height:8px;background:#ff2d00;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
-#cur2{position:fixed;width:34px;height:34px;border:1px solid rgba(255,45,0,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease}
-
-/* NAV */
-nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:54px;border-bottom:1px solid rgba(255,45,0,.1);position:sticky;top:0;background:#04040a;z-index:300}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#e8e4d9;letter-spacing:4px;display:flex;align-items:center;gap:8px}
-.ldot{width:7px;height:7px;border-radius:50%;background:#ff2d00;animation:blink 2s infinite}
-.nav-links{display:flex;gap:28px}
-.nl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.2)}
-.nl.on{color:#ff2d00}
-.btn-mm{background:#ff2d00;color:#e8e4d9;border:none;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:10px 18px;cursor:none}
-
-/* GPS STRIP */
-.gps-strip{display:flex;align-items:center;justify-content:space-between;padding:10px 40px;background:#07070f;border-bottom:1px solid rgba(0,245,255,.1);flex-wrap:wrap;gap:12px}
-.gps-left{display:flex;align-items:center;gap:10px}
-.gps-dot{width:8px;height:8px;border-radius:50%;background:#00f5ff;animation:blink 1.5s infinite;flex-shrink:0}
-.gps-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#00f5ff}
-.gps-sub{font-size:8px;color:rgba(0,245,255,.35);letter-spacing:1px;margin-top:2px}
-.gps-stats{display:flex;gap:20px;align-items:center}
-.gps-stat{text-align:center}
-.gps-n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1}
-.gps-l{font-size:7px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
-.btn-karte{border:1px solid rgba(0,245,255,.3);background:transparent;color:#00f5ff;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:7px 14px;cursor:none;white-space:nowrap}
-
-/* ═══════════════════════════
-   FILTER BAR — DESKTOP
-   ═══════════════════════════ */
-.filter-bar{position:sticky;top:54px;z-index:200;background:#04040a;border-bottom:1px solid rgba(255,45,0,.1)}
-
-/* AKTIVE TAGS */
-.af-row{display:flex;align-items:center;gap:6px;padding:7px 40px;min-height:36px;border-bottom:1px solid rgba(255,45,0,.05);flex-wrap:wrap}
-.af-row:empty,.af-row:not(:has(.af-tag)){display:none}
-.af-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid rgba(255,45,0,.35);background:rgba(255,45,0,.05);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#ff2d00;animation:tagIn .2s ease both}
-.af-tag.g{border-color:rgba(200,255,0,.35);background:rgba(200,255,0,.05);color:#c8ff00}
-.af-tag.c{border-color:rgba(0,245,255,.35);background:rgba(0,245,255,.05);color:#00f5ff}
-.af-tag.gold{border-color:rgba(255,204,0,.35);background:rgba(255,204,0,.05);color:#ffcc00}
-.af-x{opacity:.45;font-size:12px;line-height:1;margin-left:2px;cursor:none}
-.af-x:hover{opacity:1}
-.af-reset{margin-left:auto;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.2);border:1px solid rgba(232,228,217,.08);padding:4px 10px;cursor:none;transition:.15s;flex-shrink:0}
-.af-reset:hover{color:#ff2d00;border-color:rgba(255,45,0,.3)}
-
-/* TYP ROW */
-.typ-row{display:flex;align-items:stretch;border-bottom:1px solid rgba(255,45,0,.08)}
-.typ-lbl{display:flex;align-items:center;padding:0 18px;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.12);border-right:1px solid rgba(255,45,0,.06);flex-shrink:0}
-.typ-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 24px;border:none;background:transparent;border-right:1px solid rgba(255,45,0,.06);cursor:none;transition:.2s;position:relative;flex:1;max-width:180px;gap:3px}
-.typ-btn::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#ff2d00;transform:scaleX(0);transition:.2s;transform-origin:center}
-.typ-btn.on::after{transform:scaleX(1)}
-.typ-btn:hover{background:rgba(255,45,0,.03)}
-.typ-btn.on{background:rgba(255,45,0,.05)}
-.typ-icon{font-size:18px;line-height:1}
-.typ-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.35);transition:.2s}
-.typ-btn.on .typ-name{color:#ff2d00}
-.typ-count{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:rgba(232,228,217,.15);line-height:1;transition:.2s}
-.typ-btn.on .typ-count{color:#ff2d00}
-
-/* KÜCHEN ROW */
-.kueche-row-wrap{position:relative;overflow:hidden}
-.kueche-row-wrap::after{content:'';position:absolute;right:0;top:0;bottom:0;width:48px;background:linear-gradient(to right,transparent,#04040a);pointer-events:none;z-index:1}
-.kueche-row{display:flex;align-items:center;border-bottom:1px solid rgba(255,45,0,.06);overflow-x:auto;min-height:46px}
-.kueche-row::-webkit-scrollbar{display:none}
-.kr-lbl{display:flex;align-items:center;padding:0 16px;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.1);border-right:1px solid rgba(255,45,0,.05);flex-shrink:0;white-space:nowrap}
-.kchip{display:flex;align-items:center;gap:6px;padding:12px 16px;border:none;background:transparent;border-right:1px solid rgba(255,45,0,.05);color:rgba(232,228,217,.3);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:none;transition:.15s;white-space:nowrap;flex-shrink:0}
-.kchip:hover{color:#e8e4d9;background:rgba(255,45,0,.03)}
-.kchip.on{color:#04040a;background:#ff2d00}
-.kchip.disabled{opacity:.2;pointer-events:none}
-.kchip-emoji{font-size:13px}
-.kchip-cnt{font-size:9px;color:rgba(232,228,217,.25);margin-left:1px}
-.kchip.on .kchip-cnt{color:rgba(4,4,10,.5)}
-
-/* KREIS + QUER ROW */
-.bottom-row{display:flex;align-items:stretch;overflow-x:auto}
-.bottom-row::-webkit-scrollbar{display:none}
-.kr-btn{padding:10px 12px;border:none;background:transparent;border-right:1px solid rgba(255,45,0,.05);color:rgba(232,228,217,.2);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;cursor:none;transition:.15s;white-space:nowrap;flex-shrink:0;position:relative}
-.kr-btn:hover{color:#00f5ff;background:rgba(0,245,255,.03)}
-.kr-btn.on{color:#04040a;background:#00f5ff}
-.kr-dot{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:#ff2d00;opacity:0}
-.kr-btn.has .kr-dot{opacity:1}
-.kr-btn.on .kr-dot{background:#04040a}
-.fsep{width:1px;background:rgba(255,45,0,.2);flex-shrink:0}
-.q-btn{display:flex;align-items:center;gap:6px;padding:10px 14px;border:none;background:transparent;border-right:1px solid rgba(255,45,0,.05);color:rgba(232,228,217,.22);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:none;transition:.15s;white-space:nowrap;flex-shrink:0}
-.q-btn.offe.on,.q-btn.offe:hover{color:#c8ff00;background:rgba(200,255,0,.04)}
-.q-btn.naehe.on,.q-btn.naehe:hover{color:#00f5ff;background:rgba(0,245,255,.04)}
-.q-btn.ki.on,.q-btn.ki:hover{color:#c8ff00;background:rgba(200,255,0,.04)}
-.q-btn.res.on,.q-btn.res:hover{color:#ffcc00;background:rgba(255,204,0,.04)}
-.q-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 1.5s infinite}
-
-/* RESULT BAR */
-.result-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 40px;border-bottom:1px solid rgba(255,45,0,.06)}
-.rb-l{display:flex;align-items:center;gap:12px}
-.rb-count{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;color:#ff2d00;line-height:1;transition:all .3s;min-width:40px}
-.rb-label{font-size:9px;letter-spacing:1px;color:rgba(232,228,217,.25);text-transform:uppercase}
-.rb-loading{font-size:9px;color:rgba(255,45,0,.4);display:none;letter-spacing:1px}
-.rb-r{display:flex;gap:0}
-.sort-btn{font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border:1px solid rgba(255,45,0,.08);border-right:none;color:rgba(232,228,217,.2);background:transparent;cursor:none;transition:.15s}
-.sort-btn:last-child{border-right:1px solid rgba(255,45,0,.08)}
-.sort-btn.on{border-color:#ff2d00;color:#ff2d00;background:rgba(255,45,0,.05)}
-
-/* MOBILE FAB */
-.mobile-fab{display:none;position:fixed;bottom:28px;right:24px;z-index:400;width:56px;height:56px;border-radius:50%;background:#ff2d00;border:none;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 20px rgba(255,45,0,.4);animation:fabPulse 3s ease-in-out infinite;cursor:none}
-@keyframes fabPulse{0%,100%{box-shadow:0 4px 20px rgba(255,45,0,.4)}50%{box-shadow:0 4px 32px rgba(255,45,0,.7)}}
-
-/* BOTTOM SHEET */
-.sheet-overlay{position:fixed;inset:0;background:rgba(4,4,10,.85);z-index:500;opacity:0;pointer-events:none;transition:opacity .3s}
-.sheet-overlay.on{opacity:1;pointer-events:all}
-.sheet{position:fixed;bottom:-100%;left:0;right:0;background:#04040a;border-top:1px solid rgba(255,45,0,.2);border-radius:20px 20px 0 0;z-index:501;transition:bottom .35s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
-.sheet.open{bottom:0}
-.sheet-handle{width:36px;height:4px;background:rgba(232,228,217,.15);border-radius:2px;margin:12px auto 0}
-.sheet-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,45,0,.08)}
-.sheet-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase}
-.sheet-close{width:32px;height:32px;border:1px solid rgba(232,228,217,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(232,228,217,.3);font-size:14px;cursor:none}
-.sheet-section{padding:18px 20px}
-.sheet-section-title{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(232,228,217,.2);margin-bottom:14px}
-.typ-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px}
-.typ-card{border:1px solid rgba(255,45,0,.1);padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:none;transition:.2s;background:#0a0a14}
-.typ-card.on{border-color:#ff2d00;background:rgba(255,45,0,.08)}
-.typ-card-icon{font-size:28px}
-.typ-card-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.35)}
-.typ-card.on .typ-card-name{color:#ff2d00}
-.typ-card-count{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;color:rgba(232,228,217,.2)}
-.typ-card.on .typ-card-count{color:#ff2d00}
-.kueche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kgrid-btn{border:1px solid rgba(255,45,0,.08);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:none;transition:.15s;background:#0a0a14}
-.kgrid-btn.on{border-color:#ff2d00;background:rgba(255,45,0,.06)}
-.kgrid-btn.disabled{opacity:.3;pointer-events:none}
-.kgrid-btn-emoji{font-size:20px}
-.kgrid-btn-name{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:rgba(232,228,217,.3);text-align:center}
-.kgrid-btn.on .kgrid-btn-name{color:#ff2d00}
-.kgrid-btn-cnt{font-size:10px;color:rgba(232,228,217,.2)}
-.kgrid-btn.on .kgrid-btn-cnt{color:rgba(255,45,0,.5)}
-.kreis-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.kgrid-k{border:1px solid rgba(255,45,0,.08);padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:none;transition:.15s;background:#0a0a14}
-.kgrid-k.on{border-color:#00f5ff;background:rgba(0,245,255,.05)}
-.kgrid-k-name{font-size:9px;letter-spacing:1px;color:rgba(232,228,217,.3)}
-.kgrid-k.on .kgrid-k-name{color:#00f5ff}
-.kgrid-k-cnt{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:rgba(232,228,217,.15)}
-.kgrid-k.on .kgrid-k-cnt{color:#00f5ff}
-.quer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.quer-btn-sheet{border:1px solid rgba(255,45,0,.08);padding:12px 14px;display:flex;align-items:center;gap:8px;cursor:none;transition:.15s;background:#0a0a14;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(232,228,217,.3)}
-.quer-btn-sheet.on.offe{border-color:#c8ff00;color:#c8ff00;background:rgba(200,255,0,.04)}
-.quer-btn-sheet.on.naehe{border-color:#00f5ff;color:#00f5ff;background:rgba(0,245,255,.04)}
-.quer-btn-sheet.on.ki{border-color:#c8ff00;color:#c8ff00;background:rgba(200,255,0,.04)}
-.quer-btn-sheet.on.res{border-color:#ffcc00;color:#ffcc00;background:rgba(255,204,0,.04)}
-.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 20px;border-top:1px solid rgba(255,45,0,.08);position:sticky;bottom:0;background:#04040a}
-.sheet-apply{background:#ff2d00;color:#e8e4d9;border:none;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:none}
-.sheet-reset{background:transparent;border:1px solid rgba(232,228,217,.1);color:rgba(232,228,217,.35);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:16px;cursor:none}
-
-/* HERO */
-.hero{padding:48px 40px 0;display:grid;grid-template-columns:1fr 360px;gap:36px}
-.hero-eye{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:rgba(232,228,217,.12);margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.hero-eye::before{content:'';width:22px;height:1px;background:#ff2d00}
-.hero-hl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(80px,10vw,160px);line-height:.82;text-transform:uppercase;color:#c8ff00}
-.hero-sub-hl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.9;text-transform:uppercase;color:rgba(232,228,217,.05);margin-top:-4px}
-.dynamic-hl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;color:#ff2d00;margin-top:16px;min-height:30px;letter-spacing:1px;transition:all .3s}
-.hero-desc{font-size:11px;color:rgba(232,228,217,.3);line-height:1.9;margin-top:10px;max-width:400px}
-
-/* BOT */
-.bot{margin-top:20px;border:1px solid rgba(255,45,0,.1);background:#07070f;padding:18px;position:relative;overflow:hidden;padding-bottom:46px}
-.bot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,#ff2d00,transparent)}
-.bot-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.bot-badge{font-size:7px;letter-spacing:2px;text-transform:uppercase;background:#ff2d00;color:#e8e4d9;padding:3px 8px}
-.bot-model{font-size:8px;color:rgba(232,228,217,.15);letter-spacing:1px}
-.bot-msg{font-size:11px;color:rgba(232,228,217,.55);line-height:1.8;word-break:break-word}
-.bot-msg strong{color:#e8e4d9}
-.bot-msg em{color:#c8ff00;font-style:normal}
-.bot-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-.bchip{font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:6px 11px;border:1px solid rgba(232,228,217,.07);color:rgba(232,228,217,.2);transition:.15s;cursor:none;flex-shrink:0}
-.bchip:hover,.bchip.on{border-color:#c8ff00;color:#c8ff00;background:rgba(200,255,0,.03)}
-.bot-typing{position:absolute;bottom:12px;left:18px;display:flex;align-items:center;gap:7px;font-size:8px;letter-spacing:1px;color:rgba(255,45,0,.3);text-transform:uppercase}
-.bot-dots{display:flex;gap:3px}
-.bot-dot{width:3px;height:3px;border-radius:50%;background:#ff2d00;animation:bounce 1.2s infinite}
-.bot-dot:nth-child(2){animation-delay:.2s}
-.bot-dot:nth-child(3){animation-delay:.4s}
-
-/* HEATMAP */
-.hm-title{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(232,228,217,.15);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.hm-live{width:5px;height:5px;border-radius:50%;background:#ff2d00;animation:blink 1.5s infinite}
-.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-.hm-cell{background:#07070f;border:1px solid rgba(255,45,0,.05);padding:10px 8px;transition:.15s;position:relative;overflow:hidden;cursor:none}
-.hm-cell:hover,.hm-cell.on{background:#0a0a18;border-color:rgba(255,45,0,.25)}
-.hm-cell.leader{animation:leaderPulse 3s ease-in-out infinite}
-@keyframes leaderPulse{0%,100%{box-shadow:0 0 0 rgba(200,255,0,0)}50%{box-shadow:0 0 16px rgba(200,255,0,.15)}}
-.hm-cell::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#ff2d00;transform:scaleX(0);transition:.2s;transform-origin:left}
-.hm-cell:hover::after,.hm-cell.on::after{transform:scaleX(1)}
-.hm-k{font-size:7px;letter-spacing:1px;color:rgba(232,228,217,.15);margin-bottom:3px}
-.hm-n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1}
-.hm-b{height:1px;background:rgba(255,45,0,.08);margin-top:7px}
-.hm-bf{height:100%;background:#ff2d00;transition:width 1.2s ease}
-
-/* SCORE */
-.score-strip{margin-top:12px;border:1px solid rgba(255,45,0,.06);background:#07070f;padding:13px 15px}
-.ss-title{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.15);margin-bottom:8px}
-.ss-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,45,0,.03)}
-.ss-row:last-child{border-bottom:none}
-.ss-name{font-size:10px;color:rgba(232,228,217,.4);flex:1}
-.ss-bar{width:50px;height:1px;background:rgba(255,45,0,.08)}
-.ss-fill{height:100%;background:#ff2d00}
-.ss-n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:#ff2d00;min-width:22px;text-align:right}
-
-/* PULSE */
-.pulse-moment{margin:40px 40px 0;border:2px solid #ff2d00;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden;flex-wrap:wrap}
-.pulse-moment::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,45,0,.04),transparent 70%);pointer-events:none}
-.pm-eye{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,45,0,.4);margin-bottom:6px;display:flex;align-items:center;gap:5px}
-.pm-eye::before{content:'';width:4px;height:4px;border-radius:50%;background:#ff2d00;animation:blink 1s infinite}
-.pm-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:42px;text-transform:uppercase;line-height:.9;color:#ff2d00}
-.pm-sub{font-size:10px;color:rgba(232,228,217,.3);margin-top:6px;line-height:1.6}
-.pm-stats{display:flex;gap:14px;flex-wrap:wrap}
-.pm-stat{border:1px solid rgba(255,45,0,.12);padding:12px 16px;text-align:center}
-.pm-sn{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:#ff2d00;line-height:1}
-.pm-sl{font-size:7px;letter-spacing:2px;color:rgba(232,228,217,.2);text-transform:uppercase;margin-top:2px}
-
-/* STIMMUNG */
-.stimmung{margin:0 40px;margin-top:32px;border:1px solid rgba(255,45,0,.07);padding:22px 26px}
-.st-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;margin-bottom:4px}
-.st-sub{font-size:9px;color:rgba(232,228,217,.22);margin-bottom:14px;letter-spacing:.5px}
-.st-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.stchip{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:8px 15px;border:1px solid rgba(255,45,0,.07);color:rgba(232,228,217,.22);transition:.2s;cursor:none}
-.stchip:hover,.stchip.on{border-color:#c8ff00;color:#c8ff00;background:rgba(200,255,0,.03)}
-.st-result{background:#07070f;border:1px solid rgba(200,255,0,.1);padding:14px 18px;display:none}
-.st-result.show{display:block}
-.str-lbl{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#c8ff00;margin-bottom:8px}
-.str-rec{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#e8e4d9;padding:7px 0;border-bottom:1px solid rgba(200,255,0,.04)}
-.str-rec:last-child{border-bottom:none}
-
-/* SECTION */
-.sh{display:flex;align-items:baseline;justify-content:space-between;padding:26px 40px 14px}
-.sh-t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.sh-t::before{content:'—';color:#ff2d00}
-.sh-r{font-size:9px;letter-spacing:2px;color:rgba(232,228,217,.15);text-transform:uppercase}
-
-/* LOADING STATE */
-.loading-state{grid-column:1/-1;padding:60px 40px;text-align:center}
-.loading-dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
-.loading-dot{width:8px;height:8px;border-radius:50%;background:#ff2d00;animation:bounce 1.2s infinite}
-.loading-dot:nth-child(2){animation-delay:.2s}
-.loading-dot:nth-child(3){animation-delay:.4s}
-.loading-txt{font-size:10px;letter-spacing:2px;color:rgba(232,228,217,.2);text-transform:uppercase}
-
-/* GRID */
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);padding:0 40px;gap:0}
-.mcard{border:1px solid rgba(255,45,0,.07);border-top:none;border-left:none;padding:0 0 22px;position:relative;background:#04040a;transition:.15s;overflow:hidden;cursor:none}
-.mcard:hover{background:#06060e}
-.mcard:nth-child(3n+1){border-left:1px solid rgba(255,45,0,.07)}
-.mcard:nth-child(-n+3){border-top:1px solid rgba(255,45,0,.07)}
-.mcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#ff2d00;transform:scaleX(0);transition:.22s;transform-origin:left}
-.mcard:hover::after{transform:scaleX(1)}
-.mc-img{width:100%;height:140px;object-fit:cover;opacity:.7;display:block}
-.mc-img-placeholder{width:100%;height:80px;background:#07070f;display:flex;align-items:center;justify-content:center;font-size:28px;opacity:.3}
-.mc-body{padding:16px 18px 0}
-.mc-badges{display:flex;gap:4px;flex-wrap:wrap;min-height:18px;margin-bottom:10px}
-.mcb{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;font-family:'DM Mono',monospace}
-.mcb.volt{background:#c8ff00;color:#04040a}
-.mcb.red{background:#ff2d00;color:#e8e4d9}
-.mcb.cyan{background:#00f5ff;color:#04040a}
-.mcb.gold{background:#ffcc00;color:#04040a}
-.mcb.ghost{border:1px solid rgba(232,228,217,.1);color:rgba(232,228,217,.25)}
-.mc-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;line-height:1;color:#e8e4d9;margin-bottom:4px}
-.mc-type{font-size:10px;color:#ff2d00;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
-.mc-meta{font-size:9px;color:rgba(232,228,217,.2);line-height:1.6}
-.mc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,45,0,.05)}
-.mc-stars{font-size:10px;color:#c8ff00;letter-spacing:1.5px}
-.mc-dist{font-size:8px;color:rgba(0,245,255,.35);text-transform:uppercase;letter-spacing:1px}
-.mc-score{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:#ff2d00}
-
-/* EMPTY STATE */
-.empty-state{grid-column:1/-1;padding:60px 40px;text-align:center}
-.es-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:36px;color:rgba(232,228,217,.1);text-transform:uppercase;margin-bottom:10px}
-.es-sub{font-size:10px;color:rgba(232,228,217,.18);letter-spacing:.5px}
-.es-reset{display:inline-block;margin-top:16px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#ff2d00;border:1px solid rgba(255,45,0,.3);padding:8px 16px;cursor:none}
-
-/* VOLT BLOCK */
-.volt-block{margin:40px 40px 0;background:#c8ff00;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.vb-l{padding:34px}
-.vb-eye{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(4,4,10,.35);margin-bottom:8px}
-.vb-hl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:50px;line-height:.85;text-transform:uppercase;color:#04040a;margin-bottom:8px}
-.vb-sub{font-size:10px;color:rgba(4,4,10,.38);line-height:1.6}
-.vb-r{border-left:1px solid rgba(4,4,10,.1)}
-.vb-item{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(4,4,10,.07);transition:.15s}
-.vb-item:last-child{border-bottom:none}
-.vb-item:hover{background:rgba(4,4,10,.05)}
-.vb-nm{font-size:11px;color:#04040a}
-.vb-meta{font-size:9px;color:rgba(4,4,10,.38);margin-top:2px;letter-spacing:.5px}
-.vb-btn{font-size:8px;letter-spacing:2px;text-transform:uppercase;background:#04040a;color:#c8ff00;border:none;padding:6px 12px;font-family:'DM Mono',monospace;cursor:none}
-
-/* KI SECTION */
-.ki-section{margin:0 40px;margin-top:40px;border:1px solid rgba(255,45,0,.1);background:#07070f;padding:28px}
-.ki-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
-.ki-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;text-transform:uppercase}
-.ki-status{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#c8ff00;border:1px solid rgba(200,255,0,.2);padding:4px 10px;display:flex;align-items:center;gap:5px}
-.ki-status::before{content:'';width:4px;height:4px;border-radius:50%;background:#c8ff00;animation:blink 1.5s infinite}
-.ki-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,45,0,.06)}
-.ki-card{background:#07070f;padding:20px;transition:.15s}
-.ki-card:hover{background:#0a0a18}
-.ki-icon{font-size:22px;margin-bottom:10px}
-.ki-card-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;color:#e8e4d9;margin-bottom:6px}
-.ki-card-desc{font-size:9px;color:rgba(232,228,217,.3);line-height:1.7}
-.ki-card-tag{display:inline-block;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:3px 7px;margin-top:10px;border:1px solid rgba(200,255,0,.2);color:#c8ff00}
-
-/* TICKER */
-.ticker-wrap{border-top:1px solid rgba(255,45,0,.07);margin-top:48px;overflow:hidden}
-.ticker-row{padding:6px 0;overflow:hidden;border-bottom:1px solid rgba(255,45,0,.04)}
-.tick{display:flex;white-space:nowrap}
-.tick.l{animation:tL 28s linear infinite}
-.tick.r{animation:tR 28s linear infinite}
-.ti{font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:0 28px;color:rgba(255,45,0,.28)}
-.ti b{color:#ff2d00;font-weight:400}
-.ti.g{color:rgba(200,255,0,.22)}
-.ti.g b{color:#c8ff00}
-
-/* FOOTER */
-
-.fc-title{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#ff2d00;margin-bottom:12px}
-.fc-link{display:block;font-size:10px;color:rgba(232,228,217,.22);margin-bottom:8px;letter-spacing:.3px;transition:.15s;text-decoration:none}
-.fc-link:hover{color:#e8e4d9}
-.fc-desc{font-size:10px;color:rgba(232,228,217,.18);line-height:1.9;margin-top:8px}
-.fc-copy{font-size:8px;color:rgba(232,228,217,.1);margin-top:16px;letter-spacing:.5px}
-
-/* DETAIL PANEL */
-.ov{position:fixed;inset:0;background:rgba(4,4,10,.88);z-index:600;opacity:0;pointer-events:none;transition:.25s}
-.ov.on{opacity:1;pointer-events:all}
-.panel{position:fixed;top:0;right:-500px;width:460px;height:100vh;background:#04040a;border-left:1px solid rgba(255,45,0,.1);z-index:601;transition:right .3s ease;overflow-y:auto}
-.panel.open{right:0}
-.p-hero{min-height:200px;background:#07070f;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background-size:cover;background-position:center}
-.p-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(4,4,10,.9),rgba(4,4,10,.2))}
-.p-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:90px;color:#ff2d00;opacity:.04;text-transform:uppercase;pointer-events:none}
-.p-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid rgba(232,228,217,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#e8e4d9;transition:.15s;cursor:none;z-index:10;background:rgba(4,4,10,.7)}
-.p-score-box{position:absolute;top:12px;left:20px;border:1px solid rgba(255,45,0,.3);padding:7px 10px;background:#04040a;z-index:1}
-.psn{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;color:#ff2d00;line-height:1}
-.psl{font-size:7px;letter-spacing:1px;color:rgba(232,228,217,.18);text-transform:uppercase}
-.p-name{position:relative;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;line-height:.92;color:#e8e4d9}
-.p-sub{position:relative;font-size:9px;color:rgba(232,228,217,.25);margin-top:5px;letter-spacing:1.5px;text-transform:uppercase}
-.p-body{padding:20px}
-.p-tags{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
-.p-desc{font-size:11px;color:rgba(232,228,217,.4);line-height:1.9;margin-bottom:16px}
-.p-rows{border-top:1px solid rgba(255,45,0,.05);border-bottom:1px solid rgba(255,45,0,.05);margin-bottom:16px}
-.p-row{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,45,0,.04)}
-.p-row:last-child{border-bottom:none}
-.p-lbl{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.16);min-width:64px;padding-top:1px;flex-shrink:0}
-.p-val{font-size:10px;color:#e8e4d9}
-.pred{border-left:2px solid #c8ff00;padding:10px 14px;margin-bottom:16px}
-.pred-txt{font-size:10px;color:rgba(200,255,0,.55);line-height:1.7}
-.pred-txt strong{color:#c8ff00}
-.btn-res{display:block;width:100%;background:#ff2d00;color:#e8e4d9;border:none;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:16px;text-align:center;margin-bottom:8px;transition:opacity .2s;cursor:none}
-.btn-res:hover{opacity:.85}
-.p-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
-.p-act{padding:12px;background:transparent;border:1px solid rgba(255,45,0,.07);color:rgba(232,228,217,.25);font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;transition:.15s;text-align:center;cursor:none}
-.p-act:hover{color:#e8e4d9;border-color:rgba(255,45,0,.2)}
-.rev-item{border:1px solid rgba(255,45,0,.05);padding:12px 14px;margin-bottom:5px;background:#07070f}
-.rev-user{font-size:9px;color:#ff2d00;letter-spacing:1px;margin-bottom:4px}
-.rev-txt{font-size:10px;color:rgba(232,228,217,.32);line-height:1.7}
-.rev-stars{color:#c8ff00;font-size:10px;float:right;letter-spacing:2px}
-
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
-@keyframes tL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes tR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
-@keyframes tagIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes countUp{from{transform:translateY(4px);opacity:0}to{transform:translateY(0);opacity:1}}
-
-/* MOBILE */
-@media(max-width:768px){
-  #cur,#cur2{display:none}
-  body{cursor:auto}
-  nav{padding:0 16px;height:48px}
-  .nav-links{display:none}
-  .gps-strip{padding:8px 16px}
-  .gps-stats{gap:14px}
-  .filter-bar{display:none}
-  .mobile-fab{display:flex}
-  .hero{grid-template-columns:1fr;padding:24px 16px 0;gap:20px}
-  .hero-hl{font-size:clamp(68px,18vw,100px)}
-  .dynamic-hl{font-size:18px}
-  .pulse-moment{margin:24px 16px 0;flex-direction:column;padding:18px}
-  .pm-title{font-size:34px}
-  .stimmung{margin:0 16px;margin-top:24px;padding:18px}
-  .sh{padding:18px 16px 10px}
-  .mgrid{grid-template-columns:1fr 1fr;padding:0 16px}
-  .mcard:nth-child(3n+1){border-left:none}
-  .mcard:nth-child(2n+1){border-left:1px solid rgba(255,45,0,.07)}
-  .mcard:nth-child(-n+2){border-top:1px solid rgba(255,45,0,.07)}
-  .mc-name{font-size:18px}
-  .volt-block{margin:24px 16px 0;grid-template-columns:1fr}
-  .vb-r{border-left:none;border-top:1px solid rgba(4,4,10,.1)}
-  .ki-section{margin:24px 16px 0}
-  .ki-grid{grid-template-columns:1fr}
-  
-  .panel{width:100%;right:-100%}
-  .result-bar{padding:7px 16px}
-  .typ-cards{grid-template-columns:repeat(2,1fr)}
-}
-@media(min-width:769px){
-  .sheet,.sheet-overlay,.mobile-fab{display:none!important}
+html{scroll-behavior:smooth}
+body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overflow-x:hidden;min-height:100vh}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.g-nav{position:sticky;top:0;z-index:60;height:64px;background:rgba(4,4,10,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,45,0,.12)}
+.g-head{max-width:1240px;margin:0 auto;padding:34px 22px 18px}
+.g-eye{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:3px;color:rgba(232,228,217,.5);margin-bottom:14px}
+.g-eye i{width:7px;height:7px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00}
+.g-head h1{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(34px,6.4vw,68px);line-height:.92;text-transform:uppercase;letter-spacing:.5px}
+.g-head h1 span{color:#ff2d00;display:block}
+.g-head h2{font-weight:400;font-size:12.5px;line-height:1.7;color:rgba(232,228,217,.6);max-width:640px;margin-top:14px}
+.g-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.g-stats div{display:flex;flex-direction:column}
+.g-stats b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;color:#e8e4d9}
+.g-stats b.v{color:#c8ff00}.g-stats b.c{color:#00e0ff}
+.g-stats span{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.45);margin-top:4px}
+.g-bar{position:sticky;top:64px;z-index:50;background:rgba(4,4,10,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,228,217,.07);padding:12px 0 0}
+.g-bar-in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;gap:10px}
+.g-search{flex:1;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:1px solid rgba(232,228,217,.14);background:#0a0a14;color:rgba(232,228,217,.5);border-radius:2px}
+.g-search:focus-within{border-color:#ff2d00;color:#ff2d00}
+.g-search input{flex:1;min-width:0;background:none;border:none;outline:none;color:#e8e4d9;font:inherit;font-size:16px}
+.g-search input::placeholder{color:rgba(232,228,217,.35)}
+.g-fbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;background:#ff2d00;color:#04040a;font-size:11px;letter-spacing:2px;font-weight:500;border-radius:2px;flex-shrink:0}
+.g-fbtn em[hidden]{display:none}
+.g-fbtn em{font-style:normal;background:#04040a;color:#ff2d00;border-radius:10px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:0;padding:0 5px}
+.g-chips{max-width:1240px;margin:0 auto;padding:12px 22px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.g-chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid rgba(232,228,217,.16);border-radius:18px;font-size:11px;letter-spacing:.5px;color:rgba(232,228,217,.8);white-space:nowrap;transition:.15s}
+.chip:hover{border-color:rgba(232,228,217,.4)}
+.chip.on{background:#e8e4d9;color:#04040a;border-color:#e8e4d9}
+.chip[data-q="offe"].on{background:#c8ff00;border-color:#c8ff00}
+.chip-sep{width:1px;flex-shrink:0;background:rgba(232,228,217,.12);margin:4px 2px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c8ff00;display:inline-block}
+.chip.on .dot{background:#04040a}
+.g-main{max-width:1240px;margin:0 auto;padding:22px 22px 10px}
+.g-dice{width:100%;display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid rgba(200,255,0,.35);background:linear-gradient(135deg,rgba(200,255,0,.10),rgba(0,224,255,.04));text-align:left;border-radius:2px;transition:.2s}
+.g-dice:hover{border-color:#c8ff00}
+.g-dice-ic{width:58px;height:58px;border-radius:12px;background:#c8ff00;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .5s}
+.g-dice.roll .g-dice-ic{transform:rotate(360deg) scale(.9)}
+.g-dice-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.g-dice-tx b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase;line-height:1}
+.g-dice-tx span{font-size:11px;line-height:1.5;color:rgba(232,228,217,.6)}
+.g-dice-go{font-size:11px;letter-spacing:2px;color:#c8ff00;flex-shrink:0}
+.g-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(232,228,217,.45);margin-bottom:10px}
+.g-vibe{margin-top:22px}
+.g-vibe-row{display:flex;gap:8px;flex-wrap:wrap}
+.vchip{height:34px;padding:0 13px;border:1px solid rgba(255,45,0,.28);font-size:11px;color:rgba(232,228,217,.8);border-radius:2px;transition:.15s}
+.vchip:hover{border-color:#ff2d00}
+.vchip.on{background:#ff2d00;border-color:#ff2d00;color:#04040a}
+.g-res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:30px;padding-bottom:12px;border-bottom:1px solid rgba(232,228,217,.08);flex-wrap:wrap}
+.g-res-head b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:40px;line-height:.9;color:#ff2d00}
+.g-res-head span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.55)}
+.g-sort{display:flex;border:1px solid rgba(232,228,217,.14)}
+.g-sort button{height:32px;padding:0 12px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.55)}
+.g-sort button.on{background:rgba(255,45,0,.12);color:#ff2d00}
+.g-active{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.g-active:empty{display:none}
+.atag{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px;background:rgba(232,228,217,.07);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-radius:14px}
+.atag b{color:#ff2d00;font-weight:400}
+.atag.clr{background:none;color:#ff2d00}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid rgba(232,228,217,.08);background:#07070f;border-radius:2px;overflow:hidden;transition:border-color .15s,transform .15s}
+.card:hover{border-color:rgba(255,45,0,.5);transform:translateY(-2px)}
+.card.t3{border-color:rgba(255,45,0,.6)}.card.t2{border-color:rgba(200,255,0,.45)}
+.c-img{position:relative;aspect-ratio:16/9;background:#0c0c18 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:rgba(232,228,217,.25);font-size:30px}
+.c-img.no{aspect-ratio:auto;height:74px;justify-content:flex-end;padding-right:16px;font-size:26px}
+.c-img img{width:100%;height:100%;object-fit:cover;display:block}
+.c-badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 7px;background:rgba(4,4,10,.82);border:1px solid rgba(232,228,217,.2);color:#e8e4d9}
+.b.open{color:#c8ff00;border-color:rgba(200,255,0,.5)}
+.b.zue{color:rgba(232,228,217,.6)}
+.b.res{color:#00e0ff;border-color:rgba(0,224,255,.45)}
+.c-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.c-type{font-size:11px;color:#ff2d00;display:flex;align-items:center;gap:6px}
+.c-meta{font-size:11px;color:rgba(232,228,217,.55);line-height:1.5}
+.c-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;font-size:11px;color:rgba(232,228,217,.55);border-top:1px solid rgba(232,228,217,.06)}
+.c-foot .st{color:#c8ff00}
+.g-more{text-align:center;padding:24px 0 10px}
+.g-more button{height:48px;padding:0 30px;border:1px solid #ff2d00;color:#ff2d00;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.g-more button:hover{background:#ff2d00;color:#04040a}
+.empty{grid-column:1/-1;text-align:center;padding:60px 10px;border:1px dashed rgba(232,228,217,.12)}
+.empty b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;display:block}
+.empty p{font-size:12px;color:rgba(232,228,217,.6);margin:10px 0 18px}
+.empty button{height:42px;padding:0 20px;background:#ff2d00;color:#04040a;font-size:11px;letter-spacing:2px}
+.load{grid-column:1/-1;padding:40px 0;text-align:center;font-size:11px;letter-spacing:2px;color:rgba(232,228,217,.4)}
+.sp-hub-top{grid-column:1/-1}
+/* Sheet */
+.sh-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;opacity:0;pointer-events:none;transition:.2s}
+.sh-ov.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;z-index:201;left:0;right:0;bottom:0;max-height:88vh;background:#0a0a14;border-top:1px solid rgba(255,45,0,.35);border-radius:16px 16px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sh.on{transform:none}
+@media(min-width:760px){.sh{left:auto;top:0;bottom:0;width:440px;max-height:none;border-radius:0;border-top:none;border-left:1px solid rgba(255,45,0,.35);transform:translateX(105%)}.sh.on{transform:none}.sh-grip{display:none}}
+.sh-top{position:relative;padding:18px 20px 12px;border-bottom:1px solid rgba(232,228,217,.07)}
+.sh-grip{width:40px;height:4px;border-radius:2px;background:rgba(232,228,217,.25);margin:0 auto 12px}
+.sh-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;text-transform:uppercase}
+.sh-x{position:absolute;right:16px;bottom:12px;width:40px;height:40px;border:1px solid rgba(232,228,217,.18);font-size:22px;line-height:1}
+.sh-body{overflow-y:auto;padding:4px 20px 20px;flex:1;overscroll-behavior:contain}
+.sh-sec{padding-top:20px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(232,228,217,.16)}
+.seg button{height:44px;font-size:11px;border-right:1px solid rgba(232,228,217,.1)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:#ff2d00;color:#04040a}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.kgrid button{min-height:44px;padding:8px 10px;border:1px solid rgba(232,228,217,.12);font-size:11px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.kgrid button em{font-style:normal;color:rgba(232,228,217,.4);font-size:10px}
+.kgrid button.on{border-color:#ff2d00;background:rgba(255,45,0,.12);color:#ff2d00}
+.kreis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.kreis button{height:46px;border:1px solid rgba(232,228,217,.12);font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.kreis button em{font-family:'DM Mono',monospace;font-style:normal;font-weight:400;font-size:9px;color:rgba(232,228,217,.4);margin-top:3px}
+.kreis button.on{border-color:#00e0ff;background:rgba(0,224,255,.1);color:#00e0ff}
+.kreis button.all{grid-column:1/-1;height:40px;font-size:15px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg button{min-height:46px;padding:8px 12px;border:1px solid rgba(232,228,217,.12);font-size:11px;text-align:left;display:flex;align-items:center;gap:8px}
+.tg button.on{border-color:#c8ff00;color:#c8ff00;background:rgba(200,255,0,.08)}
+.sh-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(232,228,217,.07)}
+.sh-reset{height:50px;border:1px solid rgba(232,228,217,.2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.sh-go{height:50px;background:#ff2d00;color:#04040a;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.sh-go b{font-weight:500}
+body.lock{overflow:hidden}
+@media(max-width:600px){
+  .g-head{padding:24px 16px 14px}.g-bar-in,.g-chips,.g-main{padding-left:16px;padding-right:16px}
+  .g-fbtn span{display:none}.g-fbtn{padding:0 14px}
+  .g-grid{grid-template-columns:1fr}
+  .g-dice-go{display:none}.g-dice-tx b{font-size:22px}
+  .kreis{grid-template-columns:repeat(4,1fr)}
+  .g-res-head b{font-size:34px}
 }
 </style>
+
 <!-- SP_BOOST v1 · Money-Loop: Tier-Badges + Glow -->
 <style>
 .mcb.sp-boost{background:rgba(200,255,0,.14);color:#c8ff00;border:1px solid rgba(200,255,0,.7);box-shadow:0 0 10px rgba(200,255,0,.3)}
@@ -552,405 +288,125 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 </head>
 <body>
 <script src="/location-links.js"></script>
-<div id="cur"></div><div id="cur2"></div>
+<!-- SP_GASTRO v3 · neu ufbaut 16.12.2026 -->
+<nav class="spm-nav g-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
-
-<div hidden><div id="ta"></div><div id="tb"></div></div>
-
-<!-- NAV -->
-<nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
-<header data-seo="sp-seo-hero-done" style="padding:24px 40px 16px;border-bottom:1px solid rgba(255,45,0,.08)">
-<h1 style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,5vw,46px);line-height:.96;text-transform:uppercase;color:#e8e4d9;margin:0">Gastro in Zürich: <span style="color:#ff2d00">Restaurants, Cafés &amp; Bars</span></h1>
-<h2 style="font-family:'DM Mono',monospace;font-weight:400;font-size:12.5px;letter-spacing:.4px;line-height:1.5;color:rgba(232,228,217,.5);text-transform:none;margin:9px 0 0;max-width:660px">Die besten Restaurants, Cafés und Bars in allen zwölf Kreisen — handkuratiert, mit Live-Öffnungsstatus und echten Bewertungen.</h2>
+<header class="g-head">
+  <div class="g-eye"><i></i>STADTPULS · ZÜRICH · GASTRO</div>
+  <h1>Gastro in Zürich: <span>Restaurants, Cafés &amp; Bars</span></h1>
+  <h2>Alli Lokal vo Kreis 1 bis 12 — mit Öffnigsziite, Küchi und Kreis. Gsponserti Iiträg sind immer markiert.</h2>
+  <div class="g-stats">
+    <div><b id="st-all">—</b><span>Lokal</span></div>
+    <div><b id="st-open" class="v">—</b><span>Jetzt offe</span></div>
+    <div><b id="st-res" class="c">—</b><span>Online reservierbar</span></div>
+  </div>
 </header>
 
-
-<!-- GPS STRIP -->
-<div class="gps-strip">
-  <div class="gps-left">
-    <div class="gps-dot"></div>
-    <div>
-      <div class="gps-title">GPS AKTIV — KREIS 4 · LANGSTRASSE · ZÜRICH</div>
-      <div class="gps-sub">Standort live · Letzte Aktualisierig: gerade jetzt · Distanz 0–2km Radius</div>
-    </div>
+<!-- SUECHI + FILTER (sticky) -->
+<div class="g-bar" id="g-bar">
+  <div class="g-bar-in">
+    <label class="g-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Name, Strass oder Küchi …" autocomplete="off" oninput="onSearch(this.value)"></label>
+    <button class="g-fbtn" onclick="openSheet()" aria-label="Filter öffne"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>FILTER</span><em id="f-badge" hidden>0</em></button>
   </div>
-  <div class="gps-stats">
-    <div class="gps-stat"><div class="gps-n" id="gps-n1" style="color:#00f5ff">—</div><div class="gps-l" style="color:rgba(0,245,255,.35)">LOKALE TOTAL</div></div>
-    <div class="gps-stat"><div class="gps-n" id="gps-n2" style="color:#c8ff00">—</div><div class="gps-l" style="color:rgba(200,255,0,.35)">RESTAURANTS</div></div>
-    <div class="gps-stat"><div class="gps-n" id="gps-n3" style="color:#ff2d00">—</div><div class="gps-l" style="color:rgba(255,45,0,.35)">BARS & CAFÉS</div></div>
-    <button class="btn-karte">ZEIG MIR D KARTE →</button>
-  </div>
-</div>
-
-<!-- FILTER BAR DESKTOP -->
-<div class="filter-bar">
-  <div class="af-row" id="af-row"></div>
-  <div class="typ-row">
-    <div class="typ-lbl">TYP</div>
-    <button class="typ-btn on" onclick="setTyp(this,'all')" data-typ="all">
-      <div class="typ-icon">🍽️</div><div class="typ-name">ALLES</div><div class="typ-count" id="tc-all">—</div>
-    </button>
-    <button class="typ-btn" onclick="setTyp(this,'restaurant')" data-typ="restaurant">
-      <div class="typ-icon">🍴</div><div class="typ-name">RESTAURANT</div><div class="typ-count" id="tc-rest">—</div>
-    </button>
-    <button class="typ-btn" onclick="setTyp(this,'bar')" data-typ="bar">
-      <div class="typ-icon">🍸</div><div class="typ-name">BAR</div><div class="typ-count" id="tc-bar">—</div>
-    </button>
-    <button class="typ-btn" onclick="setTyp(this,'cafe')" data-typ="cafe">
-      <div class="typ-icon">☕</div><div class="typ-name">CAFÉ</div><div class="typ-count" id="tc-cafe">—</div>
-    </button>
-  </div>
-  <div class="kueche-row-wrap">
-    <div class="kueche-row" id="kueche-row">
-      <div class="kr-lbl" id="kr-lbl">KÜCHE</div>
-      <div id="kueche-btns" style="display:flex"></div>
-    </div>
-  </div>
-  <div class="bottom-row">
-    <button class="kr-btn on" onclick="setKreis(this,'all')">ALLE</button>
-    <button class="kr-btn has" onclick="setKreis(this,1)">K1<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,2)">K2<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,3)">K3<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,4)">K4<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,5)">K5<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,6)">K6<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,7)">K7<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,8)">K8<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,9)">K9<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,10)">K10<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,11)">K11<div class="kr-dot"></div></button>
-    <button class="kr-btn has" onclick="setKreis(this,12)">K12<div class="kr-dot"></div></button>
-    <div class="fsep"></div>
-    <button class="q-btn offe" id="qb-offe" onclick="setQuer(this,'offe')"><div class="q-dot"></div>JETZT OFFE</button>
-    <button class="q-btn naehe" id="qb-naehe" onclick="setQuer(this,'naehe')">📍 IN DER NÄHE</button>
-    <button class="q-btn ki" id="qb-ki" onclick="setQuer(this,'ki')">🤖 KI TOP PICK</button>
-    <button class="q-btn res" id="qb-res" onclick="setQuer(this,'res')">🍽️ RESERVIERBAR</button>
-  </div>
-  <div class="result-bar">
-    <div class="rb-l">
-      <div class="rb-count" id="rb-count">—</div>
-      <div class="rb-label" id="rb-label">RESTAURANTS · CAFÉS · BARS</div>
-      <div class="rb-loading" id="rb-loading">● LÄDT...</div>
-    </div>
-    <div class="rb-r">
-      <button class="sort-btn on" onclick="setSort(this,'score')">SCORE</button>
-      <button class="sort-btn" onclick="setSort(this,'dist')">KREIS</button>
-      <button class="sort-btn" onclick="setSort(this,'neu')">NEU</button>
-    </div>
+  <div class="g-chips" id="g-chips">
+    <button class="chip" data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
+    <button class="chip" data-q="naehe" onclick="toggleQ('naehe')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>In der Nächi</button>
+    <button class="chip" data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
+    <button class="chip" data-q="res" onclick="toggleQ('res')">Reservierbar</button>
+    <span class="chip-sep"></span>
+    <button class="chip t" data-typ="restaurant" onclick="setTyp('restaurant')">Restaurant</button>
+    <button class="chip t" data-typ="bar" onclick="setTyp('bar')">Bar</button>
+    <button class="chip t" data-typ="cafe" onclick="setTyp('cafe')">Café</button>
   </div>
 </div>
 
-<!-- MOBILE FAB -->
-<button class="mobile-fab" onclick="openSheet()" aria-label="Filter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#04040a" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="8" cy="7" r="2.6" fill="#04040a"/><circle cx="15" cy="12" r="2.6" fill="#04040a"/><circle cx="10" cy="17" r="2.6" fill="#04040a"/></svg></button>
+<main class="g-main">
+  <!-- WÜRFEL -->
+  <button class="g-dice" onclick="rollDice()" id="g-dice">
+    <span class="g-dice-ic" id="dice-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#04040a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="#04040a"/><circle cx="16" cy="8" r="1.4" fill="#04040a"/><circle cx="12" cy="12" r="1.4" fill="#04040a"/><circle cx="8" cy="16" r="1.4" fill="#04040a"/><circle cx="16" cy="16" r="1.4" fill="#04040a"/></svg></span>
+    <span class="g-dice-tx"><b>Kei Plan? Würfle.</b><span id="dice-sub">De Zuefall wählt es Lokal us dinere Uswahl — direkt ufs Profil.</span></span>
+    <span class="g-dice-go">WÜRFLE →</span>
+  </button>
 
-<!-- BOTTOM SHEET -->
-<div class="sheet-overlay" id="sh-ov" onclick="closeSheet()"></div>
-<div class="sheet" id="sheet">
-  <div class="sheet-handle"></div>
-  <div class="sheet-header">
-    <div class="sheet-title">FILTER</div>
-    <div class="sheet-close" onclick="closeSheet()">✕</div>
-  </div>
-  <div class="sheet-section">
-    <div class="sheet-section-title">TYP</div>
-    <div class="typ-cards">
-      <div class="typ-card on" onclick="sheetTyp(this,'all')" data-typ="all">
-        <div class="typ-card-icon">🍽️</div><div class="typ-card-name">ALLES</div><div class="typ-card-count" id="stc-all">—</div>
-      </div>
-      <div class="typ-card" onclick="sheetTyp(this,'restaurant')" data-typ="restaurant">
-        <div class="typ-card-icon">🍴</div><div class="typ-card-name">RESTAURANT</div><div class="typ-card-count" id="stc-rest">—</div>
-      </div>
-      <div class="typ-card" onclick="sheetTyp(this,'bar')" data-typ="bar">
-        <div class="typ-card-icon">🍸</div><div class="typ-card-name">BAR</div><div class="typ-card-count" id="stc-bar">—</div>
-      </div>
-      <div class="typ-card" onclick="sheetTyp(this,'cafe')" data-typ="cafe">
-        <div class="typ-card-icon">☕</div><div class="typ-card-name">CAFÉ</div><div class="typ-card-count" id="stc-cafe">—</div>
-      </div>
+  <!-- VIBE -->
+  <div class="g-vibe">
+    <div class="g-lbl">Was hesch Luscht?</div>
+    <div class="g-vibe-row" id="vibe-row">
+      <button class="vchip" data-v="ruhig" onclick="setVibe('ruhig')">Gmüetlich</button>
+      <button class="vchip" data-v="romantisch" onclick="setVibe('romantisch')">Romantisch</button>
+      <button class="vchip" data-v="schnell" onclick="setVibe('schnell')">Schnell</button>
+      <button class="vchip" data-v="vegisch" onclick="setVibe('vegisch')">Vegi &amp; Vegan</button>
+      <button class="vchip" data-v="budget" onclick="setVibe('budget')">Budget</button>
+      <button class="vchip" data-v="besonders" onclick="setVibe('besonders')">Bsunders</button>
     </div>
   </div>
-  <div class="sheet-section">
-    <div class="sheet-section-title">KÜCHE</div>
-    <div class="kueche-grid" id="sheet-kueche"><div style="color:#333;font-size:10px;grid-column:1/-1;text-align:center;padding:20px">Laded...</div></div>
-  </div>
-  <div class="sheet-section">
-    <div class="sheet-section-title">KREIS</div>
-    <div class="kreis-grid" id="sheet-kreis"></div>
-  </div>
-  <div class="sheet-section">
-    <div class="sheet-section-title">WEITERE FILTER</div>
-    <div class="quer-grid">
-      <div class="quer-btn-sheet offe" id="sqb-offe" onclick="sheetQuer(this,'offe')"><div class="q-dot"></div>JETZT OFFE</div>
-      <div class="quer-btn-sheet naehe" id="sqb-naehe" onclick="sheetQuer(this,'naehe')">📍 IN DER NÄHE</div>
-      <div class="quer-btn-sheet ki" id="sqb-ki" onclick="sheetQuer(this,'ki')">🤖 KI TOP PICK</div>
-      <div class="quer-btn-sheet res" id="sqb-res" onclick="sheetQuer(this,'res')">🍽️ RESERVIERBAR</div>
+
+  <div class="g-res-head">
+    <div><b id="r-count">—</b> <span id="r-label">Lokal</span></div>
+    <div class="g-sort">
+      <button class="on" data-s="empf" onclick="setSort('empf')">Empfohle</button>
+      <button data-s="rating" onclick="setSort('rating')">Bewertig</button>
+      <button data-s="az" onclick="setSort('az')">A–Z</button>
     </div>
   </div>
-  <div class="sheet-actions">
-    <button class="sheet-reset" onclick="resetAll();closeSheet()">ZRUGGSETZE</button>
-    <button class="sheet-apply" onclick="closeSheet()">ZEIGE <span id="sheet-count">—</span> LOKALE →</button>
+  <div class="g-active" id="g-active"></div>
+
+  <div class="g-grid" id="g-grid"><!-- SP_HUB_TOP:START --><div class="sp-hub-top"><h2 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;color:#e8e4d9;font-size:22px;margin:0 0 10px">Top 24 &middot; Restaurants, Cafés und Bars</h2><a class="hub-top" href="/gastro/saltz-the-dolder-grand-eba84a8a/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Saltz – The Dolder Grand</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/equi-table-b81d1ed6/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Equi-Table</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 4</span></a><a class="hub-top" href="/gastro/restaurant-barengasse-643fa8fe/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant Bärengasse</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/the-restaurant-dolder-grand-dbc4e84c/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">The Restaurant – Dolder Grand</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/kronenhalle-10d45a77/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Kronenhalle</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/restaurant-eden-kitchen-bar-a142edd7/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant Eden Kitchen &amp; Bar</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 8</span></a><a class="hub-top" href="/gastro/gelateria-di-berna-94ce251e/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Gelateria di Berna</b> <span style="color:#00f5ff;font-size:11px">cafe &middot; Kreis 3</span></a><a class="hub-top" href="/gastro/clouds-c100385e/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Clouds</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 5</span></a><a class="hub-top" href="/gastro/parkhuus-43ca863b/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Parkhuus</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 2</span></a><a class="hub-top" href="/gastro/restaurant-bar-zurichberg-f30d9828/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant &amp; Bar Zürichberg</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/bianchi-a1881587/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Bianchi</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/widder-restaurant-ecc25a06/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Widder Restaurant</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/le-raymond-bar-04d636fc/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Le Raymond Bar</b> <span style="color:#00f5ff;font-size:11px">cafe &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/nooch-asian-kitchen-01dbe17d/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Nooch Asian Kitchen</b> <span style="color:#00f5ff;font-size:11px">asiatisch &middot; Kreis 4</span></a><a class="hub-top" href="/gastro/restaurant-spitz-2b4abf80/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant Spitz</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/all-about-crepe-eef2d3fa/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">All about crêpe</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 2</span></a><a class="hub-top" href="/gastro/tibits-oerlikon-9175043d/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">tibits Oerlikon</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 11</span></a><a class="hub-top" href="/gastro/hiltl-sihlpost-3de1bed6/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Hiltl Sihlpost</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 4</span></a><a class="hub-top" href="/gastro/cartell-b2a57f2b/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Cartell</b> <span style="color:#00f5ff;font-size:11px">mexikanisch &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/don-weber-abb6aefc/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Don Weber</b> <span style="color:#00f5ff;font-size:11px">mexikanisch &middot; Kreis 5</span></a><a class="hub-top" href="/gastro/choupette-9a39edf1/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Choupette</b> <span style="color:#00f5ff;font-size:11px">mediterran &middot; Kreis 2</span></a><a class="hub-top" href="/gastro/berg-8044-7718be1f/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Berg 8044</b> <span style="color:#00f5ff;font-size:11px">mediterran &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/igniv-zurich-b3245f53/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Igniv Zürich</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/weisses-rossli-9f791b9a/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Weisses Rössli</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 2</span></a></div><!-- SP_HUB_TOP:END --></div>
+  <div class="g-more"><button id="g-more" onclick="more()" hidden>Meh zeige</button></div>
+</main>
+
+<!-- FILTER-SHEET -->
+<div class="sh-ov" id="sh-ov" onclick="closeSheet()"></div>
+<div class="sh" id="sh" role="dialog" aria-label="Filter">
+  <div class="sh-top"><div class="sh-grip"></div><div class="sh-title">Filter</div><button class="sh-x" onclick="closeSheet()" aria-label="Schliesse">×</button></div>
+  <div class="sh-body">
+    <div class="sh-sec"><div class="g-lbl">Art</div>
+      <div class="seg" id="sh-typ">
+        <button data-typ="all" onclick="setTyp('all')">Alles</button>
+        <button data-typ="restaurant" onclick="setTyp('restaurant')">Restaurant</button>
+        <button data-typ="bar" onclick="setTyp('bar')">Bar</button>
+        <button data-typ="cafe" onclick="setTyp('cafe')">Café</button>
+      </div></div>
+    <div class="sh-sec"><div class="g-lbl" id="sh-k-lbl">Küchi</div><div class="kgrid" id="sh-kueche"></div></div>
+    <div class="sh-sec"><div class="g-lbl">Kreis</div><div class="kreis" id="sh-kreis"></div></div>
+    <div class="sh-sec"><div class="g-lbl">Wichtig</div>
+      <div class="tg" id="sh-q">
+        <button data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
+        <button data-q="naehe" onclick="toggleQ('naehe')">In der Nächi (2 km)</button>
+        <button data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
+        <button data-q="res" onclick="toggleQ('res')">Online reservierbar</button>
+      </div></div>
   </div>
+  <div class="sh-foot"><button class="sh-reset" onclick="resetAll()">Zruggsetze</button><button class="sh-go" onclick="closeSheet()">Zeige <b id="sh-n">—</b> Lokal</button></div>
 </div>
 
-<!-- HERO -->
-<div class="hero" style="padding-bottom:40px">
-  <div>
-    <div class="hero-eye">STADTPULS · ZÜRICH · GASTRO</div>
-    <div class="hero-hl">ZÜRI<br>ISST<br>GUET</div>
-    <div class="hero-sub-hl" id="hero-sub">— LOKALE</div>
-    <div class="dynamic-hl" id="dynamic-hl">LADED DATE...</div>
-    <div class="hero-desc">Vo Kreis 1 bis Kreis 12. Ehrlichi Tipps vom Züri-Volk. Kei bezahlte Bewertige. Kei Bullshit.</div>
-    <div class="bot">
-      <div class="bot-top">
-        <div class="bot-badge">🤖 ZÜRI-BOT · KI</div>
-        <div class="bot-model">Regelbasiert · us de Stadtpuls-Date</div>
-      </div>
-      <div class="bot-msg" id="bot-msg">«Wähl en Vibe — ich zeig dir passendi Lokal, direkt us de Stadtpuls-Date.»</div>
-      <div class="bot-chips">
-        <div class="bchip on" onclick="setMood(this,'casual')">😎 CASUAL</div>
-        <div class="bchip" onclick="setMood(this,'romantisch')">💫 ROMANTISCH</div>
-        <div class="bchip" onclick="setMood(this,'schnell')">⚡ SCHNELL</div>
-        <div class="bchip" onclick="setMood(this,'vegisch')">🌿 VEGISCH</div>
-        <div class="bchip" onclick="setMood(this,'budget')">💰 BUDGET</div>
-        <div class="bchip" onclick="setMood(this,'besonders')">🔥 BESONDERS</div>
-      </div>
-      <div class="bot-typing" id="bot-typing" style="display:none"><div class="bot-dots"><div class="bot-dot"></div><div class="bot-dot"></div><div class="bot-dot"></div></div>ZÜRI-BOT SUECHT...</div>
-      <div id="bot-recs" style="margin-top:10px"></div>
-    </div>
+<style>/* SP_FAQ v1 */ .sp-faq{max-width:1100px;margin:56px auto 40px;padding:0 22px}.sp-faq-eye{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;margin-bottom:16px}.sp-faq details{border:1px solid #14141f;margin-bottom:8px}.sp-faq summary{cursor:pointer;padding:14px 16px;font-family:'DM Mono',monospace;font-size:11px;color:#e8e4d9;list-style:none;display:flex;justify-content:space-between;gap:10px}.sp-faq summary::after{content:'+';color:#ff2d00}.sp-faq details[open] summary::after{content:'–'}.sp-faq details div{padding:0 16px 14px;font-family:'DM Mono',monospace;font-size:10.5px;line-height:1.8;color:#8a8778}</style>
+<section class="sp-faq"><div class="sp-faq-eye">Frage &amp; Antworte · GASTRO</div>
+  <details><summary>Wo isst me am beste im Kreis 4?</summary><div>Kreis 4 im Filter wähle — vo de Langstrass-Beiz bis zum Geheimtipp. Mit «Was hesch Luscht?» filterisch zusätzlich nach Vibe: gmüetlich, romantisch, schnell.</div></details>
+  <details><summary>Weli Restaurant händ jetzt grad offe?</summary><div>Stadtpuls rächnet uf Züri-Zit: Lokal mit OFFE-Badge händ jetzt grad offe — live us de Öffnigsziite.</div></details>
+  <details><summary>Wie find ich schnell s passende Lokal?</summary><div>Name, Strass oder Küchi i d Suechi tippe, Kreis und Öffnigsziit im Filter wähle — oder de Würfel wählt zuefällig eis us dinere Uswahl.</div></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wo isst man am besten in Zürich Kreis 4?", "acceptedAnswer": {"@type": "Answer", "text": "Auf Stadtpuls den Kreis-4-Filter setzen: von der Langstrassen-Beiz bis zum Geheimtipp. Mit «Was hesch Luscht?» lässt sich zusätzlich nach Stimmung filtern — alles aus echten Daten."}}, {"@type": "Question", "name": "Welche Restaurants in Zürich haben jetzt geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls zeigt den Live-Öffnungsstatus: Lokale mit OFFE-Badge haben aktuell geöffnet, berechnet in Echtzeit auf Zürcher Zeit."}}, {"@type": "Question", "name": "Wie finde ich auf Stadtpuls schnell das passende Lokal?", "acceptedAnswer": {"@type": "Answer", "text": "Suche nach Name, Strasse oder Küche, Filter nach Kreis, Öffnungszeit und Reservation — oder der Würfel wählt zufällig ein Lokal aus deiner Auswahl."}}]}</script>
+<!-- SP_KREIS_NAV v1 · statisch + sichtbar + crawlbar -->
+<style>#sp-kreis-links a{border:1px solid #14141f;padding:11px 13px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-decoration:none;color:#e8e4d9;display:block;line-height:1.4;transition:border-color .15s,color .15s}#sp-kreis-links a:hover{border-color:#ff2d00;color:#ff2d00}</style>
+<section class="sp-faq" id="sp-kreis-guide" style="margin-top:8px">
+  <div class="sp-faq-eye">GASTRO NACH KREIS · QUARTIER-GUIDES</div>
+  <div id="sp-kreis-links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
+    <a href="/gastro/kreis-1/">Restaurants im Kreis 1 · Altstadt</a>
+    <a href="/gastro/kreis-2/">Gastro-Guide Kreis 2 · Enge</a>
+    <a href="/gastro/kreis-3/">Bars & Restaurants Kreis 3 · Wiedikon</a>
+    <a href="/gastro/kreis-4/">Essen im Kreis 4 · Langstrasse</a>
+    <a href="/gastro/kreis-5/">Restaurants im Kreis 5 · Industriequartier</a>
+    <a href="/gastro/kreis-6/">Gastro-Guide Kreis 6 · Unterstrass</a>
+    <a href="/gastro/kreis-7/">Bars & Restaurants Kreis 7 · Fluntern</a>
+    <a href="/gastro/kreis-8/">Essen im Kreis 8 · Seefeld</a>
+    <a href="/gastro/kreis-9/">Restaurants im Kreis 9 · Altstetten</a>
+    <a href="/gastro/kreis-10/">Gastro-Guide Kreis 10 · Wipkingen</a>
+    <a href="/gastro/kreis-11/">Bars & Restaurants Kreis 11 · Oerlikon</a>
   </div>
-  <div>
-    <div class="hm-title"><div class="hm-live"></div>KREIS RIVALITÄT — LIVE</div>
-    
-    <!-- POKAL DER WOCHE -->
-    <div id="pokal-strip" style="background:linear-gradient(135deg,rgba(200,255,0,.08),rgba(200,255,0,.02));border:1px solid rgba(200,255,0,.15);padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px">
-      <div>
-        <div style="font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,255,0,.4);margin-bottom:4px;display:flex;align-items:center;gap:5px">
-          <span style="width:4px;height:4px;border-radius:50%;background:#c8ff00;display:inline-block;animation:blink 1.5s infinite"></span>
-          WOCHE 20 · 2026
-        </div>
-        <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;color:#c8ff00" id="pokal-title">🏆 LÄDT...</div>
-        <div style="font-size:9px;color:rgba(200,255,0,.35);margin-top:3px" id="pokal-sub">—</div>
-      </div>
-      <div style="text-align:center;flex-shrink:0">
-        <div style="font-size:42px;line-height:1" id="pokal-emoji">🏆</div>
-        <div style="font-size:7px;letter-spacing:2px;text-transform:uppercase;color:rgba(200,255,0,.3);margin-top:2px">POKAL</div>
-      </div>
-    </div>
-
-    <!-- RIVALITÄT GRID -->
-    <div class="hm-grid" id="hm"></div>
-    
-    <!-- RANGLISTE -->
-    <div style="border:1px solid rgba(255,45,0,.08);background:#07070f;margin-top:8px">
-      <div style="font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(232,228,217,.15);padding:10px 14px;border-bottom:1px solid rgba(255,45,0,.05);display:flex;align-items:center;gap:6px">
-        <span style="color:#ff2d00">🔥</span> RANGLISTE DIESE WOCHE
-      </div>
-      <div id="ranking-rows"></div>
-    </div>
-  </div>
-</div>
-
-<!-- PULSE -->
-<div class="pulse-moment" id="pulse-moment">
-  <div>
-    <div class="pm-eye" id="pulse-eye">LIVE · KREIS 4 · GERADE JETZT</div>
-    <div class="pm-title" id="pulse-title">KREIS 4<br>DOMINIERT<br>GRAD</div>
-    <div class="pm-sub" id="pulse-sub">Meischt Lokale · Meischt Aktivität · Zürichs heissesti Zone</div>
-  </div>
-  <div class="pm-stats">
-    <div class="pm-stat"><div class="pm-sn" id="pm-n">—</div><div class="pm-sl">LOKALE</div></div>
-    <div class="pm-stat"><div class="pm-sn" id="pm-open">—</div><div class="pm-sl">Jetzt offe</div></div>
-    <div class="pm-stat"><div class="pm-sn" style="color:#c8ff00" id="pm-res">—</div><div class="pm-sl">Reservierbar</div></div>
-  </div>
-</div>
-
-<!-- STIMMUNG -->
-<div class="stimmung">
-  <div class="st-title">WIE FÜHSCH DU DICH?</div>
-  <div class="st-sub">KI matched dini Stimmig mit de richtige Location</div>
-  <div class="st-chips">
-    <div class="stchip" onclick="stimmung(this,'müde')">😴 MÜDE</div>
-    <div class="stchip" onclick="stimmung(this,'energetisch')">⚡ ENERGETISCH</div>
-    <div class="stchip" onclick="stimmung(this,'romantisch')">💫 ROMANTISCH</div>
-    <div class="stchip" onclick="stimmung(this,'hungrig')">🍕 MEGA HUNGRIG</div>
-    <div class="stchip" onclick="stimmung(this,'vegisch')">🌿 VEGISCH</div>
-    <div class="stchip" onclick="stimmung(this,'budget')">💰 BUDGET</div>
-    <div class="stchip" onclick="stimmung(this,'besonders')">🔥 BESONDERS</div>
-  </div>
-  <div class="st-result" id="st-res">
-    <div class="str-lbl" id="str-lbl">🤖 KI EMPFIEHLT FÜR DICH:</div>
-    <div id="str-recs"></div>
-  </div>
-</div>
-
-<!-- GRID -->
-<div class="sh">
-  <div class="sh-t">ALLE LOKALE</div>
-  <div class="sh-r" id="sh-r">LADED...</div>
-</div>
-<div class="mgrid" id="mgrid"><!-- SP_HUB_TOP:START --><div class="sp-hub-top"><h2 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;color:#e8e4d9;font-size:22px;margin:0 0 10px">Top 24 &middot; Restaurants, Cafés und Bars</h2><a class="hub-top" href="/gastro/saltz-the-dolder-grand-eba84a8a/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Saltz – The Dolder Grand</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/equi-table-b81d1ed6/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Equi-Table</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 4</span></a><a class="hub-top" href="/gastro/restaurant-barengasse-643fa8fe/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant Bärengasse</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/the-restaurant-dolder-grand-dbc4e84c/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">The Restaurant – Dolder Grand</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/kronenhalle-10d45a77/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Kronenhalle</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/restaurant-eden-kitchen-bar-a142edd7/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant Eden Kitchen &amp; Bar</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 8</span></a><a class="hub-top" href="/gastro/gelateria-di-berna-94ce251e/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Gelateria di Berna</b> <span style="color:#00f5ff;font-size:11px">cafe &middot; Kreis 3</span></a><a class="hub-top" href="/gastro/clouds-c100385e/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Clouds</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 5</span></a><a class="hub-top" href="/gastro/parkhuus-43ca863b/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Parkhuus</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 2</span></a><a class="hub-top" href="/gastro/restaurant-bar-zurichberg-f30d9828/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant &amp; Bar Zürichberg</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/bianchi-a1881587/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Bianchi</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/widder-restaurant-ecc25a06/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Widder Restaurant</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/le-raymond-bar-04d636fc/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Le Raymond Bar</b> <span style="color:#00f5ff;font-size:11px">cafe &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/nooch-asian-kitchen-01dbe17d/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Nooch Asian Kitchen</b> <span style="color:#00f5ff;font-size:11px">asiatisch &middot; Kreis 4</span></a><a class="hub-top" href="/gastro/restaurant-spitz-2b4abf80/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Restaurant Spitz</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/all-about-crepe-eef2d3fa/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">All about crêpe</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 2</span></a><a class="hub-top" href="/gastro/tibits-oerlikon-9175043d/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">tibits Oerlikon</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 11</span></a><a class="hub-top" href="/gastro/hiltl-sihlpost-3de1bed6/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Hiltl Sihlpost</b> <span style="color:#00f5ff;font-size:11px">vegetarisch &middot; Kreis 4</span></a><a class="hub-top" href="/gastro/cartell-b2a57f2b/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Cartell</b> <span style="color:#00f5ff;font-size:11px">mexikanisch &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/don-weber-abb6aefc/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Don Weber</b> <span style="color:#00f5ff;font-size:11px">mexikanisch &middot; Kreis 5</span></a><a class="hub-top" href="/gastro/choupette-9a39edf1/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Choupette</b> <span style="color:#00f5ff;font-size:11px">mediterran &middot; Kreis 2</span></a><a class="hub-top" href="/gastro/berg-8044-7718be1f/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Berg 8044</b> <span style="color:#00f5ff;font-size:11px">mediterran &middot; Kreis 7</span></a><a class="hub-top" href="/gastro/igniv-zurich-b3245f53/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Igniv Zürich</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 1</span></a><a class="hub-top" href="/gastro/weisses-rossli-9f791b9a/" style="display:block;border:1px solid #14141f;border-left:3px solid #ff2d00;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#e8e4d9;font-family:&#39;DM Mono&#39;,monospace"><b style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">Weisses Rössli</b> <span style="color:#00f5ff;font-size:11px">gourmet &middot; Kreis 2</span></a></div><!-- SP_HUB_TOP:END -->
-  <div class="loading-state">
-    <div class="loading-dots"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>
-    <div class="loading-txt">Lade Locations aus Supabase...</div>
-  </div>
-</div>
-
-<!-- VOLT BLOCK -->
-<div class="volt-block">
-  <div class="vb-l">
-    <div class="vb-eye">LUNCHGATE · SPONTAN RESERVATION</div>
-    <div class="vb-hl">HÜT NO<br>Ä TISCH<br>FINDE</div>
-    <div class="vb-sub">Reservierbare Restaurants in Zürich.</div>
-  </div>
-  <div class="vb-r" id="vb-res-list">
-    <div style="padding:20px;font-size:10px;color:#333">Laded...</div>
-  </div>
-</div>
-
-<!-- KI SECTION — VOLLGAS -->
-<div class="ki-section">
-  <div class="ki-head">
-    <div class="ki-title">🤖 ZÜRI-BOT · KI FEATURES</div>
-    <div class="ki-status">AKTIV · PHASE 5-6</div>
-  </div>
-  <div class="ki-grid">
-
-    <!-- GPS MATCHING -->
-    <div class="ki-card">
-      <div class="ki-icon">📍</div>
-      <div class="ki-card-title">GPS MATCHING</div>
-      <div class="ki-card-desc">200m Radius · Echtzeit · Schritt-Distanz zum nächschte Lokal · Automatisch wenn du durch Zürich läufsch</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag">LIVE</div>
-        <div class="ki-card-tag" style="border-color:rgba(0,245,255,.2);color:#00f5ff">GPS AKTIV</div>
-      </div>
-    </div>
-
-    <!-- ZVV ANBINDUNG -->
-    <div class="ki-card">
-      <div class="ki-icon">🚋</div>
-      <div class="ki-card-title">ZVV ANBINDUNG</div>
-      <div class="ki-card-desc">Nächste Haltestelle · Echtzeit-Abfahrte · «Tram 8 kommt in 3 Min» — direkt im Profil sichtbar</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(0,245,255,.2);color:#00f5ff">PHASE 5</div>
-        <div class="ki-card-tag">ZVV API</div>
-      </div>
-    </div>
-
-    <!-- STIMMUNGS-MATCHING -->
-    <div class="ki-card">
-      <div class="ki-icon">😏</div>
-      <div class="ki-card-title">STIMMUNGS-MATCHING</div>
-      <div class="ki-card-desc">Müde, energetisch, romantisch, budget — KI matched dini Stimmig mit de richtige Location in Echtzeit</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag">AKTIV</div>
-        <div class="ki-card-tag" style="border-color:rgba(200,255,0,.2);color:#c8ff00">LIVE ✓</div>
-      </div>
-    </div>
-
-    <!-- BOOKMARK + KI LERNT -->
-    <div class="ki-card">
-      <div class="ki-icon">❤️</div>
-      <div class="ki-card-title">BOOKMARK & KI LERNT</div>
-      <div class="ki-card-desc">10 Bookmarks = mehr Info als jeder Frageboge. KI baut dini Profil automatisch — ohne Frageboge. Lokal → KI weiss was du magsch</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(255,204,0,.2);color:#ffcc00">PHASE 5</div>
-        <div class="ki-card-tag">SUPABASE</div>
-      </div>
-    </div>
-
-    <!-- SPONTAN-MODUS -->
-    <div class="ki-card">
-      <div class="ki-icon">⚡</div>
-      <div class="ki-card-title">SPONTAN-MODUS</div>
-      <div class="ki-card-desc">«Kreis 5 · 2h · CHF 30 · zu zweit» — KI generiert komplette Mini-Abig-Plan mit Gastro + Event + ZVV in einem Flow</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(200,255,0,.2);color:#c8ff00">PHASE 6</div>
-        <div class="ki-card-tag">CLAUDE API</div>
-      </div>
-    </div>
-
-    <!-- PREDICTIVE -->
-    <div class="ki-card">
-      <div class="ki-icon">🔮</div>
-      <div class="ki-card-title">PREDICTIVE</div>
-      <div class="ki-card-desc">«Friitig Kreis 4 — wie immer?» — KI kennt dini Gewohnheite. Zeigt's, bevor du suechsch. Kei Algorithmus — echti Intelligänz</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag">PHASE 6</div>
-        <div class="ki-card-tag" style="border-color:rgba(147,51,234,.3);color:#9333ea">KI</div>
-      </div>
-    </div>
-
-    <!-- TISCH RESERVIERE -->
-    <div class="ki-card">
-      <div class="ki-icon">🍽️</div>
-      <div class="ki-card-title">TISCH RESERVIERE</div>
-      <div class="ki-card-desc">Direkt über Stadtpuls buche — via OpenTable Integration. CHF 1-5 pro Buchung für Stadtpuls. User zahlt nichts extra</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(255,204,0,.2);color:#ffcc00">PHASE 5</div>
-        <div class="ki-card-tag">OPENTABLE</div>
-      </div>
-    </div>
-
-    <!-- KREISRIVALITÄT -->
-    <div class="ki-card">
-      <div class="ki-icon">🏆</div>
-      <div class="ki-card-title">KREISRIVALITÄT</div>
-      <div class="ki-card-desc">Kreis 1-12 konkurriere live. Weler Kreis isch die Wuche am aktivschte? Pokal vo de Wuche für de Gwünner — Gamification by design</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(200,255,0,.2);color:#c8ff00">LIVE ✓</div>
-        <div class="ki-card-tag">GAMIFICATION</div>
-      </div>
-    </div>
-
-    <!-- PULSE MOMENT -->
-    <div class="ki-card">
-      <div class="ki-icon">⚡</div>
-      <div class="ki-card-title">PULSE MOMENT</div>
-      <div class="ki-card-desc">500+ User im gleiche Kreis → Push Notification: «Kreis 4 explodiert grad». FOMO by design — viral by nature. Twitter hat Trending — mir händ Pulse</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag">PHASE 5</div>
-        <div class="ki-card-tag" style="border-color:rgba(255,45,0,.3);color:#ff2d00">PUSH</div>
-      </div>
-    </div>
-
-    <!-- STADTPULS SCORE -->
-    <div class="ki-card">
-      <div class="ki-icon">📊</div>
-      <div class="ki-card-title">STADTPULS SCORE</div>
-      <div class="ki-card-desc">Automatisch aus Bookmarks + GPS-Besuche + Reviews + Likes. Kei bezahlti Platzierig — nur echti Qualität zählt</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(200,255,0,.2);color:#c8ff00">LIVE ✓</div>
-        <div class="ki-card-tag">AUTOMATISCH</div>
-      </div>
-    </div>
-
-    <!-- BOOST / REVENUE -->
-    <div class="ki-card" style="border:1px solid rgba(255,45,0,.15);background:rgba(255,45,0,.02)">
-      <div class="ki-icon">🚀</div>
-      <div class="ki-card-title" style="color:#ff2d00">PARTNER BOOST</div>
-      <div class="ki-card-desc">Restaurant zahlt CHF 20-100/Wuche → meh Sichtbarkeit im Feed, Stimmigs-Filter, KI-Empfählig. Strikti Trennig: organiisch vs bezahlt</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(255,45,0,.3);color:#ff2d00">REVENUE</div>
-        <div class="ki-card-tag">CHF 20-100</div>
-      </div>
-    </div>
-
-    <!-- ZÜRI-BOT CHAT -->
-    <div class="ki-card" style="border:1px solid rgba(200,255,0,.1);background:rgba(200,255,0,.02)">
-      <div class="ki-icon">💬</div>
-      <div class="ki-card-title" style="color:#c8ff00">ZÜRI-BOT CHAT</div>
-      <div class="ki-card-desc">«Was mach ich heute Abend?» — Züri-Bot antwortet in Zürideutsch. Powered by Claude · Anthropic. Kennt jedes Lokal in Zürich</div>
-      <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap">
-        <div class="ki-card-tag" style="border-color:rgba(200,255,0,.2);color:#c8ff00">PHASE 6</div>
-        <div class="ki-card-tag">CLAUDE API</div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<div hidden><div id="tc"></div></div>
-
+</section>
+<script src="/kreis-links.js"></script>
 <style>
 /* ═══ ORIGINAL STADTPULS FOOTER ═══ */
 footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
@@ -989,34 +445,6 @@ a,button{cursor:pointer}
 .sp-menu-cta{margin-top:24px;padding:15px 42px;background:#ff2d00;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:4px;box-shadow:0 0 24px rgba(255,45,0,0.35)}
 @media(max-width:768px){.sp-burger{display:flex}.nav-links,.nav-cta,.btn-mm{display:none!important}}
 </style>
-
-<style>/* SP_FAQ v1 */ .sp-faq{max-width:1100px;margin:56px auto 40px;padding:0 22px}.sp-faq-eye{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;margin-bottom:16px}.sp-faq details{border:1px solid #14141f;margin-bottom:8px}.sp-faq summary{cursor:pointer;padding:14px 16px;font-family:'DM Mono',monospace;font-size:11px;color:#e8e4d9;list-style:none;display:flex;justify-content:space-between;gap:10px}.sp-faq summary::after{content:'+';color:#ff2d00}.sp-faq details[open] summary::after{content:'–'}.sp-faq details div{padding:0 16px 14px;font-family:'DM Mono',monospace;font-size:10.5px;line-height:1.8;color:#8a8778}</style>
-<section class="sp-faq"><div class="sp-faq-eye">Frage &amp; Antworte · GASTRO</div>
-  <details><summary>Wo isst me am beste im Kreis 4?</summary><div>Filter uf Kreis 4 setze — vo de Langstrass-Beiz bis zum Geheimtipp. De ZÜRI-BOT hilft der nach Vibe: müed, romantisch, schnell.</div></details>
-  <details><summary>Weli Restaurant händ jetzt grad offe?</summary><div>Stadtpuls rächnet uf Züri-Zit: Lokal mit OFFE-Badge händ jetzt grad offe — live us de Öffnigsziite.</div></details>
-  <details><summary>Was isch de ZÜRI-BOT?</summary><div>Din regelbasierte Guide: Vibe wähle (casual, romantisch, budget…) und er zeigt passendi Lokal — direkt us de Datebank, nüt erfunde.</div></details>
-</section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wo isst man am besten in Zürich Kreis 4?", "acceptedAnswer": {"@type": "Answer", "text": "Auf Stadtpuls den Kreis-4-Filter setzen: von der Langstrassen-Beiz bis zum Geheimtipp. Der ZÜRI-BOT empfiehlt nach Stimmung — alle Empfehlungen kommen aus echten Daten, nie erfunden."}}, {"@type": "Question", "name": "Welche Restaurants in Zürich haben jetzt geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls zeigt den Live-Öffnungsstatus: Lokale mit OFFE-Badge haben aktuell geöffnet, berechnet in Echtzeit auf Zürcher Zeit."}}, {"@type": "Question", "name": "Was ist der ZÜRI-BOT von Stadtpuls?", "acceptedAnswer": {"@type": "Answer", "text": "Ein regelbasierter Empfehlungs-Guide: Stimmung wählen (casual, romantisch, budget) und er zeigt passende Zürcher Lokale — deterministisch aus der Datenbank, ohne erfundene Orte."}}]}</script>
-<!-- SP_KREIS_NAV v1 · statisch + sichtbar + crawlbar -->
-<style>#sp-kreis-links a{border:1px solid #14141f;padding:11px 13px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-decoration:none;color:#e8e4d9;display:block;line-height:1.4;transition:border-color .15s,color .15s}#sp-kreis-links a:hover{border-color:#ff2d00;color:#ff2d00}</style>
-<section class="sp-faq" id="sp-kreis-guide" style="margin-top:8px">
-  <div class="sp-faq-eye">GASTRO NACH KREIS · QUARTIER-GUIDES</div>
-  <div id="sp-kreis-links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
-    <a href="/gastro/kreis-1/">Restaurants im Kreis 1 · Altstadt</a>
-    <a href="/gastro/kreis-2/">Gastro-Guide Kreis 2 · Enge</a>
-    <a href="/gastro/kreis-3/">Bars & Restaurants Kreis 3 · Wiedikon</a>
-    <a href="/gastro/kreis-4/">Essen im Kreis 4 · Langstrasse</a>
-    <a href="/gastro/kreis-5/">Restaurants im Kreis 5 · Industriequartier</a>
-    <a href="/gastro/kreis-6/">Gastro-Guide Kreis 6 · Unterstrass</a>
-    <a href="/gastro/kreis-7/">Bars & Restaurants Kreis 7 · Fluntern</a>
-    <a href="/gastro/kreis-8/">Essen im Kreis 8 · Seefeld</a>
-    <a href="/gastro/kreis-9/">Restaurants im Kreis 9 · Altstetten</a>
-    <a href="/gastro/kreis-10/">Gastro-Guide Kreis 10 · Wipkingen</a>
-    <a href="/gastro/kreis-11/">Bars & Restaurants Kreis 11 · Oerlikon</a>
-  </div>
-</section>
-<script src="/kreis-links.js"></script>
-
 <footer>
   <div class="ftk">
     <div class="fti">
@@ -1066,841 +494,160 @@ a,button{cursor:pointer}
     <p style="display:flex;gap:14px"><span>AGB</span> · <a href="datenschutz.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Datenschutz</a> · <a href="impressum.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Impressum</a></p>
   </div>
 </footer>
-
-
-<!-- DETAIL PANEL -->
-<div class="ov" id="ov" onclick="closeDet()"></div>
-<div class="panel" id="panel">
-  <div class="p-hero" id="p-hero">
-    <div class="p-art" id="p-art">GASTRO</div>
-    <div class="p-close" onclick="closeDet()">✕</div>
-    <div class="p-score-box"><div class="psn" id="p-score">—</div><div class="psl">SCORE</div></div>
-    <div class="p-name" id="p-name">—</div>
-    <div class="p-sub" id="p-sub">—</div>
-  </div>
-  <div class="p-body">
-    <div class="p-tags" id="p-tags"></div>
-    <div class="p-desc" id="p-desc">—</div>
-    <div class="p-rows">
-      <div class="p-row"><div class="p-lbl">ADRESSE</div><div class="p-val" id="p-addr">—</div></div>
-      <div class="p-row"><div class="p-lbl">KREIS</div><div class="p-val" id="p-kreis">—</div></div>
-      <div class="p-row"><div class="p-lbl">KÜCHI</div><div class="p-val" id="p-kueche">—</div></div>
-      <div class="p-row"><div class="p-lbl">ÖFFNIG</div><div class="p-val" id="p-oeffnig">—</div></div>
-      <div class="p-row"><div class="p-lbl">WEBSITE</div><div class="p-val" id="p-website">—</div></div>
-      <div class="p-row"><div class="p-lbl">TEL</div><div class="p-val" id="p-tel">—</div></div>
-    </div>
-    <div class="pred"><div class="pred-txt">⚡ «Friitig Abend — du bisch da meischtens. <strong>Tisch reserviere?</strong>»</div></div>
-    <button class="btn-res" id="p-res-btn" style="display:none">🍽️ TISCH RESERVIERE — SOFORT →</button>
-    <button class="btn-res" id="p-profil-btn" style="background:#c8ff00;color:#04040a;margin-bottom:8px">📄 VOLLSTÄNDIGES PROFIL →</button>
-    <div class="p-acts">
-      <div class="p-act">🗺️ AUF KARTE</div>
-      <div class="p-act">❤️ SPEICHERE</div>
-      <div class="p-act">⭐ BEWERTE</div>
-      <div class="p-act">📤 TEILE</div>
-    </div>
-    <div id="p-revs"></div>
-  </div>
-</div>
-
 <script>
-// ═══════════════════════════════════════════
-// SUPABASE
-// ═══════════════════════════════════════════
+/* SP_GASTRO v3 — alles us echte Date, kei erfundeni Zahle */
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const I=n=>'<i class="spi-'+n+'"></i>';
+const SUBKAT={102:['coffee','Café','cafe'],184:['fork','Schwiizerisch','restaurant'],185:['fork','Italienisch','restaurant'],186:['fork','Spanisch','restaurant'],187:['fork','Französisch','restaurant'],188:['fork','Asiatisch','restaurant'],189:['fork','Nahost','restaurant'],190:['fork','Mexikanisch','restaurant'],191:['fork','Mediterran','restaurant'],192:['fork','Bistro','restaurant'],193:['fork','American','restaurant'],194:['star','Gourmet','restaurant'],195:['fork','Grill','restaurant'],196:['fork','Fisch','restaurant'],197:['leaf','Vegi','restaurant'],409:['leaf','Vegan','restaurant'],415:['globe','World Food','restaurant'],101:['fork','Restaurant','restaurant'],103:['glass','Bar','bar'],1438:['glass','Cocktailbar','bar'],1441:['music','Music Bar','bar'],1444:['glass','Pub','bar'],1447:['glass','Restaurant-Bar','bar'],1450:['building','Hotelbar','bar'],1456:['theater','Kulturbar','bar'],1459:['glass','After Work','bar'],1462:['leaf','Outdoor-Bar','bar'],1465:['glass','Weinbar','bar'],1468:['building','Quartierbar','bar']};
+const TYPN={restaurant:'Restaurant',bar:'Bar',cafe:'Café'};
+const KN={1:'Altstadt',2:'Enge · Wollishofe',3:'Wiedike',4:'Aussersihl',5:'Industriequartier',6:'Unterstrass · Oberstrass',7:'Hottinge · Hirslande',8:'Riesbach · Seefeld',9:'Altstette · Albisriede',10:'Höngg · Wipkinge',11:'Oerlike · Affoltere',12:'Schwamendinge'};
+const VIBE={ruhig:[102,184,191,192],romantisch:[194,191,187,184,1465],schnell:[188,189,193,102],vegisch:[197,409],budget:[102,192,189,188],besonders:[194,184,187,191,1438]};
+const VIBEN={ruhig:'Gmüetlich',romantisch:'Romantisch',schnell:'Schnell',vegisch:'Vegi & Vegan',budget:'Budget',besonders:'Bsunders'};
+const PAGE=24;
+let ALL=[],POS=null,shown=PAGE;
+let S={typ:'all',k:null,kreis:null,q:'',offe:false,naehe:false,top:false,res:false,vibe:null,sort:'empf'};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const sub=l=>SUBKAT[l.zt_subkategorie_id]||['fork',l.subkategorie||'Gastro','restaurant'];
+const href=l=>(window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id])||(l.kategorie==='nachtleben'?'/nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id):'/gastro-profil.html?id='+l.id);
 
-async function sbGet(path){
-  const r=await fetch(SU+'/rest/v1/'+path,{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  return r.json();
-}
+function offe(oz){try{let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}
+  if(!Array.isArray(a)||!a.length)return null;
+  const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+  const D=['Su','Mo','Tu','We','Th','Fr','Sa'],td=D[n.getDay()],yd=D[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
+  const t=x=>{const p=String(x).split(':');return(+p[0])*60+(+p[1]||0);};
+  for(const line of a){const r=String(line).match(/^([A-Za-z,]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)-(\d{1,2}:\d{2}(?::\d{2})?)/);if(!r)continue;
+    const d=r[1].split(','),x=t(r[2]),y=t(r[3]);
+    if(y<=x){if(d.includes(td)&&m>=x)return true;if(d.includes(yd)&&m<y)return true;}else if(d.includes(td)&&m>=x&&m<y)return true;}
+  return false;}catch(e){return null;}}
+function dist(l){if(!POS||l.lat==null||l.lng==null)return null;const R=6371,r=x=>x*Math.PI/180;
+  const a=Math.sin(r(l.lat-POS.lat)/2)**2+Math.cos(r(POS.lat))*Math.cos(r(l.lat))*Math.sin(r(l.lng-POS.lng)/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
 
-// ═══════════════════════════════════════════
-// SUBKAT MAPPING
-// ═══════════════════════════════════════════
-const SUBKAT={
-  102:{e:'☕',n:'CAFÉ',typ:'cafe'},
-  184:{e:'🧀',n:'SCHWEIZER',typ:'restaurant'},
-  185:{e:'🍕',n:'ITALIAN',typ:'restaurant'},
-  186:{e:'🥘',n:'SPANISCH',typ:'restaurant'},
-  187:{e:'🥐',n:'FRANÇAIS',typ:'restaurant'},
-  188:{e:'🍜',n:'ASIATISCH',typ:'restaurant'},
-  189:{e:'🧆',n:'NAHOST',typ:'restaurant'},
-  190:{e:'🌮',n:'MEXIKANISCH',typ:'restaurant'},
-  191:{e:'🫒',n:'MEDITERRAN',typ:'restaurant'},
-  192:{e:'🥖',n:'BISTRO',typ:'restaurant'},
-  193:{e:'🍔',n:'AMERICAN',typ:'restaurant'},
-  194:{e:'⭐',n:'GOURMET',typ:'restaurant'},
-  195:{e:'🔥',n:'GRILL',typ:'restaurant'},
-  196:{e:'🐟',n:'FISCH',typ:'restaurant'},
-  197:{e:'🌿',n:'VEGISCH',typ:'restaurant'},
-  409:{e:'🌱',n:'VEGAN',typ:'restaurant'},
-  415:{e:'🌍',n:'WORLD',typ:'restaurant'},
-  101:{e:'🍴',n:'RESTAURANT',typ:'restaurant'},
-  103:{e:'🍸',n:'BAR',typ:'bar'},
-  1438:{e:'🍹',n:'COCKTAIL',typ:'bar'},
-  1441:{e:'🎵',n:'MUSIC BAR',typ:'bar'},
-  1444:{e:'🍺',n:'PUB',typ:'bar'},
-  1447:{e:'🍽️',n:'REST-BAR',typ:'bar'},
-  1450:{e:'🏨',n:'HOTELBAR',typ:'bar'},
-  1456:{e:'🎭',n:'KULTURBAR',typ:'bar'},
-  1459:{e:'💼',n:'AFTER WORK',typ:'bar'},
-  1462:{e:'🌿',n:'OUTDOOR',typ:'bar'},
-  1465:{e:'🍷',n:'WEINBAR',typ:'bar'},
-  1468:{e:'🏘️',n:'QUARTIERBAR',typ:'bar'},
-};
-
-const TYP_IDS={
-  restaurant:[101,184,185,186,187,188,189,190,191,192,193,194,195,196,197,409,415],
-  bar:[103,1438,1441,1444,1447,1450,1456,1459,1462,1465,1468],
-  cafe:[102],
-};
-
-const botMap={
-  casual:'«Entspannt — Café im Kreis 5 oder Sphères K4. Kei Stress, guete Kafi.»',
-  romantisch:'«Romantisch? Gourmet-Restaurant Kreis 1 — Candlelight, Reservierung empfohlen.»',
-  schnell:'«Schnell? Asiatisch in Kreis 4 — 6 Min, günstig. Fertig.»',
-  vegisch:'«Vegisch: Hiltl Stammhaus Kreis 1 — seit 1898, walk-in möglich.»',
-  budget:'«Budget? Café oder Bistro — ab CHF 15 in fast jedem Kreis.»',
-  besonders:'«Besonders? Gourmet Kreis 1 oder Top-Score Location in deiner Nähe.»',
-};
-const stimmMap={
-  müde:['Café — ruhig, Büecher, Kafi','Bistro — entspannt, no stress'],
-  energetisch:['Grill oder American — volli Energie','Lively Bar — laut und lebhaft'],
-  romantisch:['Gourmet K1 — Candlelight','Mediterran — romantischi Atmosphäre'],
-  hungrig:['Asiatisch — schnell + satt','American — gross und günstig'],
-  vegisch:['Vegisch/Vegan Küche','Café — meistens vegische Optione'],
-  budget:['Café — günstig, gut','Bistro — unkompliziert'],
-  besonders:['Gourmet — beschtä Chöch','Top Score Location in dini Nähi'],
-};
-
-// ═══════════════════════════════════════════
-// STATE + DATA
-// ═══════════════════════════════════════════
-let S={typ:'all',kueche:'all',kreis:'all',offe:false,naehe:false,ki:false,res:false,stimmung:'all',sort:'score'};
-let allLocs=[];
-let subkatCounts={};
-let typCounts={all:0,restaurant:0,bar:0,cafe:0};
-let kreisData=[];
-
-// ═══════════════════════════════════════════
-// LOAD FROM SUPABASE
-// ═══════════════════════════════════════════
-async function loadAllLocations(){
+async function get(p){const r=await fetch(SU+'/rest/v1/'+p,{headers:{apikey:SK,Authorization:'Bearer '+SK}});if(!r.ok)throw new Error(r.status);return r.json();}
+async function load(){
+  const F='id,name,slug,kategorie,subkategorie,zt_subkategorie_id,kreis,adresse,plz,bild_url,beschreibung_kurz,oeffnungszeiten,hat_reservation,reservation_url,rating,rating_count,featured,boost_tier,boost_until,stimmung_tags,lat,lng';
   try{
-    document.getElementById('rb-loading').style.display='block';
-    
-    // Gastro Locations laden
-    const gastroData=await sbGet(
-      'locations?select=id,name,slug,subkategorie,zt_subkategorie_id,kreis,adresse,plz,bild_url,beschreibung,beschreibung_kurz,website,telefon,oeffnungszeiten,hat_reservation,reservation_url,rating,rating_count,featured,boost_tier,boost_until,aktiv,stimmung_tags'+
-      '&kategorie=eq.gastro&aktiv=eq.true&limit=500&order=featured.desc,id.asc'
-    );
-
-    // Bars aus Nachtleben auch laden
-    const barData=await sbGet(
-      'locations?select=id,name,slug,subkategorie,zt_subkategorie_id,kreis,adresse,plz,bild_url,beschreibung,beschreibung_kurz,website,telefon,oeffnungszeiten,hat_reservation,reservation_url,rating,rating_count,featured,boost_tier,boost_until,aktiv,stimmung_tags'+
-      '&kategorie=eq.nachtleben&aktiv=eq.true&limit=500&order=featured.desc,id.asc'
-    );
-    
-    // Zusammenführen — Bars nur wenn zt_subkategorie_id in Bar-IDs
-    const barIds=TYP_IDS.bar;
-    const bars=(Array.isArray(barData)?barData:[]).filter(l=>barIds.includes(parseInt(l.zt_subkategorie_id)));
-    
-    const data=[...(Array.isArray(gastroData)?gastroData:[]),...bars];
-    
-    if(!data.length){console.error('Keine Daten');return;}
-    
-    allLocs=data;
-    
-    // Counts berechnen
-    subkatCounts={};
-    data.forEach(l=>{
-      const sid=l.zt_subkategorie_id;
-      if(sid)subkatCounts[sid]=(subkatCounts[sid]||0)+1;
-    });
-    
-    typCounts.all=data.length;
-    typCounts.restaurant=data.filter(l=>TYP_IDS.restaurant.includes(l.zt_subkategorie_id)).length;
-    typCounts.bar=data.filter(l=>TYP_IDS.bar.includes(l.zt_subkategorie_id)).length;
-    typCounts.cafe=data.filter(l=>l.zt_subkategorie_id===102).length;
-    
-    // Kreis counts für Heatmap
-    kreisData=Array.from({length:12},(_,i)=>{
-      const k=i+1;
-      const n=data.filter(l=>l.kreis===k).length;
-      return{k,n};
-    }).filter(d=>d.n>0).sort((a,b)=>b.n-a.n);
-    if(window.SP_PULS_DATA)kreisData=window.SP_PULS_DATA; else spPulsUpgrade(); // SP_PULS
-    
-    // GPS Stats
-    document.getElementById('gps-n1').textContent=data.length;
-    document.getElementById('gps-n2').textContent=typCounts.restaurant;
-    document.getElementById('gps-n3').textContent=typCounts.bar+typCounts.cafe;
-    
-    // Hero subtitle
-    document.getElementById('hero-sub').textContent=data.length+' LOKALE';
-    
-    // Pulse Moment — Leader Kreis live
-    const leader=kreisData[0];
-    if(leader){
-      const kreisNamen={1:'ALTSTADT',2:'ENGE',3:'HARD',4:'LANGSTRASSE',5:'INDUSTRIE',6:'ZÜRICHBERG',7:'FLUNTERN',8:'RIESBACH',9:'ALBISRIEDEN',10:'HÖNGG',11:'AFFOLTERN',12:'SCHWAMENDINGEN'};
-      spGradBox(leader,kreisNamen); // SP_PULS: echti Signal statt Bestand
-    }
-    document.getElementById('pm-open').textContent=data.filter(l=>l.oeffnungszeiten&&l.oeffnungszeiten.length>0).length;
-    document.getElementById('pm-res').textContent=data.filter(l=>l.hat_reservation).length;
-    
-    // Update UI
-    updateCounts();
-    renderKuechen();
-    buildHM();
-    buildGrid();
-    buildScoreStrip();
-    buildVoltRes();
-
-    // ?kreis= aus URL übernehmen (z.B. von DIS UNIVERSUM auf der Startseite)
-    try{
-      const _k=parseInt(new URLSearchParams(location.search).get('kreis'),10);
-      if(_k>=1&&_k<=12) setKreis(null,_k);
-    }catch(_e){}
-
-    document.getElementById('rb-loading').style.display='none';
-    
+    const [g,n]=await Promise.all([get('locations?select='+F+'&kategorie=eq.gastro&aktiv=eq.true&limit=1000'),get('locations?select='+F+'&kategorie=eq.nachtleben&aktiv=eq.true&limit=1000')]);
+    const barIds=Object.keys(SUBKAT).filter(k=>SUBKAT[k][2]==='bar').map(Number);
+    ALL=[...g,...n.filter(l=>barIds.includes(+l.zt_subkategorie_id))];
+    ALL.forEach(l=>{l._o=offe(l.oeffnungszeiten);l._s=(sub(l)[1]+' '+l.name+' '+(l.adresse||'')+' '+(l.subkategorie||'')).toLowerCase();});
+    $('st-all').textContent=ALL.length;
+    $('st-open').textContent=ALL.filter(l=>l._o===true).length;
+    $('st-res').textContent=ALL.filter(l=>l.reservation_url).length;
+    const p=new URLSearchParams(location.search),k=parseInt(p.get('kreis'),10);if(k>=1&&k<=12)S.kreis=k;
+    if(['restaurant','bar','cafe'].includes(p.get('typ')))S.typ=p.get('typ');
+    render();
   }catch(e){
-    console.error('Load error:',e);
-    document.getElementById('mgrid').innerHTML='<div class="loading-state"><div class="loading-txt" style="color:#ff2d00">Fehler bim Lade — bitte Site neu lade</div></div>';
-    document.getElementById('rb-loading').style.display='none';
+    $('g-grid').innerHTML='<div class="empty"><b>Verbindig unterbroche</b><p>D Lokal händ nöd chöne glade werde. Bitte d Site nomal lade.</p><button onclick="location.reload()">NEU LADE</button></div>';
   }
 }
 
-// ═══════════════════════════════════════════
-// FILTER LOGIC — KOMPLETT GEFIXT
-// ═══════════════════════════════════════════
-/* SP_KREIS_FIX v1: fehlende setKreis()-Funktion + ?kreis=URL-Uebernahme ergaenzt */
-function setKreis(btn,val){
-  S.kreis=val;
-  document.querySelectorAll('.kr-btn').forEach(function(b){b.classList.remove('on');});
-  if(btn)btn.classList.add('on');
-  buildGrid();
-}
-(function(){
-  var _k=parseInt(new URLSearchParams(location.search).get('kreis'),10);
-  if(!(_k>=1&&_k<=12))return;
-  var tries=0;
-  var iv=setInterval(function(){
-    tries++;
-    if(typeof allLocs!=='undefined'&&allLocs.length>0){
-      clearInterval(iv);
-      var _btn=[].slice.call(document.querySelectorAll('.kr-btn')).find(function(b){return (b.getAttribute('onclick')||'').indexOf('setKreis(this,'+_k+')')!==-1;});
-      setKreis(_btn||null,_k);
-    } else if(tries>40){clearInterval(iv);}
-  },250);
-})();
-
-function getFiltered(){
-  return allLocs.filter(l=>{
-    const sid=parseInt(l.zt_subkategorie_id)||0;
-
-    // TYP Filter
-    if(S.typ!=='all'){
-      const ids=TYP_IDS[S.typ];
-      if(!ids||!ids.includes(sid))return false;
-    }
-
-    // KÜCHE Filter
-    if(S.kueche!=='all'&&sid!==parseInt(S.kueche))return false;
-
-    // KREIS Filter
-    if(S.kreis!=='all'&&parseInt(l.kreis)!==parseInt(S.kreis))return false;
-
-    // RESERVIERBAR Filter
-    if(S.res&&!l.hat_reservation)return false;
-
-    // STIMMUNG Filter — MIT FALLBACK auf Subkategorie
-    if(S.stimmung!=='all'){
-      // Erst stimmung_tags prüfen
-      if(l.stimmung_tags&&l.stimmung_tags.length>0){
-        if(!l.stimmung_tags.includes(S.stimmung))return false;
-      } else {
-        // Fallback: Stimmung → Subkategorie Mapping
-        const stimmungFallback={
-          ruhig:[102,184,191,192],          // Café, Schweizer, Mediterran, Bistro
-          energetisch:[193,195,188,103],     // American, Grill, Asiatisch, Bar
-          romantisch:[194,191,187,184],      // Gourmet, Mediterran, Français, Schweizer
-          schnell:[188,189,193,102],         // Asiatisch, Nahost, American, Café
-          vegisch:[197,409,102],             // Vegisch, Vegan, Café
-          budget:[102,192,189,188],          // Café, Bistro, Nahost, Asiatisch
-          besonders:[194,184,187,191],       // Gourmet, Schweizer, Français, Mediterran
-        };
-        const fallbackIds=stimmungFallback[S.stimmung]||[];
-        if(fallbackIds.length>0&&!fallbackIds.includes(sid))return false;
-      }
-    }
-
+function list(skip){
+  return ALL.filter(l=>{
+    const s=+l.zt_subkategorie_id,sb=sub(l);
+    if(S.typ!=='all'&&sb[2]!==S.typ)return false;
+    if(S.k&&s!==S.k)return false;
+    if(S.kreis&&+l.kreis!==S.kreis)return false;
+    if(S.q&&!S.q.split(/\s+/).every(w=>l._s.includes(w)))return false;
+    if(S.offe&&l._o!==true)return false;
+    if(S.res&&!l.reservation_url)return false;
+    if(S.top&&!((l.rating||0)>=4.5&&(l.rating_count||0)>=20))return false;
+    if(S.naehe&&POS){const d=dist(l);if(d==null||d>2)return false;}
+    if(S.vibe&&skip!=='vibe'){if(l.stimmung_tags&&l.stimmung_tags.length){if(!l.stimmung_tags.includes(S.vibe))return false;}else if(!VIBE[S.vibe].includes(s))return false;}
     return true;
   });
 }
+function sorted(a){
+  const q=l=>(l.rating||0)*Math.min(1,(l.rating_count||0)/40);
+  if(S.naehe&&POS)return a.sort((x,y)=>(dist(x)??99)-(dist(y)??99));
+  if(S.sort==='rating')return a.sort((x,y)=>(y.rating||0)-(x.rating||0)||(y.rating_count||0)-(x.rating_count||0));
+  if(S.sort==='az')return a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'de'));
+  return a.sort((x,y)=>spTier(y)-spTier(x)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));
+}
+function card(l){
+  const sb=sub(l),t=spTier(l),d=dist(l);
+  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#c8ff00':'#00e0ff')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':'')+(l._o===true?'<span class="b open">● Offe</span>':l._o===false?'<span class="b zue">Zue</span>':'')+(l.reservation_url?'<span class="b res">Reservierbar</span>':'');
+  const img=l.bild_url?`<img src="${esc(l.bild_url)}" alt="${esc(l.name)}" loading="lazy" onerror="this.parentNode.classList.add('no');this.remove()">`:I(sb[0]);
+  const km=d==null?'':(d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km');
+  return `<a class="card${t>1?' t'+t:''}" href="${href(l)}"><div class="c-img${l.bild_url?'':' no'}">${img}<div class="c-badges">${badge}</div></div>
+  <div class="c-body"><div class="c-name">${esc(l.name)}</div><div class="c-type">${I(sb[0])} ${esc(sb[1])}</div>
+  <div class="c-meta">${esc(l.adresse||'')}${km?' · '+km:''}</div>
+  <div class="c-foot"><span>Kreis ${l.kreis||'?'}${KN[l.kreis]?' · '+KN[l.kreis]:''}</span><span class="st">${l.rating?'★ '+Number(l.rating).toFixed(1)+(l.rating_count?' ('+l.rating_count+')':''):''}</span></div></div></a>`;
+}
+function render(keep){
+  if(!keep)shown=PAGE;
+  const a=sorted(list());
+  $('r-count').textContent=a.length;
+  $('r-label').textContent=a.length===1?'Lokal':'Lokal'+(S.kreis?' im Kreis '+S.kreis:' in Züri');
+  $('sh-n').textContent=a.length;
+  $('dice-sub').textContent=a.length?'De Zuefall wählt eis vo '+a.length+' Lokal us dinere Uswahl — direkt ufs Profil.':'Kei Lokal i dinere Uswahl — Filter lockere.';
+  $('g-grid').innerHTML=a.length?a.slice(0,shown).map(card).join(''):'<div class="empty"><b>Nüüt gfunde</b><p>'+(S.naehe&&!POS?'De Standort isch nöd freigä.':'Probier weniger Filter oder en anderi Suechi.')+'</p><button onclick="resetAll()">ALLI FILTER WEG</button></div>';
+  $('g-more').hidden=a.length<=shown;
+  $('g-more').textContent='Meh zeige ('+(a.length-shown)+')';
+  sync();
+}
+function more(){shown+=PAGE;render(true);}
 
-// ═══════════════════════════════════════════
-// BUILD GRID
-// ═══════════════════════════════════════════
-function buildGrid(){
-  const g=document.getElementById('mgrid');
-  let data=getFiltered();
-  if(S.sort==='score')data.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||(b.rating||0)-(a.rating||0));
-  else if(S.sort==='dist')data.sort((a,b)=>(a.kreis||99)-(b.kreis||99));
-  else data=data.slice().reverse();
-  data.sort((a,b)=>spTier(b)-spTier(a)); // SP_BOOST: aktivi Boosts ganz obe
-  
-  const cnt=data.length;
-  const rbEl=document.getElementById('rb-count');
-  if(rbEl){rbEl.style.animation='none';rbEl.offsetHeight;rbEl.style.animation='countUp .25s ease';rbEl.textContent=cnt;}
-  document.getElementById('sh-r').textContent=cnt+' RESTAURANTS · CAFÉS · BARS';
-  document.getElementById('sheet-count').textContent=cnt;
-  updateDynamicHL(cnt);
-  
-  g.innerHTML='';
-  if(!data.length){
-    g.innerHTML=`<div class="empty-state"><div class="es-title">NÜÜT GFUNDE</div><div class="es-sub">Probier andere Filter</div><div class="es-reset" onclick="resetAll()">ALLE ZURÜCKSETZE</div></div>`;
+function sync(){
+  document.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',!!S[b.dataset.q]));
+  document.querySelectorAll('[data-typ]').forEach(b=>b.classList.toggle('on',S.typ===b.dataset.typ));
+  document.querySelectorAll('.vchip').forEach(b=>b.classList.toggle('on',S.vibe===b.dataset.v));
+  document.querySelectorAll('.g-sort button').forEach(b=>b.classList.toggle('on',S.sort===b.dataset.s));
+  // Küchi im Sheet (nur was es git)
+  const pool=ALL.filter(l=>S.typ==='all'||sub(l)[2]===S.typ),cnt={};
+  pool.forEach(l=>{const s=+l.zt_subkategorie_id;if(SUBKAT[s])cnt[s]=(cnt[s]||0)+1;});
+  $('sh-k-lbl').textContent=S.typ==='bar'?'Art vo Bar':'Küchi';
+  $('sh-kueche').innerHTML=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(s=>`<button class="${S.k==s?'on':''}" onclick="setK(${s})"><span>${I(SUBKAT[s][0])} ${SUBKAT[s][1]}</span><em>${cnt[s]}</em></button>`).join('')||'<div class="g-lbl">—</div>';
+  $('sh-kreis').innerHTML='<button class="all'+(S.kreis?'':' on')+'" onclick="setKreis(null)">Alli Kreis</button>'+Array.from({length:12},(_,i)=>i+1).map(k=>`<button class="${S.kreis===k?'on':''}" onclick="setKreis(${k})">${k}<em>${ALL.filter(l=>+l.kreis===k).length}</em></button>`).join('');
+  // aktivi Filter
+  const T=[];
+  if(S.q)T.push(['Suechi','«'+esc(S.q)+'»',"S.q='';$('q').value='';render()"]);
+  if(S.typ!=='all')T.push(['Art',TYPN[S.typ],"setTyp('all')"]);
+  if(S.k)T.push(['Küchi',SUBKAT[S.k][1],'setK('+S.k+')']);
+  if(S.kreis)T.push(['Kreis',S.kreis,'setKreis(null)']);
+  if(S.vibe)T.push(['Vibe',VIBEN[S.vibe],"setVibe('"+S.vibe+"')"]);
+  ['offe','naehe','top','res'].forEach(q=>{if(S[q])T.push(['',{offe:'Jetzt offe',naehe:'In der Nächi',top:'Top bewertet',res:'Reservierbar'}[q],"toggleQ('"+q+"')"]);});
+  $('g-active').innerHTML=T.map(t=>`<button class="atag" onclick="${t[2]}">${t[0]?t[0]+': ':''}<b>${t[1]}</b> ×</button>`).join('')+(T.length>1?'<button class="atag clr" onclick="resetAll()">Alli weg</button>':'');
+  const nb=(S.typ!=='all')+!!S.k+!!S.kreis+S.offe+S.naehe+S.top+S.res;
+  $('f-badge').hidden=!nb;$('f-badge').textContent=nb;
+  try{const u=new URL(location);u.searchParams.delete('kreis');u.searchParams.delete('typ');if(S.kreis)u.searchParams.set('kreis',S.kreis);if(S.typ!=='all')u.searchParams.set('typ',S.typ);history.replaceState(null,'',u);}catch(e){}
+}
+
+function setTyp(t){S.typ=(S.typ===t&&t!=='all')?'all':t;S.k=null;render();}
+function setK(s){S.k=S.k===s?null:s;render();}
+function setKreis(k){S.kreis=S.kreis===k?null:k;render();}
+function setVibe(v){S.vibe=S.vibe===v?null:v;render();}
+function setSort(s){S.sort=s;render();}
+let st;function onSearch(v){clearTimeout(st);st=setTimeout(()=>{S.q=v.trim().toLowerCase();render();},160);}
+function toggleQ(q){
+  if(q==='naehe'&&!S.naehe&&!POS){
+    if(!navigator.geolocation){alert('Din Browser cha de Standort nöd teile.');return;}
+    S.naehe=true;sync();
+    navigator.geolocation.getCurrentPosition(p=>{POS={lat:p.coords.latitude,lng:p.coords.longitude};render();},
+      ()=>{S.naehe=false;render();alert('Ohni Standort-Freigab gaht «In der Nächi» nöd.');},{timeout:9000,maximumAge:300000});
     return;
   }
-  
-  data.forEach((l,i)=>{
-    const sid=l.zt_subkategorie_id;
-    const sub=SUBKAT[sid]||{e:'🍽️',n:l.subkategorie?.toUpperCase()||'GASTRO',typ:'restaurant'};
-    const c=document.createElement('div');
-    c.className='mcard'+(spTier(l)>1?' sp-t'+spTier(l):'');
-    c.style.animation=`fadeUp .22s ease ${Math.min(i,.15)*0.04}s both`;
-    
-    const imgHtml=l.bild_url
-      ?`<img class="mc-img" src="${l.bild_url}" loading="lazy" alt="${l.name}" onerror="this.style.display='none'">`
-      :`<div class="mc-img-placeholder">${sub.e}</div>`;
-    
-    c.innerHTML=`
-      ${imgHtml}
-      <div class="mc-body">
-        <div class="mc-badges">
-          ${spBadge(l)}
-          ${l.hat_reservation?'<span class="mcb gold">🍽️ RES</span>':''}
-          <span class="mcb ghost">K${l.kreis||'?'}</span>
-        </div>
-        <div class="mc-name">${l.name}</div>
-        <div class="mc-type">${sub.e} ${sub.n}</div>
-        <div class="mc-meta">${l.adresse||''}</div>
-        <div class="mc-foot">
-          <div class="mc-stars">${l.rating?'★'.repeat(Math.min(5,Math.round(l.rating))):'· · · · ·'}</div>
-          <div class="mc-dist">K${l.kreis||'?'}</div>
-          <div class="mc-score" style="color:${l.hat_reservation?'#ffcc00':'#ff2d00'}">${l.hat_reservation?'RES':'—'}</div>
-        </div>
-      </div>`;
-    c.onclick=()=>openDet(l);
-    g.appendChild(c);
-  });
+  S[q]=!S[q];render();
 }
+function resetAll(){S={typ:'all',k:null,kreis:null,q:'',offe:false,naehe:false,top:false,res:false,vibe:null,sort:S.sort};$('q').value='';render();}
+function openSheet(){sync();$('sh').classList.add('on');$('sh-ov').classList.add('on');document.body.classList.add('lock');}
+function closeSheet(){$('sh').classList.remove('on');$('sh-ov').classList.remove('on');document.body.classList.remove('lock');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
-// ═══════════════════════════════════════════
-// DYNAMIC HEADLINE
-// ═══════════════════════════════════════════
-function updateDynamicHL(cnt){
-  const dhl=document.getElementById('dynamic-hl');
-  if(!dhl)return;
-  const total=cnt!==undefined?cnt:allLocs.length;
-  let hl='';
-  if(S.kreis!=='all'&&S.kueche!=='all'){
-    const k=SUBKAT[parseInt(S.kueche)];
-    hl=total+' '+(k?k.n:'')+'  IN KREIS '+S.kreis;
-  } else if(S.kreis!=='all'){
-    hl=total+' LOKALE IN KREIS '+S.kreis;
-  } else if(S.kueche!=='all'){
-    const k=SUBKAT[parseInt(S.kueche)];
-    hl=total+' '+(k?k.n+' RESTAURANTS':'RESTAURANTS');
-  } else if(S.typ!=='all'){
-    hl=total+' '+S.typ.toUpperCase()+'S IN ZÜRICH';
-  } else {
-    hl=total+' LOKALE IN ZÜRICH';
-  }
-  dhl.textContent=hl;
+function rollDice(){
+  const a=list();if(!a.length){openSheet();return;}
+  const w=a.map(l=>1+(l.bild_url?1:0)+(l._o===true?1:0)+((l.rating||0)>=4.3?1:0));
+  let r=Math.random()*w.reduce((x,y)=>x+y,0),pick=a[0];
+  for(let i=0;i<a.length;i++){r-=w[i];if(r<=0){pick=a[i];break;}}
+  const b=$('g-dice');b.classList.add('roll');
+  $('dice-sub').textContent='… '+pick.name+'!';
+  if(window.spTrack)try{spTrack('click','location',pick.id,{meta:{via:'wuerfel_gastro'}});}catch(e){}
+  setTimeout(()=>{location.href=href(pick);},650);
 }
-
-// ═══════════════════════════════════════════
-// RENDER KÜCHEN — nur was Daten hat
-// ═══════════════════════════════════════════
-function renderKuechen(){
-  const wrap=document.getElementById('kueche-btns');
-  if(!wrap)return;
-  
-  // Relevante IDs für aktuellen Typ
-  let relIds;
-  if(S.typ==='restaurant')relIds=TYP_IDS.restaurant;
-  else if(S.typ==='bar')relIds=TYP_IDS.bar;
-  else if(S.typ==='cafe')relIds=TYP_IDS.cafe;
-  else relIds=Object.keys(SUBKAT).map(Number);
-  
-  // Nur was Daten hat
-  const available=relIds.filter(id=>(subkatCounts[id]||0)>0);
-  const total=S.typ==='all'?allLocs.length:allLocs.filter(l=>relIds.includes(l.zt_subkategorie_id)).length;
-  
-  const mkBtn=(id,active)=>{
-    const isAll=id==='all';
-    const sub=isAll?null:SUBKAT[id];
-    const cnt=isAll?total:(subkatCounts[id]||0);
-    const on=S.kueche===(isAll?'all':String(id));
-    return`<button class="kchip${on?' on':''}" onclick="setKueche(this,'${isAll?'all':id}')">
-      <span class="kchip-emoji">${isAll?'🍽️':sub.e}</span>${isAll?'ALLES':sub.n}<span class="kchip-cnt">${cnt}</span>
-    </button>`;
-  };
-  
-  wrap.innerHTML=mkBtn('all')+available.map(id=>mkBtn(id)).join('');
-  
-  // Label
-  const lbl=S.typ==='bar'?'BAR-TYP':S.typ==='cafe'?'CAFÉ-TYP':'KÜCHE';
-  const labelEl=document.getElementById('kr-lbl');
-  if(labelEl)labelEl.textContent=lbl;
-  
-  // Sheet küchen
-  const sg=document.getElementById('sheet-kueche');
-  if(sg){
-    const mkGrid=(id)=>{
-      const isAll=id==='all';
-      const sub=isAll?null:SUBKAT[id];
-      const cnt=isAll?total:(subkatCounts[id]||0);
-      const on=S.kueche===(isAll?'all':String(id));
-      return`<div class="kgrid-btn${on?' on':''}" onclick="sheetSetKueche('${isAll?'all':id}')">
-        <div class="kgrid-btn-emoji">${isAll?'🍽️':sub.e}</div>
-        <div class="kgrid-btn-name">${isAll?'ALLES':sub.n}</div>
-        <div class="kgrid-btn-cnt">${cnt}</div>
-      </div>`;
-    };
-    sg.innerHTML=mkGrid('all')+available.map(id=>mkGrid(id)).join('');
-  }
-}
-
-
-/* ── SP_PULS v1: De Battle misst Mensche (Herze+Klicks+Events), nöd Bestand ── */
-function spGradBox(fallbackLeader,kreisNamen){try{
-  const kn=kreisNamen||{1:'ALTSTADT',2:'ENGE',3:'HARD',4:'LANGSTRASSE',5:'INDUSTRIE',6:'ZÜRICHBERG',7:'FLUNTERN',8:'RIESBACH',9:'ALBISRIEDEN',10:'HÖNGG',11:'AFFOLTERN',12:'SCHWAMENDINGEN'};
-  const E=id=>document.getElementById(id);
-  if(!E('pulse-title'))return;
-  const rows=window.SP_PULS_ROWS;
-  if(rows&&rows.length&&rows[0].score>0){
-    const L=rows[0];
-    const verbs=['PULSIERT','BRENNT','ROCKT','LÄBT'];
-    E('pulse-eye').textContent='LIVE · KREIS '+L.kreis+' · LETSCHTI 7 TÄG';
-    E('pulse-title').innerHTML='KREIS '+L.kreis+'<br>'+verbs[L.kreis%verbs.length]+'<br>GRAD';
-    E('pulse-sub').textContent=(kn[L.kreis]||'Kreis '+L.kreis)+' — '+L.herzen+' Herze, '+L.klicks+' Klicks, '+L.events_hut+' Events hüt';
-    if(E('pm-n'))E('pm-n').textContent=Math.round(L.score);
-  }else if(fallbackLeader){
-    E('pulse-eye').textContent='RADAR · KREIS '+fallbackLeader.k;
-    E('pulse-title').innerHTML='KREIS '+fallbackLeader.k+'<br>UF EM<br>RADAR';
-    E('pulse-sub').textContent=(kn[fallbackLeader.k]||'Kreis '+fallbackLeader.k)+' — '+fallbackLeader.n+' Lokal erfasst';
-    if(E('pm-n'))E('pm-n').textContent=fallbackLeader.n;
-  }
-}catch(e){}}
-async function spPulsUpgrade(){try{
-  const U='https://pnynkzrqnfoshojqfqxn.supabase.co';
-  const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
-  const r=await fetch(U+'/rest/v1/rpc/stadtpuls_kreis_puls',{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:'{}'});
-  if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
-  const sig=rows.reduce((a,x)=>a+3*(x.herzen||0)+(x.klicks||0)+2*(x.events_hut||0),0);
-  const evTot=rows.reduce((a,x)=>a+(x.events_hut||0),0);
-  window.SP_PULS_ROWS=rows;
-  if(sig>=30){
-    window.SP_PULS_DATA=rows.filter(x=>x.score>0).map(x=>({k:x.kreis,n:Math.max(1,Math.round(x.score))}));
-    const L=rows[0];
-    window.SP_PULS_POKAL={t:'\ud83c\udfc6 KREIS '+L.kreis+' PULSIERT!',s:L.herzen+' Herze \u00b7 '+L.klicks+' Klicks \u00b7 '+L.events_hut+' Events h\u00fct \u2014 letschti 7 T\u00e4g, us echte Signal'};
-  }else if(evTot>0){
-    window.SP_PULS_DATA=rows.filter(x=>x.events_hut>0).map(x=>({k:x.kreis,n:x.events_hut}));
-    const L=[...rows].sort((a,b)=>b.events_hut-a.events_hut)[0];
-    window.SP_PULS_POKAL={t:'\u26a1 DE BATTLE STARTET GRAD',s:'H\u00fct '+evTot+' Events \u2014 am meischte im Kreis '+L.kreis+'. De Puls misst Herze & Klicks vo echte L\u00fct.'};
-  }else{return;}
-  window.SP_PULS_DATA.sort((a,b)=>b.n-a.n);
-  kreisData=window.SP_PULS_DATA;buildHM();spGradBox();
-}catch(e){}}
-
-// ═══════════════════════════════════════════
-// KREISRIVALITÄT HEATMAP
-// ═══════════════════════════════════════════
-function buildHM(){
-  const g=document.getElementById('hm');g.innerHTML='';
-  const sorted=[...kreisData].sort((a,b)=>b.n-a.n);
-  const MAX=sorted[0]?.n||1;
-  const leader=sorted[0];
-
-  // Pokal Strip updaten
-  if(leader){
-    const pokalEmojis=['🏆','🥈','🥉'];
-    const kreisNamen={1:'ALTSTADT',2:'ENGE',3:'HARD',4:'LANGSTRASSE',5:'INDUSTRIE',6:'ZÜRICHBERG',7:'FLUNTERN',8:'RIESBACH',9:'ALBISRIEDEN',10:'HÖNGG',11:'AFFOLTERN',12:'SCHWAMENDINGEN'};
-    if(window.SP_PULS_POKAL){
-      document.getElementById('pokal-title').textContent=window.SP_PULS_POKAL.t;
-      document.getElementById('pokal-sub').textContent=window.SP_PULS_POKAL.s;
-    }else{
-      document.getElementById('pokal-title').textContent='🏆 KREIS '+leader.k+' UF EM RADAR';
-      document.getElementById('pokal-sub').textContent=(kreisNamen[leader.k]||'KREIS '+leader.k)+' · '+leader.n+' LOKALE ERFASST';
-    }
-  }
-
-  // Heatmap Grid — alle 12 Kreise
-  const kreisNamen={1:'ALTSTADT',2:'ENGE',3:'HARD',4:'LANG',5:'IND.',6:'BERG',7:'FLUNT.',8:'RIESH.',9:'ALBIS.',10:'HÖNGG',11:'AFFOLT.',12:'SCHWAM.'};
-  const medals=['🏆','🥈','🥉'];
-
-  Array.from({length:12},(_,i)=>i+1).forEach((k,idx)=>{
-    const d=kreisData.find(x=>x.k===k)||{k,n:0};
-    const rank=sorted.findIndex(x=>x.k===k);
-    const p=Math.round(d.n/MAX*100);
-    const isLeader=rank===0;
-    const col=rank===0?'#c8ff00':rank===1?'rgba(232,228,217,.7)':rank===2?'rgba(255,165,0,.7)':p>30?'#ff2d00':'rgba(232,228,217,.2)';
-    const medal=medals[rank]||'';
-
-    const el=document.createElement('div');
-    el.className='hm-cell'+(isLeader?' leader':'');
-    el.dataset.k=k;
-
-    if(isLeader){
-      el.style.cssText='background:rgba(200,255,0,.06);border:1px solid rgba(200,255,0,.25);position:relative;overflow:hidden;cursor:none;transition:.15s';
-      el.innerHTML=`
-        <div style="position:absolute;top:3px;right:3px;font-size:10px">${medal}</div>
-        <div class="hm-k" style="color:rgba(200,255,0,.5)">K${k}</div>
-        <div class="hm-n" style="color:#c8ff00;font-size:28px">${d.n}</div>
-        <div style="font-size:6px;letter-spacing:1px;color:rgba(200,255,0,.4);text-transform:uppercase;margin-top:2px">${kreisNamen[k]||''}</div>
-        <div class="hm-b"><div class="hm-bf" style="width:100%;background:#c8ff00"></div></div>`;
-    } else {
-      el.innerHTML=`
-        ${medal?`<div style="position:absolute;top:3px;right:3px;font-size:9px">${medal}</div>`:''}
-        <div class="hm-k">K${k}</div>
-        <div class="hm-n" style="color:${col}">${d.n}</div>
-        <div class="hm-b"><div class="hm-bf" style="width:${p}%"></div></div>`;
-    }
-
-    el.onclick=()=>setKreis(null,S.kreis===k?'all':k);
-    g.appendChild(el);
-  });
-
-  // Rangliste — Top 5
-  const rankRows=document.getElementById('ranking-rows');
-  if(rankRows){
-    rankRows.innerHTML=sorted.slice(0,5).map((d,i)=>{
-      const pct=Math.round(d.n/MAX*100);
-      const cols=['#c8ff00','rgba(232,228,217,.6)','rgba(255,165,0,.6)','rgba(255,45,0,.5)','rgba(255,45,0,.35)'];
-      const medal=medals[i]||'  #'+(i+1);
-      return`<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid rgba(255,45,0,.04);cursor:none;transition:.15s" onmouseover="this.style.background='rgba(255,45,0,.03)'" onmouseout="this.style.background='transparent'" onclick="setKreis(null,${d.k})">
-        <div style="font-size:13px;min-width:22px">${medal}</div>
-        <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:${cols[i]};min-width:36px">K${d.k}</div>
-        <div style="flex:1;height:2px;background:rgba(255,45,0,.06);position:relative">
-          <div style="position:absolute;left:0;top:0;height:100%;width:${pct}%;background:${cols[i]};transition:width 1s ease"></div>
-        </div>
-        <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:${cols[i]}">${d.n}</div>
-      </div>`;
-    }).join('');
-  }
-}
-
-// ═══════════════════════════════════════════
-// SCORE STRIP
-// ═══════════════════════════════════════════
-function buildScoreStrip(){
-  if(!document.getElementById('score-rows'))return; // SP_HOTFIX: Sektion existiert nöd meh
-  const top=allLocs.filter(l=>l.featured||l.rating>4).slice(0,5);
-  if(!top.length)return;
-  document.getElementById('score-rows').innerHTML=top.map((l,i)=>{
-    const score=l.featured?95-i*5:(l.rating||0)*18;
-    return`<div class="ss-row"><div class="ss-name">${l.name}</div><div class="ss-bar"><div class="ss-fill" style="width:${score}%"></div></div><div class="ss-n">${score}</div></div>`;
-  }).join('');
-}
-
-// ═══════════════════════════════════════════
-// VOLT RES LIST
-// ═══════════════════════════════════════════
-function buildVoltRes(){
-  const res=allLocs.filter(l=>l.hat_reservation).slice(0,5);
-  if(!res.length){document.getElementById('vb-res-list').innerHTML='<div style="padding:20px;font-size:10px;color:#333">Noch keine reservierbaren Restaurants</div>';return;}
-  document.getElementById('vb-res-list').innerHTML=res.map(l=>`
-    <div class="vb-item">
-      <div><div class="vb-nm">${l.name}</div><div class="vb-meta">K${l.kreis||'?'} · ${l.subkategorie||''}</div></div>
-      <button class="vb-btn" onclick="${l.reservation_url?`window.open('${l.reservation_url}','_blank')`:'alert(\'Reservation kommt bald!\')'}" >BUCHE →</button>
-    </div>`).join('');
-}
-
-// ═══════════════════════════════════════════
-// UPDATE COUNTS
-// ═══════════════════════════════════════════
-function updateCounts(){
-  ['all','rest','bar','cafe'].forEach(t=>{
-    const n=typCounts[t==='rest'?'restaurant':t];
-    const el=document.getElementById('tc-'+t);
-    if(el)el.textContent=n;
-    const sel=document.getElementById('stc-'+t);
-    if(sel)sel.textContent=n;
-  });
-}
-
-// ═══════════════════════════════════════════
-// FILTER FUNCTIONS
-// ═══════════════════════════════════════════
-function setTyp(el,typ){
-  document.querySelectorAll('.typ-btn').forEach(b=>b.classList.remove('on'));
-  if(el)el.classList.add('on');
-  S.typ=typ;S.kueche='all';
-  renderKuechen();updateTags();buildGrid();
-}
-function sheetTyp(el,typ){
-  document.querySelectorAll('.typ-card').forEach(b=>b.classList.remove('on'));
-  if(el)el.classList.add('on');
-  document.querySelectorAll('.typ-btn').forEach(b=>{b.classList.toggle('on',b.dataset.typ===typ)});
-  S.typ=typ;S.kueche='all';
-  renderKuechen();buildGrid();
-}
-function setKueche(el,k){
-  document.querySelectorAll('.kchip').forEach(b=>b.classList.remove('on'));
-  if(el)el.classList.add('on');
-  S.kueche=k;updateTags();buildGrid();
-}
-function setKreis(el,k){
-  document.querySelectorAll('.kr-btn').forEach(b=>b.classList.remove('on'));
-  if(el)el.classList.add('on');
-  else{document.querySelectorAll('.kr-btn').forEach(b=>{if(b.textContent.trim()===(k==='all'?'ALLE':'K'+k))b.classList.add('on')});}
-  S.kreis=k;
-  document.querySelectorAll('.hm-cell').forEach(c=>c.classList.toggle('on',c.dataset.k==k));
-  renderKreisSheet();updateTags();buildGrid();
-}
-function setQuer(el,q){
-  el.classList.toggle('on');S[q]=!S[q];
-  updateTags();buildGrid();
-}
-function sheetQuer(el,q){
-  el.classList.toggle('on');S[q]=!S[q];
-  const dEl=document.getElementById('qb-'+q);
-  if(dEl)dEl.classList.toggle('on',S[q]);
-  updateTags();buildGrid();
-}
-function resetAll(){
-  S={typ:'all',kueche:'all',kreis:'all',offe:false,naehe:false,ki:false,res:false,stimmung:'all',sort:S.sort};
-  document.querySelectorAll('.typ-btn,.typ-card').forEach(b=>b.classList.remove('on'));
-  document.querySelectorAll('[data-typ="all"]').forEach(b=>b.classList.add('on'));
-  document.querySelectorAll('.kr-btn').forEach(b=>b.classList.remove('on'));
-  document.querySelector('.kr-btn')?.classList.add('on');
-  document.querySelectorAll('.q-btn,.quer-btn-sheet').forEach(b=>b.classList.remove('on'));
-  document.querySelectorAll('.hm-cell').forEach(c=>c.classList.remove('on'));
-  renderKuechen();updateTags();buildGrid();
-}
-function setSort(el,s){
-  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('on'));
-  el.classList.add('on');S.sort=s;buildGrid();
-}
-
-// ACTIVE TAGS
-function updateTags(){
-  const row=document.getElementById('af-row');
-  if(!row)return;
-  const tags=[];
-  if(S.typ!=='all'){
-    const icons={restaurant:'🍴',bar:'🍸',cafe:'☕'};
-    tags.push(`<div class="af-tag" onclick="setTyp(document.querySelector('[data-typ=\\'all\\']'),'all')">${icons[S.typ]||''} ${S.typ.toUpperCase()}<span class="af-x">✕</span></div>`);
-  }
-  if(S.kueche!=='all'){
-    const k=SUBKAT[parseInt(S.kueche)];
-    if(k)tags.push(`<div class="af-tag" onclick="setKueche(null,'all')">${k.e} ${k.n}<span class="af-x">✕</span></div>`);
-  }
-  if(S.kreis!=='all')tags.push(`<div class="af-tag c" onclick="setKreis(document.querySelector('.kr-btn'),'all')">📍 KREIS ${S.kreis}<span class="af-x">✕</span></div>`);
-  if(S.offe)tags.push(`<div class="af-tag g" onclick="setQuer(document.getElementById('qb-offe'),'offe')">● JETZT OFFE<span class="af-x">✕</span></div>`);
-  if(S.res)tags.push(`<div class="af-tag gold" onclick="setQuer(document.getElementById('qb-res'),'res')">🍽️ RESERVIERBAR<span class="af-x">✕</span></div>`);
-  if(tags.length){
-    row.innerHTML='<div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.15);flex-shrink:0">FILTER:</div>'+tags.join('')+'<div class="af-reset" onclick="resetAll()">✕ ALLE ZURÜCKSETZE</div>';
-  } else {row.innerHTML='';}
-}
-
-// KREIS SHEET
-function renderKreisSheet(){
-  const sk=document.getElementById('sheet-kreis');
-  if(!sk)return;
-  sk.innerHTML=[{k:'all',label:'ALL'},...Array.from({length:12},(_,i)=>({k:i+1,label:'K'+(i+1)}))].map(d=>{
-    const cnt=d.k==='all'?allLocs.length:allLocs.filter(l=>l.kreis===d.k).length;
-    return`<div class="kgrid-k${S.kreis===d.k?' on':''}" onclick="setKreis(null,${d.k==='all'?'"all"':d.k});closeSheet();buildGrid()">
-      <div class="kgrid-k-name">${d.label}</div>
-      <div class="kgrid-k-cnt">${cnt}</div>
-    </div>`;
-  }).join('');
-}
-
-// DETAIL
-function openDet(l){
-  const sid=l.zt_subkategorie_id;
-  const sub=SUBKAT[sid]||{e:'🍽️',n:l.subkategorie||'GASTRO'};
-  const score=l.featured?'TOP':l.rating?Math.round(l.rating*20):'—';
-  
-  document.getElementById('p-art').textContent=l.name.substring(0,6);
-  document.getElementById('p-name').textContent=l.name;
-  document.getElementById('p-score').textContent=score;
-  document.getElementById('p-sub').textContent=sub.e+' '+sub.n+' · KREIS '+(l.kreis||'?');
-  document.getElementById('p-addr').textContent=l.adresse||'—';
-  document.getElementById('p-kreis').textContent='Kreis '+(l.kreis||'?')+' · PLZ '+l.plz;
-  document.getElementById('p-kueche').textContent=sub.e+' '+sub.n;
-  document.getElementById('p-oeffnig').textContent=l.oeffnungszeiten?(Array.isArray(l.oeffnungszeiten)?l.oeffnungszeiten.slice(0,2).join(' · '):l.oeffnungszeiten):'—';
-  document.getElementById('p-website').innerHTML=l.website?`<a href="${l.website}" target="_blank" style="color:#00f5ff;text-decoration:none">${l.website.replace(/^https?:\/\//,'').split('/')[0]} →</a>`:'—';
-  document.getElementById('p-tel').textContent=l.telefon||'—';
-  document.getElementById('p-desc').textContent=l.beschreibung_kurz||l.beschreibung||'Zürich Tourismus Daten · zuerich.com';
-  document.getElementById('p-tags').innerHTML=`
-    <span class="mcb ghost" style="padding:2px 7px;font-size:7px">KREIS ${l.kreis||'?'}</span>
-    ${spBadge(l)}
-    ${l.hat_reservation?'<span class="mcb gold" style="padding:2px 7px;font-size:7px">🍽️ RESERVIERBAR</span>':''}
-  `;
-  
-  // Hero Bild
-  const ph=document.getElementById('p-hero');
-  if(l.bild_url){ph.style.backgroundImage=`url(${l.bild_url})`;ph.style.backgroundSize='cover';ph.style.backgroundPosition='center';}
-  else{ph.style.backgroundImage='none';}
-  
-  // Reservation
-  const resBtn=document.getElementById('p-res-btn');
-  resBtn.style.display=l.hat_reservation?'block':'none';
-  if(l.hat_reservation)resBtn.onclick=()=>window.open(l.reservation_url||'https://www.opentable.com','_blank');
-  
-  document.getElementById('p-revs').innerHTML=`
-    <div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.15);margin-bottom:10px">INFO</div>
-    <div style="font-size:10px;color:rgba(232,228,217,.25);line-height:1.8">Quelle: Zürich Tourismus · CC BY-SA</div>
-    ${l.rating?`<div style="margin-top:8px;font-size:11px;color:#c8ff00">${'★'.repeat(Math.min(5,Math.round(l.rating)))} (${l.rating_count||'?'} Bewertungen)</div>`:''}
-  `;
-
-  // VOLLSTÄNDIGES PROFIL BUTTON
-  const profilBtn=document.getElementById('p-profil-btn');
-  if(profilBtn){
-    profilBtn.onclick=()=>window.location.href=(window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id])||('gastro-profil.html?id='+l.id);
-  }
-  
-  document.getElementById('panel').classList.add('open');
-  document.getElementById('ov').classList.add('on');
-}
-function closeDet(){document.getElementById('panel').classList.remove('open');document.getElementById('ov').classList.remove('on');}
-
-// BUG 1 FIX — Sheet Küche setzt Filter korrekt + schliesst Sheet
-function sheetSetKueche(id){
-  S.kueche=id;
-  renderKuechen(); // Update aktive Klassen in Sheet
-  updateTags();
-  buildGrid();
-  closeSheet();
-}
-
-// BUG 2 FIX — Kreis Sheet zeigt gefilterte Anzahl korrekt
-function renderKreisSheet(){
-  const sk=document.getElementById('sheet-kreis');
-  if(!sk)return;
-  sk.innerHTML=[{k:'all',label:'ALL'},...Array.from({length:12},(_,i)=>({k:i+1,label:'K'+(i+1)}))].map(d=>{
-    // Zeige Anzahl aus aktuell gefiltertem Set — nicht alle
-    const cnt=d.k==='all'
-      ?getFiltered().length
-      :allLocs.filter(l=>l.kreis===d.k&&(S.typ==='all'||TYP_IDS[S.typ]?.includes(l.zt_subkategorie_id))&&(S.kueche==='all'||l.zt_subkategorie_id===parseInt(S.kueche))).length;
-    return`<div class="kgrid-k${S.kreis===d.k?' on':''}" onclick="sheetSetKreis(${d.k==='all'?'"all"':d.k})">
-      <div class="kgrid-k-name">${d.label}</div>
-      <div class="kgrid-k-cnt">${cnt}</div>
-    </div>`;
-  }).join('');
-}
-
-function sheetSetKreis(k){
-  S.kreis=k;
-  document.querySelectorAll('.kr-btn').forEach(b=>b.classList.remove('on'));
-  document.querySelectorAll('.hm-cell').forEach(c=>c.classList.toggle('on',c.dataset.k==k));
-  updateTags();buildGrid();closeSheet();
-}
-
-// SHEET
-function openSheet(){document.getElementById('sheet').classList.add('open');document.getElementById('sh-ov').classList.add('on');renderKreisSheet();}
-function closeSheet(){document.getElementById('sheet').classList.remove('open');document.getElementById('sh-ov').classList.remove('on');}
-
-// STIMMUNG — filtert echte Daten mit Fallback
-function spOpenById(id){const x=allLocs.find(v=>String(v.id)===String(id));if(x)openDet(x);} // SP_BOOST fix
-function stimmung(el,m){
-  document.querySelectorAll('.stchip').forEach(c=>c.classList.remove('on'));
-
-  const tagMap={
-    müde:'ruhig',
-    energetisch:'energetisch',
-    romantisch:'romantisch',
-    hungrig:'schnell',
-    vegisch:'vegisch',
-    budget:'budget',
-    besonders:'besonders',
-  };
-
-  const stimmEmoji={
-    müde:'😴',energetisch:'⚡',romantisch:'💫',
-    hungrig:'🍕',vegisch:'🌿',budget:'💰',besonders:'🔥'
-  };
-
-  if(S.stimmung===tagMap[m]){
-    S.stimmung='all';
-    document.getElementById('st-res').classList.remove('show');
-    buildGrid();
-    return;
-  }
-
-  el.classList.add('on');
-  S.stimmung=tagMap[m]||'all';
-  buildGrid();
-
-  // KI Empfehlung — zeigt gefilterte Lokale
-  const filtered=getFiltered();
-  const taggedCount=allLocs.filter(l=>l.stimmung_tags&&l.stimmung_tags.includes(S.stimmung)).length;
-  
-  document.getElementById('str-lbl').textContent=
-    stimmEmoji[m]+' KI EMPFIEHLT — '+filtered.length+' LOKALE'+(taggedCount>0?' ('+taggedCount+' getaggt)':'');
-  
-  document.getElementById('str-recs').innerHTML=filtered.slice(0,4).map(l=>{
-    const sub=SUBKAT[parseInt(l.zt_subkategorie_id)]||{e:'🍽️',n:''};
-    const hasTag=l.stimmung_tags&&l.stimmung_tags.includes(S.stimmung);
-    return`<div class="str-rec" onclick="spOpenById(${l.id})" style="cursor:none">
-      <div>${sub.e} <strong style="color:#e8e4d9">${l.name}</strong> · K${l.kreis||'?'}${hasTag?' <span style="color:#c8ff00;font-size:8px">✓ GETAGGT</span>':''}</div>
-      <div style="color:rgba(255,45,0,.4);font-size:10px">→</div>
-    </div>`;
-  }).join('')||`<div style="font-size:10px;color:rgba(232,228,217,.2);padding:6px 0">Noch wenig Daten — wir tagge mehr Lokale bald</div>`;
-  
-  document.getElementById('st-res').classList.add('show');
-}
-function spBotPickG(m){ // deterministisch: stimmung_tags zuerst, susch Subkategorie-Fallback
-  const tag={casual:'ruhig',romantisch:'romantisch',schnell:'schnell',vegisch:'vegisch',budget:'budget',besonders:'besonders'}[m];
-  if(!tag)return[];
-  const fb={ruhig:[102,184,191,192],romantisch:[194,191,187,184],schnell:[188,189,193,102],vegisch:[197,409,102],budget:[102,192,189,188],besonders:[194,184,187,191]}[tag]||[];
-  const hit=l=>(l.stimmung_tags&&l.stimmung_tags.length)?l.stimmung_tags.includes(tag):fb.includes(parseInt(l.zt_subkategorie_id)||0);
-  return allLocs.filter(l=>hit(l)&&!(l.rating&&l.rating<3.2)).sort((a,b)=>spTier(b)-spTier(a)||(b.rating||0)-(a.rating||0)||(b.rating_count||0)-(a.rating_count||0)).slice(0,4);
-}
-function setMood(el,m){
-  document.querySelectorAll('.bchip').forEach(c=>c.classList.remove('on'));
-  el.classList.add('on');
-  document.getElementById('bot-msg').innerHTML=botMap[m];
-  const t=document.getElementById('bot-typing'),box=document.getElementById('bot-recs');
-  if(box)box.innerHTML='';
-  if(t)t.style.display='flex';
-  setTimeout(()=>{
-    if(t)t.style.display='none';
-    const recs=spBotPickG(m);
-    if(box)box.innerHTML=recs.map(l=>
-      '<div class="str-rec" onclick="spOpenById('+l.id+')" style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(232,228,217,.05);cursor:none"><div style="font-size:11px;color:#e8e4d9">'+(l.name||'')+' <span style="color:rgba(232,228,217,.35);font-size:9px">· K'+(l.kreis||'?')+'</span></div><div style="color:rgba(200,255,0,.5);font-size:10px">→</div></div>'
-    ).join('')||'<div style="font-size:10px;color:rgba(232,228,217,.25);padding:6px 0">Nüüt passends gfunde — probier en andere Vibe</div>';
-  },450);
-}
-
-// CURSOR
-const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
-document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur2.style.left=e.clientX+'px';cur2.style.top=e.clientY+'px';});
-
-// TICKERS
-function buildTickers(){
-  const A=['GASTRO ZÜRICH','ZÜRI ISST GUET','DÄ PULS VO DÄ STADT','GPS AKTIV','KI EMPFEHLUNGE','4. JUNI 2026','TISCH RESERVIERE'];
-  const B=['BY RAIMONDO*','STADTPULS 2026','NEUE ÄRA','CITY GUIDE','ZÜRICH FIRST','DANN D WELT'];
-  const mk=(items,g)=>[...items,...items].map(i=>`<span class="ti${g?' g':''}" ><b>●</b> ${i}</span>`).join('');
-  document.getElementById('ta').innerHTML=mk(A,false);
-  document.getElementById('tb').innerHTML=mk(B,true);
-  document.getElementById('tc').innerHTML=mk([...A,...B],false);
-}
-
-// PULSE COUNTER
-let pu=847;
-setInterval(()=>{pu+=Math.floor(Math.random()*10)-4;pu=Math.max(800,Math.min(900,pu));const el=document.getElementById('pm-n');if(el)el.textContent=pu;},2000);
-
-// INIT
-buildTickers();
-loadAllLocations();
+load();
 </script>
-<script>function spToggleMenu(){document.getElementById("spMenu").classList.toggle("open")}</script>
+
 <!-- SP_MENU v5 -->
 <div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html" class="on">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
