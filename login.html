@@ -233,6 +233,9 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SU = 'https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
 const sb = createClient(SU, SK);
+/* SP_NEXT v1: nach em Login zrugg zur Siite, wo mer herchunnt (nur eigeti Siite) */
+const NEXT=(function(){try{const n=new URLSearchParams(location.search).get('next')||sessionStorage.getItem('sp_next')||'';if(/^\/(?!\/)[\w\-./?=&%]*$/.test(n)){sessionStorage.setItem('sp_next',n);return n;}}catch(e){}return 'dashboard.html';})();
+const goNext=()=>{try{sessionStorage.removeItem('sp_next');}catch(e){}window.location.href=NEXT;};
 
 const dot=document.getElementById('dot'),ring=document.getElementById('ring');
 document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
@@ -287,7 +290,7 @@ window.doLogin = async function(){
     btn.disabled=false;btn.textContent='EINLOGGE →';
   }else{
     showMsg('l-msg','ok','WILLKUMME ZURÜCK! WIRD WEITERGELEITET...');
-    setTimeout(()=>window.location.href='dashboard.html',1100);
+    setTimeout(goNext,1100);
   }
 };
 
@@ -366,7 +369,7 @@ window.doNewPw = async function(){
   const {error}=await sb.auth.updateUser({password:pw});
   if(error){btn.disabled=false;btn.textContent='PASSWORT SPEICHERE →';showMsg('n-msg','err',error.message);return;}
   showMsg('n-msg','ok','PASSWORT GSETZT! AB IS DASHBOARD...');
-  setTimeout(()=>window.location.href='dashboard.html',1000);
+  setTimeout(goNext,1000);
 };
 sb.auth.onAuthStateChange((event)=>{ if(event==='PASSWORD_RECOVERY') allForms('nf'); });
 if(window.location.hash.includes('type=recovery')) allForms('nf');
@@ -379,7 +382,7 @@ window.doGoogle = async function(){
 };
 
 const {data:{session}}=await sb.auth.getSession();
-if(session && !window.location.hash.includes('type=recovery')) window.location.href='dashboard.html';
+if(session && !window.location.hash.includes('type=recovery')) goNext();
 </script>
 </body>
 </html>
