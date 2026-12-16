@@ -164,6 +164,12 @@ body.lock{overflow:hidden}
 .rs-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
 .rs-meta{font-size:11px;color:rgba(232,228,217,.6);line-height:1.5}
 .rs-walk{font-size:10px;color:#c8ff00;letter-spacing:1px}
+.rs-walk.dim{color:rgba(232,228,217,.45)}
+.route-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:rgba(232,228,217,.7);letter-spacing:.5px}
+.route-foot[hidden]{display:none}
+.route-foot a,.route-foot button{height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(200,255,0,.5);color:#c8ff00;font-size:10.5px;letter-spacing:1.5px;text-decoration:none}
+.route-foot a:hover{background:#c8ff00;color:#04040a}
+
 .rs-empty{grid-column:1/-1;font-size:12px;color:rgba(232,228,217,.6)}
 /* Hüt z Nacht */
 .tn{margin-top:26px}
@@ -268,9 +274,10 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   <section class="route" id="route">
     <div class="route-top">
       <div><b>Bau mer d Nacht</b><span id="route-sub">Drei Stopps, nöch binenand: zerscht e Bar, denn Club oder Live-Musig, am Schluss öppis, wo lang offe het.</span></div>
-      <button class="route-btn" onclick="buildRoute()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="#fff"/><circle cx="16" cy="16" r="1.3" fill="#fff"/><circle cx="12" cy="12" r="1.3" fill="#fff"/></svg><span id="route-btn-t">ROUTE WÜRFLE</span></button>
+      <button class="route-btn" onclick="routeClick()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="#fff"/><circle cx="16" cy="16" r="1.3" fill="#fff"/><circle cx="12" cy="12" r="1.3" fill="#fff"/></svg><span id="route-btn-t">ROUTE WÜRFLE</span></button>
     </div>
     <div class="route-steps" id="route-steps"></div>
+    <div class="route-foot" id="route-foot" hidden></div>
   </section>
 
   <!-- HÜT Z NACHT -->
@@ -564,28 +571,53 @@ function openSheet(){sync();$('sh').classList.add('on');$('sh-ov').classList.add
 function closeSheet(){$('sh').classList.remove('on');$('sh-ov').classList.remove('on');document.body.classList.remove('lock');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
-/* ── NACHT-ROUTE: Bar → Club/Live → Lang offe, je nöch binenand ── */
+/* ── NACHT-ROUTE v2: vo dim Standort → Bar → Club/Live → Lang offe ── */
 function km(a,b){const p=pos(a),q=pos(b);if(!p||!q)return 9;const R=6371,r=x=>x*Math.PI/180;
   const h=Math.sin(r(q[0]-p[0])/2)**2+Math.cos(r(p[0]))*Math.cos(r(q[0]))*Math.sin(r(q[1]-p[1])/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 function pickNear(pool,from,maxKm){const c=pool.map(l=>[l,from?km(from,l):0]).filter(x=>x[1]<=maxKm);if(!c.length)return null;
   c.sort((a,b)=>a[1]-b[1]);const top=c.slice(0,Math.min(5,c.length));return top[Math.floor(Math.random()*top.length)][0];}
-function buildRoute(keepStart){
+/* Gehziit: Luftlinie × 1.3 (Strasse) bi 4.8 km/h */
+const wMin=k=>Math.max(1,Math.round(k*1.3/4.8*60));
+function wTxt(k,from,to){const ca=(pos(from)||[])[2]||(pos(to)||[])[2];
+  if(k<0.15)return ca?'Ganz nöch · paar Min z Fuess':'Grad näbedra · 1–2 Min z Fuess';
+  const m=wMin(k);return 'ca. '+m+' Min z Fuess · '+(k<1?Math.round(k*13)*100+' m':(k*1.3).toFixed(1)+' km')+(m>25?' · Tram lohnt sich':'');}
+let RT_NOLOC=false;
+function routeClick(){
+  if(POS||RT_NOLOC||!navigator.geolocation)return buildRoute();
+  $('route-btn-t').textContent='STANDORT …';
+  $('route-sub').textContent='Für d Gehziit vo dir aus: bitte im Browser «Erlaube» tippe.';
+  navigator.geolocation.getCurrentPosition(p=>{POS={lat:p.coords.latitude,lng:p.coords.longitude};render();buildRoute();},
+    e=>{RT_NOLOC=true;buildRoute();},{enableHighAccuracy:true,timeout:12000,maximumAge:120000});
+}
+function buildRoute(keep){
   const base=ALL.filter(l=>(!S.kreis||+l.kreis===S.kreis)&&(l._o!==false||l._lang||!lines(l.oeffnungszeiten).length));
-  const near=POS?(l=>{const d=dist(l);return d!=null&&d<=2.5;}):()=>true;
-  const p1=base.filter(l=>BARISH.includes(l._a)&&near(l));
-  let s1=keepStart&&ROUTE?ROUTE[0]:null;
-  if(!s1){const w=p1.map(l=>1+(l._o===true?2:0)+(l.bild_url?1:0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<p1.length;i++){r-=w[i];if(r<=0){s1=p1[i];break;}}}
-  if(!s1){$('route-steps').innerHTML='<div class="rs-empty">Mit dine Filter findt sich kei Bar für de Start — probier en anderi Kreis.</div>';return;}
-  const s2=pickNear(base.filter(l=>['club','live'].includes(l._a)&&l.id!==s1.id),s1,3)||pickNear(base.filter(l=>l.id!==s1.id&&!BARISH.includes(l._a)),s1,5);
-  const s3=pickNear(base.filter(l=>(l._a==='afterhour'||l._lang)&&l.id!==s1.id&&(!s2||l.id!==s2.id)),s2||s1,4);
-  ROUTE=[s1,s2,s3];
-  const step=(l,n,lbl,from)=>{if(!l)return `<div class="rs"><div class="rs-n">${n} · ${lbl}</div><div class="rs-meta">Nüüt Passends i de Nächi gfunde.</div></div>`;
-    const k=from?km(from,l):null;
-    return `<a class="rs" href="${href(l)}"><div class="rs-n">${n} · ${lbl}</div><div class="rs-name">${esc(l.name)}</div><div class="rs-meta">${ARTN(l._a)} · Kreis ${l.kreis||'?'}${l._o===true?' · offe'+(l._c&&l._c!==1439?' bis '+hhmm(l._c):''):''}</div>${k!=null?'<div class="rs-walk">↓ ca. '+Math.max(2,Math.round(k*13))+' Min z Fuess</div>':'<div class="rs-walk">START</div>'}</a>`;};
-  $('route-steps').innerHTML=step(s1,'1','Vorglüehe',null)+step(s2,'2','Tanze / Live',s1)+step(s3,'3','Bis am Morge',s2||s1);
+  const ME=POS?{lat:POS.lat,lng:POS.lng}:null;
+  if(!(keep&&ROUTE)){
+    const bars=base.filter(l=>BARISH.includes(l._a));
+    let p1=bars;
+    if(ME){for(const r of [1.2,2.5,4]){const c=bars.filter(l=>km(ME,l)<=r);if(c.length>=3){p1=c;break;}}}
+    let s1=null;const w=p1.map(l=>1+(l._o===true?2:0)+(l.bild_url?1:0)+(ME?Math.max(0,2-km(ME,l)):0));
+    let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<p1.length;i++){r-=w[i];if(r<=0){s1=p1[i];break;}}
+    if(!s1){ROUTE=null;$('route-steps').innerHTML='<div class="rs-empty">Mit dine Filter findt sich kei Bar für de Start — probier en anderi Kreis.</div>';$('route-btn-t').textContent='ROUTE WÜRFLE';return;}
+    const s2=pickNear(base.filter(l=>['club','live'].includes(l._a)&&l.id!==s1.id),s1,3)||pickNear(base.filter(l=>l.id!==s1.id&&!BARISH.includes(l._a)),s1,5);
+    const s3=pickNear(base.filter(l=>(l._a==='afterhour'||l._lang)&&l.id!==s1.id&&(!s2||l.id!==s2.id)),s2||s1,4);
+    ROUTE=[s1,s2,s3];
+    if(window.spTrack)try{spTrack('click','route',s1.id,{meta:{via:'nachtroute'}});}catch(e){}
+  }
+  const [s1,s2,s3]=ROUTE;let tot=0;
+  const step=(l,n,lbl,from,isMe)=>{if(!l)return `<div class="rs"><div class="rs-n">${n} · ${lbl}</div><div class="rs-meta">Nüüt Passends i de Nächi gfunde.</div></div>`;
+    let w;if(from){const k=km(from,l);tot+=k;w='<div class="rs-walk">'+(isMe?'Vo dir: ':'↓ ')+wTxt(k,from,l)+'</div>';}
+    else w='<div class="rs-walk dim">START'+(RT_NOLOC?' · Standort nöd freigä — Gehziit vo dir fehlt':'')+'</div>';
+    return `<a class="rs" href="${href(l)}"><div class="rs-n">${n} · ${lbl}</div><div class="rs-name">${esc(l.name)}</div><div class="rs-meta">${ARTN(l._a)} · ${esc(l.adresse||'Kreis '+(l.kreis||'?'))}${l._o===true?' · offe'+(l._c&&l._c!==1439?' bis '+hhmm(l._c):''):''}</div>${w}</a>`;};
+  const prev2=s1,prev3=s2||s1;
+  $('route-steps').innerHTML=step(s1,'1','Vorglüehe',ME,true)+step(s2,'2','Tanze / Live',prev2)+step(s3,'3','Bis am Morge',prev3);
+  const q=l=>encodeURIComponent(l.name+', '+(l.adresse?l.adresse+', ':'')+'Zürich');
+  const stops=ROUTE.filter(Boolean),dest=stops[stops.length-1],way=stops.slice(ME?0:1,-1);
+  const gm='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+(ME?ME.lat+','+ME.lng:q(stops[0]))+'&destination='+q(dest)+(way.length?'&waypoints='+way.map(q).join('%7C'):'');
+  $('route-foot').innerHTML='<span>Total ca. '+wMin(tot)+' Min z Fuess'+(ME?' — ab dim Standort':'')+'</span><a href="'+gm+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>ROUTE I GOOGLE MAPS</a>'+(RT_NOLOC?'<button onclick="RT_NOLOC=false;routeClick()">STANDORT NOMAL PROBIERE</button>':'');
+  $('route-foot').hidden=false;
   $('route-btn-t').textContent='NOMAL WÜRFLE';
-  $('route-sub').textContent='Dini Route für hüt z Nacht'+(S.kreis?' im Kreis '+S.kreis:'')+(POS?' · i dinere Nächi':'')+'. Tipp en Stopp für s Profil.';
-  if(window.spTrack)try{spTrack('click','route',s1.id,{meta:{via:'nachtroute'}});}catch(e){}
+  $('route-sub').textContent=ME?'Startet i dinere Nächi — mit Gehziit vo dir zu jedem Stopp. Tipp en Stopp für s Profil.':'Dini Route für hüt z Nacht'+(S.kreis?' im Kreis '+S.kreis:'')+'. Tipp en Stopp für s Profil.';
 }
 load();
 </script>
