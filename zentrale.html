@@ -338,7 +338,7 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
     <div class="card narrow"><h2>STARTSITE · KREIS</h2><div class="note">1 Sponsor pro Kreis · CHF 240/Mt, Jahres-Partner 199</div><div class="kr" id="ov-kreise"></div>
       <div class="legend"><span><i style="width:10px;height:10px;border-radius:3px;background:#c8ff00;display:inline-block"></i>belegt</span><span><i style="width:10px;height:10px;border-radius:3px;border:1px dashed #8a877f;display:inline-block"></i>frei · verchaufe</span></div></div>
   </div>
-  <div class="card"><h2>MEGA-KALENDER · <span style="color:#c8ff00">NÄCHSCHTI 14 TÄG</span><span class="mini">VOLLI TÄG SIND GSPERRT</span></h2><div class="scroll" style="margin-top:16px"><div class="cal" id="ov-mega"></div></div><div class="note">Mega-Buechige erschiined da, sobald de nöi Event-Push (Paket 1) lauft.</div></div>
+  <div class="card"><h2>MEGA-KALENDER · <span style="color:#c8ff00">NÄCHSCHTI 14 TÄG</span><span class="mini">VOLLI TÄG SIND GSPERRT</span></h2><div class="scroll" style="margin-top:16px"><div class="cal" id="ov-mega"></div></div><div class="note">Live us Supabase · rot = belegt, gstrichlet = frei.</div></div>
   <div style="display:flex;flex-direction:column;gap:14px">
     <h2 class="bc" style="font-size:26px">ALLI MODUL</h2>
     <div class="mods">
@@ -601,7 +601,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){renderHut();await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();loadNewsMod();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
+async function boot(){renderHut();await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();loadNewsMod();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -1069,14 +1069,14 @@ function renderProfilCard(r){
 function renderEventCard(r){
   const img=r.bild_url?`<img src="${esc(r.bild_url)}" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:8px 0">`:'';
   const when=esc([r.datum_start,r.uhrzeit_start].filter(Boolean).join(' '))+(r.datum_ende?(' – '+esc([r.datum_ende,r.uhrzeit_ende].filter(Boolean).join(' '))):'');
-  const paid=r.budget&&r.budget!=='Gratis';
-  const badge=paid?`<span class="kibadge warn">${esc(r.budget)} · ${r.push_wochen||1} Wuche · CHF ${r.preis_chf||0} · ${esc(r.zahlart||'')}</span>`:'<span class="kibadge wait">Wartend</span>';
+  const paid=!!r.push_stufe||(r.budget&&r.budget!=='Gratis');
+  const fd=d=>d?String(d).split('-').reverse().slice(0,2).join('.')+'.':'';const badge=r.push_stufe?`<span class="kibadge warn">${esc({hervor:'Hervorghobe',top:'Top-Event',mega:'Mega-Event'}[r.push_stufe]||r.push_stufe)} · ${fd(r.push_von)}–${fd(r.push_bis)} · CHF ${r.preis_chf||0} · ${r.bezahlt?'zahlt':'offe'}</span>`:paid?`<span class="kibadge warn">${esc(r.budget)} · ${r.push_wochen||1} Wuche · CHF ${r.preis_chf||0}</span>`:'<span class="kibadge wait">Gratis · wartend</span>';
   const age=r.alterslimit&&r.alterslimit!=='Alli Alter'?(' · <b style="color:#ff2d00">'+esc(r.alterslimit)+'</b>'):'';
   const lbl=esc((r.titel||'').replace(/'/g,'’'));
   return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">EVENT · ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${when} · ${ago(r.created_at)}</div></div>${badge}</div>
     <div class="mrow-text"><b>${esc(r.titel||'(kein Titel)')}</b>${r.veranstalter?(' · '+esc(r.veranstalter)):''}<br>${esc([r.adresse,r.plz].filter(Boolean).join(', '))}${age}${r.eintritt?(' · '+esc(r.eintritt)):''}<br>${esc(r.beschreibung||'')}</div>
     ${img}
-    <div class="ki-reason">${kontaktLine(r)}${paid?' · Push/Zahlig separat (Pushes &amp; Boosts)':''}</div>
+    <div class="ki-reason">${kontaktLine(r)}${paid?' · Push wird bim Freischalte automatisch aktiviert · Rechnig separat':''}</div>
     <div class="mrow-actions">
       <button class="btn btn-ok" onclick="ssAct('event','${r.id}','live','${lbl}')">✓ Freischalte → live</button>
       <button class="btn btn-no" onclick="ssAct('event','${r.id}','abglehnt','${lbl}')">Ablehne</button>
@@ -1151,6 +1151,12 @@ const _loadInhalte=loadInhalte;
 loadInhalte=async function(){await _loadInhalte();try{const n=await scount('locations?aktiv=eq.true');document.getElementById('i-loc').textContent=n==null?'–':n;
   const f=await scount('locations?aktiv=eq.true&featured=eq.true');document.getElementById('i-feat').textContent=f==null?'–':f;}catch(e){}
   if(EV7){document.getElementById('i-ev').textContent=EV7.n;document.getElementById('i-gr').textContent=EV7.gr;}};
+/* Mega-Kalender live us Supabase */
+async function loadMega(){try{const r=await fetch(SU+'/rest/v1/rpc/sp_mega_kalender',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_von:new Date().toISOString().slice(0,10),p_tage:14})});if(!r.ok)return;const d=await r.json();
+  const dn=['SO','MO','DI','MI','DO','FR','SA'];let free=0;
+  document.getElementById('ov-mega').innerHTML=d.map(x=>{const t=new Date(x.tag+'T12:00:00'),wd=t.getDay(),we=(wd===5||wd===6||wd===0);free+=x.frei;const tot=x.belegt+x.frei;let sl='';for(let k=0;k<Math.max(tot,2);k++)sl+='<div class="sl'+(k<x.belegt?' full':'')+'"></div>';
+    return '<div class="'+(we?'we':'')+'"><div class="d">'+dn[wd]+'</div><div class="n">'+t.getDate()+'.</div>'+sl+'<div class="f" style="color:'+(x.frei?'#c8ff00':'#ff2d00')+'">'+(x.frei?x.frei+' FREI':'VOLL')+'</div></div>';}).join('');
+  document.getElementById('kp-mega').textContent=free+' frei';}catch(e){}}
 /* Letschti Aktivität = Audit-Log */
 renderActivity=async function(){const el=document.getElementById('ov-activity');try{const r=await sget('audit_log?order=created_at.desc&limit=6');
   el.innerHTML=r.length?r.map(x=>'<div class="arow"><div class="atime">'+ago(x.created_at)+'</div><div class="aakt">'+esc(x.aktion)+'</div><div class="adet">'+esc(x.detail||'')+'</div></div>').join(''):'<div class="empty">No kei Aktivität.</div>';}catch(e){el.innerHTML='<div class="empty">Audit-Log nöd ladbar.</div>';}};
