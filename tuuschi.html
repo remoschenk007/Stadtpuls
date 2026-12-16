@@ -238,7 +238,7 @@ body.lock{overflow:hidden}
 .md-small button{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.45);text-decoration:underline}
 /* Formular */
 .fm{display:flex;flex-direction:column;gap:16px}
-.fm label{display:flex;flex-direction:column;gap:7px;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.55)}
+.fm .fl,.fm label{display:flex;flex-direction:column;gap:7px;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.55)}
 .fm input[type=text],.fm textarea,.fm select{background:#04040a;border:1px solid rgba(232,228,217,.16);color:#e8e4d9;font:inherit;font-size:16px;letter-spacing:0;text-transform:none;padding:12px;border-radius:2px;outline:none;width:100%}
 .fm input:focus,.fm textarea:focus,.fm select:focus{border-color:#c8ff00}
 .fm textarea{min-height:90px;resize:vertical}
@@ -795,7 +795,7 @@ function propose(id){
   const opts=MINE.filter(m=>m.status==='live');
   const nm=localStorage.getItem('sp_tausch_name')||(ME.user_metadata&&ME.user_metadata.nickname)||'';
   md('<div class="md-b fm"><div class="g-lbl">'+(l.verschaenke?'Aafrag a ':'Tuusch-Vorschlag a ')+esc(l.name)+'</div><div class="md-n">«'+esc(l.titel)+'»</div>'
-   +(l.verschaenke?'':'<label>Was bietisch du defür?<div class="pick" id="pp"><button class="on" data-g="">Frag eifach / Vorschlag im Text</button>'+opts.map(m=>'<button data-g="'+m.id+'">'+svg(m.kat,16)+esc(m.titel)+'</button>').join('')+'</div>'+(opts.length?'':'<small>Tipp: Mit emene eigete Inserat isch es eifacher — <a href="#" onclick="openNew();return false" style="color:#c8ff00">jetzt erfasse</a>.</small>')+'</label>')
+   +(l.verschaenke?'':'<div class="fl">Was bietisch du defür?<div class="pick" id="pp"><button class="on" data-g="">Frag eifach / Vorschlag im Text</button>'+opts.map(m=>'<button type="button" data-g="'+m.id+'">'+svg(m.kat,16)+esc(m.titel)+'</button>').join('')+'</div>'+(opts.length?'':'<small>Tipp: Mit emene eigete Inserat isch es eifacher — <a href="#" onclick="openNew();return false" style="color:#c8ff00">jetzt erfasse</a>.</small>')+'</div>')
    +'<label>Dis Name (Vorname oder Spitzname)<input type="text" id="p-name" maxlength="30" value="'+esc(nm)+'"></label>'
    +'<label>Nachricht<textarea id="p-msg" maxlength="1000" placeholder="'+(l.verschaenke?'Hoi! Ich hett gern ... Wänn chönnt ich\'s abhole?':'Hoi! Ich hett Interesse. Ich chönnt dir ... aabüte. Wänn passt\'s?')+'"></textarea></label>'
    +'<div class="fm-msg" id="p-err" hidden></div><div class="md-a"><button class="btn v" id="p-go" onclick="sendProposal(\''+id+'\')">Abschicke</button></div></div>');
@@ -877,15 +877,15 @@ function openNew(idea,editId){
      :{art:x?x[0]:'sach',kat:x?x[1]:null,mode:'kat',suche_kat:null,kreis:S.kreis||null,zustand:null,bild:null,file:null};
   const nm=e?e.name:(localStorage.getItem('sp_tausch_name')||(ME.user_metadata&&ME.user_metadata.nickname)||'');
   md('<div class="md-b fm"><div class="g-lbl">'+(e?'Aagebot bearbeite':'Neus Aagebot')+'</div><div class="md-n">Ich biete …</div>'
-   +'<label>Was für öppis?<div class="pick" id="f-art">'+['sach','skill','ziit'].map(a=>'<button data-v="'+a+'">'+svg(ARTI[a],16)+ARTN[a]+'</button>').join('')+'</div></label>'
-   +'<label>Kategorie<div class="pick" id="f-kat"></div></label>'
+   +'<div class="fl">Was für öppis?<div class="pick" id="f-art">'+['sach','skill','ziit'].map(a=>'<button type="button" data-v="'+a+'">'+svg(ARTI[a],16)+ARTN[a]+'</button>').join('')+'</div></div>'
+   +'<div class="fl">Kategorie<div class="pick" id="f-kat"></div></div>'
    +'<label>Titel<input type="text" id="f-titel" maxlength="80" placeholder="z.B. Rennvelo Grösse M, Italienisch-Lektione …" value="'+esc(e?e.titel:x?x[2]:'')+'"></label>'
    +'<label>Beschriibig <small>(optional, max. 600 Zeiche)</small><textarea id="f-text" maxlength="600" placeholder="Zuestand, Grössi, wie lang, wänn verfüegbar …">'+esc(e&&e.beschrieb||'')+'</textarea></label>'
-   +'<label id="f-zust-l">Zuestand<div class="pick" id="f-zust">'+Object.keys(ZUST).map(z=>'<button data-v="'+z+'">'+ZUST[z]+'</button>').join('')+'</div></label>'
-   +'<label>Foto <small>(optional — Aagebot mit Foto findet schneller öpper)</small><div class="photo"><div class="pv" id="f-pv">'+svg('kreativ',22)+'</div><input type="file" id="f-file" accept="image/*"><button type="button" class="btn ghost" onclick="$(\'f-file\').click()">Foto wähle</button><button type="button" class="btn ghost" id="f-rm" onclick="rmPhoto()" hidden>Weg</button></div></label>'
-   +'<label>Was suechsch defür?<div class="pick" id="f-mode"><button data-v="kat">Öppis Bestimmts</button><button data-v="offe">Offe für Vorschläg</button><button data-v="gift">Ich verschänk\'s</button></div></label>'
+   +'<div class="fl" id="f-zust-l">Zuestand<div class="pick" id="f-zust">'+Object.keys(ZUST).map(z=>'<button type="button" data-v="'+z+'">'+ZUST[z]+'</button>').join('')+'</div></div>'
+   +'<div class="fl">Foto <small>(optional — Aagebot mit Foto findet schneller öpper)</small><div class="photo"><div class="pv" id="f-pv">'+svg('kreativ',22)+'</div><input type="file" id="f-file" accept="image/*"><button type="button" class="btn ghost" onclick="$(\'f-file\').click()">Foto wähle</button><button type="button" class="btn ghost" id="f-rm" onclick="rmPhoto()" hidden>Weg</button></div></div>'
+   +'<div class="fl">Was suechsch defür?<div class="pick" id="f-mode"><button type="button" data-v="kat">Öppis Bestimmts</button><button type="button" data-v="offe">Offe für Vorschläg</button><button type="button" data-v="gift">Ich verschänk\'s</button></div></div>'
    +'<label id="f-sk-l">Ich suech …<select id="f-sk"><option value="">— Kategorie wähle —</option>'+['sach','skill','ziit'].map(a=>'<optgroup label="'+ARTN[a]+'">'+Object.keys(KAT).filter(k=>KAT[k][0]===a).map(k=>'<option value="'+k+'">'+KAT[k][1]+'</option>').join('')+'</optgroup>').join('')+'</select><input type="text" id="f-st" maxlength="160" placeholder="Gnau: z.B. «Bohrmaschine für es Wuchenend»" value="'+esc(e&&e.suche_text||'')+'"></label>'
-   +'<label>Din Kreis<div class="pick k" id="f-kreis">'+Array.from({length:12},(_,i)=>'<button data-v="'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div></label>'
+   +'<div class="fl">Din Kreis<div class="pick k" id="f-kreis">'+Array.from({length:12},(_,i)=>'<button type="button" data-v="'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div></div>'
    +'<label>Dis Name <small>(Vorname oder Spitzname — wird aazeigt)</small><input type="text" id="f-name" maxlength="30" value="'+esc(nm)+'"></label>'
    +'<div class="rules">Fair tuusche: kei Gäld, kei Waffe, kei Medikament, kei Tier, kei Alkohol oder Tabak, nüt Illegals, kei Werbig. Treffe nur a öffentliche Ort. Aagebot bliibt 60 Täg online.</div>'
    +'<label class="chk"><input type="checkbox" id="f-ok"'+(e?' checked':'')+'> Ich halt mich dra.</label>'
@@ -899,7 +899,7 @@ function openNew(idea,editId){
 function rmPhoto(){F.file=null;F.bild=null;$('f-file').value='';paint();}
 function paint(){
   ['f-art','f-zust','f-mode','f-kreis'].forEach(id=>{const key={'f-art':'art','f-zust':'zustand','f-mode':'mode','f-kreis':'kreis'}[id];document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',String(F[key])===b.dataset.v));});
-  $('f-kat').innerHTML=Object.keys(KAT).filter(k=>KAT[k][0]===F.art).map(k=>'<button data-v="'+k+'" class="'+(F.kat===k?'on':'')+'">'+svg(k,16)+KAT[k][1]+'</button>').join('');
+  $('f-kat').innerHTML=Object.keys(KAT).filter(k=>KAT[k][0]===F.art).map(k=>'<button type="button" data-v="'+k+'" class="'+(F.kat===k?'on':'')+'">'+svg(k,16)+KAT[k][1]+'</button>').join('');
   document.querySelectorAll('#f-kat button').forEach(b=>b.onclick=()=>{F.kat=b.dataset.v;paint();});
   $('f-zust-l').hidden=F.art!=='sach';$('f-sk-l').hidden=F.mode==='gift';
   $('f-sk').hidden=F.mode!=='kat';$('f-st').placeholder=F.mode==='offe'?'Optional: was dich bsunders freue würd':'Gnau: z.B. «Bohrmaschine für es Wuchenend»';
