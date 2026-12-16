@@ -554,11 +554,8 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <script src="/location-links.js"></script>
 <div id="cur"></div><div id="cur2"></div>
 
-<!-- TICKER TOP -->
-<div class="ticker-wrap" style="border-top:none;border-bottom:1px solid rgba(255,45,0,.08)">
-  <div class="ticker-row"><div class="tick l" id="ta"></div></div>
-  <div class="ticker-row"><div class="tick r" id="tb"></div></div>
-</div>
+
+<div hidden><div id="ta"></div><div id="tb"></div></div>
 
 <!-- NAV -->
 <nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
@@ -952,7 +949,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   </div>
 </div>
 
-<div class="ticker-wrap"><div class="ticker-row"><div class="tick l" id="tc"></div></div></div>
+<div hidden><div id="tc"></div></div>
 
 <style>
 /* ═══ ORIGINAL STADTPULS FOOTER ═══ */
@@ -1904,8 +1901,8 @@ buildTickers();
 loadAllLocations();
 </script>
 <script>function spToggleMenu(){document.getElementById("spMenu").classList.toggle("open")}</script>
-<!-- SP_MENU v2 -->
-<nav class="spm-ov" id="spm-ov" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html" class="on">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></nav>
+<!-- SP_MENU v4 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html" class="on">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -1919,6 +1916,7 @@ loadAllLocations();
 .spm-burger{width:44px;height:44px;border:1px solid rgba(232,228,217,.18)!important;background:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0!important;margin:0!important;border-radius:2px}
 .spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
 .spm-burger:hover{border-color:#ff2d00!important}
+.ftk,.gps-strip{display:none!important}
 .spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
 .spm-ov.open{display:flex}
 .spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
