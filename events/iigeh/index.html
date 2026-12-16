@@ -7,7 +7,6 @@
 <meta name="description" content="Trag dis Event uf Stadtpuls ii — gratis, oder mit Push ganz obe uf /events/ und uf de Startsite. Mir prüefed's und schalted's frei.">
 <link rel="canonical" href="https://depuls.ch/events/iigeh/">
 <meta name="robots" content="index,follow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- SP_EVENT_FORM v2 (16.12.2026): Stufen pro Tag, Start wählbar, Ende = Event-Ende, Priis us sp_preise, Mega-Sperrtäg, 12 Kategorie -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap');
@@ -98,6 +97,7 @@ select{appearance:none;-webkit-appearance:none}
 .done p{font-size:12px;color:#9a9890;line-height:1.7;max-width:440px;margin:0 auto}
 .done a{display:inline-block;margin-top:22px;font-size:12px;color:#c8ff00;text-decoration:none;border:1px solid rgba(200,255,0,.4);border-radius:8px;padding:11px 20px}
 </style>
+<!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
 <body>
 <div class="wrap">
@@ -361,7 +361,7 @@ async function loadLoc(){
 await Promise.all([loadPreise(),loadLoc()]);
 addEvent();
 </script>
-<!-- SP_MENU v4 -->
+<!-- SP_MENU v5 -->
 <div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
