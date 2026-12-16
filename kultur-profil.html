@@ -431,46 +431,29 @@ function getSlugFromUrl(){
 function spNavToggle(){document.getElementById('spNavOv').classList.toggle('open');} // SP_NAV_FIX v1
 
 function isOffe(oz){
-  if(!oz||!Array.isArray(oz)||!oz.length)return null;
-  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
-  const days=['So','Mo','Di','Mi','Do','Fr','Sa'];
-  const dayEnArr=["Su","Mo","Tu","We","Th","Fr","Sa"];
-  const day=days[now.getDay()];
-  const dayE=dayEnArr[now.getDay()];
-  const wk=['Mo','Di','Mi','Do','Fr','Sa','So'];
-  const wkEn=['Mo','Tu','We','Th','Fr','Sa','Su'];
-  const todayIdx=now.getDay()===0?6:now.getDay()-1;
-
-  // SP_OFFE v2: Alli hütige Fänschter sammle -- Einzeltäg/Komma-Liste ODER Tages-Bereich (z.B. "Di-So"),
-  // denn JEDES Fänschter prüefe (Mittagspause/Split).
-  const rangePat=/(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)\s*-\s*(Mo|Di|Mi|Do|Fr|Sa|So|Tu|We|Th|Su)/;
-  const todays=oz.filter(function(o){
-    if(!o)return false;
-    const dp=(String(o).split(/\s+/)[0]||'').split(',').map(function(t){return t.trim();});
-    if(dp.indexOf(day)>=0||dp.indexOf(dayE)>=0)return true;
-    const m=String(o).match(rangePat);
-    if(m){
-      const idx=function(x){var i=wk.indexOf(x);if(i>=0)return i;return wkEn.indexOf(x);};
-      const startIdx=idx(m[1]),endIdx=idx(m[2]);
-      if(startIdx>=0&&endIdx>=0){
-        if(startIdx<=endIdx)return todayIdx>=startIdx&&todayIdx<=endIdx;
-        return todayIdx>=startIdx||todayIdx<=endIdx; // übers Wuchenend (z.B. Fr-Mo)
-      }
-    }
-    return false;
-  });
-  if(!todays.length)return null;
-  let known=false;
-  for(let i=0;i<todays.length;i++){
-    const o=todays[i];
-    if(/geschlossen|closed|ruhetag/i.test(o))continue;
-    const m=o.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
-    if(!m)continue;
-    known=true;
-    let openMin=parseInt(m[1],10)*60+parseInt(m[2],10);
-    let closeMin=parseInt(m[3],10)*60+parseInt(m[4],10);
-    if(closeMin===0)closeMin=24*60; // Mitternacht = Änd vom Tag
-    if(nowMin>=openMin&&nowMin<closeMin)return true;
+  /* SP_OFFE v3: Zürcher Ziit · über Mitternacht (17:00-01:00) · Vortag nach Mitternacht · Bereich (Di-So) · mehreri Fänschter */
+  if(!oz)return null;
+  var list=Array.isArray(oz)?oz:[String(oz)];if(!list.length)return null;
+  var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+  var m=n.getHours()*60+n.getMinutes(),td=n.getDay(),yd=(td+6)%7;
+  var DE=['So','Mo','Di','Mi','Do','Fr','Sa'],EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  function idx(x){var i=DE.indexOf(x);return i>=0?i:EN.indexOf(x);}
+  function hasDay(o,d){
+    var part=(String(o).replace(/([A-Za-z]{2})\s*-\s*([A-Za-z]{2})/g,'$1-$2').split(/\s+/)[0]||'');
+    var toks=part.split(',');
+    for(var i=0;i<toks.length;i++){var t=toks[i].trim(),r=t.match(/^([A-Za-z]{2})-([A-Za-z]{2})$/);
+      if(r){var a=idx(r[1]),b=idx(r[2]);if(a<0||b<0)continue;var k=a;for(var g=0;g<7;g++){if(k===d)return true;if(k===b)break;k=(k+1)%7;}}
+      else if(idx(t)===d)return true;}
+    return false;}
+  var known=false;
+  for(var i=0;i<list.length;i++){var o=list[i];if(!o)continue;
+    var isT=hasDay(o,td),isY=hasDay(o,yd);if(!isT&&!isY)continue;
+    if(/geschlossen|closed|ruhetag/i.test(o)){if(isT)known=true;continue;}
+    var r=String(o).match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*-\s*(\d{1,2}):(\d{2})/);if(!r)continue;
+    if(isT)known=true;
+    var a=(+r[1])*60+(+r[2]),b=(+r[3])*60+(+r[4]);if(b===0)b=1440;
+    if(b>a){if(isT&&m>=a&&m<b)return true;}
+    else{if(isT&&m>=a)return true;if(isY&&m<b)return true;}
   }
   return known?false:null;
 }
