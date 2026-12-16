@@ -11,7 +11,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v3"
+VERSION = "v4"
 ITEMS = [
     ("/", "Zue", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -42,6 +42,7 @@ CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B
 .spm-burger{width:44px;height:44px;border:1px solid rgba(232,228,217,.18)!important;background:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0!important;margin:0!important;border-radius:2px}
 .spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
 .spm-burger:hover{border-color:#ff2d00!important}
+.ftk,.gps-strip{display:none!important}
 .spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
 .spm-ov.open{display:flex}
 .spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
@@ -162,18 +163,20 @@ def process(path, rel):
     if not h:
         return "kein-kopf"
     tag, m, (a, e) = h
-    # Lauf-Balke (Ticker) obe vor em Kopf entferne — ids ta/tb bliibed versteckt für s alte Script
-    body0 = s.find(">", s.find("<body")) + 1
-    tm = re.search(r'<div class="(ticker-wrap|tw)"[^>]*>', s[body0:a])
-    if tm:
-        ts = body0 + tm.start()
-        el = find_element(s, ts, "div")
-        if el and el[1] <= a and 'id="ta"' in s[el[0]:el[1]]:
-            stub = '<div hidden><div id="ta"></div><div id="tb"></div></div>'
-            s = s[:el[0]] + stub + s[el[1]:]
-            s = s.replace('<!-- TICKER TOP -->', '', 1)
-            h = find_header(s)
-            tag, m, (a, e) = h
+    # Alli Lauf-Balke (Ticker) entferne — ids bliibed versteckt, damit alti Scripts nöd abstürzed
+    while True:
+        tm = re.search(r'<div class="(ticker-wrap|tw)"[^>]*>', s)
+        if not tm:
+            break
+        el = find_element(s, tm.start(), "div")
+        if not el:
+            break
+        ids = re.findall(r'\bid="([^"]+)"', s[el[0]:el[1]])
+        stub = '<div hidden>' + ''.join(f'<div id="{i}"></div>' for i in ids) + '</div>'
+        s = s[:el[0]] + stub + s[el[1]:]
+    s = s.replace('<!-- TICKER TOP -->', '')
+    h = find_header(s)
+    tag, m, (a, e) = h
     attrs = m.group(2)
     if 'spm-nav' not in attrs:
         if re.search(r'\bclass="', attrs):
