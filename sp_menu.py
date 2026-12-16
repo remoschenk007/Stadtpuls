@@ -78,7 +78,8 @@ def overlay(rel):
     links = []
     for href, label, keys in ITEMS:
         on = any(key == k or (k.endswith("-") and key.startswith(k)) for k in keys)
-        links.append(f'<a href="{href}"{" class=\"on\"" if on else ""}>{label}</a>')
+        cls = ' class="on"' if on else ''
+        links.append(f'<a href="{href}"{cls}>{label}</a>')
     links.append('<a href="/login.html" class="spm-octa">Mitmache →</a>')
     return (f'<!-- SP_MENU {VERSION} -->\n<nav class="spm-ov" id="spm-ov" aria-label="Hauptmenü">'
             '<button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button>'
