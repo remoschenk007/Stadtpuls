@@ -289,6 +289,32 @@ body.lock{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:400;background:#c8ff00;color:#04040a;padding:12px 18px;font-size:12px;letter-spacing:.5px;max-width:calc(100vw - 30px);text-align:center}
 @media(max-width:760px){.wh{grid-template-columns:1fr}.wh button{flex-direction:row;align-items:center}.wh .ic{flex-shrink:0}.kk-grid{grid-template-columns:repeat(4,1fr)}.fab{display:inline-flex}.md{top:auto;bottom:0;transform:translateX(-50%);max-height:92vh;width:100vw;border-radius:14px 14px 0 0}.md-box{grid-template-columns:1fr}}
 @media(max-width:600px){.btn{height:48px;padding:0 16px}}
+/* Fotokabine */
+.t-hero{position:relative;overflow:hidden;max-width:none;padding-left:0;padding-right:0}
+.t-grid{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:center;padding-top:26px;padding-bottom:10px}
+.t-l{min-width:0}
+.curtain{position:absolute;top:0;right:0;bottom:0;width:42%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,45,0,.13) 0 16px,rgba(120,10,0,.05) 16px 34px,rgba(255,45,0,.09) 34px 44px,rgba(0,0,0,0) 44px 58px);-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%);opacity:.9}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3;animation:tFlash .7s ease-out .3s 1}
+@keyframes tFlash{0%{opacity:0}12%{opacity:.55}100%{opacity:0}}
+.strip{position:relative;background:#efeadf;padding:9px 9px 32px;width:168px;margin:0 22px 0 auto;transform:rotate(3.5deg);box-shadow:0 24px 60px rgba(0,0,0,.65),0 2px 0 rgba(255,255,255,.4) inset;animation:tDrop .8s cubic-bezier(.2,.9,.3,1.2) .2s both}
+@keyframes tDrop{from{transform:translateY(-40px) rotate(-2deg);opacity:0}to{transform:rotate(3.5deg);opacity:1}}
+.strip::before{content:'';position:absolute;top:-12px;left:50%;width:74px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(232,228,217,.35);backdrop-filter:blur(1px);border-left:1px dashed rgba(0,0,0,.08);border-right:1px dashed rgba(0,0,0,.08)}
+.strip-fr{display:grid;gap:7px}
+.fr{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;width:100%;background:#141414 center/cover no-repeat;color:#d8d2c4;overflow:hidden;filter:grayscale(1) contrast(1.18) brightness(.95);border:0;padding:0;cursor:pointer}
+.fr.ic{cursor:default;background:radial-gradient(ellipse at 50% 40%,#3a3a3a,#0c0c0c 75%)}
+.fr::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fr::before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 22px rgba(0,0,0,.75);pointer-events:none;z-index:1}
+.fr .cap{position:absolute;left:6px;bottom:5px;z-index:2;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#f3efe6;text-shadow:0 1px 2px #000}
+.stamp{position:absolute;left:12px;right:12px;bottom:11px;display:flex;justify-content:space-between;align-items:center;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;color:#2a2620}
+.stamp b{color:#ff2d00;font-weight:500}
+@media(prefers-reduced-motion:reduce){.flash,.strip{animation:none}}
+@media(max-width:760px){
+ .t-grid{grid-template-columns:1fr;gap:0;padding:0 16px}
+ .curtain{width:100%;top:auto;height:220px;-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent);opacity:.5}
+ .strip{width:auto;margin:30px 4px 6px;padding:8px 8px 30px;transform:rotate(-1.5deg);animation:none}
+ .strip-fr{grid-template-columns:repeat(4,1fr);gap:6px}
+ .fr .cap{font-size:6.5px;left:4px;bottom:3px}
+}
 </style>
 
 <!-- Google tag (gtag.js) -->
@@ -305,7 +331,8 @@ body.lock{overflow:hidden}
 <!-- SP_TUUSCH v1 · Tuuschi, neu ufbaut 16.12.2026 -->
 <nav class="spm-nav g-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
-<header class="g-head t-hero">
+<header class="g-head t-hero"><div class="curtain" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div>
+<div class="t-grid"><div class="t-l">
   <div class="g-eye"><i></i>STADTPULS · ZÜRICH · TUUSCHI</div>
   <h1>Tuusche <span class="v">statt</span> chaufe. <span>Kei Gäld. Nur Züri.</span></h1>
   <h2>Du gisch öppis, du überchunsch öppis — e Sach, öppis wo du chasch, oder es paar Stund vo dinere Ziit. Vo Mänsch zu Mänsch, im eigene Kreis. Kei Priis, kei Verhandle, kei Versand.</h2>
@@ -321,6 +348,8 @@ body.lock{overflow:hidden}
     <button class="btn ghost" id="btn-mine" onclick="openMine()" hidden>Mis Tuusche <em id="mine-n" hidden>0</em></button>
     <a class="btn ghost" id="btn-login" href="/login.html?next=/tuuschi.html">Iilogge</a>
   </div>
+</div>
+<div class="t-r"><div class="strip" aria-label="Neusti Tüüsch"><div class="strip-fr" id="strip-fr"></div><div class="stamp"><b id="strip-date">—</b><span>TUUSCHI · ZH</span></div></div></div></div>
 </header>
 
 <div class="g-bar" id="g-bar">
@@ -562,9 +591,17 @@ function dist(l){if(!POS)return null;const k=KZ[+l.kreis];if(!k)return null;cons
   const a=Math.sin(r(k[0]-POS.lat)/2)**2+Math.cos(r(POS.lat))*Math.cos(r(k[0]))*Math.sin(r(k[1]-POS.lng)/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
 const loginUrl=extra=>'/login.html?next='+encodeURIComponent('/tuuschi.html'+(extra||''));
 
+function fillStrip(){
+  const fr=[];ALL.filter(l=>okImg(l.bild_url)).slice(0,4).forEach(l=>fr.push('<button class="fr" style="background-image:url(\''+esc(l.bild_url)+'\')" onclick="openItem(\''+l.id+'\')" aria-label="'+esc(l.titel)+'"><span class="cap">K'+l.kreis+' · '+esc(katN(l.kat))+'</span></button>'));
+  const fb=[['pflanze','Ableger'],['velo','Velo'],['buech','Platte'],['tier','Katze hüete']];let i=0;
+  while(fr.length<4){const f=fb[i++];fr.push('<div class="fr ic">'+svg(f[0],42)+'<span class="cap">'+f[1]+'</span></div>');}
+  $('strip-fr').innerHTML=fr.join('');
+  const d=today().split('-');$('strip-date').textContent=d[2]+'·'+d[1]+'·'+d[0].slice(2);
+}
 /* ── LADE ── */
 async function load(){
   ['sach','skill','ziit'].forEach(a=>{const e=$('ic-'+a);if(e)e.innerHTML=svg(ARTI[a],22);});
+  fillStrip();
   try{const {data:{session}}=await sb.auth.getSession();ME=session?session.user:null;}catch(e){ME=null;}
   $('btn-login').hidden=!!ME;$('btn-mine').hidden=!ME;$('chip-match').hidden=!ME;
   const [li,st]=await Promise.all([
@@ -572,7 +609,7 @@ async function load(){
     sb.rpc('tausch_stats')]);
   if(li.error){$('g-grid').innerHTML='<div class="empty"><b>Verbindig unterbroche</b><p>S Tuuschi het nöd chöne glade werde. Bitte d Site nomal lade.</p><button onclick="location.reload()">NEU LADE</button></div>';return;}
   ALL=li.data||[];ALL.forEach(l=>l._s=(l.titel+' '+(l.beschrieb||'')+' '+katN(l.kat)+' '+(l.suche_text||'')+' '+katN(l.suche_kat)+' kreis '+l.kreis).toLowerCase());
-  STATS=st.data||null;stats();
+  STATS=st.data||null;stats();fillStrip();
   if(ME)await loadMine();
   const p=new URLSearchParams(location.search),k=parseInt(p.get('kreis'),10);if(k>=1&&k<=12)S.kreis=k;
   if(['sach','skill','ziit'].includes(p.get('art')))S.art=p.get('art');
@@ -799,7 +836,7 @@ async function delIns(id){if(!confirm('S Aagebot würkli lösche?'))return;const
   await reloadAll();openMine('ins');toast('Glöscht.');}
 async function reloadAll(){const li=await sb.from('tausch_inserate').select('id,user_id,name,titel,beschrieb,art,kat,suche_kat,suche_text,verschaenke,kreis,zustand,bild_url,status,created_at').in('status',['live','reserviert']).gte('bis',today()).order('created_at',{ascending:false}).limit(1000);
   if(!li.error){ALL=li.data||[];ALL.forEach(l=>l._s=(l.titel+' '+(l.beschrieb||'')+' '+katN(l.kat)+' '+(l.suche_text||'')+' '+katN(l.suche_kat)+' kreis '+l.kreis).toLowerCase());}
-  if(ME)await loadMine();const st=await sb.rpc('tausch_stats');if(!st.error){STATS=st.data;stats();}render(true);}
+  fillStrip();if(ME)await loadMine();const st=await sb.rpc('tausch_stats');if(!st.error){STATS=st.data;stats();}render(true);}
 
 /* ── UNTERHALTIG ── */
 async function openThread(id){
