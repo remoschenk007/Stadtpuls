@@ -306,7 +306,8 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 <div class="tab" data-s="inbox" role="button" tabindex="0" onclick="go('inbox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span class="lbl">Inbox</span><span class="cnt zero" id="t-inbox"></span></div>
 <div class="tab" data-s="anf" role="button" tabindex="0" onclick="go('anf')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4c0 4-3 8-7 8s-6-2-8-6l-1-2c-.6-1.2 1-2.2 2-1.2L7 14"/></svg><span class="lbl">Aafrage</span><span class="cnt zero" id="t-anf"></span></div>
 <div class="tab" data-s="usr" role="button" tabindex="0" onclick="go('usr')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span class="lbl">Users</span></div>
-<div class="tab" data-s="tuusche" role="button" tabindex="0" onclick="go('tuusche')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg><span class="lbl">Tuusche</span><span class="cnt zero" id="t-tuusche"></span></div>
+<div class="tab" data-s="tuusche" role="button" tabindex="0" onclick="go('tuusche')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg><span class="lbl">Wohnigstuusch</span><span class="cnt zero" id="t-tuusche"></span></div>
+<div class="tab" data-s="tuuschi" role="button" tabindex="0" onclick="go('tuuschi')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span class="lbl">Tuuschi</span><span class="cnt zero" id="t-tuuschi"></span></div>
 </div>
 <div class="grp"><div class="grp-h">SYSTEM</div>
 <div class="tab" data-s="sys" role="button" tabindex="0" onclick="go('sys')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lbl">Maschineraum</span></div>
@@ -460,6 +461,15 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
   </div>
 </section>
 
+<!-- ═════ TUUSCHI (SP_TUUSCHI_ZENTRALE v1) ═════ -->
+<section class="section" id="s-tuuschi">
+  <div class="sh"><div class="eb">LÜT</div><h1><em>TUUSCHI.</em> <span class="tag" style="font-size:12px;background:#1f2606;color:#c8ff00;vertical-align:middle">LIVE</span></h1><p>Tauschbörse ohni Gäld. Da gsehsch alli Aagebot, Meldige und Zahle. Privati Nachrichte zwüsche de Lüt bliibed privat und wärded nöd aazeigt. <a href="/tuuschi.html" target="_blank" rel="noopener" style="color:#c8ff00">Zur Siite →</a></p></div>
+  <div class="card"><div id="tq-admin" class="note" style="margin:0 0 14px"></div><div id="tq-stats" class="mono" style="display:flex;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:1px;color:#a19e96"><div class="loading">Lade …</div></div></div>
+  <div class="card"><div class="filterbar" id="tq-filter"><div class="chip active" onclick="tqFilter('gmeldet',this)">Gmeldet</div><div class="chip" onclick="tqFilter('versteckt',this)">Versteckt</div><div class="chip" onclick="tqFilter('live',this)">Live</div><div class="chip" onclick="tqFilter('tuuscht',this)">Tuuscht</div><div class="chip" onclick="tqFilter('alli',this)">Alli</div></div>
+    <input id="tq-q" type="search" placeholder="Sueche: Titel, Name, Kreis …" oninput="renderTQ()" style="width:100%;margin:12px 0 14px;padding:11px 12px;background:#04040a;border:1px solid #1e1e2a;border-radius:10px;color:#e8e4d9;font:inherit;font-size:16px">
+    <div id="tq-list"><div class="loading">Lade …</div></div></div>
+</section>
+
 <!-- ═════ SYSTEM ═════ -->
 <section class="section" id="s-sys">
   <div class="sh"><div class="eb">SYSTEM</div><h1><em>MASCHINERAUM.</em></h1><p>Was jede Nacht um 04:00 lauft — live us GitHub.</p></div>
@@ -581,8 +591,8 @@ function tickClock(){const d=new Date();const D=d.toLocaleDateString('de-CH',{we
 
 /* TABS */
 function tab(s){go(s);}
-const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),preis:()=>{renderPreise();calcPush();}};
-const GROUPS={ov:['ov'],boost:['boost','verk','fin','preis'],verk:['boost','verk','fin','preis'],fin:['boost','verk','fin','preis'],preis:['boost','verk','fin','preis'],free:['free','mod','news','inh'],mod:['free','mod','news','inh'],news:['free','mod','news','inh'],inh:['free','mod','news','inh'],inbox:['inbox','anf','usr','tuusche'],anf:['inbox','anf','usr','tuusche'],usr:['inbox','anf','usr','tuusche'],tuusche:['inbox','anf','usr','tuusche'],sys:['sys','ki','aud'],ki:['sys','ki','aud'],aud:['sys','ki','aud']};
+const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),tuuschi:()=>loadTuuschi(),preis:()=>{renderPreise();calcPush();}};
+const GROUPS={ov:['ov'],boost:['boost','verk','fin','preis'],verk:['boost','verk','fin','preis'],fin:['boost','verk','fin','preis'],preis:['boost','verk','fin','preis'],free:['free','mod','news','inh'],mod:['free','mod','news','inh'],news:['free','mod','news','inh'],inh:['free','mod','news','inh'],inbox:['inbox','anf','usr','tuusche','tuuschi'],anf:['inbox','anf','usr','tuusche','tuuschi'],usr:['inbox','anf','usr','tuusche','tuuschi'],tuusche:['inbox','anf','usr','tuusche','tuuschi'],tuuschi:['inbox','anf','usr','tuusche','tuuschi'],sys:['sys','ki','aud'],ki:['sys','ki','aud'],aud:['sys','ki','aud']};
 let CUR_S='ov';
 function renderSub(){const s=CUR_S;const sn=document.getElementById('subnav');if(!sn)return;const g=GROUPS[s]||[];
   sn.innerHTML=g.length>1?g.map(k=>{const t=document.querySelector('aside .tab[data-s="'+k+'"]');return t?t.outerHTML.replace(' active','').replace('class="tab','class="tab'+(k===s?' active':'')).replace(/ id="[^"]*"/g,''):'';}).join(''):'';}
@@ -603,7 +613,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){renderHut();await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();loadNewsMod();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
+async function boot(){renderHut();await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();loadNewsMod();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();tqCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -643,6 +653,9 @@ function renderAttentionNow(){
   const anf=ANF.filter(a=>a.status==='neu'||a.status==='in_pruefung');
   if(anf.length)add(2,C,'hand','AAFRAGE','LEAD',anf.length+' offeni Aafrag'+(anf.length>1?'e':''),(anf[0].lokal_name||anf[0].name||''),'anf','Aaluege');
   if(wait)add(3,{bg:'#16161f',fg:'#c9c6be'},'shield','MODERATION','',wait+' wartet uf KI/manuell','','mod','Aaluege');
+  const tqg=(window.TQ||[]).filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length,tqv=(window.TQ||[]).filter(x=>x.status==='versteckt'&&(x.meldige||0)>=3).length;
+  if(tqg)add(1,R,'shield','TUUSCHI','GMELDET',tqg+' Tuuschi-Aagebot gmeldet','Aaluege und verstecke oder so lah','tuuschi','Prüefe');
+  if(tqv)add(2,G,'shield','TUUSCHI','AUTO',tqv+' Aagebot automatisch versteckt','3+ Meldige — wieder freigä oder lösche','tuuschi','Aaluege');
   items.sort((a,b)=>a.prio-b.prio);
   const n=items.filter(i=>i.prio<3).length;
   setCnt('t-hut',n,n?'alert':'');
@@ -1128,6 +1141,60 @@ async function spTuuscheLoad(){
   }catch(e){_tuuscheLoaded=false;}
 }
 
+
+/* ═══ TUUSCHI (SP_TUUSCHI_ZENTRALE v1) ═══ */
+var TQ=[],TQM={},tqF='gmeldet';
+const TQ_UID='71b0efa7-4941-4ada-ae5e-514c9abfa3fd';
+const TQ_KAT={buech:'Büecher & Platte',chleider:'Chleider & Schmuck',wohne:'Wohne & Möbel',chuchi:'Chuchi & Ässe',tech:'Elektro & Tech',velo:'Velo & Sport',kids:'Kids & Baby',pflanze:'Pflanze & Ableger',kunst:'Kunst & Handwärk',anders:'Anders',flicke:'Flicke & Repariere',lerne:'Sprache & Nachhilf',kreativ:'Foto, Design & Musig',digital:'Computer & Handy',bache:'Choche & Bache',zuegle:'Zügle & Träge',tier:'Tier hüete',garte:'Garte & Balkon',hilf:'Begleite & Hälfe'};
+const TQ_ART={sach:'Sach',skill:'Chönne',ziit:'Ziit'};
+async function tqCount(){
+  try{TQ=await sget('tausch_inserate?select=id,user_id,name,titel,beschrieb,art,kat,kreis,status,meldige,bild_url,bis,created_at,verschaenke&order=created_at.desc&limit=1000');TBL['tausch_inserate']=true;}
+  catch(e){TQ=[];TBL['tausch_inserate']=false;return;}
+  const g=TQ.filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length;setCnt('t-tuuschi',g,g?'alert':'');
+  try{renderAttention();}catch(e){}
+}
+async function loadTuuschi(){
+  let uid=null;try{const {data:{session}}=await sb.auth.getSession();uid=session&&session.user?session.user.id:null;}catch(e){}
+  document.getElementById('tq-admin').innerHTML=uid===TQ_UID?'<span style="color:#c8ff00">● Admin-Rächt aktiv</span> — du gsehsch au versteckti Aagebot und Meldige.'
+    :'<span style="color:#ffb020">● Kei Tuuschi-Admin erkannt</span> — versteckti Aagebot und Meldige sind drum nöd sichtbar. Dini Konto-ID: <code style="color:#e8e4d9">'+esc(uid||'nöd iiglogt')+'</code> (dem Claude schicke).';
+  await tqCount();
+  if(TBL['tausch_inserate']===false){document.getElementById('tq-stats').innerHTML='';document.getElementById('tq-list').innerHTML='<div class="empty">Tabälle tausch_inserate fählt — setup_tuuschmaert.sql im Supabase usführe.</div>';return;}
+  TQM={};try{(await sget('tausch_meldige?select=inserat_id,grund,created_at&order=created_at.desc&limit=2000')).forEach(m=>{(TQM[m.inserat_id]=TQM[m.inserat_id]||[]).push(m);});}catch(e){}
+  const [offe,aagnoh,erledigt]=await Promise.all([scount('tausch_anfrage?status=eq.offe'),scount('tausch_anfrage?status=eq.aagnoh'),scount('tausch_anfrage?status=eq.erledigt')]);
+  const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),c=st=>TQ.filter(x=>x.status===st).length;
+  const live=TQ.filter(x=>x.status==='live'&&x.bis>=td).length,abgl=TQ.filter(x=>['live','reserviert'].includes(x.status)&&x.bis<td).length;
+  const gm=TQ.filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length,ppl=new Set(TQ.map(x=>x.user_id)).size,wk=TQ.filter(x=>Date.now()-new Date(x.created_at)<7*864e5).length;
+  const S=(n,l,col)=>'<span><b style="color:'+(col||'#e8e4d9')+';font-size:16px">'+(n==null?'—':n)+'</b> '+l+'</span>';
+  document.getElementById('tq-stats').innerHTML=S(live,'LIVE','#c8ff00')+S(c('reserviert'),'RESERVIERT')+S(c('tuuscht'),'TUUSCHT')+S(erledigt,'TÜÜSCH ERLEDIGT','#c8ff00')+S(offe,'AAFRAGE OFFE','#00e0ff')+S(aagnoh,'AAGNOH')+S(gm,'GMELDET',gm?'#ff2d00':null)+S(c('versteckt'),'VERSTECKT')+S(abgl,'ABGLAUFE')+S(ppl,'MITMACHER')+S(wk,'NÖI 7 TÄG');
+  renderTQ();
+}
+function tqFilter(f,el){tqF=f;document.querySelectorAll('#tq-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderTQ();}
+function renderTQ(){
+  const el=document.getElementById('tq-list');if(!el)return;const q=((document.getElementById('tq-q')||{}).value||'').trim().toLowerCase();
+  let L=TQ.filter(x=>tqF==='alli'?true:tqF==='gmeldet'?((x.meldige||0)>0&&x.status!=='versteckt'):x.status===tqF);
+  if(q)L=L.filter(x=>((x.titel||'')+' '+(x.name||'')+' kreis '+x.kreis+' '+(TQ_KAT[x.kat]||'')).toLowerCase().includes(q));
+  if(!TQ.length){el.innerHTML='<div class="empty">No kei Aagebot im Tuuschi.</div>';return;}
+  if(!L.length){el.innerHTML='<div class="empty">'+(tqF==='gmeldet'?'Nüt gmeldet. Alles suuber.':'Nüt i dem Filter.')+'</div>';return;}
+  if(tqF==='gmeldet')L.sort((a,b)=>(b.meldige||0)-(a.meldige||0));
+  el.innerHTML=L.slice(0,200).map(x=>{const m=TQM[x.id]||[],bad=(x.meldige||0)>0;
+    const st={live:['ok','Live'],reserviert:['wait','Reserviert'],tuuscht:['ok','Tuuscht'],versteckt:['bad','Versteckt']}[x.status]||['wait',x.status];
+    const img=(typeof x.bild_url==='string'&&x.bild_url.indexOf(SU+'/storage/v1/object/public/tausch/')===0)?'<img src="'+esc(x.bild_url)+'" alt="" style="width:64px;height:52px;object-fit:cover;border-radius:8px;filter:grayscale(.2);flex-shrink:0">':'';
+    return '<div class="mrow v-'+(x.status==='versteckt'?'bad':bad?'warn':'ok')+'"><div class="mrow-top"><div style="display:flex;gap:12px;align-items:flex-start">'+img+'<div><div class="mrow-src">TUUSCHI · '+(TQ_ART[x.art]||'')+' · '+esc(TQ_KAT[x.kat]||x.kat||'')+' · KREIS '+(x.kreis||'?')+(x.verschaenke?' · GRATIS':'')+'</div><div class="mrow-meta">'+esc(x.name||'')+' · '+ago(x.created_at)+' · online bis '+String(x.bis||'').split('-').reverse().join('.')+'</div></div></div>'
+      +'<span class="kibadge '+st[0]+'">'+st[1]+(bad?' · '+x.meldige+'× gmeldet':'')+'</span></div>'
+      +'<div class="mrow-text"><b>'+esc(x.titel||'')+'</b>'+(x.beschrieb?'<br>'+esc(String(x.beschrieb).slice(0,220)):'')+'</div>'
+      +(m.length?'<div class="ki-reason"><b>Meldige:</b> '+m.map(r=>esc(r.grund||'—')+' ('+ago(r.created_at)+')').join(' · ')+'</div>':'')
+      +'<div class="mrow-actions"><a class="btn" href="/tuuschi.html?id='+x.id+'" target="_blank" rel="noopener" style="text-decoration:none">Aaluege</a>'
+      +(x.status!=='versteckt'?'<button class="btn btn-no" onclick="tqHide(\''+x.id+'\')">Verstecke</button>':'<button class="btn btn-ok" onclick="tqFree(\''+x.id+'\')">Wieder freigä</button>')
+      +'<button class="btn btn-block" onclick="tqDel(\''+x.id+'\')">Lösche</button></div></div>';}).join('')+(L.length>200?'<div class="empty">… und '+(L.length-200)+' wiiteri (Suechi bruuche)</div>':'');
+}
+async function tqPatch(id,b){try{const r=await fetch(SU+'/rest/v1/tausch_inserate?id=eq.'+id,{method:'PATCH',headers:{...H,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(b)});if(!r.ok)return false;const j=await r.json();return Array.isArray(j)&&j.length>0&&j[0].status===b.status;}catch(e){return false;}}
+async function tqHide(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» verstecke? Es isch sofort nüme sichtbar.'))return;
+  const ok=await tqPatch(id,{status:'versteckt'});if(ok){toast('Versteckt','ok');audit('tuuschi versteckt','tausch_inserate',id,(x&&x.titel)||'');loadTuuschi();}else toast('Fehler — Admin-Rächt?');}
+async function tqFree(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» wieder freigä?'))return;
+  const ok=await tqPatch(id,{status:'live',meldige:0});if(ok){toast('Wieder live','ok');audit('tuuschi freigä','tausch_inserate',id,(x&&x.titel)||'');loadTuuschi();}else toast('Fehler — Admin-Rächt?');}
+async function tqDel(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» ÄNDGÜLTIG lösche? Au alli Aafrage und Nachrichte dezue verschwinded. Cha nöd rückgängig gmacht wärde.'))return;
+  const r=await fetch(SU+'/rest/v1/tausch_inserate?id=eq.'+id,{method:'DELETE',headers:{...H,'Prefer':'return=representation'}});let ok=r.ok;try{const j=await r.json();if(Array.isArray(j)&&!j.length)ok=false;}catch(e){}
+  if(ok){toast('Glöscht','ok');audit('tuuschi glöscht','tausch_inserate',id,(x&&x.titel)||'');loadTuuschi();}else toast('Nöd glöscht — Admin-Rächt?');}
 
 /* ═══ NEU IN DER ZENTRALE ═══ */
 function spTuuscheCount(){try{fetch(SU+'/rest/v1/rpc/stadtpuls_tuusche_count',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(n=>{if(typeof n==='number'){setCnt('t-tuusche',n,'');renderTuuscheGoal(n);}}).catch(()=>{});}catch(e){}}
