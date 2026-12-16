@@ -416,7 +416,7 @@ function spClaim(id,typ,name,kreis){try{
         <li><a href="/community.html">Feed & Posts</a></li>
         <li><a href="/dating.html">People & Dates</a></li>
         <li><a href="/jobs.html">Jobs Züri</a></li>
-        <li><a href="/news.html">News & Stories</a></li>
+        <li><a href="/news.html">News & Storys</a></li>
         <li><a href="/gps.html">GPS — Wo bisch du?</a></li>
         <li><a href="/partners.html">Kooperatione</a></li>
       </ul>
@@ -427,7 +427,7 @@ function spClaim(id,typ,name,kreis){try{
         <li><a href="/login.html">Einlogge</a></li>
         <li><a href="/login.html">Profil aalege</a></li>
         <li><a href="/community.html">Blogger werde</a></li>
-        <li><a href="/marktplatz.html">Inserat schalte</a></li>
+        <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
         <li><a href="/partners.html">Partner werde</a></li>
         <li><a href="/kontakt.html">Kontakt</a></li>
       </ul>
@@ -470,25 +470,31 @@ const VIBES=[
 
 const DAYS_EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
 function isOffe(oz){
-  if(!oz||!Array.isArray(oz)||!oz.length)return null;
-  const now=new Date();const h=now.getHours();
-  const dayDe=DAYS[now.getDay()];
-  const dayEn=DAYS_EN[now.getDay()];
-  // SP_OFFE_FIX v1: Tag-Teil vor de Ziit trenne + exakt vergliiche (au Komma-Liste + Englischi Tag-Kürzel)
-  const s=oz.find(function(o){
-    if(!o)return false;
-    const dayPart=(String(o).split(/\s+/)[0]||'');
-    const tokens=dayPart.split(',').map(function(t){return t.trim();});
-    return tokens.indexOf(dayDe)>=0||tokens.indexOf(dayEn)>=0;
-  });
-  if(!s)return false;
-  if(/geschlossen|closed|ruhetag/i.test(s))return false;
-  const m=s.match(/(\d{2}):(\d{2})(?::\d{2})?\s*-\s*(\d{2}):(\d{2})(?::\d{2})?/);
-  if(!m)return false;
-  const openH=parseInt(m[1],10);
-  let closeH=parseInt(m[3],10);
-  if(closeH===0)closeH=24; // Mitternacht = Änd vom Tag, nid Stund null
-  return h>=openH&&h<closeH;
+  /* SP_OFFE v3: Zürcher Ziit · über Mitternacht (17:00-01:00) · Vortag nach Mitternacht · Bereich (Di-So) · mehreri Fänschter */
+  if(!oz)return null;
+  var list=Array.isArray(oz)?oz:[String(oz)];if(!list.length)return null;
+  var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+  var m=n.getHours()*60+n.getMinutes(),td=n.getDay(),yd=(td+6)%7;
+  var DE=['So','Mo','Di','Mi','Do','Fr','Sa'],EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  function idx(x){var i=DE.indexOf(x);return i>=0?i:EN.indexOf(x);}
+  function hasDay(o,d){
+    var part=(String(o).replace(/([A-Za-z]{2})\s*-\s*([A-Za-z]{2})/g,'$1-$2').split(/\s+/)[0]||'');
+    var toks=part.split(',');
+    for(var i=0;i<toks.length;i++){var t=toks[i].trim(),r=t.match(/^([A-Za-z]{2})-([A-Za-z]{2})$/);
+      if(r){var a=idx(r[1]),b=idx(r[2]);if(a<0||b<0)continue;var k=a;for(var g=0;g<7;g++){if(k===d)return true;if(k===b)break;k=(k+1)%7;}}
+      else if(idx(t)===d)return true;}
+    return false;}
+  var known=false;
+  for(var i=0;i<list.length;i++){var o=list[i];if(!o)continue;
+    var isT=hasDay(o,td),isY=hasDay(o,yd);if(!isT&&!isY)continue;
+    if(/geschlossen|closed|ruhetag/i.test(o)){if(isT)known=true;continue;}
+    var r=String(o).match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*-\s*(\d{1,2}):(\d{2})/);if(!r)continue;
+    if(isT)known=true;
+    var a=(+r[1])*60+(+r[2]),b=(+r[3])*60+(+r[4]);if(b===0)b=1440;
+    if(b>a){if(isT&&m>=a&&m<b)return true;}
+    else{if(isT&&m>=a)return true;if(isY&&m<b)return true;}
+  }
+  return known?false:null;
 }
 
 // OZ Grid — exakt wie gastro-profil
@@ -795,8 +801,8 @@ const TIG=['FASHION ZÜRI','DESIGN OBJECTS','VINTAGE ZÜRICH','BY RAIMONDO*','ST
 
 loadProfil();
 </script>
-<!-- SP_MENU v5 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html" class="on">Shopping</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+<!-- SP_MENU v6 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html" class="on">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
