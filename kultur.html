@@ -931,7 +931,7 @@ const KULTUR_DEFS=[
 ];
 function classifyKultur(l){
   const sk=(l.subkategorie||'').toLowerCase();
-  const direct=KULTUR_DEFS.find(d=>d.id===sk);
+  const direct=KULTUR_DEFS.find(d=>d.id===sk)||(sk?(function(a){return KULTUR_DEFS.find(d=>d.words.some(w=>a.includes(w))||a.includes(d.id));})(sk.split(',')[0].trim()):null); /* SP_SPARTE_PICKER: Unterkategorie-Text (z.B. Kino, Konzertlokal, Oper & Tanz) zählt zuerst */
   if(direct)return direct.id;
   const text=((l.name||'')+' '+(l.beschreibung||'')+' '+(l.beschreibung_kurz||'')).toLowerCase();
   const hit=KULTUR_DEFS.find(d=>d.words.some(w=>text.includes(w)));
