@@ -27,7 +27,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url || steps.deployment3.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -43,6 +43,25 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # SP_RETRY v1: GitHub meldet ab und zue «No artifacts named github-pages /
+      # Fetching artifact metadata failed». Das isch e churze GitHub-Fähler —
+      # drum automatisch nomal probiere (bis 3x), statt rot z wärde.
       - name: Deploye
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Warte churz (GitHub-Fähler) — 1
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Deploye — 2. Versuech
+        id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Warte churz (GitHub-Fähler) — 2
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 60
+      - name: Deploye — 3. Versuech
+        id: deployment3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v4
