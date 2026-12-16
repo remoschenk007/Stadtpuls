@@ -50,6 +50,12 @@ select{appearance:none;-webkit-appearance:none}
 .hr .tog.open{color:#c8ff00;border-color:rgba(200,255,0,.5);background:rgba(200,255,0,.08)}
 .hr input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:11px;padding:7px 8px;width:100%}
 .hr.closed input{opacity:.25;pointer-events:none}
+/* SP_MITTAGSPAUSE v1 */
+.hr2{display:grid;grid-template-columns:40px 56px 1fr 1fr;gap:8px;align-items:center;font-size:11px;margin:-2px 0 6px}
+.hr2 .lbl{grid-column:1 / 3;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#8a877f;text-align:right;padding-right:4px}
+.hr2 input{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:11px;padding:7px 8px;width:100%}
+.hr2 input::placeholder{color:#55535e}
+.hr.closed + .hr2{opacity:.25;pointer-events:none}
 .seo{background:rgba(0,224,255,.04);border:1px solid rgba(0,224,255,.18);border-radius:9px;padding:13px 14px;margin-top:10px}
 .seo .l{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#00e0ff;margin-bottom:8px}
 .seo .t{color:#8ab4f8;font-size:13px;margin-bottom:3px}
@@ -85,6 +91,10 @@ select{appearance:none;-webkit-appearance:none}
 .sps-c.off{opacity:.35}
 .sps-c.and{border-style:dashed}
 #sp-sub-wrap[hidden],#sp-and-wrap[hidden]{display:none}
+
+/* SP_MOBILE_FIX v1: Zeitfelder sprenged uf em Handy nüm de Rand */
+.hr,.hr2{grid-template-columns:34px 52px minmax(0,1fr) minmax(0,1fr)!important}
+.hr input,.hr2 input{min-width:0;box-sizing:border-box;max-width:100%}
 </style>
 </head>
 <body>
@@ -137,6 +147,7 @@ select{appearance:none;-webkit-appearance:none}
 
     <label class="f">Öffnigsziite</label>
     <div class="hrs" id="hrs"></div>
+    <div class="hint">▸ Mittagspause? Füll s <b>2. Fänschter</b> uus (z.B. 09:00–12:00 und 13:30–18:30). Leer la = kei Pause.</div>
 
     <div class="row" style="margin-top:4px">
       <div><label class="f">Telefon (öffentlich)</label><input class="inp" id="f-tel" placeholder="044 123 45 67" inputmode="tel"></div>
@@ -169,7 +180,7 @@ select{appearance:none;-webkit-appearance:none}
     <!-- Honeypot gäge Bots: mensch lat's leer -->
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Dini Website">
 
-    <div class="msg err" id="err"></div>
+    <div class="msg" id="err"></div>
     <button class="btn" id="submit" onclick="submitProfile()">PROFIL IIREICHE →</button>
     <div class="flag">Dis Profil gaht <b style="color:#e8e4d9">i Prüefig</b> und poppt i de Kommandozentrale uf — de Betreiber schaltet's frei. Denn isch's live, mit SEO & Schema.</div>
   </section>
@@ -263,7 +274,8 @@ const DKEY=['mo','di','mi','do','fr','sa','so'];
   const h=document.getElementById('hrs');
   h.innerHTML=DAYS.map((d,i)=>{
     const cl=(i>5)?' closed':'';const tg=(i>5)?'':' open';const lbl=(i>5)?'Zue':'Offe';
-    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>';
+    return '<div class="hr'+cl+'" id="hr'+i+'"><span class="day">'+d+'</span><span class="tog'+tg+'" onclick="togDay('+i+')">'+lbl+'</span><input id="hrf'+i+'" value="09:00"><input id="hrt'+i+'" value="18:00"></div>'
+      +'<div class="hr2" id="hr2'+i+'"><span class="lbl">+ 2. Fänschter</span><input id="hrf2'+i+'" placeholder="vo" inputmode="numeric" aria-label="Zwöits Fänschter vo"><input id="hrt2'+i+'" placeholder="bis" inputmode="numeric" aria-label="Zwöits Fänschter bis"></div>';
   }).join('');
 })();
 window.togDay=function(i){const r=document.getElementById('hr'+i);const t=r.querySelector('.tog');const o=r.classList.toggle('closed');t.classList.toggle('open',!o);t.textContent=o?'Zue':'Offe';};
@@ -271,7 +283,9 @@ function gatherHours(){
   const out={};
   for(let i=0;i<7;i++){
     const closed=document.getElementById('hr'+i).classList.contains('closed');
-    out[DKEY[i]]=closed?{open:false}:{open:true,von:val('hrf'+i),bis:val('hrt'+i)};
+    if(closed){out[DKEY[i]]={open:false};continue;}
+    const o={open:true,von:val('hrf'+i),bis:val('hrt'+i)};const v2=val('hrf2'+i),b2=val('hrt2'+i);if(v2&&b2){o.von2=v2;o.bis2=b2;}
+    out[DKEY[i]]=o; /* SP_MITTAGSPAUSE v1 */
   }
   return out;
 }
