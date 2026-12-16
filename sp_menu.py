@@ -11,7 +11,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v2"
+VERSION = "v3"
 ITEMS = [
     ("/", "Zue", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -81,9 +81,9 @@ def overlay(rel):
         cls = ' class="on"' if on else ''
         links.append(f'<a href="{href}"{cls}>{label}</a>')
     links.append('<a href="/login.html" class="spm-octa">Mitmache →</a>')
-    return (f'<!-- SP_MENU {VERSION} -->\n<nav class="spm-ov" id="spm-ov" aria-label="Hauptmenü">'
+    return (f'<!-- SP_MENU {VERSION} -->\n<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü">'
             '<button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button>'
-            f'<div class="spm-in">{"".join(links)}</div></nav>\n{CSS}\n{JS}\n<!-- /SP_MENU -->')
+            f'<div class="spm-in">{"".join(links)}</div></div>\n{CSS}\n{JS}\n<!-- /SP_MENU -->')
 
 
 HEAD_INNER = ('<a class="spm-logo" href="/" aria-label="Stadtpuls Startsite">' + LOGO_SVG + '</a>'
@@ -138,7 +138,7 @@ def strip_old_overlays(s):
     changed = True
     while changed:
         changed = False
-        for pat in (r'<div[^>]*\bid="(spMenu|sp-nav-ov|spNavOv)"[^>]*>', r'<div[^>]*class="sp-nav-ov"[^>]*>'):
+        for pat in (r'<div[^>]*\bid="(spMenu|sp-nav-ov|spNavOv|navMenu)"[^>]*>', r'<div[^>]*class="sp-nav-ov"[^>]*>'):
             m = re.search(pat, s)
             if m:
                 el = find_element(s, m.start(), "div")
@@ -162,6 +162,18 @@ def process(path, rel):
     if not h:
         return "kein-kopf"
     tag, m, (a, e) = h
+    # Lauf-Balke (Ticker) obe vor em Kopf entferne — ids ta/tb bliibed versteckt für s alte Script
+    body0 = s.find(">", s.find("<body")) + 1
+    tm = re.search(r'<div class="(ticker-wrap|tw)"[^>]*>', s[body0:a])
+    if tm:
+        ts = body0 + tm.start()
+        el = find_element(s, ts, "div")
+        if el and el[1] <= a and 'id="ta"' in s[el[0]:el[1]]:
+            stub = '<div hidden><div id="ta"></div><div id="tb"></div></div>'
+            s = s[:el[0]] + stub + s[el[1]:]
+            s = s.replace('<!-- TICKER TOP -->', '', 1)
+            h = find_header(s)
+            tag, m, (a, e) = h
     attrs = m.group(2)
     if 'spm-nav' not in attrs:
         if re.search(r'\bclass="', attrs):
