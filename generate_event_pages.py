@@ -229,7 +229,7 @@ def redirect_stub(target_url, titel):
 #  - events.html: die gliiche Events als fertigs HTML (fuer Google & ohni JS).
 SSR_START, SSR_END = '<!--SP_SSR_START-->', '<!--SP_SSR_END-->'
 FAST_FIELDS = ('id,titel,datum_start,uhrzeit_start,kreis,venue_name,eintritt_typ,'
-               'ticket_url,bild_url,featured,boost_tier,boost_until,sp_kat')
+               'ticket_url,bild_url,featured,boost_tier,boost_until,push_von,push_bis,sp_kat')
 
 
 def write_fast_list(links):
