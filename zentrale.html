@@ -583,12 +583,14 @@ function tickClock(){const d=new Date();const D=d.toLocaleDateString('de-CH',{we
 function tab(s){go(s);}
 const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),preis:()=>{renderPreise();calcPush();}};
 const GROUPS={ov:['ov'],boost:['boost','verk','fin','preis'],verk:['boost','verk','fin','preis'],fin:['boost','verk','fin','preis'],preis:['boost','verk','fin','preis'],free:['free','mod','news','inh'],mod:['free','mod','news','inh'],news:['free','mod','news','inh'],inh:['free','mod','news','inh'],inbox:['inbox','anf','usr','tuusche'],anf:['inbox','anf','usr','tuusche'],usr:['inbox','anf','usr','tuusche'],tuusche:['inbox','anf','usr','tuusche'],sys:['sys','ki','aud'],ki:['sys','ki','aud'],aud:['sys','ki','aud']};
+let CUR_S='ov';
+function renderSub(){const s=CUR_S;const sn=document.getElementById('subnav');if(!sn)return;const g=GROUPS[s]||[];
+  sn.innerHTML=g.length>1?g.map(k=>{const t=document.querySelector('aside .tab[data-s="'+k+'"]');return t?t.outerHTML.replace(' active','').replace('class="tab','class="tab'+(k===s?' active':'')).replace(/ id="[^"]*"/g,''):'';}).join(''):'';}
 function go(s){
   if(!document.getElementById('s-'+s))s='ov';
   document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='s-'+s));
   document.querySelectorAll('aside .tab').forEach(t=>t.classList.toggle('active',t.dataset.s===s));
-  const sn=document.getElementById('subnav');const g=GROUPS[s]||[];
-  sn.innerHTML=g.length>1?g.map(k=>{const t=document.querySelector('aside .tab[data-s="'+k+'"]');return t?t.outerHTML.replace(' active','').replace('class="tab','class="tab'+(k===s?' active':'')).replace(/ id="t-[a-z]+"/,''):'';}).join(''):'';
+  CUR_S=s;renderSub();
   document.body.classList.remove('nav-open');
   try{history.replaceState(null,'','#'+s);}catch(e){}
   window.scrollTo(0,0);
@@ -784,10 +786,10 @@ function renderVerkauf(){
   let list=VERKAUF.slice();
   if(verkF==='offen')list=list.filter(r=>r.status==='neu'||r.status==='bezahlt');else if(verkF!=='all')list=list.filter(r=>r.status===verkF);
   if(!list.length){el.innerHTML=`<div class="empty">Keine Anfragen hier.</div>`;return;}
-  el.innerHTML=list.map(r=>{const tier=TIERS[r.tier]||{label:r.tier,col:'#888'};
+  el.innerHTML=list.map(r=>{const tier=r.listing_typ==='event'?({featured:{label:'Event · Hervorghobe'},boost:{label:'Event · Top'},premium:{label:'Event · Mega'}}[r.tier]||{label:r.tier}):(TIERS[r.tier]||{label:r.tier,col:'#888'});
     const sCls=r.status==='freigeschaltet'?'angenommen':r.status==='abgelehnt'?'abgelehnt':r.status==='bezahlt'?'in_pruefung':'neu';
     return `<div class="anfrage open">
-      <div class="anf-top"><span class="tier-badge tier-${r.tier}">${tier.label} · ${r.tage} Tage</span>
+      <div class="anf-top"><span class="tier-badge tier-${r.tier}">${tier.label} · ${r.push_von?(new Date(r.push_von).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+'–'+new Date(r.push_bis).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})):(r.tage>=365?'1 Johr':r.tage>=28?Math.round(r.tage/30)+' Mt':r.tage+' Täg')}</span>
         <span style="display:flex;gap:6px;align-items:center"><span class="paybadge ${r.bezahlt?'pay-yes':'pay-no'}">${r.bezahlt?'bezahlt':'offen'}</span><span class="anf-status s-${sCls}">${r.status}</span></span></div>
       <div class="anf-name">${esc(r.listing_name||'—')} <span class="price-tag" style="font-size:16px">${chf(r.preis_chf)}</span></div>
       <div class="anf-line">${esc(rolleLabel(r.rolle))} · ${esc(r.name||'')}${r.email?(' · '+esc(r.email)):''}${r.telefon?(' · '+esc(r.telefon)):''}${r.kreis?(' · Kreis '+r.kreis):''} · ${ago(r.created_at)}${(()=>{const g=verkGepflegt(r);return g===true?' · <span style="color:#c8ff00">✓ gepflegt</span>':g===false?' · <span style="color:#ff3b1d;font-weight:700">gespidert — Gate umgange?</span>':'';})()}${r.listing_id?'':' · <span style="color:#ff6600">kei listing_id</span>'}</div>
@@ -805,9 +807,12 @@ async function freischaltenRequest(id){
   if(verkGepflegt(r)===false && !confirm('Achtung: Dieses Profil ist NICHT gepflegt (gespidert) — das Gate wurde vermutlich umgangen. Wirklich eine bezahlte Platzierung freischalten?'))return;
   if(!r.bezahlt && !confirm('Achtung: noch NICHT als bezahlt markiert. Trotzdem freischalten?'))return;
   if(!confirm('»'+r.listing_name+'« als berechtigt bestätigt & Platzierung freischalten?'))return;
-  const start=new Date(),ende=new Date(Date.now()+(r.tage||7)*864e5);
+  /* SP_PLATZ v2: Event-Push mit fixem Ziitruum (push_von/push_bis) */
+  let start=new Date(),ende=new Date(Date.now()+(r.tage||7)*864e5);
+  if(r.push_von&&r.push_bis){const a=r.push_von.split('-').map(Number),b=r.push_bis.split('-').map(Number);start=new Date(a[0],a[1]-1,a[2]);ende=new Date(b[0],b[1]-1,b[2]+1);if(start<new Date())start=new Date();}
   const ok=await spost('boosts',{ziel_typ:r.listing_typ||'location',ziel_id:r.listing_id||null,ziel_name:r.listing_name,tier:r.tier,tier_label:(TIERS[r.tier]?.label||r.tier),dauer_tage:r.tage,start:start.toISOString(),ende:ende.toISOString(),preis_chf:r.preis_chf,bezahlt:!!r.bezahlt,status:'aktiv'});
-  if(r.listing_id)await spatch(spBoostTable(r.listing_typ),r.listing_id,{featured:true,boost_until:ende.toISOString(),boost_tier:r.tier});
+  const evPatch=(r.listing_typ==='event'&&r.push_von)?{push_stufe:({featured:'hervor',boost:'top',premium:'mega'})[r.tier]||null,push_von:r.push_von,push_bis:r.push_bis}:{};
+  if(r.listing_id)await spatch(spBoostTable(r.listing_typ),r.listing_id,{featured:true,boost_until:ende.toISOString(),boost_tier:r.tier,...evPatch});
   await spatch('boost_requests',id,{status:'freigeschaltet'});
   audit('platzierung freigeschaltet','boost_requests',id,r.listing_name+' '+r.tier);
   toast(ok?('Live: '+r.listing_name):'Boost-Fehler',ok?'ok':'');
@@ -970,7 +975,7 @@ async function newsAct(id,st){const b={status:st};if(st==='live')b.published_at=
 async function newsBlock(id,uid,autor){if(!confirm('User sperre? Beitrag wird gsperrt, User informiert.'))return;await spatch('news_stories',id,{status:'gsperrt'});const ok=await spost('user_sperren',{user_id:uid||null,autor_name:autor||null,grund:'news-moderation',aktion:'gesperrt',quelle_typ:'news',quelle_id:id,erstellt_von:'operator'});if(uid)await spost('notifications',{user_id:uid,typ:'sperre',titel:'Konto gsperrt',text:'Din News-Biitrag verstosst gäge d Stadtpuls-Regle. Din Konto isch gsperrt.'});audit('user gsperrt (news)','news_stories',id,autor);toast(ok?'User gsperrt':'user_sperren fehlt');loadNewsMod();}
 async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitrag »'+((n&&n.titel)||'')+'« ändgültig lösche? Cha nöd rückgängig gmacht werde.'))return;const r=await fetch(SU+'/rest/v1/news_stories?id=eq.'+id,{method:'DELETE',headers:H});if(r.ok){toast('Glöscht','ok');audit('news glöscht','news_stories',id,(n&&n.titel)||'');NEWS=NEWS.filter(x=>x.id!=id);setCnt('t-news',NEWS.filter(x=>x.status==='pruefig').length,NEWS.some(x=>x.status==='pruefig')?'alert':'');renderNewsMod();}else toast('Fehler — Lösch-Policy fehlt (SQL)?');}
 /* ═══════════════════════════════════════════════════════════ */
-function setCnt(id,n,cls){const c='cnt'+(n?((cls?' '+cls:'')):' zero');const e=document.getElementById(id);if(e){e.textContent=n||'';e.className=c;}document.querySelectorAll('[data-cnt="'+id+'"]').forEach(x=>{x.textContent=n||'';x.className=c;});if(id!=='t-hut'&&typeof renderAttention==='function')renderAttention();}
+function setCnt(id,n,cls){const c='cnt'+(n?((cls?' '+cls:'')):' zero');const e=document.getElementById(id);if(e){e.textContent=n||'';e.className=c;}document.querySelectorAll('[data-cnt="'+id+'"]').forEach(x=>{x.textContent=n||'';x.className=c;});if(typeof renderSub==='function')renderSub();if(id!=='t-hut'&&typeof renderAttention==='function')renderAttention();}
 
 /* FREISCHALTE — Self-Serve Profil & Events */
 let SSP=[],SSE=[],SSEDIT=[],EDIT_OLD={},freeF='profil';
