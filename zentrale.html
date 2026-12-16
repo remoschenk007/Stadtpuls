@@ -790,13 +790,13 @@ function renderVerkauf(){
     const sCls=r.status==='freigeschaltet'?'angenommen':r.status==='abgelehnt'?'abgelehnt':r.status==='bezahlt'?'in_pruefung':'neu';
     return `<div class="anfrage open">
       <div class="anf-top"><span class="tier-badge tier-${r.tier}">${tier.label} · ${r.push_von?(new Date(r.push_von).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+'–'+new Date(r.push_bis).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})):(r.tage>=365?'1 Johr':r.tage>=28?Math.round(r.tage/30)+' Mt':r.tage+' Täg')}</span>
-        <span style="display:flex;gap:6px;align-items:center"><span class="paybadge ${r.bezahlt?'pay-yes':'pay-no'}">${r.bezahlt?'bezahlt':'offen'}</span><span class="anf-status s-${sCls}">${r.status}</span></span></div>
+        <span style="display:flex;gap:6px;align-items:center">${r.status==='abgelehnt'?'':`<span class="paybadge ${r.bezahlt?'pay-yes':'pay-no'}">${r.bezahlt?'bezahlt':'offen'}</span>`}<span class="anf-status s-${sCls}">${r.status}</span></span></div>
       <div class="anf-name">${esc(r.listing_name||'—')} <span class="price-tag" style="font-size:16px">${chf(r.preis_chf)}</span></div>
       <div class="anf-line">${esc(rolleLabel(r.rolle))} · ${esc(r.name||'')}${r.email?(' · '+esc(r.email)):''}${r.telefon?(' · '+esc(r.telefon)):''}${r.kreis?(' · Kreis '+r.kreis):''} · ${ago(r.created_at)}${(()=>{const g=verkGepflegt(r);return g===true?' · <span style="color:#c8ff00">✓ gepflegt</span>':g===false?' · <span style="color:#ff3b1d;font-weight:700">gespidert — Gate umgange?</span>':'';})()}${r.listing_id?'':' · <span style="color:#ff6600">kei listing_id</span>'}</div>
       ${r.nachricht?`<div class="anf-msg" style="display:block">${esc(r.nachricht)}</div>`:''}
       <div class="anf-actions" style="display:flex">
-        ${r.status!=='freigeschaltet'?`<button class="btn btn-ok" onclick="freischaltenRequest('${r.id}')">✓ Verifiziert &amp; Freischalten</button>`:''}
-        ${!r.bezahlt?`<button class="btn btn-gold" onclick="requestPaid('${r.id}')">Als bezahlt markieren</button>`:''}
+        ${(r.status!=='freigeschaltet'&&r.status!=='abgelehnt')?`<button class="btn btn-ok" onclick="freischaltenRequest('${r.id}')">✓ Verifiziert &amp; Freischalten</button>`:''}
+        ${(!r.bezahlt&&r.status!=='abgelehnt')?`<button class="btn btn-gold" onclick="requestPaid('${r.id}')">Als bezahlt markieren</button>`:''}
         ${r.email?`<button class="btn btn-ghost" onclick="window.location.href='mailto:${esc(r.email)}'">Nachfroge</button>`:''}
         ${(r.status!=='abgelehnt'&&r.status!=='freigeschaltet')?`<button class="btn btn-no" onclick="requestReject('${r.id}')">Ablehnen</button>`:''}
       </div></div>`;
