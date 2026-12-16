@@ -34,6 +34,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Pages konfiguriere
         uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Einheitlichs Menü vor em Veröffentliche (SP_MENU)
+        run: python sp_menu.py
       - name: Ganzi Site als Artefakt packe
         uses: actions/upload-pages-artifact@v3
         with:
