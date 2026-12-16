@@ -11,7 +11,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v4"
+VERSION = "v5"
 ITEMS = [
     ("/", "Zue", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -152,6 +152,22 @@ def strip_old_overlays(s):
     return s
 
 
+ICONS = ('<!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48">'
+         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+         '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+         '<link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->')
+
+
+def set_icons(s):
+    s = re.sub(r'<!-- SP_ICON -->.*?<!-- /SP_ICON -->\n?', '', s, flags=re.S)
+    s = re.sub(r'<link[^>]*rel="(?:shortcut )?(?:icon|apple-touch-icon|manifest)"[^>]*>\s*', '', s)
+    i = s.lower().find('</head>')
+    if i > 0:
+        s = s[:i] + ICONS + '\n' + s[i:]
+    return s
+
+
 def process(path, rel):
     s = open(path, encoding="utf-8").read()
     if "<body" not in s or "http-equiv=\"refresh\"" in s[:3000]:
@@ -186,6 +202,7 @@ def process(path, rel):
     new_head = f'<{tag}{attrs}>{HEAD_INNER}</{tag}>'
     s = s[:a] + new_head + s[e:]
     s = strip_old_overlays(s)
+    s = set_icons(s)
     i = s.lower().rfind("</body>")
     s = s[:i] + overlay(rel) + "\n" + s[i:]
     if s != orig:
