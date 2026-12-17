@@ -288,6 +288,10 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   gtag('config', 'G-R1B1HL5W61');
 </script>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/sp-track.js"></script>
+<script src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
+<style>.c-img.no{padding-right:62px}</style>
 </head>
 <body>
 <script src="/location-links.js"></script>
@@ -587,7 +591,7 @@ function card(l){
   const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#c8ff00':'#00e0ff')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':'')+(l._o===true?'<span class="b open">● Offe</span>':l._o===false?'<span class="b zue">Zue</span>':'')+(l.reservation_url?'<span class="b res">Reservierbar</span>':'');
   const img=l.bild_url?`<img src="${esc(l.bild_url)}" alt="${esc(l.name)}" loading="lazy" onerror="this.parentNode.classList.add('no');this.remove()">`:I(sb[0]);
   const km=d==null?'':((l._ca?'ca. ':'')+(d<1?Math.max(50,Math.round(d/0.05)*50)+' m':d.toFixed(1)+' km'));
-  return `<a class="card${t>1?' t'+t:''}" href="${href(l)}"><div class="c-img${l.bild_url?'':' no'}">${img}<div class="c-badges">${badge}</div></div>
+  return `<a class="card${t>1?' t'+t:''}" href="${href(l)}"><div class="c-img${l.bild_url?'':' no'}">${img}<div class="c-badges">${badge}</div><span data-sp-herz data-mini data-typ="location" data-id="${l.id}" data-kat="gastro" data-kreis="${l.kreis||''}"></span></div>
   <div class="c-body"><div class="c-name">${esc(l.name)}</div><div class="c-type">${I(sb[0])} ${esc(sb[1])}</div>
   <div class="c-meta">${esc(l.adresse||'')}${km?' · '+km:''}</div>
   <div class="c-foot"><span>Kreis ${l.kreis||'?'}${KN[l.kreis]?' · '+KN[l.kreis]:''}</span><span class="st">${l.rating?'★ '+Number(l.rating).toFixed(1)+(l.rating_count?' ('+l.rating_count+')':''):''}</span></div></div></a>`;
