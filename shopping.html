@@ -299,7 +299,8 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
-<script src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
+<script src="/sp-herz.js"></script>
+<script src="/sp-nils.js"></script><!-- SP_HERZ v2 -->
 <style>.c-img.no{padding-right:62px}</style>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
@@ -577,10 +578,10 @@ function evRow(list,max){return list.slice(0,max||14).map(e=>'<a class="ev" href
 var SPQ_PLZ={'8001':1,'8002':2,'8038':2,'8041':2,'8003':3,'8045':3,'8055':3,'8004':4,'8005':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8064':9,'8037':10,'8049':10,'8046':11,'8050':11,'8052':11,'8051':12};
 var SPQ_KN={1:'altstadt city niederdorf',2:'enge wollishofe wollishofen leimbach',3:'wiedike wiedikon',4:'aussersihl langstrasse',5:'industriequartier zürich-west zuerich-west',6:'unterstrass oberstrass',7:'hottinge hottingen hirslande hirslanden fluntern witikon',8:'riesbach seefeld',9:'altstette altstetten albisriede albisrieden',10:'höngg hoengg wipkinge wipkingen',11:'oerlike oerlikon affoltere affoltern seebach',12:'schwamendinge schwamendingen'};
 function spQ(o,q){var t=String(q).toLowerCase().replace(/\b(?:kreis|kr\.?|k)\s*(\d{1,2})\b/g,'kreis:$1').split(/\s+/).filter(Boolean),s=o._s||'',k=+o.kreis;
-  for(var i=0;i<t.length;i++){var w=t[i],m=w.match(/^kreis:(\d{1,2})$/);
+  for(var i=0;i<t.length;i++){var w=t[i],m=w.match(/^kreis:(\d{1,2})$/);if(!m&&window.spNils&&spNils.stop(w))continue;
     if(m){if(k!==+m[1])return false;continue;}
     if(/^80\d\d$/.test(w)){if(o.plz){if(String(o.plz).trim()!==w)return false;continue;}if(String(o.adresse||'').indexOf(w)>=0)continue;if(SPQ_PLZ[w]!==k)return false;continue;}
-    if(s.indexOf(w)<0&&(SPQ_KN[k]||'').indexOf(w)<0)return false;}
+    if(s.indexOf(w)<0&&(SPQ_KN[k]||'').indexOf(w)<0&&!(window.spNils&&spNils.hit(o,w)))return false;}
   return true;}
 function list(skip){return ALL.filter(l=>{
   if(S.art&&l._a!==S.art&&skip!=='art')return false;
@@ -596,7 +597,7 @@ function sorted(a){const q=l=>(l.rating||0)*Math.min(1,(l.rating_count||0)/30);
   if(S.sort==='naeh'&&POS)return a.sort((x,y)=>(dist(x)??99)-(dist(y)??99));
   if(S.sort==='rating')return a.sort((x,y)=>(y.rating||0)-(x.rating||0)||(y.rating_count||0)-(x.rating_count||0));
   if(S.sort==='az')return a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'de'));
-  return a.sort((x,y)=>spTier(y)-spTier(x)||(CFG.boost?CFG.boost(y)-CFG.boost(x):0)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));}
+  return a.sort((x,y)=>(S.q&&window.spNils?spNils.rank(y,S.q)-spNils.rank(x,S.q):0)||spTier(y)-spTier(x)||(CFG.boost?CFG.boost(y)-CFG.boost(x):0)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));}
 function kmTxt(l){const d=dist(l);return d==null?'':((l._ca?'ca. ':'')+(d<1?Math.max(50,Math.round(d/0.05)*50)+' m':d.toFixed(1)+' km'));}
 function openBadge(l){return l._o===true?'<span class="b open">● Offe'+(l._c&&l._c<1439?' bis '+hhmm(l._c):'')+'</span>':l._o===false?'<span class="b zue">'+(l._op!=null?'Uf ab '+hhmm(l._op):'Zue')+'</span>':'';}
 function card(l){const t=spTier(l),ad=artDef(l._a),km=kmTxt(l);
@@ -637,7 +638,7 @@ function setArt(a){S.art=S.art===a?null:a;render();}
 function setKreis(k){S.kreis=S.kreis===k?null:k;render();}
 function setVibe(v){S.vibe=S.vibe===v?null:v;render();}
 function setSort(s){if(s==='naeh'&&!POS){askPos(()=>{S.sort='naeh';render();if(ROUTE)drawRoute();});return;}S.sort=s;render();}
-let stT;function onSearch(v){clearTimeout(stT);stT=setTimeout(()=>{S.q=v.trim().toLowerCase();render();},160);}
+let stT;function onSearch(v){clearTimeout(stT);stT=setTimeout(()=>{S.q=v.trim().toLowerCase();render();},160);if(window.spNils&&v.trim())spNils.load(get,'shopping',function(){if(S.q)render(true);});}
 function askPos(ok,fail){
   if(!navigator.geolocation){note('Din Browser cha de Standort nöd teile.');fail&&fail();return;}
   note('Standort wird gsuecht … bitte im Browser «Erlaube» tippe.');
