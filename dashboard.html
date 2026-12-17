@@ -166,7 +166,33 @@ textarea.inp{min-height:64px}
 .modal-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase;color:var(--cream);margin-top:3px}
 .modal-close{color:var(--mut2);cursor:pointer;font-size:20px;background:none;border:none;line-height:1}.modal-close:hover{color:var(--rot)}
 select.inp{appearance:none}
+/* SP_DASH v2 (17.12.2026): Charte für Für dich / Neu / Favorite */
+.av svg,.nav-av svg{width:100%;height:100%;display:block}.av,.nav-av{overflow:hidden;padding:0}
+.av-edit{border:3px solid var(--bg);padding:0;color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+@media(max-width:760px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#07070f;transition:border-color .15s}
+.fc:hover{border-color:rgba(255,45,0,.4)}
+.fc-img{position:relative;aspect-ratio:16/10;background:#0c0c18}
+.fc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fc-img.no{background:radial-gradient(120% 120% at 70% 15%,#2a2130,#14141d 50%,#07070f)}
+.fc-tag{position:absolute;left:8px;bottom:8px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 8px;border-radius:100px;background:rgba(4,4,10,.85);color:var(--volt);max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-b{padding:10px 12px 12px}
+.fc-t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;line-height:1;color:var(--cream);overflow-wrap:anywhere}
+.fc-m{font-size:9px;letter-spacing:1px;color:var(--mut2);text-transform:uppercase;margin-top:5px;line-height:1.5}
+.fc-x{position:absolute;top:8px;right:8px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(4,4,10,.85);border:1px solid rgba(255,45,0,.45);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fd-sub{font-size:9px;letter-spacing:2px;color:var(--mut2);text-transform:uppercase;margin:16px 0 9px}
+.tab .n{color:var(--mut2);margin-left:4px}
+.vibes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.vb{padding:14px 10px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--cream);font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer}
+.vb.on{border-color:var(--rot);color:var(--rot);background:rgba(255,45,0,.07)}
+.grid>.sec{min-width:0}.fgrid>*{min-width:0}
+@media(max-width:480px){.nav-handle{display:none}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/sp-track.js"></script>
+<script src="/sp-herz.js"></script>
+<script src="/sp-avatar.js"></script><!-- SP_DASH v2 -->
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R1B1HL5W61');</script>
@@ -196,8 +222,7 @@ select.inp{appearance:none}
     <div class="hero-top">
       <div class="av-wrap">
         <div class="av" id="av-big">Z</div>
-        <div class="av-lvl" id="av-lvl"></div>
-        <div class="av-edit" onclick="notif('BILD ÄNDERN — BALD ✓')">✏️</div>
+        <button class="av-edit" type="button" onclick="rerollAvatar()" aria-label="Neue Avatar würfle" title="Nomal würfle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg></button>
       </div>
       <div class="hero-info">
         <div class="hero-handle"><span>@</span><span id="h-handle">…</span></div>
@@ -205,25 +230,31 @@ select.inp{appearance:none}
         <div class="hero-bdgs" id="h-badges"></div>
       </div>
     </div>
-    <div class="score">
-      <div class="score-top">
-        <div><div class="score-lbl">STADTPULS SCORE</div><div class="score-rank" id="s-rank">LÄDT…</div></div>
-        <div style="text-align:right"><span class="score-val" id="s-val">0</span><span class="score-max" id="s-max"> / 500</span></div>
-      </div>
-      <div class="sbar"><div class="sbar-fill" id="sbar" style="width:0%"></div></div>
-      <div class="tasks" id="task-list"></div>
-    </div>
   </div>
 
   <!-- STATS -->
   <div class="stats">
-    <div class="stat"><div class="stn" id="st-btr">0</div><div class="stl">BEITRÄGE</div></div>
-    <div class="stat"><div class="stn" id="st-bm">0</div><div class="stl">BOOKMARKS</div></div>
-    <div class="stat"><div class="stn" id="st-rv">0</div><div class="stl">REVIEWS</div></div>
-    <div class="stat"><div class="stn" id="st-ins">0</div><div class="stl">INSERATE</div></div>
+    <div class="stat"><div class="stn" id="st-bm">0</div><div class="stl">LOKAL GMERKT</div></div>
+    <div class="stat"><div class="stn" id="st-ev">0</div><div class="stl">EVENTS GMERKT</div></div>
+    <div class="stat"><div class="stn" id="st-lk">0</div><div class="stl">STORYS GLIKED</div></div>
+    <div class="stat"><div class="stn" id="st-btr">0</div><div class="stl">DINI BEITRÄG</div></div>
   </div>
 
   <div class="grid">
+    <!-- FÜR DICH HÜT (SP_DASH v2) -->
+    <div class="sec span">
+      <div class="sec-head"><div class="sec-title">FÜR <span class="r">DICH</span> HÜT</div><button class="sec-act" onclick="openVibeModal()">TYP ÄNDERE</button></div>
+      <div class="hint" id="fd-hint">Usgwählt nach dim Typ und dim Kreis.</div>
+      <div id="fd-content"><div class="empty"><div class="empty-big">…</div><div class="empty-txt">LÄDT</div></div></div>
+    </div>
+
+    <!-- NEU BI DINE FAVORITE (SP_DASH v2) -->
+    <div class="sec span">
+      <div class="sec-head"><div class="sec-title">NEU BI <span class="cy">DINE FAVORITE</span></div><button class="sec-act" onclick="window.location.href='events.html'">ALLI EVENTS →</button></div>
+      <div class="hint">Kommendi Events vo de Lokal, wo du es Herz gä hesch (nächschti 14 Täg).</div>
+      <div id="neu-content"><div class="empty"><div class="empty-big">…</div><div class="empty-txt">LÄDT</div></div></div>
+    </div>
+
     <!-- MIIN PROFIL -->
     <div class="sec">
       <div class="sec-head"><div class="sec-title">MIIN <span class="r">PROFIL</span></div><button class="sec-act" onclick="saveBio()">BIO SPEICHERE</button></div>
@@ -236,7 +267,7 @@ select.inp{appearance:none}
       <div class="ir" onclick="openKreisModal()"><div class="irl">KREIS / QUARTIER</div><div class="irv" id="p-kreis">– <span class="ira">›</span></div></div>
       <div class="ir" onclick="openGeschlecht()"><div class="irl">GESCHLECHT</div><div class="irv" id="p-geschlecht"><span class="ire">NOCH NÖD AAGÄH</span> <span class="ira">›</span></div></div>
       <div class="ir" onclick="openWebsiteModal()"><div class="irl">WEBSITE</div><div class="irv" id="p-website"><span class="ire">HINZUFÜGE</span> <span class="ira">›</span></div></div>
-      <div class="ir" style="cursor:default"><div class="irl">DIN VIBE</div><div class="irv" id="p-vibe">–</div></div>
+      <div class="ir" onclick="openVibeModal()"><div class="irl">DIN TYP</div><div class="irv" id="p-vibe">–</div></div>
     </div>
 
     <!-- MINI ZÜRI (INTERESSEN) -->
@@ -249,34 +280,31 @@ select.inp{appearance:none}
     <!-- FAVORITEN -->
     <div class="sec span">
       <div class="sec-head"><div class="sec-title">MINI <span class="cy">FAVORITEN</span></div><button class="sec-act" onclick="window.location.href='gastro.html'">ENTDECKE →</button></div>
-      <div class="tabs">
-        <button class="tab on" onclick="bmTab(this,'GASTRO','gastro.html')">GASTRO</button>
-        <button class="tab" onclick="bmTab(this,'EVENTS','events.html')">EVENTS</button>
-        <button class="tab" onclick="bmTab(this,'SHOPPING','shopping.html')">SHOPPING</button>
-        <button class="tab" onclick="bmTab(this,'NACHTLEBE','nachtleben.html')">NACHTLEBE</button>
+      <div class="tabs" id="fav-tabs">
+        <button class="tab on" data-t="gastro" onclick="favTab('gastro')">GASTRO<span class="n" id="fn-gastro"></span></button>
+        <button class="tab" data-t="nachtleben" onclick="favTab('nachtleben')">NACHTLEBE<span class="n" id="fn-nachtleben"></span></button>
+        <button class="tab" data-t="shopping" onclick="favTab('shopping')">SHOPPING<span class="n" id="fn-shopping"></span></button>
+        <button class="tab" data-t="kultur" onclick="favTab('kultur')">KULTUR<span class="n" id="fn-kultur"></span></button>
+        <button class="tab" data-t="events" onclick="favTab('events')">EVENTS<span class="n" id="fn-events"></span></button>
+        <button class="tab" data-t="storys" onclick="favTab('storys')">STORYS<span class="n" id="fn-storys"></span></button>
       </div>
-      <div id="bm-content"><div class="empty"><div class="empty-big">LEER</div><div class="empty-txt">NO KÄI GASTRO GSPEICHERET</div><button class="BTN red" style="max-width:220px;margin:0 auto;display:block" onclick="window.location.href='gastro.html'">GASTRO ENTDECKE →</button></div></div>
+      <div id="bm-content"><div class="empty"><div class="empty-big">…</div><div class="empty-txt">LÄDT</div></div></div>
     </div>
 
     <!-- NEWS & STORIES -->
     <div class="sec span">
       <div class="sec-head"><div class="sec-title">NEWS <span class="v">& STORIES</span></div><button class="sec-act" onclick="openNewsModal()">+ BEITRAG</button></div>
-      <div class="hint">⚡ KI-Moderation aktiv — klari Fäll sofort live, sonst manuelli Prüfig.</div>
-      <div id="news-content"><div class="empty"><div class="empty-big">STILL</div><div class="empty-txt">NO KÄI BEITRAG PUBLIZIERT</div><button class="BTN volt" style="max-width:240px;margin:0 auto;display:block" onclick="openNewsModal()">ERSTE STORY → +25 PTS</button></div></div>
+      <div class="hint">Dini Storys us dim Kreis. Jedi Story wird vor em Live-Schalte prüeft.</div>
+      <div id="news-content"><div class="empty"><div class="empty-big">STILL</div><div class="empty-txt">NO KÄI BEITRAG PUBLIZIERT</div><button class="BTN volt" style="max-width:240px;margin:0 auto;display:block" onclick="openNewsModal()">ERSTI STORY SCHRIIBE →</button></div></div>
     </div>
 
-    <!-- MARKTPLATZ -->
+    <!-- TUUSCHI (SP_DASH v2, ersetzt Mini Markt) -->
     <div class="sec">
-      <div class="sec-head"><div class="sec-title">MINI <span class="r">MARKT</span></div><button class="sec-act" onclick="openMarktModal()">+ INSERAT</button></div>
-      <div class="hint">⚡ KI prüft dis Inserat automatisch.</div>
-      <div id="markt-content"><div class="empty"><div class="empty-big">LEER</div><div class="empty-txt">NO KÄI INSERAT ERSTELLT</div><button class="BTN red" style="max-width:220px;margin:0 auto;display:block" onclick="openMarktModal()">INSERAT ERSTELLE → +30 PTS</button></div></div>
+      <div class="sec-head"><div class="sec-title">MIS <span class="r">TUUSCHI</span></div><button class="sec-act" onclick="window.location.href='tuuschi.html'">ZUM TUUSCHI →</button></div>
+      <div class="hint">Tuusche statt chaufe: Sache, Skills und Ziit, ohni Gäld.</div>
+      <div class="empty"><div class="empty-big">TUUSCHE</div><div class="empty-txt">Dini Inserat, Aafrooge und Nachrichte findsch im Tuuschi unter «Mis Tuusche».</div><button class="BTN red" style="max-width:240px;margin:0 auto;display:block" onclick="window.location.href='tuuschi.html'">ZUM TUUSCHI →</button></div>
     </div>
 
-    <!-- SCORE / RANKS -->
-    <div class="sec">
-      <div class="sec-head"><div class="sec-title">DIN <span class="v">SCORE</span></div></div>
-      <div class="ranks" id="ranks-list"></div>
-    </div>
 
     <!-- BSCHEID (NOTIF SETTINGS) -->
     <div class="sec">
@@ -384,7 +412,7 @@ async function loadDashboard(){
   renderProfile();
   loadNotifications();
   loadMyNews();
-  loadBookmarks();
+  loadFavs();
 }
 
 // Echti Bookmark-Zahl pro User (Tabelle existiert; Merke-Button uf de Lokal-Syte chunnt separat)
@@ -409,10 +437,10 @@ function renderProfile(){
 
   // Badges
   const badges=[];
-  if(p.created_at && (new Date()-new Date(p.created_at))/86400000 < 30) badges.push('<div class="hbdg r">🔴 NEU IN ZÜRI</div>');
-  if(p.kreis) badges.push(`<div class="hbdg v">⚡ KREIS ${p.kreis}</div>`);
-  if(p.vibe) badges.push(`<div class="hbdg p">🌙 ${p.vibe}</div>`);
-  if(p.role==='moderator'||p.role==='admin') badges.push(`<div class="hbdg gold">⭐ ${p.role.toUpperCase()}</div>`);
+  if(p.created_at && (new Date()-new Date(p.created_at))/86400000 < 30) badges.push('<div class="hbdg r">NEU IN ZÜRI</div>');
+  if(p.kreis) badges.push(`<div class="hbdg v">KREIS ${p.kreis}</div>`);
+  if(p.vibe) badges.push(`<div class="hbdg p">${p.vibe}</div>`);
+  if(p.role==='moderator'||p.role==='admin') badges.push(`<div class="hbdg gold">${p.role.toUpperCase()}</div>`);
   document.getElementById('h-badges').innerHTML=badges.join('');
 
   // GESPERRT Banner
@@ -424,38 +452,6 @@ function renderProfile(){
       </div>`;
   }
 
-  // SCORE
-  const pts=p.punkte||0;
-  const rank=getRank(pts);
-  const nextRank=RANKS[RANKS.indexOf(rank)+1];
-  document.getElementById('s-val').textContent=pts;
-  document.getElementById('s-max').textContent=' / '+(nextRank?nextRank.min:pts);
-  document.getElementById('s-rank').textContent=rank.name+(nextRank?' · NÄCHSTES: '+nextRank.name+' ('+nextRank.min+' PTS)':' · MAX RANK!');
-  const pct=nextRank?Math.min(100,((pts-rank.min)/(nextRank.min-rank.min))*100):100;
-  document.getElementById('sbar').style.width=pct+'%';
-  var _lvl=document.getElementById('av-lvl'); if(_lvl){_lvl.textContent=rank.icon; _lvl.title=rank.name;}
-
-  // TASKS
-  const tasks=[
-    {done:true,txt:'Account erstellt',pts:50},
-    {done:!!p.kreis,txt:'Kreis gewählt',pts:20},
-    {done:!!(p.interessen&&p.interessen.length),txt:'Interessen definiert',pts:35},
-    {done:!!p.vibe,txt:'Vibe definiert',pts:40},
-    {done:!!p.bio,txt:'Bio schreibe',pts:20},
-    {done:false,txt:'Erste Review schreibe',pts:40},
-    {done:false,txt:'5 Locations bookmarke',pts:30},
-    {done:false,txt:'Ersten Beitrag publiziere',pts:25},
-    {done:false,txt:'Erstes Inserat erstelle',pts:30}
-  ];
-  document.getElementById('task-list').innerHTML=tasks.map((t,i)=>
-    `<div class="task${t.done?' done':''}" data-idx="${i}" data-pts="${t.pts}"><div class="td"></div>${t.txt}<span class="tpts">${t.done?'✓':'+'+t.pts+' PTS'}</span></div>`
-  ).join('');
-  document.querySelectorAll('#task-list .task').forEach(el=>{
-    if(!el.classList.contains('done')){
-      el.onclick=()=>notif('+'+el.dataset.pts+' PTS WENN ERLEDIGT!');
-    }
-  });
-
   // PROFIL FELDER
   document.getElementById('bio-field').value=p.bio||'';
   document.getElementById('bcc').textContent=(p.bio||'').length+'/160';
@@ -465,21 +461,11 @@ function renderProfile(){
   document.getElementById('p-kreis').innerHTML=(p.kreis?'KREIS '+p.kreis:'<span class="ire">NOCH NÖD AAGÄH</span>')+' <span class="ira">›</span>';
   document.getElementById('p-geschlecht').innerHTML=(p.geschlecht?p.geschlecht.toUpperCase():'<span class="ire">NOCH NÖD AAGÄH</span>')+' <span class="ira">›</span>';
   document.getElementById('p-website').innerHTML=(p.website?p.website:'<span class="ire">HINZUFÜGE</span>')+' <span class="ira">›</span>';
-  document.getElementById('p-vibe').innerHTML=(p.vibe?vibeEmoji(p.vibe)+' '+p.vibe:'–')+' <span class="ira">›</span>';
-
-  // STATS
-  document.getElementById('st-bm').textContent='0';
-  document.getElementById('st-rv').textContent='0';
-  document.getElementById('st-btr').textContent='0';
-  document.getElementById('st-ins').textContent='0';
+  document.getElementById('p-vibe').innerHTML=(p.vibe||'<span class="ire">NOCH NÖD GWÄHLT</span>')+' <span class="ira">›</span>';
+  renderAvatar();
 
   // CHIPS
   buildChips(p.interessen||[]);
-
-  // RANKS LIST
-  document.getElementById('ranks-list').innerHTML=RANKS.map(r=>
-    `<div class="rank-row${r.name===rank.name?' cur':''}"><div class="rank-icon">${r.icon}</div><div class="rank-name">${r.name}</div><div class="rank-pts">${r.min} – ${r.max>=999999?'+':r.max} PTS</div></div>`
-  ).join('');
 
   // TOGGLES
   setTog('tog-profil_oeffentlich',p.profil_oeffentlich);
@@ -546,7 +532,7 @@ window.saveBio=async function(){
   const bio=document.getElementById('bio-field').value;
   await sb.from('users').update({bio}).eq('auth_id',CURRENT_USER.id);
   PROFILE.bio=bio;
-  notif('BIO GSPEICHERET! +20 PTS');
+  notif('BIO GSPEICHERET!');
 };
 
 // NOTIFICATION TYPEN TOGGLES
@@ -712,7 +698,7 @@ async function loadMyNews(){
       <div style="font-size:9px;color:rgba(232,228,217,.35);margin-top:4px">${_e(n.teaser||'')}</div>
       ${link?`<a href="${link}" style="font-size:9px;color:#c8ff00;text-decoration:none;letter-spacing:1px;display:inline-block;margin-top:8px">→ zur Story</a>`:''}
     </div>`;}).join('')
-    +`<button class="BTN volt" style="max-width:240px;margin:12px auto 0;display:block;font-size:14px" onclick="openNewsModal()">+ NÖI STORY → +25 PTS</button>`;
+    +`<button class="BTN volt" style="max-width:240px;margin:12px auto 0;display:block;font-size:14px" onclick="openNewsModal()">+ NEUI STORY</button>`;
 }
 window.openNewsModal=function(){
   document.getElementById('modal-eye').textContent='NEWS & STORIES';
@@ -724,8 +710,8 @@ window.openNewsModal=function(){
     <input class="inp" id="news-titel" placeholder="Dini Überschrift..." type="text" maxlength="90"/>
     <textarea class="inp" id="news-teaser" placeholder="Churzi Vorschau (1-2 Sätz)..." style="min-height:50px" maxlength="160"></textarea>
     <textarea class="inp" id="news-inhalt" placeholder="Schrib dis Story..." style="min-height:110px"></textarea>
-    <div style="background:rgba(200,255,0,0.03);border:1px solid rgba(200,255,0,0.1);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:8px;color:rgba(200,255,0,0.45);letter-spacing:1px;text-transform:uppercase;line-height:1.8">⚡ KI/Redaktion prüft din Beitrag — denn goht er live uf dinere Kreis-Syte</div>
-    <button class="BTN volt" onclick="submitNews()">PUBLIZIERE → +25 PTS</button>`;
+    <div style="background:rgba(200,255,0,0.03);border:1px solid rgba(200,255,0,0.1);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:8px;color:rgba(200,255,0,0.45);letter-spacing:1px;text-transform:uppercase;line-height:1.8">D Redaktion prüeft din Beitrag. Denn gaht er live uf dinere Kreis-Siite.</div>
+    <button class="BTN volt" onclick="submitNews()">ZUR PRÜEFIG SCHICKE →</button>`;
   document.getElementById('modal').classList.add('open');
 };
 window.submitNews=async function(){
@@ -739,7 +725,7 @@ window.submitNews=async function(){
   const {error}=await sb.from('news_stories').insert({kreis:PROFILE.kreis,titel,slug,teaser:teaser||inhalt.slice(0,160),inhalt,kategorie,autor:PROFILE.nickname,autor_id:PROFILE.id,status:'pruefig'});
   if(error){notif('FEHLER: '+error.message);return;}
   closeModal();
-  notif('BEITRAG ISCH IN PRÜFIG... ⚡');
+  notif('BEITRAG ISCH IN PRÜEFIG');
   loadMyNews();
 };
 
@@ -797,6 +783,190 @@ window.deleteAccount=async function(){
   alert('Din Account isch glöscht. Merci und uf Wiederluege — d Türe stoht immer offe. 🔴');
   window.location.href='index.html';
 };
+
+// ═══ SP_DASH v2 (17.12.2026): Avatar · Favorite · Neu bi dine Favorite · Für dich hüt ═══
+const esc2=s=>(s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PROFIL_URL={gastro:'/gastro-profil.html?id=',nachtleben:'/nachtleben-profil.html?id=',shopping:'/shopping-profil.html?id=',kultur:'/kultur-profil.html?id='};
+const FAV_TABS=['gastro','nachtleben','shopping','kultur'];
+const HUB={gastro:['gastro.html','GASTRO'],nachtleben:['nachtleben.html','NACHTLEBE'],shopping:['shopping.html','SHOPPING'],kultur:['kultur.html','KULTUR'],events:['events.html','EVENTS'],storys:['/news/','STORYS']};
+const TG=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const isUuid=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||''));
+function isoDay(off){const d=new Date(Date.now()+(off||0)*864e5);return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});}
+function locUrl(l){return (PROFIL_URL[l.kategorie]||'/gastro-profil.html?id=')+encodeURIComponent(l.id);}
+function evUrl(e){return e.u||('/event-profil.html?id='+encodeURIComponent(e.id));}
+function evWhen(e){const d=new Date(e.datum_start+'T12:00:00');return TG[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'+(e.uhrzeit_start?' · '+String(e.uhrzeit_start).slice(0,5):'');}
+const HEART_ON='<svg width="18" height="18" viewBox="0 0 24 24" fill="#ff2d00" stroke="#ff2d00" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5c-2.2 4.6-9.2 9-9.2 9z"/></svg>';
+
+function fc(o){
+  return '<a class="fc" href="'+esc2(o.url)+'"><div class="fc-img'+(o.img?'':' no')+'">'
+    +(o.img?'<img src="'+esc2(o.img)+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'no\');this.remove()">':'')
+    +(o.tag?'<span class="fc-tag">'+esc2(o.tag)+'</span>':'')
+    +(o.typ?'<span data-sp-herz data-mini data-typ="'+o.typ+'" data-id="'+esc2(o.id)+'" data-kat="'+esc2(o.kat||'')+'" data-kreis="'+esc2(o.kreis||'')+'"></span>':'')
+    +(o.x||'')
+    +'</div><div class="fc-b"><div class="fc-t">'+esc2(o.title)+'</div><div class="fc-m">'+esc2(o.meta||'')+'</div></div></a>';
+}
+const locCard=(l,tag)=>fc({url:locUrl(l),img:l.bild_url,title:l.name,meta:'Kreis '+(l.kreis||'?')+(l.adresse?' · '+l.adresse:''),typ:'location',id:l.id,kat:l.kategorie,kreis:l.kreis,tag:tag});
+const evCard=(e,tag)=>fc({url:evUrl(e),img:e.bild_url,title:e.titel,meta:evWhen(e)+(e.venue_name?' · '+e.venue_name:''),typ:'event',id:e.id,kat:'event',kreis:e.kreis,tag:tag});
+function emptyBox(big,txt,link,btn){return '<div class="empty"><div class="empty-big">'+big+'</div><div class="empty-txt">'+txt+'</div>'+(link?'<button class="BTN red" style="max-width:240px;margin:0 auto;display:block;font-size:14px" onclick="window.location.href=\''+link+'\'">'+btn+'</button>':'')+'</div>';}
+
+// ── AVATAR ──
+function renderAvatar(){
+  if(!window.spAvatar||!CURRENT_USER||!PROFILE)return;
+  const svg=spAvatar(CURRENT_USER.id+':'+(PROFILE.avatar_seed||0),PROFILE.vibe);
+  document.getElementById('av-big').innerHTML=svg;
+  document.getElementById('nav-av').innerHTML=svg;
+}
+window.rerollAvatar=async function(){
+  const n=(PROFILE.avatar_seed||0)+1;
+  const {error}=await sb.from('users').update({avatar_seed:n}).eq('auth_id',CURRENT_USER.id);
+  if(error){notif('WÜRFLE GAHT NO NÖD');console.warn('avatar_seed',error);return;}
+  PROFILE.avatar_seed=n;renderAvatar();notif('NEUE LOOK!');
+};
+
+// ── TYP (VIBE) ÄNDERE ──
+const VIBES=['NACHTMENSCH','STADTMENSCH','MUSIKMENSCH','FOODIE','DATESMENSCH','AKTIVMENSCH'];
+window.openVibeModal=function(){
+  document.getElementById('modal-eye').textContent='DIN TYP';
+  document.getElementById('modal-title').textContent='WAS FÜR EIN TYP BISCH?';
+  document.getElementById('modal-body').innerHTML='<div class="hint">Drnach richtet sich «Für dich hüt» und d Farb vo dim Avatar.</div><div class="vibes">'
+    +VIBES.map(v=>'<button type="button" class="vb'+(PROFILE.vibe===v?' on':'')+'" onclick="setVibe(\''+v+'\')">'+v+'</button>').join('')+'</div>';
+  document.getElementById('modal').classList.add('open');
+};
+window.setVibe=async function(v){
+  const {error}=await sb.from('users').update({vibe:v}).eq('auth_id',CURRENT_USER.id);
+  if(error){notif('FEHLER: '+error.message);return;}
+  PROFILE.vibe=v;closeModal();renderProfile();loadFuerDich();notif('TYP GSPEICHERET: '+v);
+};
+
+// ── FAVORITE ──
+let FAV={gastro:[],nachtleben:[],shopping:[],kultur:[],events:[],storys:[]},FAVTAB='gastro',FAVLOAD=false;
+async function loadFavs(){
+  if(!PROFILE)return;
+  Object.keys(FAV).forEach(k=>FAV[k]=[]);
+  let locN=0;
+  try{
+    const {data:bm}=await sb.from('bookmarks').select('ziel_typ,ziel_id,created_at').eq('user_id',PROFILE.id).order('created_at',{ascending:false});
+    const locIds=[],evIds=[];
+    (bm||[]).forEach(b=>{if(!isUuid(b.ziel_id))return;if(b.ziel_typ==='location')locIds.push(b.ziel_id);else if(b.ziel_typ==='event')evIds.push(b.ziel_id);});
+    if(locIds.length){
+      const {data}=await sb.from('locations').select('id,name,kategorie,kreis,bild_url,adresse').in('id',locIds);
+      const ord=new Map(locIds.map((id,i)=>[id,i]));
+      (data||[]).sort((a,b)=>ord.get(a.id)-ord.get(b.id)).forEach(l=>{(FAV_TABS.includes(l.kategorie)?FAV[l.kategorie]:FAV.kultur).push(l);});
+      locN=(data||[]).length;
+    }
+    if(evIds.length){
+      const {data}=await sb.from('eventfrog_events').select('id,titel,datum_start,uhrzeit_start,venue_name,kreis,bild_url').in('id',evIds).gte('datum_start',isoDay(0)).order('datum_start',{ascending:true});
+      FAV.events=data||[];
+    }
+  }catch(e){console.warn('favs',e);}
+  try{
+    const {data:rx}=await sb.from('story_reactions').select('story_id').eq('user_id',CURRENT_USER.id);
+    const ids=(rx||[]).map(x=>x.story_id).filter(Boolean);
+    if(ids.length){const {data}=await sb.from('news_stories').select('id,titel,kreis,slug,bild_url').in('id',ids).eq('status','live');FAV.storys=data||[];}
+  }catch(e){console.warn('storys',e);}
+  document.getElementById('st-bm').textContent=locN;
+  document.getElementById('st-ev').textContent=FAV.events.length;
+  document.getElementById('st-lk').textContent=FAV.storys.length;
+  Object.keys(FAV).forEach(k=>{const n=document.getElementById('fn-'+k);if(n)n.textContent=FAV[k].length?' '+FAV[k].length:'';});
+  if(!FAVLOAD){FAVLOAD=true;const first=Object.keys(FAV).find(k=>FAV[k].length);if(first)FAVTAB=first;}
+  favTab(FAVTAB);
+  loadNeu();
+  if(!document.getElementById('fd-content').dataset.done)loadFuerDich();
+}
+window.favTab=function(t){
+  FAVTAB=t;
+  document.querySelectorAll('#fav-tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const el=document.getElementById('bm-content'),list=FAV[t]||[],h=HUB[t];
+  if(!list.length){el.innerHTML=emptyBox('LEER','NO NÜT GMERKT BI '+h[1]+'. Tipp uf s Herz, denn landet s do.',h[0],h[1]+' ENTDECKE →');return;}
+  if(t==='storys'){
+    el.innerHTML='<div class="fgrid">'+list.map(s=>fc({url:'/kreis-'+s.kreis+'/news/'+(s.slug||'')+'/',img:s.bild_url,title:s.titel,meta:'Kreis '+(s.kreis||'?'),
+      x:'<button type="button" class="fc-x" aria-label="Like entferne" onclick="unlikeStory(event,\''+esc2(s.id)+'\')">'+HEART_ON+'</button>'})).join('')+'</div>';
+    return;
+  }
+  if(t==='events'){
+    el.innerHTML='<div class="fgrid">'+list.map(e=>evCard(e)).join('')+'</div><button class="BTN volt" style="max-width:280px;margin:14px auto 0;display:block;font-size:14px" onclick="favIcs()">ALLI I DE KALÄNDER →</button>';
+    return;
+  }
+  el.innerHTML='<div class="fgrid">'+list.map(l=>locCard(l)).join('')+'</div>';
+};
+window.unlikeStory=async function(ev,id){
+  ev.preventDefault();ev.stopPropagation();
+  const {error}=await sb.from('story_reactions').delete().eq('story_id',id).eq('user_id',CURRENT_USER.id);
+  if(error){notif('FEHLER: '+error.message);return;}
+  FAV.storys=FAV.storys.filter(s=>s.id!==id);
+  document.getElementById('st-lk').textContent=FAV.storys.length;
+  document.getElementById('fn-storys').textContent=FAV.storys.length?' '+FAV.storys.length:'';
+  favTab('storys');
+};
+let _favT=null;
+document.addEventListener('sp-herz',()=>{clearTimeout(_favT);_favT=setTimeout(loadFavs,600);});
+
+// Alli gmerkte Events als .ics (Kaländer)
+window.favIcs=function(){
+  const evs=FAV.events;if(!evs.length)return;
+  const pad=n=>String(n).padStart(2,'0');
+  const loc=(d,t)=>{const x=new Date(d+'T'+(t||'19:00').slice(0,5)+':00');return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';};
+  const end=(d,t)=>{const x=new Date(new Date(d+'T'+(t||'19:00').slice(0,5)+':00').getTime()+2*36e5);return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';};
+  const clean=s=>String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,' ');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stadtpuls//Zuerich//DE'];
+  evs.forEach(e=>{L.push('BEGIN:VEVENT','UID:'+e.id+'@depuls.ch','DTSTART:'+loc(e.datum_start,e.uhrzeit_start),'DTEND:'+end(e.datum_start,e.uhrzeit_start),'SUMMARY:'+clean(e.titel),'LOCATION:'+clean((e.venue_name||'')+' Zürich'),'URL:https://depuls.ch'+evUrl(e),'END:VEVENT');});
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='stadtpuls-mini-events.ics';
+  document.body.appendChild(a);a.click();a.remove();notif('KALÄNDER-DATEI GLADE');
+};
+
+// ── NEU BI DINE FAVORITE: Events vo gmerkte Lokal (Zuordnig über de Name vom Ort) ──
+async function loadNeu(){
+  const el=document.getElementById('neu-content');
+  const locs=[...FAV.gastro,...FAV.nachtleben,...FAV.shopping,...FAV.kultur];
+  if(!locs.length){el.innerHTML=emptyBox('NO NÜT','Gib Lokal es Herz. Denn gsehsch do ihri nächschte Events.','gastro.html','LOKAL ENTDECKE →');return;}
+  const names=[...new Set(locs.map(l=>String(l.name||'').replace(/[^\p{L}\p{N} &'-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,40)).filter(n=>n.length>=4))].slice(0,25);
+  if(!names.length){el.innerHTML=emptyBox('STILL','Dini Lokal händ i de nächschte 14 Täg kei Events.');return;}
+  try{
+    const or=names.map(n=>'venue_name.ilike."*'+n.replace(/"/g,'')+'*"').join(',');
+    const {data,error}=await sb.from('eventfrog_events').select('id,titel,datum_start,uhrzeit_start,venue_name,kreis,bild_url')
+      .eq('aktiv',true).gte('datum_start',isoDay(0)).lte('datum_start',isoDay(14)).or(or).order('datum_start',{ascending:true}).limit(12);
+    if(error)throw error;
+    el.innerHTML=(data&&data.length)?'<div class="fgrid">'+data.map(e=>evCard(e,e.venue_name)).join('')+'</div>'
+      :emptyBox('STILL','Dini gmerkte Lokal händ i de nächschte 14 Täg kei Events.');
+  }catch(e){console.warn('neu',e);el.innerHTML=emptyBox('STILL','Grad kei Events vo dine Lokal gfunde.');}
+}
+
+// ── FÜR DICH HÜT: nach Typ, Interesse und Kreis (eifachi Regle, kei KI) ──
+const VMAP={
+  NACHTMENSCH:{ev:['party','konzert'],kat:'nachtleben',t1:'Hüt und die Täg im Usgang',t2:'Bars & Clubs'},
+  MUSIKMENSCH:{ev:['konzert','klassik','party'],kat:'nachtleben',t1:'Live-Musig die Wuche',t2:'Für vor- und nach em Konzert'},
+  FOODIE:{ev:['food'],kat:'gastro',t1:'Ässe & Trinke die Wuche',t2:'Lokal zum Usprobiere'},
+  STADTMENSCH:{ev:['kunst','fuehrig','buehne'],kat:'kultur',t1:'Kultur die Wuche',t2:'Ort zum Entdecke'},
+  DATESMENSCH:{ev:['party','comedy','konzert'],kat:'nachtleben',t1:'Für en guete Abig zu zweit',t2:'Bars für es erschts Date'},
+  AKTIVMENSCH:{ev:['sport'],kat:'gastro',t1:'Sport & Bewegig die Wuche',t2:'Zum Uuftanke danach'}
+};
+function daySeed(){let h=0;const s=isoDay(0)+(CURRENT_USER?CURRENT_USER.id:'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+function shuffle(a,seed){a=a.slice();let x=seed||1;for(let i=a.length-1;i>0;i--){x=(x*1103515245+12345)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+async function loadFuerDich(){
+  const el=document.getElementById('fd-content');el.dataset.done='1';
+  const vibe=PROFILE.vibe||'STADTMENSCH',V=VMAP[vibe]||VMAP.STADTMENSCH,K=PROFILE.kreis||null;
+  document.getElementById('fd-hint').textContent='Passend zu dir: '+vibe+(K?' · Kreis '+K:'')+'. Usgwählt nach dim Typ und Kreis, jede Tag neu.';
+  let evs=[],locs=[];
+  try{
+    const r=await fetch('/events-data.json',{cache:'no-store'});const j=await r.json();
+    const all=(j.events||[]).filter(e=>e.datum_start>=isoDay(0));
+    let m=all.filter(e=>V.ev.includes(e.sp_kat));
+    if(K){const near=m.filter(e=>String(e.kreis)===String(K));if(near.length>=3)m=near.concat(m.filter(e=>String(e.kreis)!==String(K)));}
+    if(!m.length)m=all;
+    evs=m.slice(0,3);
+  }catch(e){console.warn('fd ev',e);}
+  try{
+    let q=sb.from('locations').select('id,name,kategorie,kreis,bild_url,adresse').eq('aktiv',true).eq('kategorie',V.kat).not('bild_url','is',null).limit(60);
+    if(K)q=q.eq('kreis',K);
+    let {data}=await q;
+    if((!data||data.length<3)&&K){const r2=await sb.from('locations').select('id,name,kategorie,kreis,bild_url,adresse').eq('aktiv',true).eq('kategorie',V.kat).not('bild_url','is',null).limit(60);data=r2.data;}
+    locs=shuffle(data||[],daySeed()).slice(0,3);
+  }catch(e){console.warn('fd loc',e);}
+  if(!evs.length&&!locs.length){el.innerHTML=emptyBox('STILL','Hüt hämmer nüt Passends gfunde. Lueg morn wider ine.','events.html','ALLI EVENTS →');return;}
+  el.innerHTML=(evs.length?'<div class="fd-sub">'+esc2(V.t1)+'</div><div class="fgrid">'+evs.map(e=>evCard(e)).join('')+'</div>':'')
+    +(locs.length?'<div class="fd-sub">'+esc2(V.t2)+(K?' im Kreis '+K:'')+'</div><div class="fgrid">'+locs.map(l=>locCard(l)).join('')+'</div>':'');
+}
 
 loadDashboard();
 
