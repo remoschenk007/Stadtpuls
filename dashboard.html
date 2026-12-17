@@ -188,6 +188,12 @@ select.inp{appearance:none}
 .vb.on{border-color:var(--rot);color:var(--rot);background:rgba(255,45,0,.07)}
 .grid>.sec{min-width:0}.fgrid>*{min-width:0}
 @media(max-width:480px){.nav-handle{display:none}}
+/* SP_DASH v3 */
+.fgrid.row1{grid-template-rows:auto;grid-auto-rows:0;row-gap:0;overflow:hidden}
+@media(max-width:760px){.fgrid.row1{grid-auto-rows:auto;row-gap:10px}.fgrid.row1>*:nth-child(n+5){display:none}}
+.fc-img.no::after{content:'\25CF\00a0 STADTPULS';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;letter-spacing:4px;color:rgba(232,228,217,.13)}
+@media(max-width:760px){.fc-img.no::after{font-size:14px;letter-spacing:2px}}
+.np-dot{width:8px;height:8px;border-radius:50%;background:#ff2d00;flex:0 0 8px;margin-top:5px;font-size:0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
@@ -204,7 +210,7 @@ select.inp{appearance:none}
 <nav class="nav">
   <a class="logo" href="index.html"><span class="ldot"></span>STADTPULS</a>
   <div class="nav-r">
-    <div class="bell" onclick="toggleNotifPanel()">🔔<span class="bell-dot" id="bell-dot"></span></div>
+    <div class="bell" onclick="toggleNotifPanel()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e4d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-dot" id="bell-dot"></span></div>
     <span class="nav-handle" id="nav-handle">@…</span>
     <div class="nav-av" id="nav-av">Z</div>
     <span class="nav-out" id="nav-out">LOGOUT</span>
@@ -306,20 +312,13 @@ select.inp{appearance:none}
     </div>
 
 
-    <!-- BSCHEID (NOTIF SETTINGS) -->
-    <div class="sec">
-      <div class="sec-head"><div class="sec-title">BSCHEID <span class="r">BIM</span></div></div>
-      <div id="notif-toggles"></div>
-    </div>
+    <!-- BSCHEID BIM: usbländet bis d Glogge Mitteilige verschickt (SP_DASH v3) -->
+    <div id="notif-toggles" hidden></div>
 
     <!-- IISTELLIGE & PRIVACY -->
     <div class="sec">
-      <div class="sec-head"><div class="sec-title">IISTELLIGE <span class="r">& PRIVACY</span></div></div>
-      <div class="lbl">PRIVACY</div>
-      <div class="tog-row"><div><div class="tog-lbl">Profil öffentlich</div><div class="tog-sub">Anderi User chönd dis Profil gseh</div></div><div class="tog" id="tog-profil_oeffentlich" onclick="togglePref(this,'profil_oeffentlich')"></div></div>
-      <div class="tog-row"><div><div class="tog-lbl">Bookmarks öffentlich</div><div class="tog-sub">Dis Favoriten-Liste isch sichtbar</div></div><div class="tog" id="tog-bookmarks_oeffentlich" onclick="togglePref(this,'bookmarks_oeffentlich')"></div></div>
-      <div class="tog-row"><div><div class="tog-lbl">Kontakt erlaubt</div><div class="tog-sub">Anderi User chönd dich kontaktiere</div></div><div class="tog" id="tog-kontakt_erlaubt" onclick="togglePref(this,'kontakt_erlaubt')"></div></div>
-      <div class="lbl" style="margin:18px 0 8px">PASSWORT ÄNDERE</div>
+      <div class="sec-head"><div class="sec-title">IISTELLIGE <span class="r">& KONTO</span></div></div>
+      <div class="lbl" style="margin:0 0 8px">PASSWORT ÄNDERE</div>
       <input class="inp" id="pw-new" placeholder="Neus Passwort — min. 8 Zeiche" type="password"/>
       <button class="BTN volt" onclick="changePw()">PASSWORT ÄNDERE →</button>
       <div class="danger">
@@ -400,7 +399,7 @@ async function loadDashboard(){
       console.error('Profil konnte nicht geladen oder erstellt werden:', error, insertError);
       document.querySelector('.page').innerHTML=`
         <div style="padding:60px 24px;text-align:center">
-          <div style="font-size:40px;margin-bottom:16px">⚠️</div>
+          <div style="width:14px;height:14px;border-radius:50%;background:#ff2d00;margin:0 auto 18px"></div>
           <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:#ff2d00;text-transform:uppercase;margin-bottom:10px">PROFIL KONNT NÖD GLADE WÄRDE</div>
           <div style="font-size:11px;color:rgba(232,228,217,0.5);line-height:1.7;margin-bottom:20px">Da isch öppis schiefgloffe bim Lade vo dim Profil.<br>Versuech's nomal oder kontaktier de Support.</div>
           <button onclick="location.reload()" style="background:#ff2d00;color:#fff;border:none;padding:13px 28px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;letter-spacing:2px;text-transform:uppercase;cursor:pointer">NOMAL VERSUECHE</button>
@@ -486,7 +485,7 @@ function vibeEmoji(v){
 
 function setTog(id,val){
   const el=document.getElementById(id);
-  el.classList.toggle('on',!!val);
+  if(el)el.classList.toggle('on',!!val);
 }
 
 window.togglePref=async function(el,field){
@@ -499,19 +498,19 @@ window.togglePref=async function(el,field){
 
 // CHIPS
 const chipData=[
-  ['🍜','GASTRO'],['🌙','NACHTLEBE'],['🛍','SHOPPING'],['🎵','EVENTS'],
-  ['💼','JOBS'],['🏠','WOHNE'],['🎨','KULTUR'],['🧘','WELLNESS'],
-  ['🚴','SPORT'],['❤️','DATES'],['📰','NEWS & STORIES'],['🛒','MARKTPLATZ']
+  ['','GASTRO'],['','NACHTLEBE'],['','SHOPPING'],['','EVENTS'],
+  ['','KULTUR'],['','WELLNESS'],['','SPORT'],['','NEWS & STORIES'],['','TUUSCHI']
 ];
 let currentInteressen=[];
 function buildChips(interessen){
+  interessen=(interessen||[]).map(x=>x==="MARKTPLATZ"?"TUUSCHI":x);
   currentInteressen=[...interessen];
   const cc=document.getElementById('int-chips');
   cc.innerHTML='';
   chipData.forEach(([ic,lb])=>{
     const d=document.createElement('div');
     d.className='chip'+(interessen.includes(lb)?' on':'');
-    d.textContent=`${ic} ${lb}`;
+    d.textContent=lb;
     d.onclick=function(){
       this.classList.toggle('on');
       const idx=currentInteressen.indexOf(lb);
@@ -523,6 +522,7 @@ function buildChips(interessen){
 }
 
 window.saveInteressen=async function(){
+  currentInteressen=currentInteressen.filter(x=>!['JOBS','WOHNE','DATES','MARKTPLATZ'].includes(x));
   await sb.from('users').update({interessen:currentInteressen}).eq('auth_id',CURRENT_USER.id);
   PROFILE.interessen=currentInteressen;
   notif('INTERESSEN GSPEICHERET!');
@@ -578,11 +578,10 @@ async function loadNotifications(){
   }
   const unread=data.filter(n=>!n.gelesen).length;
   if(unread>0) document.getElementById('bell-dot').classList.add('show');
-  const icons={pulse_moment:'🔥',popup_event:'⚡',ki_top_pick:'🎯',kreis_battle:'🏆',match:'❤️',news_approved:'📰',inserat_status:'🛒'};
   c.innerHTML=data.map(n=>`
     <div class="np-item">
-      <span class="np-icon">${icons[n.typ]||'🔔'}</span>
-      <div><div class="np-title">${n.titel||''}</div><div class="np-text">${n.inhalt||''}</div></div>
+      <span class="np-icon np-dot"></span>
+      <div><div class="np-title">${esc2(n.titel||'')}</div><div class="np-text">${esc2(n.inhalt||n.text||'')}</div></div>
     </div>`).join('');
 }
 
@@ -688,7 +687,7 @@ async function loadMyNews(){
   const {data,error}=await sb.from('news_stories').select('id,titel,teaser,kreis,kategorie,status,created_at,slug').eq('autor_id',PROFILE.id).order('created_at',{ascending:false});
   const _btr=document.getElementById('st-btr'); if(_btr) _btr.textContent=(data&&data.length)?data.length:0;
   if(error||!data||!data.length) return; // Leer-Zustand bliibt
-  const S={pruefig:['◷ IN PRÜFIG','#ffcc00'],live:['✓ LIVE','#c8ff00'],gsperrt:['⛔ ABGLEHNT','#ff2d00'],archiviert:['📦 ARCHIV','#888'],entwurf:['✎ ENTWURF','#888']};
+  const S={pruefig:['◷ IN PRÜFIG','#ffcc00'],live:['✓ LIVE','#c8ff00'],gsperrt:['ABGLEHNT','#ff2d00'],archiviert:['ARCHIV','#888'],entwurf:['✎ ENTWURF','#888']};
   el.innerHTML=data.map(n=>{const s=S[n.status]||['·','#888'];const link=n.status==='live'?('/kreis-'+n.kreis+'/news/'+(n.slug||'')):null;
     return `<div style="border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.02)">
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px">
@@ -705,7 +704,7 @@ window.openNewsModal=function(){
   document.getElementById('modal-title').textContent='BEITRAG SCHREIBE';
   const _cats=['Gastro','Nachtlebe','Kultur','Quartier','Eröffnig','Interview'];
   document.getElementById('modal-body').innerHTML=`
-    <div style="font-size:9px;letter-spacing:2px;color:#c8ff00;text-transform:uppercase;margin-bottom:12px">📍 Din Kreis: ${PROFILE.kreis?('KREIS '+PROFILE.kreis):'<span style="color:#ff2d00">no nöd gsetzt — im Profil obe setze!</span>'}</div>
+    <div style="font-size:9px;letter-spacing:2px;color:#c8ff00;text-transform:uppercase;margin-bottom:12px">Din Kreis: ${PROFILE.kreis?('KREIS '+PROFILE.kreis):'<span style="color:#ff2d00">no nöd gsetzt — im Profil obe setze!</span>'}</div>
     <select class="inp" id="news-kat">${_cats.map(c=>`<option value="${c}"${c==='Quartier'?' selected':''}>${c}</option>`).join('')}</select>
     <input class="inp" id="news-titel" placeholder="Dini Überschrift..." type="text" maxlength="90"/>
     <textarea class="inp" id="news-teaser" placeholder="Churzi Vorschau (1-2 Sätz)..." style="min-height:50px" maxlength="160"></textarea>
@@ -780,7 +779,7 @@ window.deleteAccount=async function(){
   const {error}=await sb.rpc('delete_my_account');
   if(error){notif('FEHLER: '+error.message);return;}
   await sb.auth.signOut();
-  alert('Din Account isch glöscht. Merci und uf Wiederluege — d Türe stoht immer offe. 🔴');
+  alert('Din Account isch glöscht. Merci und uf Wiederluege — d Türe stoht immer offe.');
   window.location.href='index.html';
 };
 
@@ -954,18 +953,18 @@ async function loadFuerDich(){
     let m=all.filter(e=>V.ev.includes(e.sp_kat));
     if(K){const near=m.filter(e=>String(e.kreis)===String(K));if(near.length>=3)m=near.concat(m.filter(e=>String(e.kreis)!==String(K)));}
     if(!m.length)m=all;
-    evs=m.slice(0,3);
+    evs=m.slice(0,8);
   }catch(e){console.warn('fd ev',e);}
   try{
     let q=sb.from('locations').select('id,name,kategorie,kreis,bild_url,adresse').eq('aktiv',true).eq('kategorie',V.kat).not('bild_url','is',null).limit(60);
     if(K)q=q.eq('kreis',K);
     let {data}=await q;
     if((!data||data.length<3)&&K){const r2=await sb.from('locations').select('id,name,kategorie,kreis,bild_url,adresse').eq('aktiv',true).eq('kategorie',V.kat).not('bild_url','is',null).limit(60);data=r2.data;}
-    locs=shuffle(data||[],daySeed()).slice(0,3);
+    locs=shuffle(data||[],daySeed()).slice(0,8);
   }catch(e){console.warn('fd loc',e);}
   if(!evs.length&&!locs.length){el.innerHTML=emptyBox('STILL','Hüt hämmer nüt Passends gfunde. Lueg morn wider ine.','events.html','ALLI EVENTS →');return;}
-  el.innerHTML=(evs.length?'<div class="fd-sub">'+esc2(V.t1)+'</div><div class="fgrid">'+evs.map(e=>evCard(e)).join('')+'</div>':'')
-    +(locs.length?'<div class="fd-sub">'+esc2(V.t2)+(K?' im Kreis '+K:'')+'</div><div class="fgrid">'+locs.map(l=>locCard(l)).join('')+'</div>':'');
+  el.innerHTML=(evs.length?'<div class="fd-sub">'+esc2(V.t1)+'</div><div class="fgrid row1">'+evs.map(e=>evCard(e)).join('')+'</div>':'')
+    +(locs.length?'<div class="fd-sub">'+esc2(V.t2)+(K?' im Kreis '+K:'')+'</div><div class="fgrid row1">'+locs.map(l=>locCard(l)).join('')+'</div>':'');
 }
 
 loadDashboard();
