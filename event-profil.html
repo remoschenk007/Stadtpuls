@@ -313,7 +313,7 @@ function spClaim(id,typ,name,kreis){try{
 <script src="/event-links.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
-<script src="/sp-herz.js"></script><!-- SP_HERZ v1 -->
+<script src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
@@ -543,7 +543,7 @@ function render(ev,similar,venueEvs=[]){
       ${ev.veranstalter?`<div class="np-irow"><span class="np-k">Veranstalter</span><span class="np-v">${_plain(ev.veranstalter)}</span></div>`:''}
     </div>
     <div class="np-mini">
-      <a href="#" data-sp-herz data-typ="event" data-id="${eid}" data-kat="event" data-kreis="${ev.kreis||''}"><span class="np-mic">♡</span>Merke</a>
+      <a href="#" data-sp-herz data-typ="event" data-id="${ev.id}" data-kat="event" data-kreis="${ev.kreis||''}"><span class="np-mic">♡</span>Merke</a>
       <a onclick="downloadICS()"><span class="np-mic">📅</span>Kalender</a>
       <a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert('Link kopiert!')}"><span class="np-mic">↗</span>Teile</a>
       <a onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(ev.adresse||ev.venue_name||'Zürich')}','_blank')"><span class="np-mic">📍</span>Route</a>
