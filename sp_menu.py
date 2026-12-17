@@ -175,7 +175,7 @@ def set_icons(s):
 
 # SP_FOOTER v7: Footer uufrume (idempotent)
 FOOTER_DROP = re.compile(r'<li><a href="/?(?:dating|jobs|gps|musik|quartiere|community)\.html">[^<]*</a></li>\s*')
-RAIMONDO = ('<a href="https://byraimondo.com" target="_blank" rel="noopener" '
+RAIMONDO = ('<a href="https://www.byraimondo.com" target="_blank" rel="noopener" '
             'style="color:inherit;text-decoration:none">by raimondo*</a>')
 
 
@@ -185,6 +185,8 @@ def clean_footer(s):
     s = s.replace(' Der virtuelle Spielplatz für Erwachsene.', '')
     s = s.replace('© 2026 depuls.ch — by raimondo* — Zürich', '© 2026 depuls.ch — ' + RAIMONDO + ' — Zürich')
     s = s.replace('© 2026 by raimondo* — Zürich', '© 2026 ' + RAIMONDO + ' — Zürich')
+    # SP_FOOTER v8: byraimondo.com ohni www gaht nöd -> immer www
+    s = s.replace('href="https://byraimondo.com"', 'href="https://www.byraimondo.com"')
     return s
 
 
