@@ -50,6 +50,65 @@ def _schema_opening_hours(raw):
     return out or None
 
 
+# --- SP_SSR_RICH v1 (17.12.2026): meh Inhalt im statische HTML fuer Google ---
+_DAY_DE = {'Mo':'Mo','Tu':'Di','Di':'Di','We':'Mi','Mi':'Mi','Th':'Do','Do':'Do','Fr':'Fr',
+           'Sa':'Sa','Su':'So','So':'So'}
+def _hours_lines(raw):
+    """oeffnungszeiten -> lesbari Zeile wie 'Di–Sa 17:00–01:00' (nur Text, kei Logik)."""
+    if not raw:
+        return []
+    items = raw if isinstance(raw, list) else [str(raw)]
+    out = []
+    for o in items:
+        row = str(o).strip()
+        if not row:
+            continue
+        parts = row.split(None, 1)
+        if len(parts) != 2:
+            continue
+        days = []
+        for t in re.split(r',', parts[0]):
+            t = t.strip()
+            if not t:
+                continue
+            ab = re.split(r'[-\u2013]', t, 1)
+            if len(ab) == 2:
+                a, b = _DAY_DE.get(ab[0].strip()), _DAY_DE.get(ab[1].strip())
+                if a and b:
+                    days.append(f"{a}\u2013{b}")
+            elif _DAY_DE.get(t):
+                days.append(_DAY_DE[t])
+        if not days:
+            continue
+        # Mo, Di, Mi, Do, Fr -> Mo–Fr
+        _ord = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+        if len(days) >= 3 and all(d in _ord for d in days):
+            idx = [_ord.index(d) for d in days]
+            if idx == list(range(idx[0], idx[0] + len(idx))):
+                days = [f"{days[0]}\u2013{days[-1]}"]
+        if re.search(r'geschlossen|closed|ruhetag', parts[1], re.I):
+            out.append(f"{', '.join(days)}: zue")
+            continue
+        times = re.findall(r'(\d{1,2}:\d{2})(?::\d{2})?\s*[-\u2013]\s*(\d{1,2}:\d{2})(?::\d{2})?', parts[1])
+        if not times:
+            continue
+        out.append(f"{', '.join(days)}: " + ', '.join(f"{a}\u2013{b}" for a, b in times))
+    return out[:14]
+
+def _plain_paras(txt, limit=2500):
+    """Beschriibig ohni HTML, als Absätz (escaped)."""
+    if not txt:
+        return []
+    t = re.sub(r'<\s*br\s*/?>|</p>', '\n', str(txt), flags=re.I)
+    t = _html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    t = t.replace('\u00a0', ' ')[:limit]
+    paras = [re.sub(r'[ \t]+', ' ', x).strip() for x in re.split(r'\n\s*\n|\n', t)]
+    return [_html.escape(x) for x in paras if len(x) > 2]
+
+_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Nachtlebe', 'shopping': 'Läde', 'kultur': 'Kultur'}
+NEARBY = {}   # (cat_key, kreis) -> [(id, name, url_path, sub)]
+
+
 SU = "https://pnynkzrqnfoshojqfqxn.supabase.co"
 SK = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ"
 
@@ -256,13 +315,43 @@ def render_page(template, loc, cat_key, cfg):
                 raise RuntimeError(f"SSR-Platzhalter nicht eindeutig gefunden ({out.count(old_s)}x): {old_s[:60]!r} fuer {loc.get('id')}")
             out = out.replace(old_s, new_s, 1)
     else:
+        # SP_SSR_RICH v1: volli Beschriibig, Öffnigsziite, Lokal i de Nöchi (für Google ohni JS)
+        _ps = _plain_paras(loc.get('beschreibung'))
+        _kurz = (loc.get('beschreibung_kurz') or '').strip()
+        if _kurz and not any(_html.escape(_kurz)[:40] in p_ for p_ in _ps):
+            _ps = [_html.escape(_kurz)] + _ps
+        if not _ps:
+            _ps = [desc_esc]
+        rich_html = ''.join(f'<p style="font-size:13px;line-height:1.6;margin:0 0 10px">{p_}</p>' for p_ in _ps)
+        if loc.get('quelle') != 'self-serve' and loc.get('beschreibung'):
+            rich_html += '<p style="font-size:11px;opacity:.6;margin:0 0 14px">Beschriibig: Zürich Tourismus</p>'
+        _hl = _hours_lines(loc.get('oeffnungszeiten'))
+        if _hl:
+            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Öffnigsziite {name_esc}</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
+                          + ''.join(f'<li>{_html.escape(x)}</li>' for x in _hl) + '</ul>')
+        if loc.get('website'):
+            _w = str(loc.get('website')).strip()
+            if re.match(r'^https?://', _w):
+                _wl = _html.escape(re.sub(r'^https?://(www\.)?', '', _w).rstrip('/'))
+                _wh = _html.escape(_w)
+                rich_html += f'<p style="font-size:13px;margin:0 0 14px">Website: <a href="{_wh}" rel="nofollow noopener" style="color:#c8ff00">{_wl}</a></p>'
+        _nb = [x for x in NEARBY.get((cat_key, str(kreis)), []) if x[0] != loc.get('id')]
+        if _nb:
+            _h = sum(ord(c) for c in str(loc.get('id')))
+            _pick = [_nb[(_h + i * 7) % len(_nb)] for i in range(min(6, len(_nb)))]
+            _seen, _uniq = set(), []
+            for x in _pick:
+                if x[0] not in _seen:
+                    _seen.add(x[0]); _uniq.append(x)
+            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Meh {_NB_LABEL.get(cat_key, "Lokal")} im Kreis {kreis}</h3><ul style="font-size:13px;line-height:1.6;margin:0;padding-left:18px">'
+                          + ''.join(f'<li><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> · {_html.escape(x[3])}</li>' for x in _uniq) + '</ul>')
         fallback = (
             f'<div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;'
             f'font-family:\'DM Mono\',monospace;color:#e8e4d9">'
             f'<h1 style="font-size:22px;margin-bottom:8px">{name_esc}</h1>'
             f'<h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">'
             f'{sub_esc} · Kreis {kreis}{(" · " + adresse_esc) if adresse else ""}</h2>'
-            f'<p style="font-size:13px;line-height:1.6">{desc_esc}</p>'
+            f'{rich_html}'
             f'</div>'
         )
         loading_block = (
@@ -295,6 +384,13 @@ def main():
         )
         template = open(cfg['template_file'], encoding='utf-8').read()
         mark_clean(locs)
+
+        # SP_SSR_RICH v1: Nachbar-Lokal pro Kreis (für interni Links)
+        for l in locs:
+            if l.get('id') and l.get('name'):
+                _sub = l.get('subkategorie') or ''
+                NEARBY.setdefault((cat_key, str(l.get('kreis') or '?')), []).append(
+                    (l['id'], l['name'], f"/{cfg['out_dir']}/{loc_slug(l, cat_key)}/", _sub))
 
         valid_slugs = set()
         for loc in locs:
