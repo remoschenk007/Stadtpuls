@@ -315,6 +315,7 @@ function spClaim(id,typ,name,kreis){try{
 <script src="/event-links.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
+<script src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
@@ -397,7 +398,7 @@ async function loadEngagement(){
   try{
     const s=await spStats('event',_bm.id); if(!s)return;
     const el=document.getElementById('eng-bar');
-    if(el) el.innerHTML=`❤️ ${s.merkt||0} gmerkt &nbsp;·&nbsp; 👁 ${s.views||0} die Wuche aagluegt`;
+    if(el) el.textContent=(s.views||0)+' Mal aagluegt die Wuche';
   }catch(e){}
 }
 function downloadICS(){
@@ -544,7 +545,7 @@ function render(ev,similar,venueEvs=[]){
       ${ev.veranstalter?`<div class="np-irow"><span class="np-k">Veranstalter</span><span class="np-v">${_plain(ev.veranstalter)}</span></div>`:''}
     </div>
     <div class="np-mini">
-      <a id="bm-btn" onclick="toggleBm()"><span class="np-mic">♡</span>Merke</a>
+      <a href="#" data-sp-herz data-typ="event" data-id="${ev.id}" data-kat="event" data-kreis="${ev.kreis||''}"><span class="np-mic">♡</span>Merke</a>
       <a onclick="downloadICS()"><span class="np-mic">📅</span>Kalender</a>
       <a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert('Link kopiert!')}"><span class="np-mic">↗</span>Teile</a>
       <a onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(ev.adresse||ev.venue_name||'Zürich')}','_blank')"><span class="np-mic">📍</span>Route</a>
@@ -603,7 +604,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
     </div>
   </div>
   <div class="fg">
-    <div class="footer-brand"><div class="fbl"><div class="fbdot"></div>STADTPULS</div><p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle & City Guide für Zürich. Social Media & Marktplattform. Der virtuelle Spielplatz für Erwachsene.<br><br>© 2026 by raimondo* — Zürich</p></div>
+    <div class="footer-brand"><div class="fbl"><div class="fbdot"></div>STADTPULS</div><p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle & City Guide für Zürich. Social Media & Marktplattform.<br><br>© 2026 <a href="https://byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo*</a> — Zürich</p></div>
     <div class="fc">
       <h5>Entdecken</h5>
       <ul>
@@ -611,8 +612,6 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
         <li><a href="/nachtleben.html">Nachtleben</a></li>
         <li><a href="/shopping.html">Shopping</a></li>
         <li><a href="/events.html">Events</a></li>
-        <li><a href="/quartiere.html">Quartiere</a></li>
-        <li><a href="/musik.html">Musik & Sound</a></li>
         <li><a href="/mobilitaet.html">Mobilität</a></li>
         <li><a href="/kultur.html">Kultur</a></li>
       </ul>
@@ -620,11 +619,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
     <div class="fc">
       <h5>Community</h5>
       <ul>
-        <li><a href="/community.html">Feed & Posts</a></li>
-        <li><a href="/dating.html">People & Dates</a></li>
-        <li><a href="/jobs.html">Jobs Züri</a></li>
         <li><a href="/news.html">News & Storys</a></li>
-        <li><a href="/gps.html">GPS — Wo bisch du?</a></li>
         <li><a href="/partners.html">Kooperatione</a></li>
       </ul>
     </div>
@@ -633,7 +628,6 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
       <ul>
         <li><a href="/login.html">Einlogge</a></li>
         <li><a href="/login.html">Profil aalege</a></li>
-        <li><a href="/community.html">Blogger werde</a></li>
         <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
         <li><a href="/partners.html">Partner werde</a></li>
         <li><a href="/kontakt.html">Kontakt</a></li>
@@ -641,13 +635,13 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
     </div>
   </div>
   <div class="fbot">
-    <p>© 2026 depuls.ch — by raimondo* — Zürich</p>
-    <p style="display:flex;gap:14px"><span>AGB</span> · <a href="/datenschutz.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Datenschutz</a> · <a href="/impressum.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Impressum</a></p>
+    <p>© 2026 depuls.ch — <a href="https://byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo*</a> — Zürich</p>
+    <p style="display:flex;gap:14px"><a href="/datenschutz.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Datenschutz</a> · <a href="/impressum.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Impressum</a></p>
   </div>
 </footer>
 
-</<!-- SP_MENU v6 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Zue</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+</<!-- SP_MENU v7 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
