@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""SP_MENU v2 — eis einheitlichs Menü uf ALLNE Siite.
+"""SP_MENU v7 — eis einheitlichs Menü uf ALLNE Siite.
+
+v7 (17.12.2026): Startsiite heisst «Dihei» (statt «Zue» = gschlosse). Footer uufgruumt:
+kei Links meh uf Siite im Bau (Dates, Jobs, GPS, Musig, Quartier, Community), kei «AGB» ohni Siite,
+kei «virtuelle Spielplatz für Erwachsene», «by raimondo*» verlinkt uf byraimondo.com.
 
 Lauft im Daten-Sync nach allne Generatore (und cha jederziit nomal laufe, idempotent).
 - Sucht de bestehendi Kopfbereich (erschts <nav>, <header>, div.nav oder div.topbar mit "STADTPULS")
@@ -11,9 +15,9 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v6"
+VERSION = "v7"
 ITEMS = [
-    ("/", "Zue", ("index",)),
+    ("/", "Dihei", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
     ("/kultur.html", "Kultur", ("kultur",)),
     ("/nachtleben.html", "Nachtlebe", ("nachtleben",)),
@@ -169,6 +173,21 @@ def set_icons(s):
     return s
 
 
+# SP_FOOTER v7: Footer uufrume (idempotent)
+FOOTER_DROP = re.compile(r'<li><a href="/?(?:dating|jobs|gps|musik|quartiere|community)\.html">[^<]*</a></li>\s*')
+RAIMONDO = ('<a href="https://byraimondo.com" target="_blank" rel="noopener" '
+            'style="color:inherit;text-decoration:none">by raimondo*</a>')
+
+
+def clean_footer(s):
+    s = FOOTER_DROP.sub('', s)
+    s = s.replace('<span>AGB</span> · ', '')
+    s = s.replace(' Der virtuelle Spielplatz für Erwachsene.', '')
+    s = s.replace('© 2026 depuls.ch — by raimondo* — Zürich', '© 2026 depuls.ch — ' + RAIMONDO + ' — Zürich')
+    s = s.replace('© 2026 by raimondo* — Zürich', '© 2026 ' + RAIMONDO + ' — Zürich')
+    return s
+
+
 def process(path, rel):
     s = open(path, encoding="utf-8").read()
     if "<body" not in s or "http-equiv=\"refresh\"" in s[:3000]:
@@ -207,6 +226,7 @@ def process(path, rel):
     # Footer: alte Marktplatz-Link → Tuuschi, «Stories» → «Storys» (idempotent)
     s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tuuschi · tuusche</a>', s)
     s = s.replace('>News &amp; Stories</a>', '>News &amp; Storys</a>').replace('>News & Stories</a>', '>News & Storys</a>')
+    s = clean_footer(s)
     i = s.lower().rfind("</body>")
     s = s[:i] + overlay(rel) + "\n" + s[i:]
     if s != orig:
