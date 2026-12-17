@@ -320,6 +320,9 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   gtag('config', 'G-R1B1HL5W61');
 </script>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/sp-track.js"></script>
+<script src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
 </head>
 <body>
 <!-- SP_EVENTS v2 · neu ufbaut 16.12.2026 -->
@@ -579,6 +582,7 @@ async function load(){
   if(KAT[p.get('kat')])S.kats=[p.get('kat')];
   const t=p.get('tag');if({hut:1,heute:1}[t])S.when='hut';else if(t==='morn')S.when='morn';else if({we:1,wochenende:1,wucheend:1}[t])S.when='we';
   stats();render();clock();setInterval(()=>{clock();render(true);},60000);
+  acctSync();
 }
 function alive(e){const s=state(e);return!(s&&s.k==='past');}
 function stats(){
@@ -734,14 +738,27 @@ function openSheet(){sync();$('sh').classList.add('on');$('sh-ov').classList.add
 function closeSheet(){$('sh').classList.remove('on');$('sh-ov').classList.remove('on');document.body.classList.remove('lock');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
-/* Merke (bliibt uf dem Grät gspeicheret) */
+/* Merke — SP_HERZ v2: ohni Login uf em Grät, mit Login im Konto (uf jedem Grät gliich) */
+function savedOf(e){return{id:e.id,titel:e.titel,datum_start:e.datum_start,uhrzeit_start:e.uhrzeit_start,venue_name:e.venue_name,kreis:e.kreis,u:href(e)};}
 function heart(id,el){
   const e=ALL.find(x=>x.id===id);if(!e)return;
-  if(SAVED[id])delete SAVED[id];else SAVED[id]={id:e.id,titel:e.titel,datum_start:e.datum_start,uhrzeit_start:e.uhrzeit_start,venue_name:e.venue_name,kreis:e.kreis,u:href(e)};
+  if(SAVED[id])delete SAVED[id];else SAVED[id]=savedOf(e);
   storeSaved();
+  if(window.spHerz&&spHerz.loggedIn()&&window.spBookmarkToggle){const want=!!SAVED[id];
+    spHerz.ready().then(set=>{if(set.has('event:'+id)===want)return;
+      spBookmarkToggle('event',id,{kreis:e.kreis||null}).then(r=>{if(r&&r.ok){if(r.bookmarked)set.add('event:'+id);else set.delete('event:'+id);}});});}
   if(window.spTrack&&SAVED[id])try{spTrack('click','event',id,{meta:{via:'merke'}});}catch(x){}
   document.querySelectorAll('[onclick^="heart(\''+id+'\'"]').forEach(b=>b.classList.toggle('on',!!SAVED[id]));
   if(S.saved)render(true);else sync();
+}
+/* Gmerkti Events mit em Konto abgliiche: Konto → Grät, und alti Grät-Merkige → Konto */
+async function acctSync(){
+  if(!window.spHerz||!spHerz.loggedIn()||!window.spBookmarkToggle)return;
+  const set=await spHerz.ready();let ch=false;
+  ALL.forEach(e=>{if(set.has('event:'+e.id)&&!SAVED[e.id]){SAVED[e.id]=savedOf(e);ch=true;}});
+  for(const id of Object.keys(SAVED)){if(set.has('event:'+id))continue;
+    const r=await spBookmarkToggle('event',id,{kreis:SAVED[id].kreis||null});if(r&&r.ok&&r.bookmarked)set.add('event:'+id);}
+  if(ch){storeSaved();render(true);}
 }
 /* Kaländer (.ics) */
 function zOff(ms){const d=new Date(ms);return new Date(d.toLocaleString('en-US',{timeZone:'Europe/Zurich'}))-new Date(d.toLocaleString('en-US',{timeZone:'UTC'}));}
