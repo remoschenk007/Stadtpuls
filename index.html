@@ -2,154 +2,785 @@
 <html lang="de-CH">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event iitrage · Stadtpuls · depuls.ch</title>
-<meta name="description" content="Trag dis Event uf Stadtpuls ii — gratis, oder mit Push ganz obe uf /events/ und uf de Startsite. Mir prüefed's und schalted's frei.">
-<link rel="canonical" href="https://depuls.ch/events/iigeh/">
-<meta name="robots" content="index,follow">
-<!-- SP_EVENT_FORM v2 (16.12.2026): Stufen pro Tag, Start wählbar, Ende = Event-Ende, Priis us sp_preise, Mega-Sperrtäg, 12 Kategorie -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Stadtpuls Zürich – Events heute, Restaurants, Bars & Clubs</title>
+<meta name="description" content="Der City Guide für Zürich: Restaurants, Bars, Clubs, Shops, Kultur und täglich aktuelle Events – sortiert nach den 12 Kreisen, jede Nacht aktualisiert.">
+<meta name="keywords" content="Zürich, City Guide, Events Zürich, Gastro Zürich, Nachtleben Zürich, Shopping Zürich">
+<meta property="og:title" content="Stadtpuls Zürich – City Guide für Events, Gastro & Nachtleben">
+<meta property="og:description" content="Was heute in Zürich läuft, wer gerade offen hat und was in deinem Kreis passiert – über 900 Lokale und täglich aktuelle Events.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://depuls.ch/">
+<link rel="canonical" href="https://depuls.ch/">
+<meta name="theme-color" content="#04040a">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
-h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:.5px}
-.topbar{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
-.topbar .d{width:10px;height:10px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00}
-.topbar .t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;letter-spacing:2px;color:#ff2d00}
-.topbar a{margin-left:auto;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a877f;text-decoration:none}
-.topbar a:hover{color:#ff2d00}
-.eye{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#8a877f;margin:26px 0 4px}
-.eye i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2d00;margin-right:6px;vertical-align:1px}
-.big{font-size:clamp(28px,7vw,46px);margin:6px 0 6px}
-.big .v{color:#c8ff00}.big .r{color:#ff2d00}
-.sub{font-size:12px;color:#9a9890;margin-bottom:10px;line-height:1.6}
-.sub b{color:#c8ff00;font-weight:500}
-label.f,.f{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a877f;margin:16px 0 7px}
-.f .req{color:#ff2d00}
-.inp,textarea,select{width:100%;min-width:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:14px;padding:12px 13px;outline:none;transition:.15s}
-.inp:focus,textarea:focus,select:focus{border-color:#ff2d00;background:rgba(255,255,255,.05)}
-input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;line-height:1.2}
-.datebox{position:relative;margin-top:8px}
-.datebox svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none}
-.datebox .inp{padding-right:42px;border-color:rgba(200,255,0,.45)}
-textarea{min-height:80px;resize:vertical;line-height:1.6}
-select{appearance:none;-webkit-appearance:none}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.dt{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
-@media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
-.hint{font-size:10px;color:#8a877f;margin-top:6px;line-height:1.5}
-.hint b{color:#c8ff00;font-weight:500}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#ff2d00;color:#fff;border:none;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;letter-spacing:1.5px;text-transform:uppercase;padding:16px;margin-top:20px;cursor:pointer;transition:.2s}
-.btn:hover{filter:brightness(1.1)}
-.btn[disabled]{opacity:.5;pointer-events:none}
-.up{border:1.5px dashed rgba(255,255,255,.18);border-radius:10px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#8a877f;font-size:10px;letter-spacing:1px;text-transform:uppercase;overflow:hidden;background-size:cover;background-position:center}
-.up:hover{border-color:#c8ff00;color:#c8ff00}
-.up.has{border-style:solid;border-color:rgba(200,255,0,.5)}
-/* Event-Block */
-.evblock{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 15px;margin-top:16px;background:rgba(255,255,255,.015)}
-.evb-head{display:flex;align-items:center;margin-bottom:2px}
-.evb-no{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#ff2d00;text-transform:uppercase;letter-spacing:1px}
-.evb-del{margin-left:auto;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8a877f;cursor:pointer;background:none;border:0;font-family:inherit;padding:8px}
-.evb-del:hover{color:#ff2d00}
-.addev{margin-top:14px;border:1.5px dashed rgba(200,255,0,.4);border-radius:10px;padding:14px;text-align:center;color:#c8ff00;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;width:100%;background:none}
-.addev:hover{background:rgba(200,255,0,.07);border-color:#c8ff00}
-/* Chips */
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{height:42px;padding:0 14px;border-radius:21px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e8e4d9;font-family:inherit;font-size:12px;cursor:pointer}
-.chip:hover{border-color:rgba(255,255,255,.35)}
-.chip.on{background:#c8ff00;border-color:#c8ff00;color:#04040a;font-weight:500}
-.chip[disabled]{opacity:.3;pointer-events:none}
-/* Stufen */
-.stufen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.st{position:relative;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 13px 12px;cursor:pointer;background:rgba(255,255,255,.02);color:#e8e4d9;font-family:inherit}
-.st:hover{border-color:rgba(255,255,255,.3)}
-.st.on{border-color:#c8ff00;background:rgba(200,255,0,.06)}
-.st .n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(15px,4.2vw,19px);text-transform:uppercase;line-height:1;overflow-wrap:anywhere}
-.st .p{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#c8ff00;margin-top:6px}
-.st .p s{color:#6c6a63;font-size:14px;margin-right:6px}
-.st .p small{font-size:12px;color:#8a877f}
-.st .d{font-size:10px;color:#9a9890;line-height:1.45;margin-top:4px}
-.st.mega{border-color:rgba(255,45,0,.4)}.st.mega.on{border-color:#ff2d00;background:rgba(255,45,0,.08)}.st.mega .p{color:#ff2d00}
-.push{border-top:1px solid rgba(255,255,255,.08);margin-top:14px;padding-top:4px}
-.calc{margin-top:12px;border-radius:10px;border:1px solid rgba(200,255,0,.3);background:rgba(200,255,0,.04);padding:12px 13px;font-size:11px;color:#c7c4ba;line-height:1.6}
-.calc b{color:#c8ff00;font-weight:500}
-.warn{margin-top:10px;border-radius:10px;border:1px solid rgba(255,45,0,.45);background:rgba(255,45,0,.08);padding:11px 13px;font-size:11px;color:#ffb3a6;line-height:1.5;display:none}
-.warn.on{display:block}
-/* Rechnig */
-.bill{border:1px solid rgba(200,255,0,.3);background:rgba(200,255,0,.03);border-radius:12px;padding:15px;margin-top:22px}
-.bill .bl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8ff00;margin-bottom:10px}
-.bill-row{display:flex;font-size:11px;color:#c7c4ba;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);gap:10px}
-.bill-row .bp{margin-left:auto;color:#e8e4d9;white-space:nowrap}
-.bill-tot{display:flex;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;margin-top:11px;color:#e8e4d9}
-.bill-tot span:last-child{margin-left:auto;color:#c8ff00}
-.payline{font-size:11px;color:#c7c4ba;margin-top:10px;line-height:1.6}
-.owner{border:1px solid rgba(0,224,255,.25);background:rgba(0,224,255,.03);border-radius:12px;padding:14px 15px;margin-top:22px}
-.owner-h{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#00e0ff;margin-bottom:2px}
-.owner-s{font-size:10px;color:#8a877f;line-height:1.5;margin-bottom:4px}
-.flag{font-size:10px;color:#8a877f;border-left:2px solid rgba(255,45,0,.4);padding:4px 0 4px 11px;margin-top:16px;line-height:1.6}
-.msg{font-size:12px;border-radius:8px;padding:12px 13px;margin-top:14px;line-height:1.5;display:none}
-.msg.err{display:block;background:rgba(255,45,0,.08);border:1px solid rgba(255,45,0,.4);color:#ffb3a6}
-.hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
-.done{display:none;text-align:center;padding:40px 0}
-.done.on{display:block}
-.done-ic{width:62px;height:62px;border-radius:50%;background:rgba(200,255,0,.12);border:1.5px solid #c8ff00;display:flex;align-items:center;justify-content:center;margin:12px auto 18px}
-.done p{font-size:12px;color:#9a9890;line-height:1.7;max-width:440px;margin:0 auto}
-.done a{display:inline-block;margin-top:22px;font-size:12px;color:#c8ff00;text-decoration:none;border:1px solid rgba(200,255,0,.4);border-radius:8px;padding:11px 20px}
+html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none}
+#dot{position:fixed;width:8px;height:8px;background:#ff2d00;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#ring{position:fixed;width:30px;height:30px;border:1px solid rgba(255,45,0,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .07s,top .07s}
+@media(hover:none){#dot,#ring{display:none}body{cursor:auto}}
+.scan{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 4px,rgba(255,45,0,0.008) 4px,rgba(255,45,0,0.008) 5px);pointer-events:none;z-index:3}
+.gridl{position:fixed;inset:0;background-image:linear-gradient(rgba(255,45,0,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,0,0.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:2}
+.cn{position:fixed;width:20px;height:20px;border-color:rgba(255,45,0,0.4);border-style:solid;z-index:20;pointer-events:none}
+.tl{top:12px;left:12px;border-width:2px 0 0 2px}
+.tr{top:12px;right:12px;border-width:2px 2px 0 0}
+.bl{bottom:12px;left:12px;border-width:0 0 2px 2px}
+.br{bottom:12px;right:12px;border-width:0 2px 2px 0}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;background:rgba(0,0,0,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,45,0,0.15)}
+.nav-logo{padding:14px 20px;border-right:1px solid rgba(255,45,0,0.1);display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
+.logo-txt{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;letter-spacing:4px;font-size:19px;color:#e8e4d9}
+.ldot{width:7px;height:7px;border-radius:50%;background:#ff2d00;animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(255,45,0,0.7)}50%{box-shadow:0 0 0 6px rgba(255,45,0,0)}}
+.nav-links{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{padding:14px 16px;font-size:9px;letter-spacing:3px;color:rgba(232,228,217,0.3);text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:color .2s;border-right:1px solid rgba(255,45,0,0.06)}
+.nav-link:hover{color:#e8e4d9}
+.nav-link.active{color:#ff2d00}
+.nav-cta{padding:10px 18px;margin:8px 14px;background:#ff2d00;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;white-space:nowrap;flex-shrink:0;text-decoration:none;display:flex;align-items:center}
+
+.page-wrap{padding-top:57px}
+
+/* LIVE TICKER — echte Daten */
+.ticker-wrap{background:rgba(255,45,0,0.03);border-bottom:1px solid rgba(255,45,0,0.12);overflow:hidden;padding:9px 0}
+.ticker-line{display:flex;white-space:nowrap;animation:tick 35s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:10px;letter-spacing:2px;padding:0 18px;text-transform:uppercase;color:rgba(255,45,0,0.6)}
+.ti .live-dot{display:inline-block;width:5px;height:5px;background:#c8ff00;border-radius:50%;margin-right:6px;animation:blink 1.5s infinite}
+
+/* HERO */
+.hero{padding:48px 24px 32px;position:relative;overflow:hidden;text-align:center}
+.hero-bg-txt{position:absolute;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:180px;color:rgba(255,45,0,0.025);top:30%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;text-transform:uppercase;pointer-events:none;letter-spacing:-8px}
+.hero-eye{font-size:9px;letter-spacing:5px;color:#ff2d00;text-transform:uppercase;margin-bottom:10px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:64px;line-height:.86;text-transform:uppercase;color:#e8e4d9;margin-bottom:14px}
+.hero-title .r{color:#ff2d00}
+.hero-sub{font-size:12px;color:rgba(232,228,217,0.4);margin-bottom:28px;letter-spacing:.3px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.6}
+.hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.hero-btn{padding:15px 28px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all .2s}
+.hero-btn.red{background:#ff2d00;color:#fff;box-shadow:0 8px 26px rgba(255,45,0,0.3)}
+.hero-btn.red:hover{box-shadow:0 12px 38px rgba(255,45,0,0.5);transform:translateY(-2px)}
+.hero-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(232,228,217,0.6)}
+.hero-btn.ghost:hover{border-color:rgba(255,255,255,0.3);color:#e8e4d9}
+
+.live-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,45,0,0.1);max-width:480px;margin:0 auto;border-radius:8px;overflow:hidden}
+.ls-item{background:#04040a;padding:16px 10px;text-align:center}
+.ls-n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:#e8e4d9;line-height:1}
+.ls-l{font-size:7px;letter-spacing:2px;color:rgba(232,228,217,0.3);text-transform:uppercase;margin-top:3px}
+
+/* KATEGORIE GRID — der eigentliche Hub */
+.section{padding:32px 24px;border-top:1px solid rgba(255,45,0,0.08)}
+.section-head{margin-bottom:22px}
+.section-eye{font-size:8px;letter-spacing:4px;color:#ff2d00;text-transform:uppercase;margin-bottom:6px}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.section-title{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;color:#e8e4d9;line-height:1}
+.section-title .v{color:#c8ff00}
+
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;text-decoration:none;display:block;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.cat-card:hover{border-color:rgba(255,45,0,0.35);transform:translateY(-3px);background:rgba(255,45,0,0.03)}
+.cat-card-icon{font-size:30px;margin-bottom:10px;display:block}
+.cat-card-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;text-transform:uppercase;color:#e8e4d9;line-height:1;margin-bottom:4px}
+.cat-card-count{font-size:9px;color:rgba(232,228,217,0.35);letter-spacing:.5px}
+.cat-card-count .n{color:#ff2d00;font-weight:500}
+.cat-card.featured{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:rgba(255,45,0,0.04);border-color:rgba(255,45,0,0.2)}
+.cat-card.featured .cat-card-icon{font-size:38px;margin:0}
+
+/* SP_MEGA v1: Mega-Event-Platz */
+.mega-card{display:flex;gap:16px;align-items:stretch;text-decoration:none;color:#e8e4d9;border:1px solid rgba(255,45,0,.45);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,rgba(255,45,0,.16),rgba(4,4,10,.9));margin-bottom:10px;transition:border-color .2s}
+.mega-card:hover{border-color:#ff2d00}
+.mega-img{width:38%;min-height:150px;background:#111 center/cover no-repeat;flex-shrink:0}
+.mega-body{padding:16px 16px 16px 0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mega-tag{font-size:9px;letter-spacing:2px;color:#ff2d00;font-weight:700;margin-bottom:8px}
+.mega-tit{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(24px,5vw,36px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.mega-meta{font-size:11px;color:rgba(232,228,217,.6);margin-top:8px;line-height:1.5}
+.mega-go{font-size:10px;letter-spacing:2px;color:#c8ff00;margin-top:10px}
+@media(max-width:520px){.mega-card{flex-direction:column}.mega-img{width:100%;min-height:170px}.mega-body{padding:0 16px 16px}}
+/* HÜT ABIG */
+.tonight-list{display:flex;flex-direction:column;gap:8px}
+.tonight-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:13px 16px;text-decoration:none;cursor:pointer;transition:all .2s}
+.tonight-item:hover{border-color:rgba(255,45,0,0.3);background:rgba(255,45,0,0.03)}
+.tonight-num{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:rgba(255,45,0,0.3);width:28px;flex-shrink:0}
+.tonight-body{flex:1;min-width:0}
+.tonight-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;color:#e8e4d9;line-height:1.1}
+.tonight-meta{font-size:8px;color:rgba(232,228,217,0.3);letter-spacing:.5px;margin-top:2px}
+.tonight-arrow{color:rgba(255,45,0,0.4);font-size:14px}
+
+/* QUARTIERE STRIP */
+.kreis-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.kreis-strip::-webkit-scrollbar{display:none}
+.kreis-card{flex-shrink:0;width:140px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px;text-decoration:none;cursor:pointer;transition:all .2s}
+.kreis-card:hover{border-color:rgba(200,255,0,0.3)}
+.kreis-num{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;color:rgba(200,255,0,0.4);line-height:1}
+.kreis-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;color:#e8e4d9;margin-top:4px}
+.kreis-desc{font-size:8px;color:rgba(232,228,217,0.3);letter-spacing:.3px;margin-top:4px;line-height:1.4}
+
+/* COMMUNITY CTA */
+.community-cta{background:linear-gradient(135deg,rgba(255,45,0,0.06),rgba(147,51,234,0.04));border:1px solid rgba(255,45,0,0.18);border-radius:14px;padding:28px 24px;text-align:center}
+.cc-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;text-transform:uppercase;color:#e8e4d9;line-height:1;margin-bottom:10px}
+.cc-title .v{color:#c8ff00}
+.cc-sub{font-size:10px;color:rgba(232,228,217,0.4);line-height:1.6;margin-bottom:18px;max-width:380px;margin-left:auto;margin-right:auto}
+.cc-stats{display:flex;justify-content:center;gap:24px;margin-bottom:18px}
+.cc-stat-n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;color:#ff2d00}
+.cc-stat-l{font-size:7px;color:rgba(232,228,217,0.3);letter-spacing:1.5px;text-transform:uppercase}
+
+/* WEITERE LINKS */
+.more-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ml-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:14px 8px;text-align:center;text-decoration:none;cursor:pointer;transition:all .2s}
+.ml-card:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.04)}
+.ml-icon{font-size:22px;margin-bottom:6px;display:block;color:#c8ff00}.ml-icon svg{display:block;margin:0 auto}
+.ml-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:11px;text-transform:uppercase;color:rgba(232,228,217,0.6);line-height:1.2}
+
+footer{background:#000;border-top:1px solid rgba(255,45,0,0.1);padding:36px 24px 28px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.footer-col-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:13px;letter-spacing:3px;color:rgba(255,45,0,0.6);text-transform:uppercase;margin-bottom:10px}
+.footer-link{display:block;font-size:9px;color:rgba(232,228,217,0.3);text-decoration:none;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;transition:color .2s}
+.footer-link:hover{color:#ff2d00}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-copy{font-size:8px;color:rgba(232,228,217,0.2);letter-spacing:2px;text-transform:uppercase}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:rgba(232,228,217,0.25);letter-spacing:3px;display:flex;align-items:center;gap:6px}
+.footer-logo .ldot{width:5px;height:5px}
+
+/* ═══ BENTO — fotografische Kacheln (alt) + Live-Counts (neu) ═══ */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bt{position:relative;border-radius:12px;overflow:hidden;min-height:148px;display:flex;align-items:flex-end;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,0.08);transition:transform .25s,border-color .25s}
+.bt:hover{transform:translateY(-3px);border-color:rgba(255,45,0,0.45)}
+.bt.big{grid-column:1/-1;min-height:170px}
+.bt-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.35) contrast(1.05) brightness(.9);transition:transform .6s}
+.bt:hover .bt-bg{transform:scale(1.07)}
+.bt-over{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,4,10,.94) 0%,rgba(4,4,10,.45) 52%,rgba(4,4,10,.12) 100%)}
+.bt-c{position:relative;z-index:2;padding:15px}
+.bt-ico{font-size:23px;display:block;margin-bottom:6px;color:#e8e4d9;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}.bt-ico svg{display:block}
+.bt-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;color:#fff;line-height:1}
+.bt-n{font-size:9px;color:#ff2d00;letter-spacing:1px;text-transform:uppercase;margin-top:3px;font-weight:500}
+.bt-n .n{font-weight:500}
+@media(min-width:720px){.bento{grid-template-columns:repeat(3,1fr)}.bt{min-height:210px}.bt.big{grid-column:span 2}}
+
+/* ═══ HÜT ABIG — grüner Akzent (alt) ═══ */
+.tonight-wrap{background:rgba(200,255,0,0.025);border:1px solid rgba(200,255,0,0.14);border-radius:14px;padding:16px 16px 10px}
+.tonight-tag{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#c8ff00;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.tonight-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#c8ff00;animation:blink 1.5s infinite}
+
+/* ═══ COMMUNITY — Farbquadranten (alt) ═══ */
+.com-tiles{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:18px 0;border-radius:12px;overflow:hidden}
+.ct{padding:18px 14px;text-decoration:none;cursor:pointer;transition:filter .2s,transform .2s;text-align:left}
+.ct:hover{filter:brightness(1.12)}
+.ct-ico{font-size:22px;display:block;margin-bottom:7px}
+.ct h3{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;line-height:1;margin-bottom:3px}
+.ct small{font-size:8px;letter-spacing:1px;text-transform:uppercase;opacity:.72}
+.ct.o{background:#ff2d00;color:#fff}
+.ct.d{background:#15151c;color:#e8e4d9}
+.ct.cy{background:#00f5ff;color:#04040a}
+.ct.vo{background:#c8ff00;color:#04040a}
+
+
+/* ═══ KREIS-UNIVERSUM ═══ */
+.ku-bar{display:flex;gap:8px;margin-top:6px}
+.ku-input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:12px;cursor:text;outline:none}
+.ku-input:focus{border-color:rgba(200,255,0,.5)}
+.ku-input::placeholder{color:rgba(232,228,217,.35)}
+.ku-go{flex-shrink:0;width:46px;border:none;border-radius:10px;background:#c8ff00;font-size:18px;cursor:pointer}
+.ku-barhint{font-size:8px;letter-spacing:1px;color:rgba(200,255,0,.5);text-transform:uppercase;margin-top:6px}
+.ku-chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:14px 0 2px;padding-bottom:4px}
+.ku-chips::-webkit-scrollbar{display:none}
+.ku-chip{flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:60px;padding:9px 13px 8px;border-radius:14px;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);transition:transform .2s,border-color .2s,box-shadow .25s}
+.ku-chip::before{content:'';position:absolute;top:0;left:0;right:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent);pointer-events:none}
+.ku-chip:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2)}
+.ku-chip .kn{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;line-height:1;color:#e8e4d9}
+.ku-chip small{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.42);white-space:nowrap}
+.ku-chip.on{background:linear-gradient(160deg,rgba(255,45,0,.30),rgba(255,45,0,.07));border-color:#ff2d00;box-shadow:0 0 22px rgba(255,45,0,.4),inset 0 0 16px rgba(255,45,0,.12)}
+.ku-chip.on .kn{color:#fff;text-shadow:0 0 12px rgba(255,45,0,.8)}
+.ku-chip.on small{color:#ff7a5c}
+.ku-stage{position:relative;width:100%;height:430px;margin-top:8px;perspective:1100px}
+.ku-galaxy{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.ku-star{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;background:radial-gradient(ellipse at 30% 24%,rgba(255,255,255,.4),rgba(255,255,255,.1) 22%,transparent 48%),radial-gradient(circle at 50% 50%,rgba(255,45,0,.35),rgba(4,4,10,.85) 70%);border:1.5px solid rgba(255,45,0,.55);box-shadow:0 0 45px rgba(255,45,0,.35),0 0 100px rgba(255,45,0,.18),inset 0 0 40px rgba(255,45,0,.1),0 30px 70px rgba(0,0,0,.6)}
+.ku-so{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(255,45,0,.35);animation:kuspin 16s linear infinite}
+.ku-so::before{content:'';position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#ff2d00;box-shadow:0 0 12px #ff2d00}
+.ku-sk{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:.9;color:#fff;text-shadow:0 0 14px rgba(255,45,0,.7);transform:translateZ(30px)}
+.ku-snm{font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;margin-top:3px;transform:translateZ(24px)}
+.ku-sact{font-size:6.5px;color:rgba(232,228,217,.45);margin-top:3px;letter-spacing:1px;transform:translateZ(20px)}
+.ku-bub{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transform-style:preserve-3d;opacity:0;transform:scale(.2);transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .45s,left .55s,top .55s,box-shadow .3s,filter .3s}
+.ku-bub.show{opacity:1;transform:scale(1)}
+.ku-bub:active{transform:scale(.92)}
+.ku-gl{position:absolute;inset:0;border-radius:50%;animation:kufloat var(--fd,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.ku-shell{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 28% 22%,rgba(255,255,255,.55),rgba(255,255,255,.15) 20%,transparent 50%),radial-gradient(ellipse at 72% 78%,rgba(255,255,255,.15),transparent 35%),radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.28) 100%)}
+.ku-rim{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(255,255,255,.12) 78%,rgba(255,255,255,.05) 88%,transparent 100%)}
+.ku-col{position:absolute;inset:0;border-radius:50%;opacity:.22}
+.ku-shine{position:absolute;top:9%;left:14%;width:32%;height:20%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.85),rgba(255,255,255,.3) 40%,transparent 70%);transform:rotate(-25deg);pointer-events:none}
+.ku-shine2{position:absolute;bottom:14%;right:16%;width:16%;height:10%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.35),transparent 70%);pointer-events:none}
+.ku-orbit{position:absolute;inset:-7px;border-radius:50%;border:1px dashed var(--c);opacity:.4;animation:kuspin var(--od,9s) linear infinite;pointer-events:none}
+.ku-odot{position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c),0 0 20px var(--c)}
+.ku-orbit2{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(255,207,60,.3);animation:kuspin 11s linear infinite reverse;pointer-events:none}
+.ku-cont{position:relative;z-index:3;text-align:center;transform:translateZ(24px)}
+.ku-ico{font-size:19px;display:block;line-height:1;filter:drop-shadow(0 0 12px currentColor) drop-shadow(0 0 24px currentColor)}
+.ku-bn{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:10px;text-transform:uppercase;color:#fff;display:block;line-height:1;margin-top:2px;text-shadow:0 0 8px var(--c)}
+.ku-bm{font-size:6px;color:rgba(255,255,255,.72);display:block;margin-top:1px;letter-spacing:.5px}
+.ku-bub.hot .ku-orbit{border-color:#ffcf3c;opacity:.75;animation-duration:5s}
+.ku-bub.hot .ku-odot{background:#ffcf3c;box-shadow:0 0 12px #ffcf3c,0 0 24px rgba(255,207,60,.6)}
+.ku-badge{position:absolute;top:-2px;right:-2px;background:#ffcf3c;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:8px;padding:1px 6px;border-radius:50px;z-index:6;box-shadow:0 0 12px rgba(255,207,60,.6)}
+@keyframes kufloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kuspin{to{transform:rotate(360deg)}}
+.ku-hint{text-align:center;font-size:8.5px;letter-spacing:1px;color:rgba(232,228,217,.3);margin-top:2px;text-transform:uppercase}
+.ku-bk{position:fixed;inset:0;background:rgba(4,4,10,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:8000}
+.ku-bk.on{opacity:1;pointer-events:auto}
+.ku-sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:520px;background:#0a0a12;border-top:1px solid rgba(255,255,255,.1);border-radius:20px 20px 0 0;padding:0 18px 26px;z-index:8001;transition:transform .38s cubic-bezier(.2,.9,.3,1.1)}
+.ku-sheet.on{transform:translate(-50%,0)}
+.ku-tb{height:4px;border-radius:50px;width:100%}
+.ku-hd{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+.ku-hi{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.ku-ht{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:23px;text-transform:uppercase;line-height:1}
+.ku-hs{font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-top:2px;color:rgba(232,228,217,.5)}
+.ku-live{display:inline-flex;align-items:center;gap:5px;font-size:8px;color:#ffcf3c;letter-spacing:1px;margin-top:6px}
+.ku-live::before{content:'';width:5px;height:5px;border-radius:50%;background:#ffcf3c;animation:kublink 1.3s infinite}
+@keyframes kublink{50%{opacity:.3}}
+.ku-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.06);font-size:12px}
+.ku-rx{font-size:9px;color:rgba(232,228,217,.35)}
+.ku-cta{display:block;width:100%;text-align:center;margin-top:16px;padding:13px;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.ku-route{text-align:center;font-size:8px;color:rgba(232,228,217,.3);margin-top:9px;letter-spacing:1px}
+.ku-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#c8ff00;color:#04040a;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;padding:10px 18px;border-radius:50px;opacity:0;pointer-events:none;transition:all .3s;z-index:8002;white-space:nowrap;max-width:90vw}
+.ku-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.ku-chipswrap{position:relative;--fade:1}
+.ku-chipswrap::after{content:'';position:absolute;top:0;right:0;bottom:6px;width:54px;background:linear-gradient(90deg,transparent,#04040a 78%);pointer-events:none;opacity:var(--fade);transition:opacity .25s}
+.ku-more{position:absolute;right:6px;top:calc(50% - 4px);transform:translateY(-50%);color:#ff2d00;font-size:20px;font-weight:700;pointer-events:none;z-index:3;opacity:var(--fade);transition:opacity .25s;text-shadow:0 0 10px #04040a,0 0 6px #ff2d00;animation:kunudge 1.6s ease-in-out infinite}
+@keyframes kunudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(3px)}}
+@media(max-width:560px){.ku-stage{height:400px}.ku-bar{gap:6px}}
+
+/* ═══ DUO: DATES + WÜRFEL ═══ */
+.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-card{position:relative;display:block;border-radius:14px;padding:22px 20px;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s;border:1px solid rgba(255,255,255,0.08)}
+.duo-card:hover{transform:translateY(-2px)}
+.duo-dates{background:linear-gradient(150deg,rgba(236,72,153,0.10),rgba(147,51,234,0.05))}
+.duo-dates:hover{border-color:rgba(236,72,153,0.5);box-shadow:0 10px 30px rgba(236,72,153,0.12)}
+.duo-dates::after{content:'';width:84px;height:84px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ec4899' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.5-9 9-9 9z'/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;right:-6px;bottom:-14px;opacity:.14;transform:rotate(-12deg);pointer-events:none;animation:heartbeat 2.2s infinite}
+@keyframes heartbeat{0%,100%{transform:rotate(-12deg) scale(1)}12%{transform:rotate(-12deg) scale(1.12)}24%{transform:rotate(-12deg) scale(1)}}
+.duo-dice{background:linear-gradient(150deg,rgba(200,255,0,0.08),rgba(0,245,255,0.04))}
+.duo-dice:hover{border-color:rgba(200,255,0,0.5);box-shadow:0 10px 30px rgba(200,255,0,0.10)}
+.duo-dice::after{content:'';width:80px;height:80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8ff00' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Ccircle cx='8' cy='8' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='16' cy='8' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='8' cy='16' r='1.2' fill='%23c8ff00'/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;right:-4px;bottom:-12px;opacity:.14;transform:rotate(14deg);pointer-events:none}
+.duo-eye{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.duo-title{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;text-transform:uppercase;color:#e8e4d9;line-height:.95}
+.duo-sub{font-family:'DM Mono',monospace;font-size:10px;line-height:1.6;color:rgba(232,228,217,0.45);margin-top:10px;min-height:32px}
+.duo-cta{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:14px;letter-spacing:2px;margin-top:12px}
+@media(max-width:640px){.duo-grid{grid-template-columns:1fr}.duo-sub{min-height:0}}
 </style>
+<!-- SP_BOOST v1 · Money-Loop: Tier-Badges + Glow -->
+<style>
+.mcb.sp-boost{background:rgba(200,255,0,.14);color:#c8ff00;border:1px solid rgba(200,255,0,.7);box-shadow:0 0 10px rgba(200,255,0,.3)}
+.mcb.sp-prem{background:rgba(236,72,153,.14);color:#ec4899;border:1px solid rgba(236,72,153,.7);box-shadow:0 0 10px rgba(236,72,153,.3)}
+.mcard.sp-t2{border-color:rgba(200,255,0,.45)!important;box-shadow:0 0 18px rgba(200,255,0,.10)}
+.mcard.sp-t3{border-color:rgba(236,72,153,.5)!important;box-shadow:0 0 18px rgba(236,72,153,.14)}
+.top-pick.sp-boost{color:#c8ff00;border-color:#c8ff00;text-shadow:0 0 8px rgba(200,255,0,.5)}
+.top-pick.sp-prem{color:#ec4899;border-color:#ec4899;text-shadow:0 0 8px rgba(236,72,153,.5)}
+.loc-card.sp-t2{border-color:rgba(200,255,0,.5)!important;box-shadow:0 0 24px rgba(200,255,0,.12)}
+.loc-card.sp-t3{border-color:rgba(236,72,153,.5)!important;box-shadow:0 0 24px rgba(236,72,153,.14)}
+.ec.sp-feat{border:1px solid rgba(200,255,0,.6);color:#c8ff00}
+.ec.sp-boost{border:1px solid #c8ff00;color:#c8ff00;box-shadow:0 0 8px rgba(200,255,0,.3)}
+.ec.sp-prem{border:1px solid #ec4899;color:#ec4899;box-shadow:0 0 8px rgba(236,72,153,.3)}
+.ev-card.sp-t2{border-color:rgba(200,255,0,.5)}
+.ev-card.sp-t3{border-color:rgba(236,72,153,.5)}
+</style>
+<script>
+/* SP_BOOST v1: aktivi Boosts (boost_until >= jetzt) — Ablauf-Check direkt im Client */
+function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;if(l.push_von&&String(l.push_von)>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}))return 0;/* SP_PUSH v2: Start-Datum */return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
+function spBadge(l){const t=spTier(l);if(t===3)return'<span class="mcb sp-prem">SPONSOR</span>';if(t===2)return'<span class="mcb sp-boost">BOOST</span>';if(t===1)return'<span class="mcb volt">FEATURED</span>';return(l&&l.featured)?'<span class="mcb volt">TOP</span>':'';}
+function spBadgeN(l){const t=spTier(l);if(t===3)return'<div class="top-pick sp-prem">SPONSOR</div>';if(t===2)return'<div class="top-pick sp-boost">BOOST</div>';if(t===1)return'<div class="top-pick">FEATURED</div>';return(l&&l.featured)?'<div class="top-pick">TOP</div>':'';}
+function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">MEGA</span>';if(t===2)return'<span class="ec sp-boost">TOP</span>';if(t===1)return'<span class="ec sp-feat">HERVORGHOBE</span>';return'';}
+</script>
+<!-- SP_SEO v1 -->
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Stadtpuls">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stadtpuls Zürich – City Guide für Events, Gastro & Nachtleben">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch/", "logo": "https://depuls.ch/favicon.svg", "slogan": "Dä Puls vo dä Stadt", "description": "Der Stadt-Guide für Zürich: Gastronomie, Nachtleben, Events, Shopping und Kultur — sortiert nach den 12 Kreisen, jede Nacht aktualisiert, bezahlte Platzierungen immer gekennzeichnet.", "areaServed": {"@type": "City", "name": "Zürich", "address": {"@type": "PostalAddress", "addressLocality": "Zürich", "addressRegion": "ZH", "addressCountry": "CH"}}, "knowsAbout": ["Restaurants Zürich", "Bars Zürich", "Nachtleben Zürich", "Events Zürich", "Shopping Zürich", "Kultur Zürich", "Zürcher Kreise"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Stadtpuls", "alternateName": "depuls.ch", "url": "https://depuls.ch/", "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch/"}}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Stadtpuls Bereiche für Zürich", "itemListOrder": "https://schema.org/ItemListUnordered", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gastro Zürich — Restaurants, Cafés und Bars", "url": "https://depuls.ch/gastro.html"}, {"@type": "ListItem", "position": 2, "name": "Nachtleben Zürich — Clubs, Bars und Afterhour", "url": "https://depuls.ch/nachtleben.html"}, {"@type": "ListItem", "position": 3, "name": "Events in Zürich — Konzerte, Partys, Märkte", "url": "https://depuls.ch/events.html"}, {"@type": "ListItem", "position": 4, "name": "Shopping Zürich — Boutiquen, Vintage, Pop-ups", "url": "https://depuls.ch/shopping.html"}, {"@type": "ListItem", "position": 5, "name": "Kultur Zürich — Museen, Galerien, Theater", "url": "https://depuls.ch/kultur.html"}, {"@type": "ListItem", "position": 6, "name": "News und Stories aus Zürich", "url": "https://depuls.ch/news/"}, {"@type": "ListItem", "position": 7, "name": "People & Dates in Zürich", "url": "https://depuls.ch/dating.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist Stadtpuls?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls (depuls.ch) ist ein Stadt-Guide für Zürich, der Gastronomie, Nachtleben, Events, Shopping und Kultur auf einer Plattform bündelt — sortiert nach den 12 Zürcher Kreisen. Die Daten werden täglich automatisch aktualisiert; Lokale können ihr Profil kostenlos selbst pflegen, jede Änderung wird vor der Veröffentlichung geprüft."}}, {"@type": "Question", "name": "Was läuft heute Abend in Zürich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Sektion HÜT ABIG auf der Startseite von depuls.ch zeigt die Events, die heute in Zürich stattfinden — mit Datum, Uhrzeit und Ort. Die Event-Daten werden jede Nacht automatisch aus öffentlichen Quellen wie Eventfrog und Zürich Tourismus aktualisiert."}}, {"@type": "Question", "name": "Wo geht man in Zürich am besten aus?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Kreis ab: Kreis 4 und 5 stehen für Langstrasse, Clubs und Bars, Kreis 1 für Altstadt und Ausgang, Kreis 6 für Studentenlokale, Kreis 8 für Seefeld und Seenähe. Auf Stadtpuls lässt sich das Nachtleben nach Kreis, Musikrichtung und aktuellem Öffnungsstatus filtern."}}, {"@type": "Question", "name": "Welche Kreise hat Zürich?", "acceptedAnswer": {"@type": "Answer", "text": "Zürich ist in 12 Stadtkreise gegliedert. Kreis 1 ist die Altstadt, Kreis 4 und 5 sind das Ausgangs- und Kreativquartier rund um die Langstrasse, Kreis 6 gilt als Universitätsviertel, Kreis 8 umfasst das Seefeld. Stadtpuls ordnet jedes Lokal und jeden Event einem Kreis zu, damit man nach Quartier suchen kann."}}, {"@type": "Question", "name": "Welche Restaurants in Zürich haben jetzt geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls berechnet den Öffnungsstatus in Echtzeit aus den hinterlegten Öffnungszeiten. Lokale mit dem Badge OFFE haben aktuell geöffnet; über den Filter JETZT OFFE lassen sich ausschliesslich geöffnete Restaurants, Bars und Cafés anzeigen."}}, {"@type": "Question", "name": "Ist Stadtpuls kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Nutzung von depuls.ch ist für Besucherinnen und Besucher kostenlos, auch das Anlegen eines Profils. Lokale können optional eine bezahlte Platzierung buchen; solche Platzierungen sind auf der Seite immer als Partner gekennzeichnet."}}]}]</script>
+<meta property="og:image" content="https://depuls.ch/og-image.png">
+<meta name="twitter:image" content="https://depuls.ch/og-image.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R1B1HL5W61');
+</script>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
 <body>
-<div class="wrap">
-  <div class="spm-nav topbar"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></div>
+<script src="/location-links.js"></script>
+<div id="dot"></div><div id="ring"></div>
+<div class="scan"></div><div class="gridl"></div>
+<div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
 
-  <section id="form">
-    <div class="eye"><i></i>EVENTS · UF STADTPULS</div>
-    <h1 class="big">TRAG DIS <span class="r">EVENT</span> II</h1>
-    <div class="sub">Konzert, Pop-up, Apéro, Usstellig — <b>gratis</b> uf /events/. Oder mit <b>Push</b> ganz obe: du wählsch, ab wänn — de Push hört automatisch am Schluss vom Event uf. Mehreri Events uf eimal gönd au.</div>
+<nav class="spm-nav nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
-    <div id="ev-list"></div>
-    <input type="file" accept="image/*" id="ev-file" style="display:none" onchange="onEvFile()">
-    <button type="button" class="addev" onclick="addEvent()">+ Nöis Event dezuefüege</button>
+<div hidden><div id="ticker-line"></div></div>
 
-    <div class="bill">
-      <div class="bl">Gsamtrechnig</div>
-      <div id="ev-bill-rows"></div>
-      <div class="bill-tot"><span>Total</span><span id="ev-total">CHF 0</span></div>
-      <div class="payline" id="ev-payline"></div>
+<div class="page-wrap">
+
+  <div class="hero">
+    <div class="hero-bg-txt">ZÜRI</div>
+    <style>
+/* SP_HERO v2: Slogan-Inszenierig */
+.hx-eye{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(232,228,217,.55);border:1px solid rgba(255,45,0,.3);background:rgba(255,45,0,.06);padding:7px 14px;border-radius:30px;margin-bottom:18px}
+.hx-eye i{width:7px;height:7px;border-radius:50%;background:#ff2d00;animation:hxPulse 1.6s infinite}
+.hx-tag{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(30px,6.4vw,58px);line-height:.95;color:#e8e4d9;margin:6px 0 18px;letter-spacing:.5px}
+.hx-tag .hx-w{display:inline-block;opacity:0;transform:translateY(40%) skewX(-6deg);animation:hxIn .8s cubic-bezier(.2,.9,.2,1) forwards}
+.hx-tag .hx-w:nth-child(2){animation-delay:.12s}
+.hx-tag .hx-w:nth-child(3){animation-delay:.38s;color:#ff2d00}
+.hx-tag .hx-w:nth-child(4){animation-delay:.5s;color:#ff2d00}
+.hx-rot{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(20px,3.6vw,30px);color:#e8e4d9;display:flex;justify-content:center;align-items:center;gap:.28em;margin-bottom:16px;line-height:1.08}
+.hx-mask{position:relative;display:inline-block;height:1.08em;overflow:hidden;vertical-align:bottom;min-width:4.2em;text-align:right}
+.hx-mask span{position:absolute;right:0;top:0;line-height:1.08;color:#c8ff00;transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.hx-mask span.on{transform:none}
+.hx-mask span.out{transform:translateY(-110%)}
+.hx-mask span:last-child{color:#ff2d00}
+.hx-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:520px;margin:0 auto 12px}
+.hx-chips span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:30px;border:1px solid rgba(255,255,255,.1);color:rgba(232,228,217,.45);transition:all .45s}
+.hx-chips span.lit{border-color:rgba(200,255,0,.55);color:#c8ff00;background:rgba(200,255,0,.06)}
+.hx-line{font-size:11px;color:rgba(232,228,217,.4);letter-spacing:.4px;line-height:1.6;max-width:420px;margin:0 auto 26px}
+.hx-line b{color:#e8e4d9;font-weight:500}
+@keyframes hxIn{to{opacity:1;transform:none}}
+@keyframes hxPulse{0%{box-shadow:0 0 0 0 rgba(255,45,0,.7)}100%{box-shadow:0 0 0 9px rgba(255,45,0,0)}}
+@media(prefers-reduced-motion:reduce){.hx-tag .hx-w{animation:none;opacity:1;transform:none}.hx-mask span{transition:none}}
+</style>
+    <div class="hx-eye"><i></i>Dä Puls vo dä Stadt</div>
+    <h1 class="hero-title" style="margin:0 0 14px">STADT<span class="r">PULS</span><span class="vh"> Zürich — City Guide für Events, Gastro, Nachtleben, Shopping und Kultur</span></h1>
+    <p class="hx-tag" aria-label="Ganz Züri. Ein Ort."><span class="hx-w">Ganz</span> <span class="hx-w">Züri.</span> <span class="hx-w">Ein</span> <span class="hx-w">Ort.</span></p>
+    <p class="hx-rot"><span class="vh">Entdeck dini Stadt. Erleb dini Stadt. Läb dini Stadt.</span><span class="hx-mask" aria-hidden="true"><span class="on">Entdeck</span><span>Erleb</span><span>Läb</span></span><span aria-hidden="true">dini Stadt.</span></p>
+    <div class="hx-chips" aria-label="Kategorien"><span>Ässe</span><span>Shopping</span><span>Kultur</span><span>Events</span><span>Lüt</span><span>Gschichte</span></div>
+    <p class="hx-line">Alles, wo Züri bewegt — <b>i allne 12 Kreis</b>, uf einere Plattform.</p>
+    <script>
+    (function(){
+      var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var w=document.querySelectorAll('.hx-mask span'),c=document.querySelectorAll('.hx-chips span'),i=0,j=0;
+      if(!w.length)return;
+      if(!red)setInterval(function(){var a=w[i];a.classList.remove('on');a.classList.add('out');
+        i=(i+1)%w.length;var b=w[i];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');
+        setTimeout(function(){a.style.transition='none';a.classList.remove('out');void a.offsetWidth;a.style.transition='';},650);},2300);
+      if(!red)setInterval(function(){c.forEach(function(x){x.classList.remove('lit');});c[j].classList.add('lit');j=(j+1)%c.length;},900);
+    })();
+    </script>
+    <div class="hero-ctas">
+      <a href="events.html" class="hero-btn red">WAS LAUFT HÜT →</a>
+      <a href="/mitmache/" class="hero-btn ghost">DIS LOKAL AAMÄLDE →</a>
     </div>
 
-    <div class="owner">
-      <div class="owner-h"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Dini Kontaktdaten · nur für de Betreiber</div>
-      <div class="owner-s">Gilt für alli Events obe. Das gseht nur de Stadtpuls-Betreiber — nöd öffentlich.</div>
-      <label class="f" for="ev-role">Dini Rolle <span class="req">*</span></label>
-      <select class="inp" id="ev-role"><option>Besitzer:in</option><option>Geschäftsführer:in</option><option>Veranstalter:in</option><option>Agentur</option><option>Mitarbeiter:in</option></select>
-      <div class="row"><div><label class="f" for="ev-vn">Vorname <span class="req">*</span></label><input class="inp" id="ev-vn" placeholder="Vorname" autocomplete="given-name"></div><div><label class="f" for="ev-nn">Name <span class="req">*</span></label><input class="inp" id="ev-nn" placeholder="Nachname" autocomplete="family-name"></div></div>
-      <label class="f" for="ev-tel">Telefon (für Rückfrage) <span class="req">*</span></label><input class="inp" id="ev-tel" placeholder="079 123 45 67" inputmode="tel" autocomplete="tel">
+    <div class="live-stats" id="live-stats">
+      <div class="ls-item"><div class="ls-n" id="ls-locations">–</div><div class="ls-l">LOKALE</div></div>
+      <div class="ls-item"><div class="ls-n" id="ls-events">–</div><div class="ls-l">EVENTS</div></div>
+      <div class="ls-item"><div class="ls-n" id="ls-today">–</div><div class="ls-l">HÜT LIVE</div></div>
     </div>
+  </div>
 
-    <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Dini Website" aria-hidden="true">
+  <!-- HÜT ABIG -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-eye">WAS LAUFT GAD · KEI BULLSHIT</div>
+      <h2 class="section-title">HÜT <span class="v">ABIG</span></h2>
+    </div>
+    <div class="tonight-wrap">
+      <div id="mega-slot" style="display:none;margin-bottom:14px"></div>
+      <div class="tonight-tag">JETZT LIVE IN ZÜRI</div>
+      <div class="tonight-list" id="tonight-list">
+        <div style="text-align:center;padding:20px;color:rgba(232,228,217,0.25);font-size:10px;letter-spacing:2px">LADED...</div>
+      </div>
+    </div>
+  </div>
 
-    <div class="msg" id="err" role="alert"></div>
-    <button class="btn" id="submit" onclick="submitEvents()">EVENTS IIREICHE →</button>
-    <div class="flag">Jedes Event gaht <b style="color:#e8e4d9">einzeln i Prüefig</b> und wird vo Hand freigschaltet. Gratis-Events chostet nüt. Für Pushes schicked mir dir d Rechnig erscht <b style="color:#e8e4d9">nach de Freigab</b>.</div>
-  </section>
 
-  <!-- SP_GATE v1 (18.12.2026): Events für es Lokal erscht, wenn s Profil vom Inhaber gpflegt isch -->
-  <section class="done" id="gate">
-    <h2 class="big" style="text-align:center;color:#c8ff00">ZERSCHT PFLEGE</h2>
-    <p>Dis Profil isch no vo üs importiert und no nöd vom Inhaber übernoh. Pfleg es churz (Name, Ziite, Beschriibig) — sobald mir s freigäbed, chasch do dini Events iitrage.</p>
-    <a id="gate-btn" href="/mein-lokal/">Jetzt mis Profil pflege →</a>
-    <p style="margin-top:16px;font-size:10px">So isch sichergstellt, dass nur echti Inhaber für ihres Lokal Events iitraged.</p>
-  </section>
+  <!-- SP_ROTATOR v2: GRAD ANGSAGT — 12 Kreis, je 3 pro Rundi, freii Kreis = "Platz frei" -->
+  <style>
+  #ga{perspective:1000px}
+  #ga .ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+  @media(max-width:760px){#ga .ga-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:18px -20px 0;padding:0 20px 4px}#ga .ga-grid::-webkit-scrollbar{display:none}#ga .ga-card{flex:0 0 78%;scroll-snap-align:start}}
+  #ga .ga-card{position:relative;display:block;height:360px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0b12;text-decoration:none;color:#e8e4d9;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+  #ga .ga-card:hover{transform:translateY(-6px)}
+  #ga .ga-ph{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#14141d;transition:transform 6s linear}
+  #ga .ga-ph.noimg{background:radial-gradient(120% 120% at 70% 15%,#2a2130,#14141d 40%,#05050b 80%)}
+  #ga .ga-kb .ga-ph{transform:scale(1.1)}
+  #ga .ga-card:hover .ga-ph{transform:scale(1.15)}
+  #ga .ga-shade{position:absolute;inset:0;background:linear-gradient(0deg,#04040a 4%,rgba(4,4,10,.72) 40%,rgba(4,4,10,.05) 78%)}
+  #ga .ga-num{position:absolute;right:-6px;top:-26px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:200px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none}
+  #ga .ga-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:6px}
+  #ga .ga-chip{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 11px;border-radius:30px;border:1px solid rgba(255,255,255,.16);color:#e8e4d9;background:rgba(4,4,10,.55)}
+  #ga .ga-chip.cat{background:#ff2d00;border-color:#ff2d00;color:#fff}
+  #ga .ga-chip.vo{border-color:rgba(200,255,0,.5);color:#c8ff00}
+  #ga .ga-chip.zu{border-color:rgba(255,45,0,.45);color:#ff7a5c}
+  #ga .ga-chip.cy{border-color:rgba(0,224,255,.5);color:#00e0ff}
+  #ga .ga-dot{width:6px;height:6px;border-radius:50%;background:#c8ff00;animation:gaPulse 1.6s infinite}
+  #ga .ga-bot{position:absolute;left:16px;right:16px;bottom:16px}
+  #ga .ga-mask{overflow:hidden}
+  #ga .ga-nm{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:32px;line-height:.92;color:#fff;transform:translateY(105%)}
+  #ga .ga-in .ga-nm{transform:none;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+  #ga .ga-fade{opacity:0;transform:translateY(8px)}
+  #ga .ga-in .ga-fade{opacity:1;transform:none;transition:opacity .6s .25s,transform .6s .25s cubic-bezier(.2,.9,.2,1)}
+  #ga .ga-sub{font-family:'DM Mono',monospace;font-size:11px;margin-top:8px}
+  #ga .ga-txt{font-family:'DM Mono',monospace;font-size:11px;color:#a9a69c;line-height:1.6;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #ga .ga-free{border-color:rgba(0,224,255,.35);animation:gaBreathe 2.6s ease-in-out infinite}
+  #ga .ga-scan{position:absolute;left:0;right:0;height:40%;background:linear-gradient(180deg,rgba(0,224,255,0),rgba(0,224,255,.08),rgba(0,224,255,0));animation:gaScan 3.2s linear infinite}
+  #ga .ga-cta{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:11px;background:#ff2d00;color:#fff;margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+  #ga .ga-enter{animation:gaEnter .75s cubic-bezier(.2,.9,.2,1) both}
+  #ga .ga-leave{animation:gaLeave .45s cubic-bezier(.6,0,.8,.3) both}
+  #ga .ga-pip{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .4s,width .4s}
+  #ga .ga-pip.on{background:#c8ff00;width:30px}
+  #ga .ga-search{display:none;margin-top:14px;border:1px solid rgba(0,224,255,.3);border-radius:12px;padding:16px;background:#07070f}
+  #ga .ga-search.on{display:block}
+  #ga .ga-search input{width:100%;background:#04040a;border:1px solid #1a1a2e;color:#e8e4d9;padding:12px 14px;font-family:'DM Mono',monospace;font-size:13px;border-radius:6px;outline:none}
+  #ga .ga-search input:focus{border-color:#00e0ff}
+  #ga .ga-res a{display:block;padding:10px 12px;border:1px solid #1a1a2e;border-radius:6px;margin-top:6px;text-decoration:none;font-family:'DM Mono',monospace;font-size:12px;color:#e8e4d9}
+  #ga .ga-res a:hover{border-color:#00e0ff}
+  @keyframes gaEnter{from{opacity:0;transform:translateY(30px) rotateX(-14deg) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes gaLeave{to{opacity:0;transform:translateY(-22px) rotateX(10deg) scale(.97);filter:blur(5px)}}
+  @keyframes gaPulse{0%{box-shadow:0 0 0 0 rgba(200,255,0,.7)}100%{box-shadow:0 0 0 9px rgba(200,255,0,0)}}
+  @keyframes gaBreathe{50%{border-color:rgba(0,224,255,.75)}}
+  @keyframes gaScan{from{top:-40%}to{top:100%}}
+  @media(prefers-reduced-motion:reduce){#ga *{animation:none!important;transition:none!important}#ga .ga-nm,#ga .ga-fade{transform:none;opacity:1}}
+  </style>
+  <div class="section" id="ga">
+    <div class="section-head">
+      <div class="section-eye" style="color:rgba(232,228,217,.4)">PARTNER · BEZAHLTI PLATZIERIG · 1 PLATZ PRO KREIS</div>
+      <h2 class="section-title"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff2d00;vertical-align:middle;margin-right:10px;animation:gaPulse 1.6s infinite"></span>GRAD <span style="color:#c8ff00">ANGSAGT</span></h2>
+    </div>
+    <div class="ga-grid" id="ga-grid"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <div style="display:flex;align-items:center;gap:10px"><div style="display:flex;gap:5px" id="ga-pips"></div><span id="ga-lbl" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(232,228,217,.35)"></span></div>
+      <div id="ga-frei" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff"></div>
+    </div>
+    <div class="ga-search" id="ga-search">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff" id="ga-search-t">SUCH DIS LOKAL</div><button type="button" id="ga-x" aria-label="Schliesse" style="background:none;border:1px solid rgba(255,255,255,.15);color:#e8e4d9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1">×</button></div>
+      <input id="ga-q" placeholder="Name vo dim Lokal…" autocomplete="off">
+      <div class="ga-res" id="ga-res"></div>
+    </div>
+  </div>
 
-  <section class="done" id="done">
-    <div class="done-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
-    <h2 class="big" style="text-align:center"><span id="evd-count">0</span> EVENT(S) <span class="r">IIGREICHT.</span></h2>
-    <p id="done-txt">Dini Events sind bi öis iigange und einzeln i Prüefig. Mir schalted's bald frei — denn erschined sie mit Datum uf /events/.</p>
-    <a href="/">← zrugg zur Startsyte</a>
-  </section>
+  <!-- SP_TUUSCHE v1: Startsiite-Teaser -->
+  <div class="section" id="tuusche-teaser">
+    <div style="border:1px solid rgba(255,45,0,.35);background:linear-gradient(150deg,rgba(255,45,0,.06),rgba(200,255,0,.03));padding:28px 22px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,0,.16),transparent 70%)"></div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="width:8px;height:8px;background:#ff2d00;border-radius:50%;display:inline-block"></span>
+        NEU · S TUUSCHE: WOHNIG · PILOT
+        <span id="tt-live" style="margin-left:auto;color:#c8ff00;display:none"><b id="tt-count" style="font-size:13px">0</b> SIND SCHO DRIN</span>
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,6vw,52px);line-height:.94;text-transform:uppercase;margin-top:12px">
+        TUUSCH DINI WOHNIG.<br><span style="color:#ff2d00">BEVOR SIE UF EM MARKT ISCH.</span>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;line-height:1.8;color:#8a8778;margin-top:12px;max-width:540px">
+        Anonym, gratis, vo Zürcher für Zürcher — mir matched au über Dreiecks-Tüüsch. Jä früener du dich itreisch, desto besser dini Chance.
+      </div>
+      <a href="/immobilien/#tuusche" style="display:inline-block;margin-top:18px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;background:#ff2d00;color:#04040a;padding:13px 26px;text-decoration:none">Uf d Warteliste →</a>
+    </div>
+  </div>
+  <script>
+  (function(){try{
+    var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+    fetch('https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/rpc/stadtpuls_tuusche_count',{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
+     .then(function(r){return r.ok?r.json():null})
+     .then(function(n){if(typeof n==='number'&&n>1){document.getElementById('tt-count').textContent=n;document.getElementById('tt-live').style.display='';}})
+     .catch(function(){});
+  }catch(e){}})();
+  </script>
+
+  <!-- KATEGORIEN — BENTO -->
+  <div class="section" id="kategorien">
+    <div class="section-head">
+      <div class="section-eye">ENTDECKE</div>
+      <h2 class="section-title">DIS ZÜRI,<br>DIS <span class="v">TEMPO</span></h2>
+    </div>
+    <div class="bento">
+      <a href="gastro.html" class="bt big">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></span><div class="bt-name">Gastro</div><div class="bt-n"><span class="n" id="cnt-gastro">–</span> Lokale · Ehrlichi Tipps</div></div>
+      </a>
+      <a href="kultur.html" class="bt" data-sp-kultur-bento="1">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=600&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span><div class="bt-name">Kultur</div><div class="bt-n"><span class="n" id="cnt-kultur">–</span> Museen, Theater & Musig</div></div>
+      </a>
+      <a href="nachtleben.html" class="bt">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div class="bt-name">Nachtlebe</div><div class="bt-n"><span class="n" id="cnt-nachtleben">–</span> Clubs & Bars</div></div>
+      </a>
+      <a href="events.html" class="bt">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=700&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></span><div class="bt-name">Events</div><div class="bt-n"><span class="n" id="cnt-events">–</span> uf Stadtpuls</div></div>
+      </a>
+      <a href="shopping.html" class="bt">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 14H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><div class="bt-name">Shopping</div><div class="bt-n"><span class="n" id="cnt-shopping">–</span> Shops & Sales</div></div>
+      </a>
+      <a href="/wohnungstausch/" class="bt">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></span><div class="bt-name">Tuusche</div><div class="bt-n">Wohnig tuusche statt sueche</div></div>
+      </a>
+      <a href="feedback.html" class="bt">
+        <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&q=80')"></div>
+        <div class="bt-over"></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></svg></span><div class="bt-name">Community</div><div class="bt-n">Teil din Züri Momänt</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- SP_KREISNEWS_TEASER v3: Kreis-News Gadget (Startsiite, SEO: 12 interni Links) -->
+<style>
+.knt{max-width:1320px;margin:0 auto;padding:64px 24px;border-top:1px solid rgba(200,255,0,.10)}
+.knt-head{text-align:center;max-width:660px;margin:0 auto 38px}
+.knt-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8ff00;display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
+.knt-eye .d{width:6px;height:6px;border-radius:50%;background:#c8ff00;box-shadow:0 0 8px #c8ff00}
+.knt-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(38px,6vw,64px);text-transform:uppercase;line-height:.9;color:#e8e4d9;margin-bottom:14px}
+.knt-title .v{color:#c8ff00}
+.knt-sub{font-family:'DM Mono',monospace;font-size:12.5px;color:rgba(232,228,217,.5);line-height:1.85;margin-bottom:24px}
+.knt-cta{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:#c8ff00;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:8px}
+.knt-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.knt-k{position:relative;border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 8px 18px;text-align:center;text-decoration:none;background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.008));overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.knt-k::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kc);opacity:.55}
+.knt-k .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 135%,var(--kc),transparent 62%);opacity:.15;transition:opacity .2s;pointer-events:none}
+.knt-k .bub{position:absolute;width:116px;height:116px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none;transition:opacity .2s,transform .2s;background:radial-gradient(circle at 50% 42%,var(--kc) 0%,transparent 64%);opacity:.13;box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+.knt-k:hover .g{opacity:.30}
+.knt-k:hover .bub{opacity:.22;transform:translate(-50%,-60%) scale(1.06)}
+.knt-k .n{position:relative;z-index:1;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:46px;line-height:.9;color:var(--kc);text-shadow:0 0 22px var(--kc)}
+.knt-k .nm{position:relative;z-index:1;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#cfccc3;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:900px){.knt-grid{grid-template-columns:repeat(4,1fr)}.knt{padding:44px 16px}}
+@media(max-width:560px){.knt-grid{grid-template-columns:repeat(3,1fr)}.knt-k{min-height:102px;padding:16px 6px 14px}.knt-k .n{font-size:34px}.knt-k .bub{width:92px;height:92px}}
+</style>
+<section class="knt" aria-label="Kreis-News nach Quartier">
+  <div class="knt-head">
+    <div class="knt-eye"><span class="d"></span>NÖI · HYPERLOKAL · KREIS 1–12</div>
+    <h2 class="knt-title">DINI 12 QUARTIER,<br><span class="v">DINI NEWS</span></h2>
+    <p class="knt-sub">Neueröffnige, Insider-Tipps und Quartier-Gschichte us jedem Zürcher Kreis — gschriebe vo de Community, gprüeft vo de KI. Tipp din Kreis:</p>
+    <a href="/news/" class="knt-cta">◉ ZU DE KREIS-NEWS →</a>
+  </div>
+  <div class="knt-grid"><a href="/kreis-1/news/" class="knt-k" title="News Kreis 1 Zürich – Altstadt" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">1</span><span class="nm">Altstadt</span></a><a href="/kreis-2/news/" class="knt-k" title="News Kreis 2 Zürich – Enge" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">2</span><span class="nm">Enge</span></a><a href="/kreis-3/news/" class="knt-k" title="News Kreis 3 Zürich – Wiedike" style="--kc:#9333ea"><span class="g"></span><span class="bub"></span><span class="n">3</span><span class="nm">Wiedike</span></a><a href="/kreis-4/news/" class="knt-k" title="News Kreis 4 Zürich – Langstrass" style="--kc:#ec4899"><span class="g"></span><span class="bub"></span><span class="n">4</span><span class="nm">Langstrass</span></a><a href="/kreis-5/news/" class="knt-k" title="News Kreis 5 Zürich – Industrie" style="--kc:#c8ff00"><span class="g"></span><span class="bub"></span><span class="n">5</span><span class="nm">Industrie</span></a><a href="/kreis-6/news/" class="knt-k" title="News Kreis 6 Zürich – Unterstrass" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">6</span><span class="nm">Unterstrass</span></a><a href="/kreis-7/news/" class="knt-k" title="News Kreis 7 Zürich – Fluntere" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">7</span><span class="nm">Fluntere</span></a><a href="/kreis-8/news/" class="knt-k" title="News Kreis 8 Zürich – Seefeld" style="--kc:#9333ea"><span class="g"></span><span class="bub"></span><span class="n">8</span><span class="nm">Seefeld</span></a><a href="/kreis-9/news/" class="knt-k" title="News Kreis 9 Zürich – Altstette" style="--kc:#ec4899"><span class="g"></span><span class="bub"></span><span class="n">9</span><span class="nm">Altstette</span></a><a href="/kreis-10/news/" class="knt-k" title="News Kreis 10 Zürich – Höngg" style="--kc:#c8ff00"><span class="g"></span><span class="bub"></span><span class="n">10</span><span class="nm">Höngg</span></a><a href="/kreis-11/news/" class="knt-k" title="News Kreis 11 Zürich – Oerlike" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">11</span><span class="nm">Oerlike</span></a><a href="/kreis-12/news/" class="knt-k" title="News Kreis 12 Zürich – Schwamendinge" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">12</span><span class="nm">Schwamendinge</span></a></div>
+  <!-- SP_HOME_NEWS v1 (18.12.2026): Storys im Kreis-News-Block -->
+  <!-- NEWS & STORIES TEASER -->
+  <div id="newsteaser-sec" style="display:none;max-width:1320px;margin:34px auto 0">
+    <div class="section-head">
+      <div class="section-eye">US DE STADT</div>
+      <h3 class="section-title" style="font-size:clamp(24px,4vw,34px)">NEUSCHTI <span class="v">STORYS</span></h3>
+    </div>
+    <div id="newsteaser-list" style="display:grid;gap:10px;margin-top:14px"></div>
+    <a href="/news/" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,45,0,.75);text-decoration:none;text-transform:uppercase">Alli Stories läse →</a>
+  </div>
+
+</section>
+
+
+
+<!-- SP_KREIS_GASTRO_NAV v1 · statisch, crawlbar: Startseite -> Gastro-Kreis-Seiten -->
+<style>#sp-home-gastro-kreis a{border:1px solid #14141f;padding:11px 13px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-decoration:none;color:#e8e4d9;display:block;line-height:1.4;transition:border-color .15s,color .15s}#sp-home-gastro-kreis a:hover{border-color:#ff2d00;color:#ff2d00}</style>
+  <div class="section">
+    <div class="section-head">
+      <div class="section-eye">GASTRO · KREIS 1–11</div>
+      <h2 class="section-title">ÄSSE NACH <span class="v">KREIS</span></h2>
+    </div>
+    <div id="sp-home-gastro-kreis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:14px">
+    <a href="/gastro/kreis-1/">Restaurants im Kreis 1 · Altstadt</a>
+    <a href="/gastro/kreis-2/">Gastro-Guide Kreis 2 · Enge</a>
+    <a href="/gastro/kreis-3/">Bars & Restaurants Kreis 3 · Wiedikon</a>
+    <a href="/gastro/kreis-4/">Essen im Kreis 4 · Langstrasse</a>
+    <a href="/gastro/kreis-5/">Restaurants im Kreis 5 · Industriequartier</a>
+    <a href="/gastro/kreis-6/">Gastro-Guide Kreis 6 · Unterstrass</a>
+    <a href="/gastro/kreis-7/">Bars & Restaurants Kreis 7 · Fluntern</a>
+    <a href="/gastro/kreis-8/">Essen im Kreis 8 · Seefeld</a>
+    <a href="/gastro/kreis-9/">Restaurants im Kreis 9 · Altstetten</a>
+    <a href="/gastro/kreis-10/">Gastro-Guide Kreis 10 · Wipkingen</a>
+    <a href="/gastro/kreis-11/">Bars & Restaurants Kreis 11 · Oerlikon</a>
+    </div>
+  </div>
+
+  <!-- COMMUNITY -->
+  <!-- ZÜRI MOMÄNT (freigschalteti Community-Momänt) -->
+  <div class="section" id="momaent-sec" style="display:none">
+    <div class="section-head">
+      <div class="section-eye" style="color:#ffd93d">◉ ECHT · UNGFILTERET</div>
+      <h2 class="section-title">ZÜRI <span style="color:#ffd93d">MOMÄNT</span></h2>
+    </div>
+    <div id="momaent-list" style="display:grid;gap:10px;margin-top:14px"></div>
+    <a href="feedback.html" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,217,61,.7);text-decoration:none;text-transform:uppercase">◉ Din Momänt teile →</a>
+  </div>
+
+  <!-- DUO: PEOPLE & DATES + ÜBERRASCH MI -->
+  <div class="section">
+    <div class="duo-grid">
+      <a href="dating.html" class="duo-card duo-dates">
+        <div class="duo-eye" style="color:#ec4899">18+ · KEI TINDER</div>
+        <h2 class="duo-title">PEOPLE &<br><span style="color:#ec4899">DATES</span></h2>
+        <div class="duo-sub">Real-Life-Dates i de Stadt. Swipe dur Züri — <span id="dates-count" style="color:#ec4899;font-weight:700"></span></div>
+        <div class="duo-cta" style="color:#ec4899">ZU DE DATES →</div>
+      </a>
+      <div class="duo-card duo-dice" onclick="goRandomHome()" role="button" tabindex="0">
+        <div class="duo-eye" style="color:#c8ff00">ZUEFALL</div>
+        <h2 class="duo-title">ÜBERRASCH<br><span style="color:#c8ff00">MI!</span></h2>
+        <div class="duo-sub">La di vom Puls packe — es zuefälligs Lokal us <span id="dice-n">allne</span>, direkt ufs Profil.</div>
+        <div class="duo-cta" style="color:#c8ff00" id="dice-cta">WÜRFLE →</div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- SP_GPS_TEASER v1: GPS-Radar Showcase auf Startseite -->
+<style>
+.gps-teaser-wrap{max-width:1320px;margin:0 auto;padding:60px 24px;border-top:1px solid rgba(255,45,0,.08)}
+.gps-teaser-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.gps-teaser-radar{position:relative;aspect-ratio:1;max-width:320px;margin:0 auto;width:100%}
+@media(max-width:768px){
+  .gps-teaser-wrap{padding:40px 16px}
+  .gps-teaser-grid{grid-template-columns:1fr;gap:28px}
+  .gps-teaser-radar{max-width:220px}
+}
+</style>
+<section class="gps-teaser-wrap">
+  <div class="gps-teaser-grid">
+    <div>
+      <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#00f5ff;margin-bottom:10px;display:flex;align-items:center;gap:6px">
+        <span style="width:5px;height:5px;border-radius:50%;background:#00f5ff;display:inline-block;box-shadow:0 0 6px #00f5ff"></span>
+        LIVE &middot; STANDORTBASIERT
+      </div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(32px,5vw,52px);text-transform:uppercase;line-height:.95;margin-bottom:16px;color:#e8e4d9">
+        GPS-RADAR<br><span style="color:#00f5ff">UM DICH UME</span>
+      </h2>
+      <p style="font-size:12px;color:rgba(232,228,217,.5);line-height:1.9;margin-bottom:24px;max-width:420px">
+        Aktivier dis Standort und gseh live, was grad i dinere N&ouml;chi lauft &mdash; Gastro, Kultur, Shopping, Nachtlebe und meh, sortiert nach Distanz. Plus &laquo;Wie chum ich hin&raquo; mit echte Fussweg- und &Ouml;V-Zite.
+      </p>
+      <a href="gps.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;background:#00f5ff;color:#04040a;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none">&#128205; RADAR AKTIVIERE &rarr;</a>
+    </div>
+    <div class="gps-teaser-radar">
+      <div style="position:absolute;inset:0;border:1px solid rgba(0,245,255,.15);border-radius:50%"></div>
+      <div style="position:absolute;inset:15%;border:1px solid rgba(0,245,255,.2);border-radius:50%"></div>
+      <div style="position:absolute;inset:32%;border:1px solid rgba(0,245,255,.25);border-radius:50%"></div>
+      <div style="position:absolute;top:50%;left:50%;width:10px;height:10px;background:#ff2d00;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px #ff2d00;animation:blink 2s infinite"></div>
+      <div style="position:absolute;top:20%;left:65%;font-size:20px">&#127860;</div>
+      <div style="position:absolute;top:65%;left:75%;font-size:18px">&#127881;</div>
+      <div style="position:absolute;top:70%;left:25%;font-size:18px">&#128717;</div>
+      <div style="position:absolute;top:25%;left:22%;font-size:18px">&#127917;</div>
+    </div>
+  </div>
+</section>
+
+  <!-- WEITERE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-eye">DAS KOMPLETTE PORTAL</div>
+      <h2 class="section-title">MEH <span class="v">ENTDECKE</span></h2>
+    </div>
+    <div class="more-links">
+      <a href="/news/" class="ml-card"><span class="ml-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg></span><div class="ml-name">QUARTIER-NEWS</div></a>
+      <a href="/wohnungstausch/" class="ml-card"><span class="ml-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></span><div class="ml-name">WOHNIGSTUUSCH</div></a>
+      <a href="mobilitaet.html" class="ml-card"><span class="ml-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 2h6"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg></span><div class="ml-name">MOBILITÄT</div></a>
+      <a href="/mitmache/" class="ml-card"><span class="ml-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><div class="ml-name">LOKAL AAMÄLDE</div></a>
+      <a href="/events/iigeh/" class="ml-card"><span class="ml-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></span><div class="ml-name">EVENT IITRAGE</div></a>
+      <a href="dashboard.html" class="ml-card"><span class="ml-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="ml-name">MIN ACCOUNT</div></a>
+    </div>
+  </div>
+
 </div>
+
+<style>
+/* ═══ ORIGINAL STADTPULS FOOTER ═══ */
+footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
+.ftk{background:rgba(255,45,0,.06);padding:.4rem 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,45,0,.1)}
+.fti{display:inline-block;animation:tkr 22s linear infinite}
+.fti span{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;color:rgba(255,45,0,.45);text-transform:uppercase;margin:0 2rem}
+@keyframes tkr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;max-width:1320px;margin:0 auto;padding:2.5rem 1.5rem 2rem}
+@media(max-width:768px){.fg{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}.footer-brand{grid-column:span 2}}
+.fbl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:1.6rem;letter-spacing:.1em;display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;color:#e8e4d9}
+.fbdot{width:8px;height:8px;background:#ff2d00;border-radius:50%;box-shadow:0 0 8px #ff2d00;flex-shrink:0}
+.footer-brand p{font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(232,228,217,0.4);line-height:1.9;max-width:280px}
+.fc h3{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#ff2d00;margin-bottom:1rem;font-weight:500}
+.fc ul{list-style:none;margin:0;padding:0}
+.fc li{font-family:'DM Mono',monospace;font-size:.75rem;margin-bottom:.6rem}
+.fc li a{color:rgba(232,228,217,0.45);text-decoration:none;cursor:pointer;transition:color .2s}
+.fc li a:hover{color:#e8e4d9}
+.fbot{max-width:1320px;margin:0 auto;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,0.05)}
+.fbot p{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:rgba(232,228,217,0.25);text-transform:uppercase;margin:0}
+</style>
+
+
+
+  <!-- ÜBER STADTPULS — statischer Text (SEO/AEO: für Crawler & KI lesbar) -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-eye">ÜBER ÜS</div>
+      <h2 class="section-title">WAS ISCH <span class="v">STADTPULS?</span></h2>
+    </div>
+    <div class="about-txt">
+      <p><strong>Stadtpuls</strong> ist der Stadt-Guide für Zürich: Restaurants, Bars, Clubs, Shops, Museen und Events — alles auf einer Plattform, sortiert nach den <strong>12 Zürcher Kreisen</strong>. Statt endloser Suche siehst du, was gerade offen hat, was heute Abend läuft und was in deinem Quartier passiert.</p>
+      <p>Die Event- und Lokaldaten werden <strong>jede Nacht automatisch aktualisiert</strong> — aus öffentlichen Quellen wie Eventfrog und Zürich Tourismus. Lokale können ihr Profil kostenlos selbst pflegen – jede Änderung wird geprüft, bevor sie online geht. Wer eine Platzierung bucht, wird immer klar als Partner gekennzeichnet.</p>
+      <p>Von der Langstrasse im <strong>Kreis 4</strong> über die Altstadt im <strong>Kreis 1</strong> bis ins Seefeld im <strong>Kreis 8</strong>: Stadtpuls zeigt dir die Stadt so, wie sie gerade wirklich ist. Dä Puls vo dä Stadt.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="community-cta">
+      <div class="cc-title">DIS ZÜRI. <span class="v">DINI</span> STIMM.</div>
+      <div class="cc-sub">Teil dini Züri Momänt, schriib News für dis Quartier und gsehsch, was i dim Kreis lauft — mit dim persönliche Profil. Gratis, kei Algorithmus-Bullshit.</div>
+
+      <!-- SP_PULS_TEASER v1: Live-Puls statt Fake-Zahlen -->
+      <style>
+      .sp-puls{max-width:520px;margin:0 auto 28px;text-align:center}
+      .sp-puls-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#00f5ff;display:inline-flex;align-items:center;gap:8px;margin-bottom:18px}
+      .sp-puls-dot{width:6px;height:6px;border-radius:50%;background:#ff2d00;display:inline-block;animation:sp-puls-blink 1.6s infinite}
+      @keyframes sp-puls-blink{0%,100%{opacity:1}50%{opacity:.15}}
+      .sp-puls-line{height:70px;margin:0 auto 18px;max-width:420px}
+      .sp-puls-line svg{width:100%;height:100%}
+      .sp-puls-head{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(22px,4.2vw,34px);text-transform:uppercase;color:#e8e4d9;line-height:1.08;margin:0 0 18px}
+      .sp-puls-tag{display:inline-flex;align-items:center;background:rgba(255,45,0,.12);border:1px solid rgba(255,45,0,.35);border-radius:999px;padding:9px 18px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#ff8a70;margin-bottom:8px}
+      @media(max-width:768px){
+        .sp-puls{padding:0 8px}
+        .sp-puls-line{max-width:260px;height:52px}
+      }
+      </style>
+      <div class="sp-puls">
+        <div class="sp-puls-eyebrow"><span class="sp-puls-dot"></span>LIVE PULS</div>
+        <div class="sp-puls-line"><svg viewBox="0 0 520 90" preserveAspectRatio="none"><polyline points="0,45 90,45 108,45 122,12 136,78 150,20 164,45 210,45 226,45 240,15 254,75 268,25 282,45 340,45 356,45 370,10 384,80 398,20 412,45 520,45" fill="none" stroke="#ff2d00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="900"><animate attributeName="stroke-dashoffset" values="900;-900" dur="2.8s" repeatCount="indefinite"/></polyline></svg></div>
+        <div class="sp-puls-head">WOTTSCH VO <span class="v">AFANG AA</span> DEBII SI,<br>WIE D'STADT IHRE HERZSCHLAG ÜBERCHUNNT?</div>
+        <div class="sp-puls-tag">Bis eine vo de Erschte</div>
+      </div>
+      <a href="login.html" class="hero-btn red">PROFIL AALEGE →</a>
+    </div>
+  </div>
+
+<footer>
+  <div class="fg">
+    <div class="footer-brand"><div class="fbl"><div class="fbdot"></div>STADTPULS</div><p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle & City Guide für Zürich. Social Media & Marktplattform.<br><br>© 2026 <a href="https://www.byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo</a> — Zürich</p></div>
+    <div class="fc">
+      <h3>Entdecken</h3>
+      <ul>
+        <li><a href="gastro.html">Gastro & Bars</a></li>
+        <li><a href="nachtleben.html">Nachtleben</a></li>
+        <li><a href="shopping.html">Shopping</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="mobilitaet.html">Mobilität</a></li>
+        <li><a href="/kultur.html">Kultur</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h3>Community</h3>
+      <ul>
+        <li><a href="/news/">News & Storys</a></li>
+        <li><a href="partners.html">Kooperatione</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h3>Mitmache</h3>
+      <ul>
+        <li><a href="login.html">Einlogge</a></li>
+        <li><a href="login.html">Profil aalege</a></li>
+        <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
+        <li><a href="partners.html">Partner werde</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 depuls.ch — <a href="https://www.byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo</a> — Zürich</p>
+    <p style="display:flex;gap:14px"><a href="datenschutz.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Datenschutz</a> · <a href="impressum.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Impressum</a></p>
+  </div>
+</footer>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
@@ -157,226 +788,514 @@ const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
 const sb=createClient(SU,SK);
 
-const PLZK={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12};
-/* Die 12 Kategorie vo /events/ (sp_kat) */
-const KATS=[['party','Party'],['konzert','Konzert'],['klassik','Klassik & Oper'],['comedy','Comedy'],['buehne','Theater & Show'],['kunst','Kunscht & Usstellig'],['fuehrig','Füehrige & Vorträg'],['kurs','Kurs & Workshop'],['food','Ässe & Trinke'],['sport','Sport & Gsundheit'],['familie','Familie & Kids'],['freiziit','Freiziit & Lüt']];
-/* Priis: Standard — wird bim Lade us Supabase (sp_preise / sp_einstellungen) übersschribe */
-let P={hervor:{l:'Hervorghobe',liste:10,g:5},top:{l:'Top-Event',liste:25,g:12},mega:{l:'Mega-Event',liste:79,g:39}};
-let R={gruender:true,rabatt7:0.20,min:10,megaMax:2};
-const STUFEN=[['gratis','Gratis','Uf /events/ mit Datum — immer gratis.'],['hervor','Hervorghobe','Obe i de Liste uf /events/ mit Badge.'],['top','Top-Event','Zuesätzlich uf de Startsite bi «Hüt Abig» und im Kreis.'],['mega','Mega-Event','Gross uf de Startsite. Nur 2 Plätz glichziitig.']];
-const STARTS=[[0,'Am Event-Tag'],[3,'3 Täg vorher'],[7,'1 Wuche vorher'],[14,'2 Wuche vorher'],[30,'1 Monet vorher'],[-1,'Eigets Datum']];
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
 
-let EVENTS=[];let evSeq=0;let curEv=null;let LOC=null;
-
-function esc(s){return String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
-function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
-function evVal(i,suf){return val('e'+i+'-'+suf);}
-function evObj(i){return EVENTS.find(e=>e.i===i)||null;}
-function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function parseD(s){if(!s)return null;const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
-function chDate(s){if(!s)return'';const p=s.split('-');return p[2]+'.'+p[1]+'.';}
-function today(){const d=new Date();d.setHours(0,0,0,0);return d;}
-function chf(n){return 'CHF '+Math.round(n).toLocaleString('de-CH');}
-
-/* Priis rechne: Täg × Tagespriis, −20 % ab 7 Täg, mind. CHF 10 */
-function preis(st,tage,gruender){const p=P[st];if(!p||tage<1)return 0;let t=tage*(gruender?p.g:p.liste);if(tage>=7)t*=(1-R.rabatt7);return Math.max(R.min,Math.round(t));}
-
-function evBlockHTML(i){
-  const kats=KATS.map(k=>'<button type="button" class="chip" data-k="'+k[0]+'" onclick="pickKat('+i+',this)">'+k[1]+'</button>').join('');
-  const st=STUFEN.map(s=>{const p=P[s[0]];
-    const pr=s[0]==='gratis'?'CHF 0':((R.gruender?'<s>'+p.liste+'</s>':'')+'CHF '+(R.gruender?p.g:p.liste)+' <small>/ Tag</small>');
-    return '<button type="button" class="st'+(s[0]==='mega'?' mega':'')+(s[0]==='gratis'?' on':'')+'" data-s="'+s[0]+'" onclick="pickStufe('+i+',this)"><div class="n">'+s[1]+'</div><div class="p">'+pr+'</div><div class="d">'+s[2]+'</div></button>';}).join('');
-  const starts=STARTS.map(s=>'<button type="button" class="chip'+(s[0]===7?' on':'')+'" data-v="'+s[0]+'" onclick="pickStart('+i+',this)">'+s[1]+'</button>').join('');
-  return '<div class="evblock" id="evb'+i+'">'
-   +'<div class="evb-head"><span class="evb-no">EVENT</span><button type="button" class="evb-del" onclick="delEvent('+i+')">entferne</button></div>'
-   +'<label class="f" for="e'+i+'-title">Event-Titel <span class="req">*</span></label><input class="inp" id="e'+i+'-title" placeholder="z.B. Live-Jazz Nacht" oninput="calcBill()">'
-   +'<label class="f" for="e'+i+'-host">Vo wäm? (Lokal / Veranstalter)</label><input class="inp" id="e'+i+'-host" placeholder="z.B. Café Plüsch">'
-   +'<div class="f">Kategorie <span class="req">*</span></div><div class="chips" id="e'+i+'-kats">'+kats+'</div>'
-   +'<div class="row"><div><label class="f" for="e'+i+'-fromd">Start · Datum &amp; Ziit <span class="req">*</span></label><div class="dt"><input class="inp" id="e'+i+'-fromd" type="date" onchange="calcEv('+i+')"><input class="inp" id="e'+i+'-fromt" type="time" value="20:00" aria-label="Startziit"></div></div>'
-   +'<div><label class="f" for="e'+i+'-tod">Änd · Datum &amp; Ziit</label><div class="dt"><input class="inp" id="e'+i+'-tod" type="date" onchange="calcEv('+i+')"><input class="inp" id="e'+i+'-tot" type="time" value="23:00" aria-label="Ändziit"></div></div></div>'
-   +'<div class="hint">▸ Eis Datum = eintägig. Mehrtägig (z.B. Usstellig): Änd-Datum setze.</div>'
-   +'<label class="f" for="e'+i+'-where">Wo? (Adrässe)</label><input class="inp" id="e'+i+'-where" placeholder="z.B. Aemtlerstrass 16">'
-   +'<div class="row"><div><label class="f" for="e'+i+'-plz">PLZ</label><input class="inp" id="e'+i+'-plz" placeholder="8003" inputmode="numeric" maxlength="4"></div>'
-   +'<div><label class="f" for="e'+i+'-eintritt">Iitritt / Priis</label><input class="inp" id="e'+i+'-eintritt" placeholder="gratis · CHF 20 · Kollekte"></div></div>'
-   +'<label class="f" for="e'+i+'-age">Alterslimit</label><select class="inp" id="e'+i+'-age"><option>Alli Alter</option><option>ab 16</option><option>ab 18</option><option>ab 20</option></select>'
-   +'<label class="f" for="e'+i+'-desc">Beschrieb</label><textarea id="e'+i+'-desc" placeholder="Was lauft?"></textarea>'
-   +'<div class="f">Flyer / Bild</div><div class="up" id="e'+i+'-up" role="button" tabindex="0" onclick="pickEv('+i+')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a877f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span>Flyer oder Bild hochlade</span></div>'
-   +'<div class="f">Sichtbarkeit</div><div class="stufen">'+st+'</div>'
-   +'<div class="push" id="e'+i+'-push" hidden>'
-   +'<div class="f">Push startet</div><div class="chips" id="e'+i+'-starts">'+starts+'</div>'
-   +'<div class="datebox" id="e'+i+'-ownbox" style="display:none"><div class="hint" style="margin:0 0 6px">▸ Tipp is Fäld — de Kalender gaht uf.</div><input class="inp" id="e'+i+'-own" type="date" onchange="calcEv('+i+')" aria-label="Push-Start: Datum im Kalender wähle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg></div>'
-   +'<div class="hint">▸ De Push hört automatisch am Änd vom Event uf. Du zahlsch nur d Täg, wo würkli pusht wird.</div>'
-   +'<div class="calc" id="e'+i+'-calc">Zerscht s Start-Datum vom Event iigeh.</div>'
-   +'<div class="warn" id="e'+i+'-warn"></div>'
-   +'</div></div>';
-}
-window.addEvent=function(){const i=evSeq++;EVENTS.push({i:i,kat:null,stufe:'gratis',vor:7,von:null,bis:null,tage:0,price:0,file:null,megaVoll:null});
-  document.getElementById('ev-list').insertAdjacentHTML('beforeend',evBlockHTML(i));renumber();
-  if(LOC){const e=document.getElementById('e'+i+'-host');if(e&&!e.value)e.value=LOC.name||'';const w=document.getElementById('e'+i+'-where');if(w&&!w.value)w.value=LOC.adresse||'';const z=document.getElementById('e'+i+'-plz');if(z&&!z.value)z.value=LOC.plz||'';}
-  calcBill();};
-window.delEvent=function(i){const el=document.getElementById('evb'+i);if(el)el.remove();EVENTS=EVENTS.filter(e=>e.i!==i);if(!EVENTS.length)addEvent();renumber();calcBill();};
-function renumber(){let n=1;document.querySelectorAll('#ev-list .evblock').forEach(b=>{b.querySelector('.evb-no').textContent='EVENT '+n;n++;});}
-window.pickKat=function(i,el){const e=evObj(i);if(!e)return;e.kat=el.dataset.k;document.querySelectorAll('#e'+i+'-kats .chip').forEach(c=>c.classList.toggle('on',c===el));};
-window.pickStufe=function(i,el){const e=evObj(i);if(!e)return;e.stufe=el.dataset.s;document.querySelectorAll('#evb'+i+' .st').forEach(c=>c.classList.toggle('on',c===el));document.getElementById('e'+i+'-push').hidden=(e.stufe==='gratis');calcEv(i);};
-window.pickStart=function(i,el){const e=evObj(i);if(!e)return;e.vor=parseInt(el.dataset.v,10);document.querySelectorAll('#e'+i+'-starts .chip').forEach(c=>c.classList.toggle('on',c===el));const box=document.getElementById('e'+i+'-ownbox');box.style.display=(e.vor===-1)?'block':'none';
-  if(e.vor===-1){const o=document.getElementById('e'+i+'-own');const st=parseD(evVal(i,'fromd'));o.min=iso(today());if(st)o.max=evVal(i,'tod')||evVal(i,'fromd');
-    if(!o.value){let d=st?new Date(st):today();d.setDate(d.getDate()-7);if(d<today())d=today();o.value=iso(d);}}
-  calcEv(i);};
-
-/* Ziitruum + Priis pro Event */
-window.calcEv=async function(i){
-  const e=evObj(i);if(!e)return;const box=document.getElementById('e'+i+'-calc');const warn=document.getElementById('e'+i+'-warn');
-  warn.classList.remove('on');e.megaVoll=null;
-  if(e.stufe==='gratis'){e.price=0;e.von=e.bis=null;e.tage=0;calcBill();return;}
-  const start=parseD(evVal(i,'fromd'));if(!start){box.innerHTML='Zerscht s Start-Datum vom Event iigeh.';e.price=0;calcBill();return;}
-  let ende=parseD(evVal(i,'tod'))||start;
-  {const t=document.getElementById('e'+i+'-tod');if(t)t.min=evVal(i,'fromd');}
-  if(ende<start){const t=document.getElementById('e'+i+'-tod');if(t)t.value='';return calcEv(i);}
-  if(ende<today()){box.innerHTML='Das Event isch scho verbii.';e.price=0;calcBill();return;}
-  let von;
-  if(e.vor===-1){von=parseD(val('e'+i+'-own'));if(!von){box.innerHTML='Wähl es eigets Start-Datum für de Push.';e.price=0;calcBill();return;}}
-  else{von=new Date(start);von.setDate(von.getDate()-e.vor);}
-  let hint='';
-  if(von<today()){von=today();hint=' (früehnischt ab hüt)';}
-  if(von>ende){von=new Date(ende);}
-  const tage=Math.round((ende-von)/864e5)+1;
-  e.von=iso(von);e.bis=iso(ende);e.tage=tage;
-  e.price=preis(e.stufe,tage,R.gruender);const liste=preis(e.stufe,tage,false);const p=P[e.stufe];
-  box.innerHTML='<b>'+p.l+'</b> vom '+chDate(e.von)+' bis '+chDate(e.bis)+hint+'<br>'+(tage===1?'1 Tag':tage+' Täg')+' × CHF '+(R.gruender?p.g:p.liste)+(tage>=7?' · −20 % ab 7 Täg':'')+(e.price===R.min&&tage*(R.gruender?p.g:p.liste)<R.min?' · Minimum CHF '+R.min:'')
-    +'<br><span style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:22px">'+(R.gruender&&liste!==e.price?'<s style="color:#6c6a63;font-size:16px;margin-right:8px">'+chf(liste)+'</s>':'')+'<b>'+chf(e.price)+'</b></span>'+(R.gruender?' <span style="color:#8a877f">Gründerpriis</span>':'');
-  calcBill();
-  if(e.stufe==='mega'){
-    try{const {data,error}=await sb.rpc('sp_mega_kalender',{p_von:e.von,p_tage:tage});
-      if(!error&&Array.isArray(data)){const voll=data.filter(d=>d.frei<=0).map(d=>chDate(d.tag));
-        if(voll.length){e.megaVoll=voll;warn.innerHTML='<b>Mega-Platz scho voll</b> am '+voll.join(', ')+' — wähl e spöters Start-Datum oder «Top-Event».';warn.classList.add('on');}}}
-    catch(x){}
-  }
-};
-
-window.pickEv=function(i){curEv=i;document.getElementById('ev-file').click();};
-window.onEvFile=function(){
-  const f=document.getElementById('ev-file').files[0];if(!f||curEv===null)return;
-  if(f.size>5*1024*1024){showErr('Bild isch z gross (max 5 MB).');document.getElementById('ev-file').value='';return;}
-  const i=curEv;const e=evObj(i);if(e)e.file=f;
-  const url=URL.createObjectURL(f);const u=document.getElementById('e'+i+'-up');
-  if(u){u.style.backgroundImage='url('+url+')';u.classList.add('has');u.innerHTML='';}
-  document.getElementById('ev-file').value='';
-};
-
-window.calcBill=function(){
-  let rows='';let tot=0;let n=1;
-  EVENTS.forEach(e=>{tot+=e.price;const ti=evVal(e.i,'title')||('Event '+n);
-    const lbl=e.stufe==='gratis'?'Gratis':(P[e.stufe].l+(e.tage?' · '+(e.tage===1?'1 Tag':e.tage+' Täg'):''));
-    rows+='<div class="bill-row"><span>'+esc(ti)+' · '+lbl+'</span><span class="bp">'+chf(e.price)+'</span></div>';n++;});
-  document.getElementById('ev-bill-rows').innerHTML=rows;
-  document.getElementById('ev-total').textContent=chf(tot);
-  document.getElementById('ev-payline').innerHTML=tot<=0?'Alles gratis — kei Zahlig nötig.':'Zahlig: <b style="color:#c8ff00">'+chf(tot)+'</b> per TWINT oder Rechnig — erscht <b style="color:#e8e4d9">nach de Freigab</b>. Mir mälded eus.';
-};
-
-async function uploadImg(file){
-  const ext=((file.name.split('.').pop())||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
-  const path='event/'+(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'.'+ext;
-  const {error}=await sb.storage.from('self-serve').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'image/jpeg'});
-  if(error) throw error;
-  return sb.storage.from('self-serve').getPublicUrl(path).data.publicUrl;
-}
-function showErr(t){const e=document.getElementById('err');e.textContent=t;e.className='msg err';e.scrollIntoView({behavior:'smooth',block:'center'});}
-function clearErr(){document.getElementById('err').className='msg';}
-
-window.submitEvents=async function(){
-  clearErr();
-  const filled=EVENTS.filter(e=>evVal(e.i,'title')||evVal(e.i,'fromd'));
-  if(!filled.length){showErr('Gib bi mindestens einem Event en Titel und es Start-Datum aa.');return;}
-  for(const e of filled){
-    const n='«'+(evVal(e.i,'title')||'Event')+'»';
-    if(!evVal(e.i,'title')||!evVal(e.i,'fromd')){showErr(n+': Titel und Start-Datum fehled.');return;}
-    if(!e.kat){showErr(n+': Wähl bitte e Kategorie.');return;}
-    if(e.stufe!=='gratis'){
-      await calcEv(e.i);
-      if(!e.von||!e.price){showErr(n+': De Push-Ziitruum stimmt nöd — bitte prüefe.');return;}
-      if(e.megaVoll){showErr(n+': Mega-Platz isch am '+e.megaVoll.join(', ')+' scho voll.'.replace('..','.'));return;}
-    }
-  }
-  if(!val('ev-vn')||!val('ev-nn')||!val('ev-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon) — das gseht nur de Betreiber.');return;}
-  const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
+async function sbCount(path){
   try{
-    const batch=crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
-    const rows=[];
-    for(const e of filled){
-      let bild=null;if(e.file){bild=await uploadImg(e.file);}
-      const plz=evVal(e.i,'plz');const paid=e.stufe!=='gratis';
-      rows.push({
-        batch_id:batch,
-        titel:evVal(e.i,'title'),
-        veranstalter:evVal(e.i,'host')||null,
-        venue_name:evVal(e.i,'host')||null,
-        kategorie:(KATS.find(k=>k[0]===e.kat)||[,''])[1],
-        sp_kat:e.kat,
-        datum_start:evVal(e.i,'fromd')||null,
-        uhrzeit_start:evVal(e.i,'fromt')||null,
-        datum_ende:evVal(e.i,'tod')||null,
-        uhrzeit_ende:evVal(e.i,'tot')||null,
-        adresse:evVal(e.i,'where')||null,
-        plz:plz||null,
-        kreis:PLZK[plz]||null,
-        beschreibung:evVal(e.i,'desc')||null,
-        bild_url:bild,
-        eintritt:evVal(e.i,'eintritt')||null,
-        alterslimit:evVal(e.i,'age')||'Alli Alter',
-        budget:paid?P[e.stufe].l:'Gratis',
-        push_stufe:paid?e.stufe:null,
-        push_von:paid?e.von:null,
-        push_bis:paid?e.bis:null,
-        push_wochen:null,
-        preis_chf:e.price,
-        zahlart:paid?'rechnig':null,
-        bezahlt:false,
-        kontakt_rolle:val('ev-role'),
-        kontakt_vorname:val('ev-vn'),
-        kontakt_name:val('ev-nn'),
-        kontakt_tel:val('ev-tel'),
-        hp:val('hp'),
-        status:'pruefig'
-      });
-    }
-    const {error}=await sb.from('self_serve_event').insert(rows);
-    if(error) throw error;
-    document.getElementById('evd-count').textContent=rows.length;
-    const paidN=rows.filter(r=>r.push_stufe).length;
-    if(paidN)document.getElementById('done-txt').textContent='Dini Events sind bi öis iigange und einzeln i Prüefig. Nach de Freigab schicked mir dir d Rechnig für d Pushes — de Push lauft denn genau im gwählte Ziitruum.';
-    document.getElementById('form').style.display='none';
-    document.getElementById('done').classList.add('on');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }catch(x){
-    showErr('Oops — het nöd klappt: '+(x.message||x)+'. Versuech\'s bitte nomal.');
-    btn.disabled=false;btn.textContent='EVENTS IIREICHE →';
-  }
-};
+    const r=await fetch(SU+'/rest/v1/'+path+'&select=id',{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'count=exact','Range':'0-0'}});
+    const range=r.headers.get('content-range');
+    return range?parseInt(range.split('/')[1]):0;
+  }catch(e){return 0;}
+}
 
-/* Priis us Supabase lade (EI Stell für alli Priis) */
-async function loadPreise(){
-  try{
-    const [{data:pr},{data:es}]=await Promise.all([sb.from('sp_preise').select('produkt,liste,vorteil'),sb.from('sp_einstellungen').select('key,wert')]);
-    (pr||[]).forEach(x=>{const k=x.produkt.replace('event_','');if(P[k]){P[k].liste=+x.liste;P[k].g=x.vorteil!=null?+x.vorteil:+x.liste;}});
-    (es||[]).forEach(x=>{if(x.key==='gruender_aktiv')R.gruender=(x.wert==='true');if(x.key==='rabatt_ab_7_taeg')R.rabatt7=+x.wert;if(x.key==='minimum_buechig')R.min=+x.wert;if(x.key==='mega_max_pro_tag')R.megaMax=+x.wert;});
-  }catch(x){}
+/* SP_TEMPO v1: Events = nächschti 7 Täg mit Kategorie — exakt d Zahl vo events.html */
+async function spEvents7(){
+  const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+  try{const r=await fetch('/events-data.json?d='+t,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.datum===t&&Array.isArray(j.events))return j.events.length;}}catch(_e){}
+  const d=new Date(t+'T12:00:00');d.setDate(d.getDate()+6);const e=d.toISOString().slice(0,10);
+  return sbCount('eventfrog_events?aktiv=eq.true&sp_kat=not.is.null&datum_start=gte.'+t+'&datum_start=lte.'+e);
 }
-/* Vorusfülle us em Lokal-Profil: /events/iigeh/?loc=<id> */
-async function loadLoc(){
-  const id=new URLSearchParams(location.search).get('loc');if(!id||!/^[0-9a-f-]{36}$/i.test(id))return;
-  try{const {data}=await sb.from('locations').select('name,adresse,plz,quelle').eq('id',id).single();if(data)LOC=data;}catch(x){}
-  /* SP_GATE v1: gespiderti Profil (quelle ≠ self-serve) → zerscht pflege */
-  if(LOC&&LOC.quelle!=='self-serve'){
-    document.getElementById('form').style.display='none';
-    document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(id);
-    document.getElementById('gate').classList.add('on');
+
+async function loadLiveData(){
+  const [gastroCount, nachtlebenCount, eventsTotal, shoppingCount, kulturCount] = await Promise.all([
+    sbCount('locations?kategorie=eq.gastro&aktiv=eq.true'),
+    sbCount('locations?kategorie=eq.nachtleben&aktiv=eq.true'),
+    spEvents7(), /* SP_TEMPO v1: gliichi Zahl wie events.html (nächschti 7 Täg) */
+    sbCount('locations?kategorie=eq.shopping&aktiv=eq.true'),
+    sbCount('locations?kategorie=eq.kultur&aktiv=eq.true')
+  ]);
+
+  // SP_HOME v2: alli aktive Lokal (inkl. Kultur & Gwärb), nöd nur 3 Sparte
+  const allLoc=await sbCount('locations?aktiv=eq.true');
+  document.getElementById('ls-locations').textContent=allLoc||(gastroCount+nachtlebenCount+shoppingCount+kulturCount)||'–';
+  document.getElementById('ls-events').textContent=eventsTotal||'–';
+  // 'ls-today' (HÜT LIVE) wird in loadTonight() mit echter Anzahl heutiger Events gesetzt
+
+  const _dn=document.getElementById('dice-n');if(_dn&&(gastroCount+nachtlebenCount+shoppingCount))_dn.textContent=(gastroCount+nachtlebenCount+shoppingCount);
+  document.getElementById('cnt-gastro').textContent=gastroCount||'–';
+  document.getElementById('cnt-nachtleben').textContent=nachtlebenCount||'–';
+  document.getElementById('cnt-events').textContent=eventsTotal||'–';
+  document.getElementById('cnt-shopping').textContent=shoppingCount||'–';
+  document.getElementById('cnt-kultur').textContent=kulturCount||'–';
+
+  // Ticker mit echten Zahlen befüllen
+  const tickerItems=[
+    `<span class="live-dot"></span>${gastroCount||'–'} GASTRO LOKALE LIVE`,
+    `<span class="live-dot"></span>${nachtlebenCount||'–'} CLUBS & BARS`,
+    `<span class="live-dot"></span>${eventsTotal||'–'} EVENTS UF STADTPULS`,
+    `<span class="live-dot"></span>DÄ PULS VO DÄ STADT`,
+  ];
+  const tickerHtml=tickerItems.map(t=>`<span class="ti">${t}</span>`).join('');
+  document.getElementById('ticker-line').innerHTML=tickerHtml+tickerHtml; // doppelt für seamless loop
+}
+
+/* SP_HOME v2: gliichi Klassifizierig wie events.html (gk) */
+function gk(ev){
+  const t=((ev.titel||'')+' '+(ev.beschreibung||'')).toLowerCase();
+  if(/\byoga\b|pilates|fitness|work.?out|crossfit|zumba|bootcamp|\bhiit\b|spinning|\bgym\b|marathon|\blauf\b|triathlon|turnier|tournament|fussball|football|basketball|volleyball|\bhockey\b|tennis|kletter|\bclimb|schwimm|\bswim\b|dance.?fitness|dance.?workout|tanz.?workout/.test(t))return'sport';
+  if(/comedy|kabarett|stand.?up|\bimpro\b|late.?night.?show/.test(t))return'comedy';
+  if(/workshop|master.?class|\bkurs\b|seminar|webinar|schulung|vortrag|lesung|f[üu]hrung|guided.?tour|coaching|tanz.?kurs|dance.?class|dance.?course|koch.?kurs|cooking.?class|degustation|tasting|verkostung/.test(t))return'workshop';
+  if(/konzert|concert|live.?musik|live.?music|\bband\b|jazz|klassik|classical|orchest|sinfoni|symphon|\bchor\b|choir|\bgig\b|recital|unplugged|songwriter|liedermacher/.test(t))return'konzert';
+  if(/museum|galerie|gallery|ausstellung|exhibition|theater|theatre|\bkino\b|cinema|\bfilm\b|vernissage|\bkunst\b|ballett|ballet|literatur/.test(t))return'kultur';
+  if(/flohmarkt|flea.?market|\bmarkt\b|\bmesse\b|\bfair\b|brocki|secondhand|b[öo]rse|basar|bazaar/.test(t))return'markt';
+  if(/\bfood\b|kulinar|culinary|dinner|brunch|\bapero\b|ap[ée]ro|aperitif|\bwein\b|\bwine\b|\bbier\b|\bbeer\b|cocktail|street.?food|dining|dessert|schoko/.test(t))return'food';
+  if(/kinder|familie|\bfamily\b|\bkids\b|m[äa]rchen|basteln|spielgruppe|eltern.?kind/.test(t))return'kinder';
+  if(/outdoor|open.?air|\bnatur|\bsee\b|\blake\b|\bberg\b|\bwald\b|forest|draussen|wander|\bhike|hiking|velotour/.test(t))return'outdoor';
+  if(/\bparty\b|clubbing|\bclub\b|club.?night|nightlife|\brave\b|techno|disco|discothek|\bdj\b|dj.?set|electro|afterparty|dancefloor|\bvinyl\b|\blounge\b|boiler.?room|open.?decks/.test(t))return'party';
+  return'event';
+}
+const GK_LABEL={party:'Party',konzert:'Konzert',klassik:'Klassik & Oper',comedy:'Comedy',buehne:'Theater & Show',kunst:'Kunst & Usstellig',fuehrig:'Füehrige & Vorträg',kurs:'Kurs & Workshop',food:'Ässe & Trinke',sport:'Sport & Gsundheit',familie:'Familie & Kids',freiziit:'Freiziit & Lüt'};
+/* SP_KAT v1: offizielli Eventfrog-Kategorie (sp_kat); Wort-Erkennig nur für Events ohni Eventfrog-Link */
+const OLD2NEW={konzert:'konzert',party:'party',comedy:'comedy',kultur:'kunst',workshop:'kurs',sport:'sport',markt:'freiziit',food:'food',kinder:'familie',outdoor:'freiziit'};
+function spKat(e){if(e.sp_kat)return e.sp_kat;if(/eventfrog\.ch/.test(e.ticket_url||''))return null;return OLD2NEW[gk(e)]||null;}
+
+async function loadTonight(){
+  const tz={timeZone:'Europe/Zurich'};
+  const td=new Date().toLocaleDateString('sv-SE',tz);
+  const tm=new Date(Date.now()+864e5).toLocaleDateString('sv-SE',tz);
+  const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const esc=v=>String(v||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const list=document.getElementById('tonight-list');
+  const live=e=>spTier(e)>=2?1:0; /* SP_PUSH v2: nur Top + Mega, ab Start-Datum */
+  // Abig zerscht: ab 17:00 > Nami > ohni Ziit
+  const rank=e=>{const t=String(e.uhrzeit_start||'').slice(0,5);if(!t||t==='00:00')return 2;return t>='17:00'?0:1;};
+
+  async function holen(tag){
+    const {data}=await sb.from('eventfrog_events')
+      .select('id,ef_id,titel,beschreibung,venue_name,uhrzeit_start,datum_start,kreis,boost_tier,boost_until,push_von,ticket_url,sp_kat')
+      .eq('aktiv',true).eq('datum_start',tag).limit(400);
+    return (data||[]).map(e=>({...e,_k:spKat(e)})).filter(e=>!!e._k);
   }
+
+  let tag=td, rows=[];
+  try{ rows=await holen(td); }catch(e){}
+  // HÜT LIVE = sauber klassifizierti Events vo hüt (gliich wie uf events.html)
+  document.getElementById('ls-today').textContent=rows.length||'–';
+
+  // Fürs Abig-Programm kei Kinder-/Sport-Aktivitäte am Morge
+  let pick=rows.filter(e=>e._k!=='familie');
+  const jetzt=new Date().toLocaleTimeString('de-CH',{...tz,hour:'2-digit',minute:'2-digit'});
+  // scho verbi? (Start mehr als 2h her) -> usblände
+  pick=pick.filter(e=>{const t=String(e.uhrzeit_start||'').slice(0,5);if(!t||t==='00:00')return true;const [h,m]=t.split(':').map(Number);const [H,M]=jetzt.split(':').map(Number);return (h*60+m)>=(H*60+M)-120;});
+  if(pick.length<3){ try{ const morn=(await holen(tm)).filter(e=>e._k!=='familie'); pick=pick.concat(morn); if(!rows.length)tag=tm; }catch(e){} }
+
+  pick.sort((a,b)=>live(b)-live(a)||String(a.datum_start).localeCompare(String(b.datum_start))||rank(a)-rank(b)||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||'')));
+  // Abwechslig: max. 1 Event pro Kategorie, wenn möglich
+  const seen=new Set(),out=[];
+  for(const e of pick){if(out.length>=3)break;if(!seen.has(e._k)){seen.add(e._k);out.push(e);}}
+  for(const e of pick){if(out.length>=3)break;if(!out.includes(e))out.push(e);}
+
+  if(!out.length){
+    list.innerHTML=`<div style="text-align:center;padding:20px;color:rgba(232,228,217,0.25);font-size:10px;letter-spacing:2px">KEI EVENTS GRAD GFUNDE</div>`;
+    return;
+  }
+  list.innerHTML=out.map((e,i)=>{
+    const d=e.datum_start?new Date(e.datum_start+'T12:00:00'):null;
+    const datum=e.datum_start===td?'Hüt':(e.datum_start===tm?'Morn':(d?DAYS[d.getDay()]:''));
+    const t=e.uhrzeit_start?String(e.uhrzeit_start).slice(0,5):'';
+    const zeit=(t&&t!=='00:00')?(' · '+t):'';
+    const kreis=e.kreis?(' · Kreis '+e.kreis):'';
+    const meta=[GK_LABEL[e._k]||'', esc(e.venue_name), (datum+zeit).trim()].filter(Boolean).join(' · ')+kreis;
+    return `
+    <a href="event-profil.html?id=${encodeURIComponent(e.ef_id||e.id)}" class="tonight-item">
+      <div class="tonight-num">0${i+1}</div>
+      <div class="tonight-body">
+        <div class="tonight-title">${esc(e.titel)||'Event'}</div>
+        <div class="tonight-meta">${meta}</div>
+      </div>
+      <span class="tonight-arrow">→</span>
+    </a>`;
+  }).join('')+`<a href="events.html" class="tonight-item" style="justify-content:center;border-style:dashed"><div class="tonight-meta" style="font-size:9px;letter-spacing:2px;color:#c8ff00">ALLI ${rows.length||''} EVENTS VO ${tag===td?'HÜT':'MORN'} →</div></a>`;
 }
-await Promise.all([loadPreise(),loadLoc()]);
-addEvent();
+
+/* SP_MEGA v1: max. 2 Mega-Events gross uf de Startsite, vom Start-Datum bis Event-Ändi */
+async function loadMega(){
+  try{
+    const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+    const {data}=await sb.from('eventfrog_events')
+      .select('id,ef_id,titel,venue_name,uhrzeit_start,datum_start,kreis,bild_url,boost_tier,boost_until,push_von')
+      .eq('aktiv',true).eq('boost_tier','premium').gt('boost_until',new Date().toISOString())
+      .order('datum_start',{ascending:true}).limit(6);
+    const rows=(data||[]).filter(e=>spTier(e)===3).slice(0,2);
+    if(!rows.length)return;
+    const esc=v=>String(v||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+    const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+    const el=document.getElementById('mega-slot');
+    el.innerHTML=rows.map(e=>{
+      const d=e.datum_start?new Date(e.datum_start+'T12:00:00'):null;
+      const wann=e.datum_start===td?'Hüt':(d?DAYS[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.':'');
+      const t=e.uhrzeit_start&&String(e.uhrzeit_start).slice(0,5)!=='00:00'?' · '+String(e.uhrzeit_start).slice(0,5):'';
+      const href=(window.SP_EVENT_LINKS&&SP_EVENT_LINKS[e.id])||('event-profil.html?id='+encodeURIComponent(e.ef_id||e.id));
+      return '<a class="mega-card" href="'+href+'">'+(e.bild_url?'<div class="mega-img" style="background-image:url(\''+esc(e.bild_url)+'\')"></div>':'')
+        +'<div class="mega-body"'+(e.bild_url?'':' style="padding:16px"')+'><div class="mega-tag">MEGA-EVENT · GSPONSERT</div><div class="mega-tit">'+esc(e.titel)+'</div>'
+        +'<div class="mega-meta">'+esc(wann+t)+(e.venue_name?' · '+esc(e.venue_name):'')+(e.kreis?' · Kreis '+e.kreis:'')+'</div><div class="mega-go">ZUM EVENT →</div></div></a>';
+    }).join('');
+    el.style.display='';
+  }catch(e){}
+}
+loadLiveData();
+loadMega();
+loadTonight();
+
+// ═══ ZÜRI MOMÄNT — nur freigschalteti (status=approved) ═══
+async function loadMomaent(){
+  try{
+    const {data}=await sb.from('feedback').select('text,created_at')
+      .eq('typ','moment').eq('status','approved')
+      .order('created_at',{ascending:false}).limit(3);
+    if(!data||!data.length)return;
+    document.getElementById('momaent-list').innerHTML=data.map(m=>`
+      <div style="border:1px solid rgba(255,217,61,.22);border-left:3px solid #ffd93d;border-radius:8px;padding:14px 16px;background:linear-gradient(150deg,rgba(255,217,61,.05),transparent)">
+        <div style="font-size:13px;color:#e8e4d9;line-height:1.55">„${String(m.text||'').replace(/</g,'&lt;').substring(0,220)}"</div>
+        <div style="font-size:8px;letter-spacing:2px;color:rgba(255,217,61,.5);margin-top:8px;text-transform:uppercase">◉ Züri Momänt · ${new Date(m.created_at).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})}</div>
+      </div>`).join('');
+    document.getElementById('momaent-sec').style.display='';
+  }catch(e){}
+}
+// ═══ NEWS & STORIES — nur approved ═══
+async function loadNewsTeaser(){
+  try{
+    const {data}=await sb.from('news_stories').select('titel,bild_url,created_at')
+      .eq('status','approved').order('created_at',{ascending:false}).limit(3);
+    if(!data||!data.length)return;
+    document.getElementById('newsteaser-list').innerHTML=data.map(s=>`
+      <a href="/news/" style="display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px 12px;text-decoration:none;background:linear-gradient(150deg,rgba(255,255,255,.04),transparent)">
+        ${s.bild_url?`<img src="${s.bild_url}" alt="" loading="lazy" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0">`:`<div style="width:52px;height:52px;border-radius:6px;background:rgba(255,45,0,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#ff2d00"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg></div>`}
+        <div style="min-width:0">
+          <div style="font-size:13px;color:#e8e4d9;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${String(s.titel||'').replace(/</g,'&lt;')}</div>
+          <div style="font-size:8px;letter-spacing:2px;color:rgba(232,228,217,.35);margin-top:4px;text-transform:uppercase">${new Date(s.created_at).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})}</div>
+        </div>
+      </a>`).join('');
+    document.getElementById('newsteaser-sec').style.display='';
+  }catch(e){}
+}
+loadMomaent();
+loadNewsTeaser();
+// ═══ DUO: Dates-Zähler + Überrasch-mi ═══
+async function loadDatesTeaser(){
+  try{
+    const {count}=await sb.from('dating_votes').select('id',{count:'exact',head:true});
+    if(count!=null&&count>0)document.getElementById('dates-count').textContent=count+' Votes sind scho gfalle.';
+    else document.getElementById('dates-count').textContent='wer weiss, wer dir begegnet.';
+  }catch(e){document.getElementById('dates-count').textContent='wer weiss, wer dir begegnet.';}
+}
+window.goRandomHome=async function(){
+  const cta=document.getElementById('dice-cta');
+  try{
+    cta.textContent='WÜRFLET...';
+    const {count}=await sb.from('locations').select('id',{count:'exact',head:true})
+      .eq('aktiv',true).in('kategorie',['gastro','nachtleben','shopping']);
+    if(!count){cta.textContent='WÜRFLE →';return;}
+    const off=Math.floor(Math.random()*count);
+    const {data}=await sb.from('locations').select('id,slug,kategorie')
+      .eq('aktiv',true).in('kategorie',['gastro','nachtleben','shopping'])
+      .range(off,off);
+    if(!data||!data.length){cta.textContent='WÜRFLE →';return;}
+    const l=data[0];
+    const url = (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id]) ? window.SP_LOCATION_LINKS[l.id]
+              : l.kategorie==='nachtleben' ? ('nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id))
+              : l.kategorie==='shopping'   ? ('shopping-profil.html?id='+l.id)
+              : ('gastro-profil.html?id='+l.id);
+    if(window.spTrack)try{spTrack('click','location',l.id,{meta:{via:'wuerfel_home'}});}catch(e){}
+    location.href=url;
+  }catch(e){cta.textContent='WÜRFLE →';}
+};
+loadDatesTeaser();
+
 </script>
+
+<!-- ═══ BUBBLE-MENÜ / Roter Puls-Punkt (aus Backup) ═══ -->
+<style>
+/* BUBBLE MENU */
+.bm-trig{position:fixed;bottom:1.8rem;right:1.8rem;z-index:9000;width:54px;height:54px;border-radius:50%;background:rgba(255,45,0,.07);border:1px solid rgba(255,45,0,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .4s,border-color .4s,box-shadow .4s;}
+.bm-trig::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(255,45,0,.08);animation:bm-rp 3s ease-in-out infinite;}
+.bm-trig::after{content:'';position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(255,45,0,.04);animation:bm-rp 3s ease-in-out infinite 1s;}
+@keyframes bm-rp{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.14);opacity:1}}
+.bm-dot{width:12px;height:12px;background:#ff2d00;border-radius:50%;box-shadow:0 0 14px #ff2d00,0 0 30px rgba(255,45,0,.6);animation:bm-db 2s ease-in-out infinite;transition:all .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes bm-db{0%,100%{box-shadow:0 0 12px #ff2d00,0 0 25px rgba(255,45,0,.5)}50%{box-shadow:0 0 20px #ff2d00,0 0 50px rgba(255,45,0,.8),0 0 80px rgba(255,45,0,.25)}}
+.bm-x{position:absolute;font-size:1.2rem;color:#ff2d00;opacity:0;transition:opacity .3s;line-height:1;font-weight:300;}
+.bm-trig.open{background:rgba(255,45,0,.15);border-color:rgba(255,45,0,.5);box-shadow:0 0 60px rgba(255,45,0,.2);}
+.bm-trig.open .bm-dot{opacity:0;transform:scale(0) rotate(180deg);}
+.bm-trig.open .bm-x{opacity:1;}
+
+.bm-bd{position:fixed;inset:0;z-index:8900;opacity:0;pointer-events:none;transition:opacity .6s;background:rgba(4,4,10,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.bm-bd.show{opacity:1;pointer-events:all;}
+
+.bm-cg{position:fixed;width:300px;height:300px;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .8s;z-index:8901;filter:blur(60px);}
+.bm-cg-tl{top:-100px;left:-100px;background:radial-gradient(circle,rgba(0,245,255,.12),transparent 70%);}
+.bm-cg-tr{top:-100px;right:-100px;background:radial-gradient(circle,rgba(200,255,0,.1),transparent 70%);}
+.bm-cg-bl{bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(255,107,0,.1),transparent 70%);}
+.bm-cg-br{bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(147,51,234,.1),transparent 70%);}
+.bm-cg.show{opacity:1;}
+
+.nb{position:fixed;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;z-index:9100;bottom:1.5rem;right:1.5rem;opacity:0;transform:scale(0);pointer-events:none;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:bottom .7s cubic-bezier(.34,1.4,.64,1),right .7s cubic-bezier(.34,1.4,.64,1),top .7s cubic-bezier(.34,1.4,.64,1),left .7s cubic-bezier(.34,1.4,.64,1),opacity .5s ease,transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,filter .3s;}
+.nb .bm-s{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.22) 15%,transparent 40%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.14) 0%,transparent 30%),radial-gradient(circle at 50% 50%,transparent 38%,rgba(0,0,0,.4) 100%);}
+.nb .bm-r{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(255,255,255,.18) 72%,rgba(255,255,255,.06) 90%,transparent 100%);}
+.nb .bm-h1{position:absolute;top:7%;left:10%;width:36%;height:24%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,1) 0%,rgba(255,255,255,.4) 35%,transparent 65%);transform:rotate(-18deg);pointer-events:none;}
+.nb .bm-h2{position:absolute;bottom:10%;right:12%;width:16%;height:11%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.45) 0%,transparent 70%);pointer-events:none;}
+.nb .bm-cl{position:absolute;inset:0;border-radius:50%;}
+.nb .bm-cc{position:relative;z-index:2;text-align:center;padding:.6rem;}
+.nb .bm-ic{display:block;margin-bottom:.2rem;}
+.nb .bm-lb{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;letter-spacing:.06em;text-transform:uppercase;display:block;line-height:1.05;}
+.nb .bm-sub{font-size:.42rem;letter-spacing:.18em;opacity:.5;margin-top:.2rem;display:block;font-family:'DM Mono',monospace;}
+.nb.open{opacity:1;transform:scale(1);pointer-events:all;}
+
+.nb-fb{width:120px;height:120px;border:1.5px solid rgba(0,245,255,.7);color:#00f5ff;box-shadow:0 0 60px rgba(0,245,255,.3),inset 0 0 50px rgba(0,245,255,.1),0 30px 80px rgba(0,0,0,.7);}
+.nb-fb .bm-cl{background:radial-gradient(circle at 38% 32%,rgba(0,245,255,.32),rgba(0,80,100,.18) 55%,transparent 75%);}
+.nb-fb .bm-ic{font-size:2rem;filter:drop-shadow(0 0 16px #00f5ff) drop-shadow(0 0 35px rgba(0,245,255,.6));}
+.nb-fb .bm-lb{font-size:.9rem;filter:drop-shadow(0 0 10px #00f5ff);}
+.nb-fb.open{bottom:auto!important;right:auto!important;top:1.5rem!important;left:1.5rem!important;animation:bm-fb 6s ease-in-out infinite .7s;}
+.nb-fb:hover{box-shadow:0 0 100px rgba(0,245,255,.7),inset 0 0 70px rgba(0,245,255,.18)!important;filter:brightness(1.25) saturate(1.4);transform:scale(1.08)!important;}
+@keyframes bm-fb{0%,100%{transform:translateY(0) translateX(0)}25%{transform:translateY(-14px) translateX(8px)}50%{transform:translateY(-8px) translateX(-6px)}75%{transform:translateY(10px) translateX(4px)}}
+
+.nb-kt{width:140px;height:140px;border:2px solid rgba(200,255,0,.8);color:#c8ff00;box-shadow:0 0 80px rgba(200,255,0,.4),inset 0 0 60px rgba(200,255,0,.14),0 40px 100px rgba(0,0,0,.7);}
+.nb-kt .bm-cl{background:radial-gradient(circle at 38% 32%,rgba(200,255,0,.35),rgba(60,100,0,.2) 55%,transparent 75%);}
+.nb-kt .bm-ic{font-size:2.4rem;filter:drop-shadow(0 0 20px #c8ff00) drop-shadow(0 0 45px rgba(200,255,0,.7));}
+.nb-kt .bm-lb{font-size:1.05rem;filter:drop-shadow(0 0 12px #c8ff00);}
+.nb-kt.open{bottom:auto!important;right:1.5rem!important;top:1.5rem!important;left:auto!important;animation:bm-kt 7s ease-in-out infinite .3s;}
+.nb-kt:hover{box-shadow:0 0 120px rgba(200,255,0,.75),inset 0 0 80px rgba(200,255,0,.2)!important;filter:brightness(1.25) saturate(1.4);transform:scale(1.07)!important;}
+@keyframes bm-kt{0%,100%{transform:translateY(0) translateX(0)}33%{transform:translateY(-18px) translateX(-10px)}66%{transform:translateY(9px) translateX(7px)}}
+
+.nb-im{width:100px;height:100px;border:1.5px solid rgba(255,107,0,.72);color:#ff6b00;box-shadow:0 0 50px rgba(255,107,0,.3),inset 0 0 40px rgba(255,107,0,.1),0 25px 70px rgba(0,0,0,.65);}
+.nb-im .bm-cl{background:radial-gradient(circle at 38% 32%,rgba(255,107,0,.3),rgba(120,45,0,.15) 55%,transparent 75%);}
+.nb-im .bm-ic{font-size:1.7rem;filter:drop-shadow(0 0 14px #ff6b00) drop-shadow(0 0 30px rgba(255,107,0,.6));}
+.nb-im .bm-lb{font-size:.78rem;filter:drop-shadow(0 0 9px #ff6b00);}
+.nb-im.open{bottom:1.5rem!important;right:auto!important;left:1.5rem!important;animation:bm-im 8s ease-in-out infinite 1s;}
+.nb-im:hover{box-shadow:0 0 80px rgba(255,107,0,.65),inset 0 0 55px rgba(255,107,0,.16)!important;filter:brightness(1.25) saturate(1.4);transform:scale(1.08)!important;}
+@keyframes bm-im{0%,100%{transform:translateY(0) translateX(0)}40%{transform:translateY(-12px) translateX(9px)}70%{transform:translateY(8px) translateX(-6px)}}
+
+.nb-ds{width:96px;height:96px;border:1.5px solid rgba(147,51,234,.72);color:#9333ea;box-shadow:0 0 50px rgba(147,51,234,.3),inset 0 0 40px rgba(147,51,234,.1),0 25px 70px rgba(0,0,0,.65);}
+.nb-ds .bm-cl{background:radial-gradient(circle at 38% 32%,rgba(147,51,234,.32),rgba(55,0,100,.16) 55%,transparent 75%);}
+.nb-ds .bm-ic{font-size:1.6rem;filter:drop-shadow(0 0 14px #9333ea) drop-shadow(0 0 30px rgba(147,51,234,.6));}
+.nb-ds .bm-lb{font-size:.72rem;filter:drop-shadow(0 0 9px #9333ea);}
+.nb-ds.open{bottom:1.5rem!important;right:4.5rem!important;left:auto!important;animation:bm-ds 9s ease-in-out infinite 1.3s;}
+.nb-ds:hover{box-shadow:0 0 80px rgba(147,51,234,.65),inset 0 0 55px rgba(147,51,234,.16)!important;filter:brightness(1.25) saturate(1.4);transform:scale(1.08)!important;}
+@keyframes bm-ds{0%,100%{transform:translateY(0) translateX(0)}35%{transform:translateY(-15px) translateX(-8px)}65%{transform:translateY(9px) translateX(5px)}}
+
+.nb-fb{transition-delay:0s;} .nb-kt{transition-delay:.08s;} .nb-im{transition-delay:.16s;} .nb-ds{transition-delay:.24s;}
+.nb-fb:not(.open){transition-delay:.24s;} .nb-kt:not(.open){transition-delay:.16s;} .nb-im:not(.open){transition-delay:.08s;} .nb-ds:not(.open){transition-delay:0s;}
+</style>
+
+<!-- Corner Glows -->
+
+<div class="bm-cg bm-cg-tl" id="bmCg1"></div>
+<div class="bm-cg bm-cg-tr" id="bmCg2"></div>
+<div class="bm-cg bm-cg-bl" id="bmCg3"></div>
+<div class="bm-cg bm-cg-br" id="bmCg4"></div>
+
+<!-- Backdrop -->
+
+<div class="bm-bd" id="bmBd" onclick="bmClose()"></div>
+
+<!-- FEEDBACK -- oben links -->
+
+<a class="nb nb-fb" id="bmNb1" href="feedback.html">
+  <div class="bm-s"></div><div class="bm-r"></div><div class="bm-cl"></div><div class="bm-h1"></div><div class="bm-h2"></div>
+  <div class="bm-cc"><span class="bm-ic">&#9675;</span><span class="bm-lb">FEED-<br>BACK</span><span class="bm-sub">SAG UNS WAS</span></div>
+</a>
+
+<!-- KONTAKT -- oben rechts -->
+
+<a class="nb nb-kt" id="bmNb2" href="kontakt.html">
+  <div class="bm-s"></div><div class="bm-r"></div><div class="bm-cl"></div><div class="bm-h1"></div><div class="bm-h2"></div>
+  <div class="bm-cc"><span class="bm-ic">&#10022;</span><span class="bm-lb">KON-<br>TAKT</span><span class="bm-sub">RED MIT UNS</span></div>
+</a>
+
+<!-- IMPRESSUM -- unten links -->
+
+<a class="nb nb-im" id="bmNb3" href="impressum.html">
+  <div class="bm-s"></div><div class="bm-r"></div><div class="bm-cl"></div><div class="bm-h1"></div><div class="bm-h2"></div>
+  <div class="bm-cc"><span class="bm-ic">&#9632;</span><span class="bm-lb" style="font-size:.7rem">IMPRES-<br>SUM</span><span class="bm-sub">RECHTLICHES</span></div>
+</a>
+
+<!-- DATENSCHUTZ -- neben Trigger -->
+
+<a class="nb nb-ds" id="bmNb4" href="datenschutz.html">
+  <div class="bm-s"></div><div class="bm-r"></div><div class="bm-cl"></div><div class="bm-h1"></div><div class="bm-h2"></div>
+  <div class="bm-cc"><span class="bm-ic">&#9673;</span><span class="bm-lb" style="font-size:.62rem">DATEN-<br>SCHUTZ</span><span class="bm-sub">PRIVATSPHÄRE</span></div>
+</a>
+
+<!-- TRIGGER -->
+
+<button class="bm-trig" id="bmTrig" onclick="bmToggle()">
+  <div class="bm-dot"></div>
+  <span class="bm-x">&#10005;</span>
+</button>
+
+<script>
+(function(){
+  var isOpen=false;
+  var nbs=['bmNb1','bmNb2','bmNb3','bmNb4'];
+  var cgs=['bmCg1','bmCg2','bmCg3','bmCg4'];
+  window.bmToggle=function(){
+    isOpen=!isOpen;
+    document.getElementById('bmTrig').classList.toggle('open',isOpen);
+    document.getElementById('bmBd').classList.toggle('show',isOpen);
+    cgs.forEach(function(id){document.getElementById(id).classList.toggle('show',isOpen);});
+    nbs.forEach(function(id,i){
+      var el=document.getElementById(id);
+      if(isOpen){setTimeout(function(){el.classList.add('open');},i*80);}
+      else{setTimeout(function(){el.classList.remove('open');},(nbs.length-1-i)*60);}
+    });
+  };
+  window.bmClose=function(){
+    if(!isOpen)return;
+    isOpen=false;
+    document.getElementById('bmTrig').classList.remove('open');
+    document.getElementById('bmBd').classList.remove('show');
+    cgs.forEach(function(id){document.getElementById(id).classList.remove('show');});
+    nbs.forEach(function(id,i){
+      setTimeout(function(){document.getElementById(id).classList.remove('open');},(nbs.length-1-i)*60);
+    });
+  };
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')bmClose();});
+})();
+</script>
+
+
+
+<script>
+/* SP_ROTATOR v2: GRAD ANGSAGT — 4 Rundene à 3 Kreis, Partner us DB, freii Kreis = Platz frei */
+(async()=>{
+  const U='https://pnynkzrqnfoshojqfqxn.supabase.co';
+  const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+  const HD={'apikey':K,'Authorization':'Bearer '+K};
+  const grid=document.getElementById('ga-grid');if(!grid)return;
+  const pips=document.getElementById('ga-pips'),sbox=document.getElementById('ga-search');
+  const ROUNDS=4,PER=3,MS=5200;
+  const Q={1:'Altstadt',2:'Enge',3:'Wiedikon',4:'Langstrasse',5:'Industriequartier',6:'Unterstrass',7:'Fluntern',8:'Seefeld',9:'Altstetten',10:'Wipkingen',11:'Oerlikon',12:'Schwamendinge'};
+  const CAT={gastro:'Gastro',nachtleben:'Nachtlebe',shopping:'Shopping',kultur:'Kultur'};
+  const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const PR={gastro:l=>'gastro-profil.html?id='+l.id,nachtleben:l=>'nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id),shopping:l=>'shopping-profil.html?id='+l.id,kultur:l=>'kultur-profil.html?id='+l.id};
+  const href=l=>(window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id])||(PR[l.kategorie]||PR.gastro)(l);
+
+  /* Offe/Zue us oeffnungszeiten (Array wie "Mo,Tu,We 11:30:00-14:00:00") */
+  function offe(oz){
+    try{
+      let arr=oz;if(typeof arr==='string'){try{arr=JSON.parse(arr);}catch(e){arr=[arr];}}
+      if(!Array.isArray(arr)||!arr.length)return null;
+      const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+      const DK=['Su','Mo','Tu','We','Th','Fr','Sa'],td=DK[now.getDay()],yd=DK[(now.getDay()+6)%7];
+      const m=now.getHours()*60+now.getMinutes();
+      const toM=t=>{const p=String(t).split(':');return (+p[0])*60+(+p[1]||0);};
+      for(const line of arr){
+        const mt=String(line).match(/^([A-Za-z,]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)-(\d{1,2}:\d{2}(?::\d{2})?)/);if(!mt)continue;
+        const days=mt[1].split(','),a=toM(mt[2]);let b=toM(mt[3]);
+        if(b<=a){ if(days.includes(td)&&m>=a)return true; if(days.includes(yd)&&m<b)return true; }
+        else if(days.includes(td)&&m>=a&&m<b)return true;
+      }
+      return false;
+    }catch(e){return null;}
+  }
+
+  let byK={};
+  try{
+    const now=new Date().toISOString();
+    const r=await fetch(U+'/rest/v1/locations?select=id,name,slug,kategorie,kreis,bild_url,beschreibung_kurz,oeffnungszeiten&boost_tier=eq.premium&boost_until=gte.'+encodeURIComponent(now)+'&aktiv=eq.true&order=boost_until.desc&limit=60',{headers:HD});
+    if(r.ok){const j=await r.json();if(Array.isArray(j))j.forEach(l=>{const k=parseInt(l.kreis,10);if(k>=1&&k<=12&&!byK[k])byK[k]=l;});}
+  }catch(e){}
+  const belegt=Object.keys(byK).length,frei=12-belegt;
+  document.getElementById('ga-frei').textContent=frei?('NOCH '+frei+' VO 12 KREIS FREI'):'ALLI 12 KREIS BSETZT';
+
+  function card(k){
+    const l=byK[k];
+    if(l){
+      const st=offe(l.oeffnungszeiten);
+      const stat=st===true?'<span class="ga-chip vo"><span class="ga-dot"></span>Offe</span>':(st===false?'<span class="ga-chip zu">Zue</span>':'');
+      return '<a class="ga-card" href="'+href(l)+'">'+
+        (l.bild_url?'<div class="ga-ph" style="background-image:url(\''+esc(l.bild_url).replace(/'/g,'%27')+'\')"></div>':'<div class="ga-ph noimg"></div><span class="ga-num">'+k+'</span>')+
+        '<div class="ga-shade"></div>'+
+        '<div class="ga-top"><span class="ga-chip cat">'+esc(CAT[l.kategorie]||l.kategorie||'Lokal')+'</span><span class="ga-chip vo">Partner</span></div>'+
+        '<div class="ga-bot"><div class="ga-mask"><div class="ga-nm">'+esc(l.name)+'</div></div>'+
+        '<div class="ga-fade"><div class="ga-sub"><span style="color:#ff2d00">●</span> Kreis '+k+' · '+Q[k]+'</div>'+
+        (l.beschreibung_kurz?'<div class="ga-txt">'+esc(l.beschreibung_kurz)+'</div>':'')+
+        (stat?'<div style="margin-top:10px">'+stat+'</div>':'')+'</div></div></a>';
+    }
+    return '<div class="ga-card ga-free" data-k="'+k+'" role="button" tabindex="0"><div class="ga-ph" style="background:#06060d"></div><div class="ga-scan"></div><span class="ga-num" style="color:rgba(0,224,255,.1)">'+k+'</span>'+
+      '<div class="ga-top"><span class="ga-chip cy">Kreis '+k+' · frei</span></div>'+
+      '<div class="ga-bot"><div class="ga-mask"><div class="ga-nm">Dä Platz isch frei</div></div>'+
+      '<div class="ga-fade"><div class="ga-txt">'+Q[k]+' suecht no sin Partner. Nur 1 Platz pro Kreis.</div><div class="ga-cta">Platz sichere →</div></div></div></div>';
+  }
+
+  for(let i=0;i<ROUNDS;i++){const s=document.createElement('span');s.className='ga-pip';pips.appendChild(s);}
+  let r=Math.floor(Math.random()*ROUNDS),busy=false,hold=false;
+  function show(){
+    const ks=[];for(let i=1;i<=PER;i++)ks.push(r*PER+i);
+    grid.innerHTML=ks.map(card).join('');
+    if(grid.scrollLeft)grid.scrollLeft=0;
+    [...grid.children].forEach((el,i)=>{el.style.animationDelay=(i*110)+'ms';el.classList.add('ga-enter');
+      setTimeout(()=>el.classList.add('ga-in'),120+i*110);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ga-kb')));});
+    document.getElementById('ga-lbl').textContent='KREIS '+ks[0]+'–'+ks[PER-1];
+    [...pips.children].forEach((p,i)=>p.classList.toggle('on',i===r));
+  }
+  function next(){if(busy)return;busy=true;
+    [...grid.children].forEach((el,i)=>{el.classList.remove('ga-enter');el.style.animationDelay=(i*80)+'ms';el.classList.add('ga-leave');});
+    setTimeout(()=>{r=(r+1)%ROUNDS;show();busy=false;},620);}
+  show();
+  /* Maus: Pause solang drüber (nur Geräte mit echtem Hover). Touch: kurz pausiere, denn wiiter */
+  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){
+    grid.addEventListener('mouseenter',()=>hold=true);grid.addEventListener('mouseleave',()=>hold=false);
+  }
+  let tHold;
+  const touchPause=()=>{hold=true;clearTimeout(tHold);tHold=setTimeout(()=>{hold=false;},4000);};
+  grid.addEventListener('touchstart',touchPause,{passive:true});
+  grid.addEventListener('touchend',touchPause,{passive:true});
+  grid.addEventListener('scroll',touchPause,{passive:true});
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce)setInterval(()=>{if(!hold&&!document.hidden&&!sbox.classList.contains('on'))next();},MS);
+
+  /* Platz frei -> Lokal sueche -> /mein-lokal/ (pflege) -> platzierung */
+  function openSearch(k){
+    sbox.classList.add('on');
+    document.getElementById('ga-search-t').textContent='KREIS '+k+' · '+Q[k].toUpperCase()+' · SUCH DIS LOKAL';
+    const q=document.getElementById('ga-q');q.dataset.k=k;q.value='';document.getElementById('ga-res').innerHTML='';
+    sbox.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(()=>q.focus(),300);
+  }
+  grid.addEventListener('click',e=>{const f=e.target.closest('.ga-free');if(f)openSearch(f.dataset.k);});
+  document.getElementById('ga-x').addEventListener('click',()=>{sbox.classList.remove('on');});
+  grid.addEventListener('keydown',e=>{const f=e.target.closest('.ga-free');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSearch(f.dataset.k);}});
+  let tmr;
+  document.getElementById('ga-q').addEventListener('input',e=>{
+    clearTimeout(tmr);const v=e.target.value.trim(),res=document.getElementById('ga-res');
+    if(v.length<2){res.innerHTML='';return;}
+    tmr=setTimeout(async()=>{try{
+      const r=await fetch(U+'/rest/v1/locations?select=id,name,kreis,kategorie&aktiv=eq.true&name=ilike.*'+encodeURIComponent(v)+'*&order=name.asc&limit=6',{headers:HD});
+      const j=r.ok?await r.json():[];
+      res.innerHTML=j.map(l=>'<a href="/mein-lokal/?id='+encodeURIComponent(l.id)+'">'+esc(l.name)+'<span style="color:#555"> · '+esc(CAT[l.kategorie]||l.kategorie||'')+(l.kreis?' · Kreis '+esc(l.kreis):'')+'</span></a>').join('')+
+        '<a href="/mitmache/" style="border-style:dashed;color:#c8ff00">'+(j.length?'Nöd debii? ':'Nüt gfunde — ')+'neus Profil erstelle →</a>';
+    }catch(err){}},250);
+  });
+})();
+</script>
+<!-- SP_NAV v1: einheitlichs Fullscreen-Menu -->
+<style>
+.sp-nav-burger{background:none;border:1px solid rgba(232,228,217,.15);width:48px;height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;z-index:1001}
+.sp-nav-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.sp-nav-ov{position:fixed;inset:0;background:rgba(4,4,10,.97);z-index:1000;display:none;flex-direction:column;justify-content:center;padding:40px}
+.sp-nav-ov.open{display:flex}
+.sp-nav-ov a{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:34px;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(232,228,217,.06)}
+.sp-nav-ov a:hover{color:#ff2d00}
+.sp-nav-ov .sp-nav-cta{color:#c8ff00}
+.sp-nav-x{position:absolute;top:22px;right:22px;background:none;border:none;color:#e8e4d9;font-size:26px;cursor:pointer;font-family:'DM Mono',monospace}
+.about-txt{max-width:760px;margin:0 auto;font-family:'DM Mono',monospace;font-size:12px;line-height:1.85;color:rgba(232,228,217,0.5)}
+.about-txt p{margin:0 0 14px}
+.about-txt strong{color:rgba(232,228,217,0.8);font-weight:500}
+</style>
+
+<script>function spNavToggle(){document.getElementById('sp-nav-ov').classList.toggle('open');}</script>
 <!-- SP_MENU v7 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/" class="on">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -409,3 +1328,5 @@ window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
 <!-- /SP_MENU -->
 </body>
 </html>
+
+<!-- cache-bust 1784742654 -->
