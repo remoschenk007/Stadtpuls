@@ -179,10 +179,15 @@ RAIMONDO = ('<a href="https://www.byraimondo.com" target="_blank" rel="noopener"
             'style="color:inherit;text-decoration:none">by raimondo*</a>')
 
 
+FTK_RE = re.compile(r'\s*<div class="ftk">\s*<div class="fti">.*?</div>\s*</div>', re.S)
+
+
 def clean_footer(s):
     s = FOOTER_DROP.sub('', s)
     s = s.replace('<span>AGB</span> · ', '')
     s = s.replace(' Der virtuelle Spielplatz für Erwachsene.', '')
+    # SP_FOOTER v9 (18.12.2026): kei Laufband meh im Footer
+    s = FTK_RE.sub('', s)
     s = s.replace('© 2026 depuls.ch — by raimondo* — Zürich', '© 2026 depuls.ch — ' + RAIMONDO + ' — Zürich')
     s = s.replace('© 2026 by raimondo* — Zürich', '© 2026 ' + RAIMONDO + ' — Zürich')
     # SP_FOOTER v8: byraimondo.com ohni www gaht nöd -> immer www
