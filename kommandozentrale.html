@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded',function(){try{
     <div class="filterbar" id="free-filter">
       <div class="chip active" data-f="profil" onclick="freeFilter('profil',this)">🏪 Profil</div>
       <div class="chip" data-f="event" onclick="freeFilter('event',this)">🎪 Events</div>
-      <div class="chip" data-f="edit" onclick="freeFilter('edit',this)">✎ Edits</div>
+      <div class="chip" data-f="edit" onclick="freeFilter('edit',this)">✎ Edits</div><div class="chip" data-f="pro" onclick="freeFilter('pro',this)" style="color:#f2c14e">★ Pro</div>
     </div>
     <div id="free-list"><div class="loading">Lade…</div></div>
   </div>
@@ -536,6 +536,7 @@ document.addEventListener('DOMContentLoaded',function(){try{
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/sp-pro-admin.js"></script><!-- SP_PRO_ADMIN v1 -->
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
@@ -1006,6 +1007,7 @@ function freeFilter(f,el){freeF=f;document.querySelectorAll('#free-filter .chip'
 function kontaktLine(r){return '🔒 '+esc([r.kontakt_rolle,((r.kontakt_vorname||'')+' '+(r.kontakt_name||'')).trim(),r.kontakt_tel,r.kontakt_email].filter(Boolean).join(' · '));}
 function renderFree(){
   const el=document.getElementById('free-list');if(!el)return;
+  if(freeF==='pro'){if(window.spProList)spProList(el);return;}
   if(freeF==='profil'){
     if(!SSP.length){el.innerHTML='<div class="empty">Kei wartende Profil. 🟢</div>';return;}
     el.innerHTML=SSP.map(renderProfilCard).join('');
@@ -1027,6 +1029,7 @@ function renderEditCard(r){
     <div class="mrow-text"><b>${esc(r.name||'')}</b><br>${adr}<br>${esc(r.beschreibung||'')}${kon?('<br>'+kon):''}</div>
     ${img}
     ${editDiff(r)}
+    ${window.spProEditBlock?spProEditBlock(r):''}
     <div class="ki-reason">${kontaktLine(r)} · <a href="/${link}" target="_blank" rel="noopener" style="color:#00f5ff">alts Profil vergliche ↗</a></div>
     <div class="mrow-actions">
       <button class="btn btn-ok" onclick="ssAct('edit','${r.id}','live','${lbl}')">✓ Übernäh → live</button>
@@ -1041,6 +1044,7 @@ function renderProfilCard(r){
   return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">🏪 ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${ago(r.created_at)}${r.subkategorie?(' · '+esc(r.subkategorie)):''}</div></div><span class="kibadge wait">◷ Wartend</span></div>
     <div class="mrow-text"><b>${esc(r.name||'(kein Name)')}</b><br>${adr}<br>${esc(r.beschreibung||'')}${kon?('<br>'+kon):''}</div>
     ${img}
+    ${window.spProEditBlock?spProEditBlock(r):''}
     <div class="ki-reason">${kontaktLine(r)}</div>
     <div class="mrow-actions">
       <button class="btn btn-ok" onclick="ssAct('profil','${r.id}','live','${lbl}')">✓ Freischalte → live</button>
@@ -1070,7 +1074,7 @@ async function ssAct(type,id,action,label){
   const tbl=type==='profil'?'self_serve_profile':type==='event'?'self_serve_event':'self_serve_edit';
   try{
     const r=await fetch(SU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_action:action})});
-    if(r.ok){toast(action==='live'?'Freigschalte — live! 🟢':'Abglehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,tbl,id,label);loadFree();}
+    if(r.ok){if(action==='live'&&type==='edit'&&window.spProAfterLive)await spProAfterLive(id);toast(action==='live'?'Freigschalte — live! 🟢':'Abglehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,tbl,id,label);loadFree();}
     else{let m='';try{m=(await r.json()).message||'';}catch(e){}toast('Fehler: '+(m||('http '+r.status)));}
   }catch(e){toast('Fehler: '+(e.message||e));}
 }

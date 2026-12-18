@@ -190,6 +190,8 @@ def clean_footer(s):
     s = FTK_RE.sub('', s)
     # SP_FOOTER v10 (18.12.2026): kei Stern meh hinter raimondo
     s = s.replace('raimondo*', 'raimondo').replace('RAIMONDO*', 'RAIMONDO')
+    # SP_FOOTER v11 (18.12.2026): «Partner werde» heisst jetzt «Priise» (partners.html = Priis-Siite)
+    s = s.replace('partners.html">Partner werde</a>', 'partners.html">Priise</a>')
     s = s.replace('© 2026 depuls.ch — by raimondo* — Zürich', '© 2026 depuls.ch — ' + RAIMONDO + ' — Zürich')
     s = s.replace('© 2026 by raimondo* — Zürich', '© 2026 ' + RAIMONDO + ' — Zürich')
     # SP_FOOTER v8: byraimondo.com ohni www gaht nöd -> immer www

@@ -1,0 +1,130 @@
+/* SP_PRO_FORM v1 (18.12.2026) — Gratis / Pro wähle i /mitmache/ und /mein-lokal/
+   Iibinde: script-Tag mit src=/sp-pro-form.js, denn im Modul-Script: spPro.init({mode:"full"|"wish", sb, loc})
+   'full' (Mis Lokal): Spezialitäte, Galerie (6 Bilder), Charte (Bild/PDF)
+   'wish' (Mitmache):  nur d Wahl — Inhalt chunnt nach de Freigab über «Mis Lokal» */
+(function(){
+var MAXG=6, MAXSP=5;
+var CHIPS={
+  'Gastro':['Pizza','Pasta','Burger','Cordon bleu','Schnitzel','Fondue','Raclette','Rösti','Zürcher Gschnätzlets','Wurst-Käsesalat','Älplermagronen','Steak','Fisch','Sushi','Ramen','Thai','Dim Sum','Curry','Kebab','Tacos','Tapas','Poke Bowl','Vegi','Vegan','Brunch','Kafi','Kuchen','Zmittag','Terrasse','Hund willkomme'],
+  'Nachtleben':['Cocktails','Wein','Bier','Apéro','Afterwork','Live-Musig','DJ','Party','Terrasse','Spat offe','Gruppe'],
+  'Shopping':['Mode','Vintage','Design','Schmuck','Deli','Wein','Bücher','Gschänk','Bio','Lokal gmacht'],
+  'Kultur':['Usstellig','Zeitgenössischi Kunst','Fotografie','Konzert','Theater','Kino','Lesig','Kurs'],
+  'Gwärb & Service':[]
+};
+var KARTE={'Gastro':'Spiischarte','Nachtleben':'Charte','Shopping':'Priisliste','Kultur':'Programm','Gwärb & Service':'Priisliste'};
+var S={mode:'full',sb:null,pro:false,aktivBis:null,sel:[],huus:'',gal:[],karte:null};
+// gal: [{url}|{file,prev}] · karte: {url,pdf}|{file,pdf,prev}
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function sparte(){var e=$('f-sparte');return (e&&e.value)||'Gastro';}
+var OK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
+var CSS='.spp{margin-top:26px}.spp-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;margin:0 0 8px}'
++'.spp-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.spp-ch{grid-template-columns:1fr}}'
++'.spp-o{position:relative;text-align:left;border:1px solid #ffffff1f;background:#0a0a12;border-radius:14px;padding:16px;cursor:pointer;color:#e8e4d9;font:inherit;width:100%}'
++'.spp-o.on{border-color:#e8e4d9}.spp-o.pro.on{border-color:#f2c14e;background:linear-gradient(180deg,#f2c14e14,#0a0a12 70%)}'
++'.spp-n{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;line-height:1}.spp-o.pro .spp-n{color:#f2c14e}'
++'.spp-p{font-size:12px;color:#8a877f;margin-top:6px}.spp-p b{color:#ffffff;font-weight:500}'
++'.spp-o ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}.spp-o li{font-size:11px;color:#cdcabf;display:flex;gap:7px;align-items:flex-start}.spp-o li svg{flex:none;margin-top:2px}'
++'.spp-r{position:absolute;top:14px;right:14px;width:18px;height:18px;border-radius:50%;border:1.5px solid #ffffff40}.spp-o.on .spp-r{border-color:#e8e4d9;background:radial-gradient(circle,#e8e4d9 45%,transparent 50%)}.spp-o.pro.on .spp-r{border-color:#f2c14e;background:radial-gradient(circle,#f2c14e 45%,transparent 50%)}'
++'.spp-lnk{display:inline-block;margin-top:10px;font-size:11px;color:#f2c14e;text-decoration:none}'
++'.spp-box{display:none;margin-top:14px;border:1px solid #f2c14e55;border-radius:14px;padding:16px;background:#f2c14e08}.spp-box.on{display:block}'
++'.spp-akt{font-size:11px;color:#c8ff00;border:1px solid #c8ff0055;border-radius:10px;padding:10px 12px;margin-bottom:12px}'
++'.spp-chips{display:flex;flex-wrap:wrap;gap:7px}.spp-c{font:inherit;font-size:11px;padding:8px 12px;border-radius:30px;border:1px solid #ffffff26;background:none;color:#cdcabf;cursor:pointer}.spp-c.on{border-color:#f2c14e;background:#f2c14e;color:#04040a}'
++'.spp-h{font-size:10px;color:#8a877f;line-height:1.6;margin-top:6px}'
++'.spp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'
++'.spp-s{position:relative;aspect-ratio:4/3;border:1px dashed #ffffff33;border-radius:10px;background:#0a0a12 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#6c6a63;font-size:22px;cursor:pointer;overflow:hidden}'
++'.spp-s.has{border-style:solid;border-color:#ffffff22}.spp-x{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:#04040acc;color:#e8e4d9;font-size:15px;line-height:1;cursor:pointer}'
++'.spp-k{display:flex;align-items:center;gap:12px;border:1px dashed #ffffff33;border-radius:12px;padding:10px;cursor:pointer}.spp-k.has{border-style:solid}'
++'.spp-kt{width:54px;height:70px;border-radius:6px;background:#14141d center top/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:1px;color:#f2c14e}'
++'.spp-ks{font-size:12px;color:#cdcabf}.spp-ks small{display:block;font-size:10px;color:#8a877f;margin-top:3px}'
++'.spp-sum{margin-top:14px;font-size:11px;color:#cdcabf;border-top:1px solid #f2c14e33;padding-top:12px}.spp-sum b{color:#f2c14e;font-weight:500}';
+
+function card(pro){
+  if(!pro)return '<button type="button" class="spp-o'+(S.pro?'':' on')+'" onclick="spPro.pick(false)"><span class="spp-r"></span><div class="spp-n">Gratis</div><div class="spp-p"><b>CHF 0</b> · für immer</div><ul><li>'+OK.replace('#f2c14e','#8a877f')+'Profil mit 1 Titelbild</li><li>'+OK.replace('#f2c14e','#8a877f')+'Events gratis iitrage</li></ul></button>';
+  return '<button type="button" class="spp-o pro'+(S.pro?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Johr · ca. CHF <span class="spp-pm">21</span> im Monet</div>'
+   +'<ul><li>'+OK+'Goldigs Pro-Design</li><li>'+OK+'Galerie mit 6 Bilder</li><li>'+OK+'<span class="spp-kl">Spiischarte</span> zum Aaluege</li><li>'+OK+'«Bekannt für»: bi de Suechi zoberst</li><li>'+OK+'1 Event-Push-Tag pro Monet</li></ul></button>';
+}
+function render(){
+  var w=$('spp');if(!w)return;
+  var sp=sparte(),kl=KARTE[sp]||'Charte';
+  var h='<div class="spp-l">Dis Profil</div><div class="spp-ch">'+card(false)+card(true)+'</div>'
+   +'<a class="spp-lnk" href="/partners.html#lokal" target="_blank" rel="noopener">Alli Priise aaluege ↗</a>'
+   +'<div class="spp-box'+(S.pro?' on':'')+'" id="spp-box">';
+  if(S.aktivBis)h+='<div class="spp-akt">Dis Pro-Profil isch aktiv bis '+esc(S.aktivBis)+'. Du chasch d Inhält do aapasse, kosts nüt extra.</div>';
+  if(S.mode==='wish'){
+    h+='<div class="spp-ks">Super! Nach de Freigab vo dim Profil schicked mir dir d Rechnig. Galerie, '+esc(kl)+' und Spezialitäte chasch denn über «Mis Lokal» uf dim Profil ergänze.</div>';
+  }else{
+    var chips=CHIPS[sp]||[];
+    h+='<div class="spp-l">Bekannt für <span style="color:#f2c14e">· bis '+MAXSP+'</span></div>'
+     +'<label class="f" for="spp-huus" style="margin-top:0">Huus-Spezialität (optional)</label><input class="inp" id="spp-huus" maxlength="40" placeholder="z.B. Wurst-Käsesalat" value="'+esc(S.huus)+'" oninput="spPro.huus(this.value)">'
+     +'<div class="spp-h">Ein Begriff, kei Satz. «Die bescht…» bitte nöd, das chömmer nöd bewiise.</div>'
+     +(chips.length?'<div class="spp-chips" style="margin-top:12px">'+chips.map(function(c){return '<button type="button" class="spp-c'+(S.sel.indexOf(c)>-1?' on':'')+'" onclick="spPro.chip(this)" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>':'')
+     +'<div class="spp-l" style="margin-top:20px">Galerie <span style="color:#f2c14e">· bis '+MAXG+' Bilder</span></div><div class="spp-g">';
+    for(var i=0;i<MAXG;i++){var g=S.gal[i];var u=g?(g.prev||g.url):'';
+      h+='<div class="spp-s'+(g?' has':'')+'" style="'+(u?'background-image:url(\''+esc(u)+'\')':'')+'" onclick="spPro.addImg()">'+(g?'<button type="button" class="spp-x" aria-label="Bild entferne" onclick="event.stopPropagation();spPro.delImg('+i+')">×</button>':'+')+'</div>';}
+    h+='</div><div class="spp-h">Querformat isch am schönschte. JPG, PNG oder WebP, max. 5 MB pro Bild.</div>'
+     +'<div class="spp-l" style="margin-top:20px">'+esc(kl)+'</div>'
+     +'<div class="spp-k'+(S.karte?' has':'')+'" onclick="spPro.addKarte()"><div class="spp-kt" style="'+(S.karte&&!S.karte.pdf?'background-image:url(\''+esc(S.karte.prev||S.karte.url)+'\')':'')+'">'+(S.karte?(S.karte.pdf?'PDF':''):'+')+'</div>'
+     +'<div class="spp-ks">'+(S.karte?esc(kl)+' isch drin':esc(kl)+' ufelade')+'<small>'+(S.karte?'Tipp zum Ersetze.':'Foto oder PDF, max. 5 MB. Eifach abfotografiere goht au.')+'</small></div>'
+     +(S.karte?'<button type="button" class="spp-x" style="position:static;margin-left:auto" aria-label="Entferne" onclick="event.stopPropagation();spPro.delKarte()">×</button>':'')+'</div>';
+  }
+  h+='<div class="spp-sum">'+(S.aktivBis?'Pro lauft wiiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Johr</b>. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Pro gaht erscht nach de Zahlig online.')+'</div></div>';
+  w.innerHTML=h;
+  w.querySelectorAll('.spp-kl').forEach(function(e){e.textContent=kl;});
+  price();
+}
+var PRO_PREIS=249;
+function price(){document.querySelectorAll('.spp-pr').forEach(function(e){e.textContent=PRO_PREIS;});document.querySelectorAll('.spp-pm').forEach(function(e){e.textContent=Math.round(PRO_PREIS/12);});}
+function pickFile(accept,cb){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){if(i.files&&i.files[0])cb(i.files[0]);};i.click();}
+function tooBig(f){if(f.size>5*1024*1024){alert('Die Datei isch z gross (max. 5 MB).');return true;}return false;}
+
+window.spPro={
+  init:function(o){S.mode=o.mode||'full';S.sb=o.sb||null;
+    var l=o.loc;
+    if(l){
+      if(l.pro_bis&&new Date(l.pro_bis)>new Date()){S.pro=true;S.aktivBis=new Date(l.pro_bis).toLocaleDateString('de-CH');}
+      var sp=Array.isArray(l.pro_spezialitaeten)?l.pro_spezialitaeten.slice():[];
+      if(sp.length){S.pro=true;var all=[].concat.apply([],Object.keys(CHIPS).map(function(k){return CHIPS[k];}));
+        if(all.indexOf(sp[0])<0){S.huus=sp.shift();}S.sel=sp;}
+      if(Array.isArray(l.pro_galerie)&&l.pro_galerie.length){S.pro=true;S.gal=l.pro_galerie.slice(0,MAXG).map(function(u){return {url:u};});}
+      if(l.pro_karte_url){S.pro=true;S.karte={url:l.pro_karte_url,pdf:/\.pdf(\?|#|$)/i.test(l.pro_karte_url)};}
+    }
+    if(/[?&]pro=1/.test(location.search))S.pro=true;
+    var anchor=document.querySelector('#form .owner');if(!anchor||$('spp'))return;
+    var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+    var d=document.createElement('div');d.className='spp';d.id='spp';anchor.parentNode.insertBefore(d,anchor);
+    var sw=$('sp-sparten');if(sw)sw.addEventListener('click',function(){setTimeout(render,0);});
+    render();
+    if(S.sb){S.sb.from('sp_preise').select('liste').eq('produkt','pro_profil').maybeSingle().then(function(r){if(r&&r.data&&r.data.liste){PRO_PREIS=+r.data.liste;price();}});}
+  },
+  pick:function(p){S.pro=!!p;render();},
+  huus:function(v){S.huus=v;},
+  chip:function(b){var c=b.getAttribute('data-c'),i=S.sel.indexOf(c);
+    if(i>-1)S.sel.splice(i,1);else{if(S.sel.length+(S.huus.trim()?1:0)>=MAXSP){alert('Maximal '+MAXSP+' Begriff.');return;}S.sel.push(c);}
+    b.classList.toggle('on',S.sel.indexOf(c)>-1);},
+  addImg:function(){if(S.gal.length>=MAXG)return;pickFile('image/jpeg,image/png,image/webp',function(f){if(tooBig(f))return;S.gal.push({file:f,prev:URL.createObjectURL(f)});render();});},
+  delImg:function(i){S.gal.splice(i,1);render();},
+  addKarte:function(){pickFile('image/jpeg,image/png,image/webp,application/pdf',function(f){if(tooBig(f))return;var pdf=f.type==='application/pdf';S.karte={file:f,pdf:pdf,prev:pdf?'':URL.createObjectURL(f)};render();});},
+  delKarte:function(){S.karte=null;render();},
+  /* Für s Iireiche */
+  check:function(){return '';},
+  collect:async function(){
+    if(!S.pro)return {pro_gewuenscht:false};
+    if(S.mode==='wish')return {pro_gewuenscht:true};
+    async function up(f){
+      var ext=((f.name.split('.').pop())||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      var path='pro/'+(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'.'+ext;
+      var r=await S.sb.storage.from('self-serve').upload(path,f,{cacheControl:'3600',upsert:false,contentType:f.type||'image/jpeg'});
+      if(r.error)throw r.error;
+      return S.sb.storage.from('self-serve').getPublicUrl(path).data.publicUrl;
+    }
+    var gal=[];for(var i=0;i<S.gal.length;i++){var g=S.gal[i];gal.push(g.file?await up(g.file):g.url);}
+    var karte=S.karte?(S.karte.file?await up(S.karte.file):S.karte.url):null;
+    var sp=[];var hu=S.huus.trim().slice(0,40);if(hu)sp.push(hu);S.sel.forEach(function(c){if(sp.indexOf(c)<0)sp.push(c);});
+    return {pro_gewuenscht:true,pro_spezialitaeten:sp.length?sp.slice(0,MAXSP):null,pro_galerie:gal.length?gal:null,pro_karte_url:karte};
+  },
+  isPro:function(){return S.pro;}
+};
+})();
