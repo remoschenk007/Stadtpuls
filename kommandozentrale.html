@@ -1003,7 +1003,7 @@ function editDiff(r){
 }
 function profilPage(kat){const k=(kat||'').toLowerCase();if(k.indexOf('shop')>-1)return'shopping-profil.html';if(k.indexOf('kultur')>-1)return'kultur-profil.html';if(k.indexOf('nacht')>-1)return'nachtleben-profil.html';return'gastro-profil.html';}
 function freeFilter(f,el){freeF=f;document.querySelectorAll('#free-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderFree();}
-function kontaktLine(r){return '🔒 '+esc([r.kontakt_rolle,((r.kontakt_vorname||'')+' '+(r.kontakt_name||'')).trim(),r.kontakt_tel].filter(Boolean).join(' · '));}
+function kontaktLine(r){return '🔒 '+esc([r.kontakt_rolle,((r.kontakt_vorname||'')+' '+(r.kontakt_name||'')).trim(),r.kontakt_tel,r.kontakt_email].filter(Boolean).join(' · '));}
 function renderFree(){
   const el=document.getElementById('free-list');if(!el)return;
   if(freeF==='profil'){
