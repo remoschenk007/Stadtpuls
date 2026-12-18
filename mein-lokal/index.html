@@ -242,6 +242,7 @@ window.spHoursPrefill=function(arr){
     if(f2&&t2){f2.value=z[1]?z[1][0]:'';t2.value=z[1]?z[1][1]:'';}}
 };
 </script>
+<script src="/sp-pro-form.js"></script><!-- SP_PRO_FORM v1 -->
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
@@ -306,6 +307,7 @@ async function boot(){
     plzKreis();updSeo();
     document.getElementById('load').style.display='none';
     document.getElementById('form').style.display='block';
+    if(window.spPro)spPro.init({mode:'full',sb,loc:data});
   }catch(e){
     document.getElementById('load').innerHTML='Profil nöd gfunde. Prüef de Link oder gang über dis Profil uf „Das isch mis Lokal".';
   }
@@ -355,6 +357,7 @@ window.submitEdit=async function(){
   try{
     let bild=ST.img;
     if(ST.file){bild=await uploadImg(ST.file);}
+    const pro=window.spPro?await spPro.collect():{};
     const row={
       location_id:ST.locId,
       name:val('f-name'),
@@ -377,7 +380,8 @@ window.submitEdit=async function(){
       kontakt_tel:val('p-tel'),
       kontakt_email:val('p-mail').toLowerCase(),
       hp:val('hp'),
-      status:'pruefig'
+      status:'pruefig',
+      ...pro
     };
     const {error}=await sb.from('self_serve_edit').insert(row);
     if(error) throw error;
