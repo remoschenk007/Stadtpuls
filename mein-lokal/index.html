@@ -163,6 +163,9 @@ select{appearance:none;-webkit-appearance:none}
       <select class="inp" id="p-role"><option>Besitzer:in</option><option>Geschäftsführer:in</option><option>Agentur</option><option>Mitarbeiter:in</option></select>
       <div class="row"><div><label class="f">Vorname <span class="req">*</span></label><input class="inp" id="p-vn" placeholder="Vorname"></div><div><label class="f">Name <span class="req">*</span></label><input class="inp" id="p-nn" placeholder="Nachname"></div></div>
       <label class="f">Telefon (für Rückfrage) <span class="req">*</span></label><input class="inp" id="p-tel" placeholder="079 123 45 67" inputmode="tel">
+      <!-- SP_MAIL v1 (18.12.2026): E-Mail für d Bestätigung (Code chunnt spöter) -->
+      <label class="f" for="p-mail">E-Mail für d Bestätigung <span class="req">*</span></label><input class="inp" id="p-mail" type="email" inputmode="email" autocomplete="email" placeholder="du@dis-lokal.ch">
+      <div style="font-size:10px;color:#8a877f;line-height:1.6;margin-top:6px">Do schicked mir dir en Bestätigungs-Code. Nimm e Adrässe, wo du sälber liesisch — am beschte eini vo dim Lokal (z.B. @dis-lokal.ch).</div>
     </div>
 
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Website">
@@ -347,6 +350,7 @@ window.submitEdit=async function(){
   if(!val('f-name')){showErr('De Lokal-Name darf nöd leer sii.');return;}
   {const pe=window.spPickCheck&&window.spPickCheck();if(pe){showErr(pe);return;}}
   if(!val('p-vn')||!val('p-nn')||!val('p-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon).');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('p-mail'))){showErr('Bitte e gültigi E-Mail für d Bestätigung iigäh — dörthi schicked mir dir de Code.');return;}
   const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
   try{
     let bild=ST.img;
@@ -371,6 +375,7 @@ window.submitEdit=async function(){
       kontakt_vorname:val('p-vn'),
       kontakt_name:val('p-nn'),
       kontakt_tel:val('p-tel'),
+      kontakt_email:val('p-mail').toLowerCase(),
       hp:val('hp'),
       status:'pruefig'
     };
