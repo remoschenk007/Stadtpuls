@@ -126,6 +126,9 @@ select{appearance:none;-webkit-appearance:none}
       <select class="inp" id="ev-role"><option>Besitzer:in</option><option>Geschäftsführer:in</option><option>Veranstalter:in</option><option>Agentur</option><option>Mitarbeiter:in</option></select>
       <div class="row"><div><label class="f" for="ev-vn">Vorname <span class="req">*</span></label><input class="inp" id="ev-vn" placeholder="Vorname" autocomplete="given-name"></div><div><label class="f" for="ev-nn">Name <span class="req">*</span></label><input class="inp" id="ev-nn" placeholder="Nachname" autocomplete="family-name"></div></div>
       <label class="f" for="ev-tel">Telefon (für Rückfrage) <span class="req">*</span></label><input class="inp" id="ev-tel" placeholder="079 123 45 67" inputmode="tel" autocomplete="tel">
+      <!-- SP_MAIL v1 (18.12.2026): E-Mail für d Bestätigung (Code chunnt spöter) -->
+      <label class="f" for="ev-mail">E-Mail für d Bestätigung <span class="req">*</span></label><input class="inp" id="ev-mail" type="email" inputmode="email" autocomplete="email" placeholder="du@dis-lokal.ch">
+      <div style="font-size:10px;color:#8a877f;line-height:1.6;margin-top:6px">Do schicked mir dir en Bestätigungs-Code. Nimm e Adrässe, wo du sälber liesisch — am beschte eini vo dim Lokal oder Veranstalter (z.B. @dis-lokal.ch).</div>
     </div>
 
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Dini Website" aria-hidden="true">
@@ -298,6 +301,7 @@ window.submitEvents=async function(){
     }
   }
   if(!val('ev-vn')||!val('ev-nn')||!val('ev-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon) — das gseht nur de Betreiber.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('ev-mail'))){showErr('Bitte e gültigi E-Mail für d Bestätigung iigäh — dörthi schicked mir dir de Code.');return;}
   const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
   try{
     const batch=crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
@@ -335,6 +339,7 @@ window.submitEvents=async function(){
         kontakt_vorname:val('ev-vn'),
         kontakt_name:val('ev-nn'),
         kontakt_tel:val('ev-tel'),
+      kontakt_email:val('ev-mail').toLowerCase(),
         hp:val('hp'),
         status:'pruefig'
       });
