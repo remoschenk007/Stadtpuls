@@ -545,7 +545,7 @@ const sb=supabase.createClient(SU,SK);
 /* ═══ PREISE — EINZIGE STELLE (entschieden 16.12.2026) ═══ */
 const PREISE={
   lokal:{featured:{label:'Featured',mt:35,jahr:29},boost:{label:'Boost',mt:90,jahr:75},premium:{label:'Sponsor',mt:240,jahr:199}},
-  pro:{label:'Pro-Profil',jahr:149,liste:190},
+  pro:{label:'Pro-Profil',jahr:249,liste:249},
   event:{hervor:{label:'Hervorghobe',liste:10,gruender:5},top:{label:'Top-Event',liste:25,gruender:12},mega:{label:'Mega-Event',liste:79,gruender:39,max:2}},
   regel:{rabatt7:0.20,minimum:10,gruenderAktiv:true},
   ziel:3000
@@ -576,6 +576,19 @@ window.addEventListener('DOMContentLoaded',async()=>{
 
 /* HELPERS */
 async function sget(p){const r=await fetch(SU+'/rest/v1/'+p,{headers:H});if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e;}return r.json();}
+/* SP_PREIS_DB v1 (18.12.2026): Priis live us sp_preise / sp_einstellungen (einzigi Priis-Stell) */
+async function loadPreiseDB(){try{
+  const [pr,es]=await Promise.all([sget('sp_preise?select=produkt,liste,vorteil'),sget('sp_einstellungen?select=key,wert')]);
+  const n=v=>v==null?null:+v;
+  (pr||[]).forEach(x=>{const l=n(x.liste),v=n(x.vorteil);
+    const lk={lokal_featured:'featured',lokal_boost:'boost',lokal_sponsor:'premium'}[x.produkt];
+    if(lk){PREISE.lokal[lk].mt=l;if(v!=null)PREISE.lokal[lk].jahr=v;}
+    if(x.produkt==='pro_profil'){PREISE.pro.liste=l;PREISE.pro.jahr=v!=null?v:l;}
+    const ek={event_hervor:'hervor',event_top:'top',event_mega:'mega'}[x.produkt];
+    if(ek){PREISE.event[ek].liste=l;PREISE.event[ek].gruender=v!=null?v:l;}});
+  (es||[]).forEach(x=>{if(x.key==='gruender_aktiv')PREISE.regel.gruenderAktiv=(x.wert==='true');if(x.key==='rabatt_ab_7_taeg')PREISE.regel.rabatt7=+x.wert;if(x.key==='minimum_buechig')PREISE.regel.minimum=+x.wert;if(x.key==='mega_max_pro_tag')PREISE.event.mega.max=+x.wert;});
+}catch(e){}}
+loadPreiseDB();
 async function scount(p){try{const r=await fetch(SU+'/rest/v1/'+p+(p.includes('?')?'&':'?')+'select=id',{headers:{...H,'Prefer':'count=exact','Range':'0-0'}});const cr=r.headers.get('content-range')||'';const t=cr.split('/')[1];return(t&&t!=='*')?parseInt(t,10):0;}catch(e){return null;}}
 async function spatch(t,id,b){const r=await fetch(SU+'/rest/v1/'+t+'?id=eq.'+id,{method:'PATCH',headers:{...H,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(b)});return r.ok;}
 async function spost(t,b){const r=await fetch(SU+'/rest/v1/'+t,{method:'POST',headers:{...H,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(b)});return r.ok;}
@@ -591,7 +604,7 @@ function tickClock(){const d=new Date();const D=d.toLocaleDateString('de-CH',{we
 
 /* TABS */
 function tab(s){go(s);}
-const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),tuuschi:()=>loadTuuschi(),preis:()=>{renderPreise();calcPush();}};
+const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),tuuschi:()=>loadTuuschi(),preis:async()=>{await loadPreiseDB();renderPreise();calcPush();}};
 const GROUPS={ov:['ov'],boost:['boost','verk','fin','preis'],verk:['boost','verk','fin','preis'],fin:['boost','verk','fin','preis'],preis:['boost','verk','fin','preis'],free:['free','mod','news','inh'],mod:['free','mod','news','inh'],news:['free','mod','news','inh'],inh:['free','mod','news','inh'],inbox:['inbox','anf','usr','tuusche','tuuschi'],anf:['inbox','anf','usr','tuusche','tuuschi'],usr:['inbox','anf','usr','tuusche','tuuschi'],tuusche:['inbox','anf','usr','tuusche','tuuschi'],tuuschi:['inbox','anf','usr','tuusche','tuuschi'],sys:['sys','ki','aud'],ki:['sys','ki','aud'],aud:['sys','ki','aud']};
 let CUR_S='ov';
 function renderSub(){const s=CUR_S;const sn=document.getElementById('subnav');if(!sn)return;const g=GROUPS[s]||[];
