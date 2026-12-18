@@ -135,6 +135,14 @@ select{appearance:none;-webkit-appearance:none}
     <div class="flag">Jedes Event gaht <b style="color:#e8e4d9">einzeln i Prüefig</b> und wird vo Hand freigschaltet. Gratis-Events chostet nüt. Für Pushes schicked mir dir d Rechnig erscht <b style="color:#e8e4d9">nach de Freigab</b>.</div>
   </section>
 
+  <!-- SP_GATE v1 (18.12.2026): Events für es Lokal erscht, wenn s Profil vom Inhaber gpflegt isch -->
+  <section class="done" id="gate">
+    <h2 class="big" style="text-align:center;color:#c8ff00">ZERSCHT PFLEGE</h2>
+    <p>Dis Profil isch no vo üs importiert und no nöd vom Inhaber übernoh. Pfleg es churz (Name, Ziite, Beschriibig) — sobald mir s freigäbed, chasch do dini Events iitrage.</p>
+    <a id="gate-btn" href="/mein-lokal/">Jetzt mis Profil pflege →</a>
+    <p style="margin-top:16px;font-size:10px">So isch sichergstellt, dass nur echti Inhaber für ihres Lokal Events iitraged.</p>
+  </section>
+
   <section class="done" id="done">
     <div class="done-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
     <h2 class="big" style="text-align:center"><span id="evd-count">0</span> EVENT(S) <span class="r">IIGREICHT.</span></h2>
@@ -356,7 +364,13 @@ async function loadPreise(){
 /* Vorusfülle us em Lokal-Profil: /events/iigeh/?loc=<id> */
 async function loadLoc(){
   const id=new URLSearchParams(location.search).get('loc');if(!id||!/^[0-9a-f-]{36}$/i.test(id))return;
-  try{const {data}=await sb.from('locations').select('name,adresse,plz').eq('id',id).single();if(data)LOC=data;}catch(x){}
+  try{const {data}=await sb.from('locations').select('name,adresse,plz,quelle').eq('id',id).single();if(data)LOC=data;}catch(x){}
+  /* SP_GATE v1: gespiderti Profil (quelle ≠ self-serve) → zerscht pflege */
+  if(LOC&&LOC.quelle!=='self-serve'){
+    document.getElementById('form').style.display='none';
+    document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(id);
+    document.getElementById('gate').classList.add('on');
+  }
 }
 await Promise.all([loadPreise(),loadLoc()]);
 addEvent();
