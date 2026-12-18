@@ -180,11 +180,12 @@ html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-h
 
 <div class="spm-nav nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></div>
 
+<!-- SP_ONBOARD v2 (18.12.2026): 3 Schritte, Fake-Benachrichtigungen + Jobs/Wohne/Dates/Emojis raus -->
 <!-- S1: KREIS -->
 <div class="SC on" id="s1">
   <div hidden></div>
   <div class="s1-top">
-    <div class="eye">SCHRITT 1 VON 4 · DINI HEIMAT</div>
+    <div class="eye">SCHRITT 1 VON 3 · DINI HEIMAT</div>
     <div class="BH xl">WO BISCH<br>DU <span class="r">DAHEIM?</span></div>
     <div class="s1-sub">Dis Quartier macht dis Erläbnis persönlich. Chasch spöter ändere.</div>
   </div>
@@ -200,7 +201,7 @@ html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-h
 <!-- S2: INTERESSEN -->
 <div class="SC" id="s2">
   <div class="s2-wrap">
-    <div class="eye">SCHRITT 2 VON 4 · DIN ZÜRI</div>
+    <div class="eye">SCHRITT 2 VON 3 · DIN ZÜRI</div>
     <div class="BH xl">WAS ISCH<br><span class="v">DI ZÜRI?</span></div>
     <div class="stxt" style="margin:8px 0 20px">Wähl alles was zu dir passt — kei falsche Antwort</div>
     <div class="chips" id="chp"></div>
@@ -215,104 +216,54 @@ html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-h
 <div class="SC" id="s3">
   <div class="s3-bgnr" id="bgnr">?</div>
   <div class="s3-wrap">
-    <div class="eye">SCHRITT 3 VON 4 · DIN VIBE</div>
+    <div class="eye">SCHRITT 3 VON 3 · DIN VIBE</div>
     <div class="BH xl">WER<br><span class="p">BISCH DU?</span></div>
-    <div class="stxt" style="margin:8px 0 20px">Optional — macht dis Erläbnis 10× persönlicher</div>
+    <div class="stxt" style="margin:8px 0 20px">Optional — drnach richtet sich «Für dich hüt» i dim Dashboard</div>
 
     <div class="year-section">
       <div class="year-label-top">DIS GEBURTSJAHR</div>
       <div class="year-inp-wrap">
         <input class="year-inp" id="yy" type="number" placeholder="JJJJ" min="1940" max="2008" oninput="onYear()"/>
       </div>
-      <div class="year-hint" id="age-hint">NUR FÜR PERSONALISIERIG · MINIMUM 18 JAHRE FÜR NACHTLEBE & DATES</div>
+      <div class="year-hint" id="age-hint">NUR FÜR PERSONALISIERIG · NÖD ÖFFENTLICH</div>
     </div>
 
     <div class="vibe-label">DIN ZÜRI-VIBE</div>
     <div class="vibes">
       <div class="vibe vn" data-v="NACHTMENSCH" onclick="sv(this)">
-        <div class="vibe-top"><span class="vi">🌙</span><div class="v-dot"></div></div>
+        <div class="vibe-top"><div class="v-dot"></div></div>
         <div class="v-name">NACHT&shy;MENSCH</div>
         <div class="v-desc">CLUBS · BARS · AFTERHOUR</div>
       </div>
       <div class="vibe vs on" data-v="STADTMENSCH" onclick="sv(this)">
-        <div class="vibe-top"><span class="vi">🌆</span><div class="v-dot"></div></div>
+        <div class="vibe-top"><div class="v-dot"></div></div>
         <div class="v-name">STADT&shy;MENSCH</div>
         <div class="v-desc">KULTUR · GASTRO · EVENTS</div>
       </div>
       <div class="vibe vm" data-v="MUSIKMENSCH" onclick="sv(this)">
-        <div class="vibe-top"><span class="vi">🎵</span><div class="v-dot"></div></div>
+        <div class="vibe-top"><div class="v-dot"></div></div>
         <div class="v-name">MUSIK&shy;MENSCH</div>
         <div class="v-desc">KONZERTE · CLUBS · VINYL</div>
       </div>
       <div class="vibe vf" data-v="FOODIE" onclick="sv(this)">
-        <div class="vibe-top"><span class="vi">🍜</span><div class="v-dot"></div></div>
+        <div class="vibe-top"><div class="v-dot"></div></div>
         <div class="v-name">FOODIE</div>
         <div class="v-desc">GASTRO · MÄRKT · BRUNCH</div>
       </div>
       <div class="vibe vd" data-v="DATESMENSCH" onclick="sv(this)">
-        <div class="vibe-top"><span class="vi">❤️</span><div class="v-dot"></div></div>
+        <div class="vibe-top"><div class="v-dot"></div></div>
         <div class="v-name">DATES&shy;MENSCH</div>
         <div class="v-desc">PEOPLE · SPOTS · ZÜRI-LOVE</div>
       </div>
       <div class="vibe va" data-v="AKTIVMENSCH" onclick="sv(this)">
-        <div class="vibe-top"><span class="vi">🚴</span><div class="v-dot"></div></div>
+        <div class="vibe-top"><div class="v-dot"></div></div>
         <div class="v-name">AKTIV&shy;MENSCH</div>
         <div class="v-desc">SPORT · NATUR · BEWEGIG</div>
       </div>
     </div>
     <div class="rbtns" style="margin-top:22px">
-      <button class="BTN ghost" onclick="nxt()">SKIP</button>
-      <button class="BTN red" onclick="nxt()">WITER →</button>
-    </div>
-  </div>
-</div>
-
-<!-- S4: NOTIFICATIONS — NEU -->
-<div class="SC" id="s4n">
-  <div class="s4n-wrap">
-    <div class="eye">SCHRITT 4 VON 4 · BLIB UF DEM LAUFENDE</div>
-    <div class="BH xl">WOBI WOSCH<br><span class="r">SOFORT</span> BSCHEID?</div>
-    <div class="stxt" style="margin:8px 0 18px">Mir mälde dir nur was dich würklich interessiert</div>
-    <div class="notif-suggest" id="notif-suggest" style="display:none">VORGSCHLAGE BASIEREND UF DIM VIBE</div>
-
-    <div class="notif-cards" id="notif-cards">
-      <div class="notif-card on" data-typ="pulse_moment" onclick="toggleNotif(this)">
-        <span class="notif-icon">🔥</span>
-        <div class="notif-info">
-          <div class="notif-name">PULSE MOMENT</div>
-          <div class="notif-desc">Wenn dis Kreis grad explodiert — 500+ User gliichzitig</div>
-        </div>
-        <div class="notif-check">✓</div>
-      </div>
-      <div class="notif-card on" data-typ="popup_event" onclick="toggleNotif(this)">
-        <span class="notif-icon">⚡</span>
-        <div class="notif-info">
-          <div class="notif-name">NEUI POP-UPS</div>
-          <div class="notif-desc">Neui Events & Pop-Ups in dim Kreis — bevor's jede weiss</div>
-        </div>
-        <div class="notif-check">✓</div>
-      </div>
-      <div class="notif-card" data-typ="ki_top_pick" onclick="toggleNotif(this)">
-        <span class="notif-icon">🎯</span>
-        <div class="notif-info">
-          <div class="notif-name">KI TOP PICKS</div>
-          <div class="notif-desc">Persönlichi Empfehlige basierend uf dim Vibe</div>
-        </div>
-        <div class="notif-check">✓</div>
-      </div>
-      <div class="notif-card" data-typ="kreis_battle" onclick="toggleNotif(this)">
-        <span class="notif-icon">🏆</span>
-        <div class="notif-info">
-          <div class="notif-name">KREISRIVALITÄT</div>
-          <div class="notif-desc">Wenn dis Kreis d Führung übernimmt oder verliert</div>
-        </div>
-        <div class="notif-check">✓</div>
-      </div>
-    </div>
-
-    <div class="rbtns" style="margin-top:8px">
       <button class="BTN ghost" onclick="finishOnboarding()">SKIP</button>
-      <button class="BTN volt" onclick="finishOnboarding()">FERTIG →</button>
+      <button class="BTN red" onclick="finishOnboarding()">FERTIG →</button>
     </div>
   </div>
 </div>
@@ -330,12 +281,7 @@ html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-h
     </div>
     <div class="whandle" id="wl-handle2">@ZUERIFUCHS</div>
     <div class="wkreis" id="wl-sub">KREIS 4 · STADTMENSCH · 2026</div>
-    <div class="bdgs" id="wl-badges">
-      <div class="bdg r">🔴 NEU IN ZÜRI</div>
-      <div class="bdg v">⚡ KREIS 4</div>
-      <div class="bdg p">🌙 NACHTMENSCH</div>
-      <div class="bdg cy">🎵 EVENTS</div>
-    </div>
+    <div class="bdgs" id="wl-badges"></div>
     <div class="wdiv"></div>
     <div class="wclaim">«DÄ PULS VO DÄ STADT» — JETZT ISCH ES DINI STATT</div>
     <button class="BTN volt" style="max-width:380px;margin:0 auto;display:block;font-size:18px" onclick="window.location.href='dashboard.html'">LOS GOES → MIN DASHBOARD</button>
@@ -357,20 +303,20 @@ const sb=createClient(SU,SK);
     if(session) return; // aagmäldet -> Onboarding normal
     await new Promise(r=>setTimeout(r,500));
   }
-  document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#04040a;color:#e8e4d9;font-family:\'DM Mono\',monospace;text-align:center;padding:24px"><div style="font-size:34px">🔐</div><div style="font-size:13px;letter-spacing:1px;line-height:1.6">DU BISCH NÖD AAGMÄLDET.<br>Bitte zerscht iilogge — oder de Bestätigungs-Link i dinere E-Mail aaklicke.</div><a href="login.html" style="margin-top:6px;padding:14px 34px;background:#ff2d00;color:#04040a;font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:2px;text-decoration:none;border-radius:4px">ZUM LOGIN →</a></div>';
+  document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#04040a;color:#e8e4d9;font-family:\'DM Mono\',monospace;text-align:center;padding:24px"><div style="font-size:13px;letter-spacing:1px;line-height:1.6">DU BISCH NÖD AAGMÄLDET.<br>Bitte zerscht iilogge — oder de Bestätigungs-Link i dinere E-Mail aaklicke.</div><a href="login.html" style="margin-top:6px;padding:14px 34px;background:#ff2d00;color:#04040a;font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:2px;text-decoration:none;border-radius:4px">ZUM LOGIN →</a></div>';
 })();
 
 const dot=document.getElementById('dot'),ring=document.getElementById('ring');
 document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
 
 let selKreis=0,selInteressen=[],selVibe='STADTMENSCH',selYear=null;
-let selNotifs=['pulse_moment','popup_event']; // Default
 let cur=1;
-const TOTAL=5;
+const TOTAL=3;
 
 function updProg(){
   ['pb0','pb1','pb2','pb3'].forEach((id,i)=>{
     const e=document.getElementById(id);
+    if(!e)return;
     const step=i+1;
     e.className='pb'+(step<cur?' done':step===cur?' act':'');
   });
@@ -378,41 +324,13 @@ function updProg(){
 
 window.nxt=function(){
   if(cur<TOTAL){
-    document.getElementById('s'+(cur===4?'4n':cur)).classList.remove('on');
+    document.getElementById('s'+cur).classList.remove('on');
     cur++;
-    document.getElementById('s'+(cur===4?'4n':cur)).classList.add('on');
+    document.getElementById('s'+cur).classList.add('on');
     updProg();
     window.scrollTo(0,0);
-    if(cur===4) suggestNotifsByVibe();
   }
 };
-
-// Vibe-basierte Notification Vorschläge
-function suggestNotifsByVibe(){
-  const map={
-    NACHTMENSCH:['pulse_moment','kreis_battle'],
-    STADTMENSCH:['popup_event','ki_top_pick'],
-    MUSIKMENSCH:['ki_top_pick','popup_event'],
-    FOODIE:['popup_event','ki_top_pick'],
-    DATESMENSCH:['pulse_moment','kreis_battle'],
-    AKTIVMENSCH:['ki_top_pick','kreis_battle']
-  };
-  const suggested=map[selVibe];
-  if(!suggested)return;
-  document.getElementById('notif-suggest').style.display='flex';
-  document.querySelectorAll('.notif-card').forEach(c=>{
-    if(suggested.includes(c.dataset.typ)) c.classList.add('on');
-  });
-  updSelNotifs();
-}
-
-window.toggleNotif=function(el){
-  el.classList.toggle('on');
-  updSelNotifs();
-};
-function updSelNotifs(){
-  selNotifs=[...document.querySelectorAll('.notif-card.on')].map(c=>c.dataset.typ);
-}
 
 window.finishOnboarding=async function(){
   const {data:{user}}=await sb.auth.getUser();
@@ -421,8 +339,7 @@ window.finishOnboarding=async function(){
       kreis: selKreis||null,
       interessen: selInteressen,
       vibe: selVibe,
-      geburtsjahr: selYear||null,
-      notification_typen: selNotifs.length?selNotifs:['pulse_moment','popup_event']
+      geburtsjahr: selYear||null
     }).eq('auth_id', user.id);
   }
 
@@ -431,9 +348,12 @@ window.finishOnboarding=async function(){
   document.getElementById('wl-handle2').textContent='@'+nickname.toUpperCase();
   document.getElementById('wl-sub').textContent=(selKreis?'KREIS '+selKreis+' · ':'')+(selVibe||'STADTMENSCH')+' · 2026';
 
-  document.getElementById('s4n').classList.remove('on');
+  const bd=['NEU IN ZÜRI'];if(selKreis)bd.push('KREIS '+selKreis);if(selVibe)bd.push(selVibe);
+  const cl=['r','v','p'];
+  document.getElementById('wl-badges').innerHTML=bd.map((t,i)=>'<div class="bdg '+cl[i]+'">'+t+'</div>').join('');
+  document.querySelectorAll('.SC.on').forEach(x=>x.classList.remove('on'));
   document.getElementById('s5').classList.add('on');
-  cur=5;updProg();
+  cur=4;updProg();
   window.scrollTo(0,0);
 };
 
@@ -452,8 +372,8 @@ window.onYear=function(){
     selYear=yy;
     const age=new Date().getFullYear()-yy;
     bgnr.textContent=age>0&&age<120?age:'?';
-    if(age<18){hint.textContent='⚠ MIN. 18 JAHRE FÜR NACHTLEBE & DATES';hint.style.color='rgba(255,45,0,0.6)';}
-    else{hint.textContent='✓ GEBURTSJAHR BESTÄTIGT — VOLLER ZUGANG';hint.style.color='rgba(200,255,0,0.5)';}
+    if(age<18){hint.textContent='STADTPULS ISCH AB 18';hint.style.color='rgba(255,45,0,0.6)';}
+    else{hint.textContent='✓ MERCI';hint.style.color='rgba(200,255,0,0.5)';}
   }else{
     selYear=null;
   }
@@ -488,14 +408,13 @@ kreise.forEach(([num,name,vibe])=>{
 
 // Chips
 const chipData=[
-  ['🍜','GASTRO'],['🌙','NACHTLEBE'],['🛍','SHOPPING'],['🎵','EVENTS'],
-  ['💼','JOBS'],['🏠','WOHNE'],['🎨','KULTUR'],['🧘','WELLNESS'],
-  ['🚴','SPORT'],['❤️','DATES'],['📰','NEWS & STORIES'],['🛒','MARKTPLATZ']
+  ['','GASTRO'],['','NACHTLEBE'],['','SHOPPING'],['','EVENTS'],
+  ['','KULTUR'],['','WELLNESS'],['','SPORT'],['','NEWS & STORIES'],['','TUUSCHI']
 ];
 const cp=document.getElementById('chp');
 chipData.forEach(([ic,lb])=>{
   const d=document.createElement('div');d.className='chip';
-  d.textContent=`${ic} ${lb}`;
+  d.textContent=lb;
   d.onclick=function(){
     this.classList.toggle('on');
     const idx=selInteressen.indexOf(lb);
