@@ -151,6 +151,11 @@ def classify(title, desc=''):
     return 'event'
 
 
+# SP_SPERRLISTE v1 (18.12.2026): Veranstaltigsort, wo nöd uf Stadtpuls sölled (Chlischrift, Teil vom Name reicht)
+# Wieder freischalte: Iitrag us de Liste lösche.
+SP_SPERRLISTE = ['kaufleuten']
+
+
 def map_item(item, loc_lookup):
     title = item.get('title') or {}
     name = title.get('de') or title.get('en') or title.get('fr') or ''
@@ -172,6 +177,8 @@ def map_item(item, loc_lookup):
     venue_name = (loc_title.get('de') or loc_title.get('en') or loc_title.get('fr')
                   or alias.get('de') or alias.get('en') or alias.get('fr') or '')
     adresse = loc.get('addressLine') or ''
+    if any(b in venue_name.lower() for b in SP_SPERRLISTE):
+        return None
     plz_stadt = loc.get('city') or ''
 
     begin = item.get('begin') or ''
