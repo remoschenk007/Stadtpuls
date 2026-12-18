@@ -192,6 +192,10 @@ def clean_footer(s):
     s = s.replace('raimondo*', 'raimondo').replace('RAIMONDO*', 'RAIMONDO')
     # SP_FOOTER v11 (18.12.2026): «Partner werde» heisst jetzt «Priise» (partners.html = Priis-Siite)
     s = s.replace('partners.html">Partner werde</a>', 'partners.html">Priise</a>')
+    # SP_FOOTER v12 (18.12.2026): Rechts-Links absolut (au i Unterordner) + AGB-Link
+    s = s.replace('href="impressum.html"', 'href="/impressum.html"').replace('href="datenschutz.html"', 'href="/datenschutz.html"')
+    if 'href="/agb.html"' not in s:
+        s = re.sub(r'(<a href="/impressum\.html"([^>]*)>Impressum</a>)', r'\1 · <a href="/agb.html"\2>AGB</a>', s, count=1)
     s = s.replace('© 2026 depuls.ch — by raimondo* — Zürich', '© 2026 depuls.ch — ' + RAIMONDO + ' — Zürich')
     s = s.replace('© 2026 by raimondo* — Zürich', '© 2026 ' + RAIMONDO + ' — Zürich')
     # SP_FOOTER v8: byraimondo.com ohni www gaht nöd -> immer www

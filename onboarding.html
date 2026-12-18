@@ -223,7 +223,7 @@ html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-h
     <div class="year-section">
       <div class="year-label-top">DIS GEBURTSJAHR</div>
       <div class="year-inp-wrap">
-        <input class="year-inp" id="yy" type="number" placeholder="JJJJ" min="1940" max="2008" oninput="onYear()"/>
+        <input class="year-inp" id="yy" type="number" placeholder="JJJJ" min="1940" max="2010" oninput="onYear()"/>
       </div>
       <div class="year-hint" id="age-hint">NUR FÜR PERSONALISIERIG · NÖD ÖFFENTLICH</div>
     </div>
@@ -372,7 +372,7 @@ window.onYear=function(){
     selYear=yy;
     const age=new Date().getFullYear()-yy;
     bgnr.textContent=age>0&&age<120?age:'?';
-    if(age<18){hint.textContent='STADTPULS ISCH AB 18';hint.style.color='rgba(255,45,0,0.6)';}
+    if(age<16){hint.textContent='EN STADTPULS-KONTO GITS AB 16';hint.style.color='rgba(255,45,0,0.6)';}
     else{hint.textContent='✓ MERCI';hint.style.color='rgba(200,255,0,0.5)';}
   }else{
     selYear=null;
