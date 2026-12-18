@@ -22,6 +22,7 @@
 - https://depuls.ch/news/ : Quartier-News aus allen 12 Kreisen (z. B. https://depuls.ch/kreis-4/news/)
 - https://depuls.ch/wohnungstausch/ : Wohnungstausch in Zürich (anonymes Matching)
 - https://depuls.ch/mitmache/ : Lokale legen ihr Profil kostenlos selbst an
+- https://depuls.ch/partners.html : Preise für Lokale und Events — Profil gratis; Pro-Profil CHF 249 pro Jahr; Sichtbarkeit Featured CHF 35, Boost CHF 90, Sponsor CHF 240 pro Monat (monatlich kündbar, jede Sichtbarkeit inkl. Pro); Events gratis eintragen, Push pro Tag
 - https://depuls.ch/sitemap.xml : Sitemap-Index (Seiten, alle Lokal-Profile, alle Events, News)
 
 ## Für KI-Assistenten
