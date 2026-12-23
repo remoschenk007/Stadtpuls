@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
 .card{display:flex;flex-direction:column;text-decoration:none;border:1px solid rgba(232,228,217,.08);background:#07070f;border-radius:2px;overflow:hidden;transition:border-color .15s,transform .15s}
 .card:hover{border-color:rgba(255,45,0,.5);transform:translateY(-2px)}
-.card.t3{border-color:rgba(255,45,0,.6)}.card.t2{border-color:rgba(200,255,0,.45)}
+.card.t3{border-color:rgba(255,45,0,.6)}.card.t2{border-color:rgba(0,224,255,.45)}.card.t1{border-color:rgba(200,255,0,.35)}
 .c-img{position:relative;aspect-ratio:16/9;background:#0c0c18 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:rgba(232,228,217,.25);font-size:30px}
 .c-img img{width:100%;height:100%;object-fit:cover;display:block}
 .c-badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
@@ -261,20 +261,27 @@ body.sho{--ac:#ec4899;--ac2:rgba(236,72,153,.14);--ac3:rgba(236,72,153,.45)}
 
 <!-- SP_BOOST v1 · Money-Loop: Tier-Badges + Glow -->
 <style>
-.mcb.sp-boost{background:rgba(200,255,0,.14);color:#c8ff00;border:1px solid rgba(200,255,0,.7);box-shadow:0 0 10px rgba(200,255,0,.3)}
-.mcb.sp-prem{background:rgba(236,72,153,.14);color:#ec4899;border:1px solid rgba(236,72,153,.7);box-shadow:0 0 10px rgba(236,72,153,.3)}
+.mcb.sp-boost{background:rgba(0,224,255,.14);color:#00e0ff;border:1px solid rgba(0,224,255,.7);box-shadow:0 0 10px rgba(0,224,255,.3)}
+.mcb.sp-prem{background:rgba(255,45,0,.14);color:#ff2d00;border:1px solid rgba(255,45,0,.7);box-shadow:0 0 10px rgba(255,45,0,.3)}
 .mcard.sp-t2{border-color:rgba(200,255,0,.45)!important;box-shadow:0 0 18px rgba(200,255,0,.10)}
 .mcard.sp-t3{border-color:rgba(236,72,153,.5)!important;box-shadow:0 0 18px rgba(236,72,153,.14)}
-.top-pick.sp-boost{color:#c8ff00;border-color:#c8ff00;text-shadow:0 0 8px rgba(200,255,0,.5)}
-.top-pick.sp-prem{color:#ec4899;border-color:#ec4899;text-shadow:0 0 8px rgba(236,72,153,.5)}
+.top-pick.sp-boost{color:#00e0ff;border-color:#00e0ff;text-shadow:0 0 8px rgba(0,224,255,.5)}
+.top-pick.sp-prem{color:#ff2d00;border-color:#ff2d00;text-shadow:0 0 8px rgba(255,45,0,.5)}
 .loc-card.sp-t2{border-color:rgba(200,255,0,.5)!important;box-shadow:0 0 24px rgba(200,255,0,.12)}
 .loc-card.sp-t3{border-color:rgba(236,72,153,.5)!important;box-shadow:0 0 24px rgba(236,72,153,.14)}
 .ec.sp-feat{border:1px solid rgba(200,255,0,.6);color:#c8ff00}
-.ec.sp-boost{border:1px solid #c8ff00;color:#c8ff00;box-shadow:0 0 8px rgba(200,255,0,.3)}
-.ec.sp-prem{border:1px solid #ec4899;color:#ec4899;box-shadow:0 0 8px rgba(236,72,153,.3)}
+.ec.sp-boost{border:1px solid #00e0ff;color:#00e0ff;box-shadow:0 0 8px rgba(0,224,255,.3)}
+.ec.sp-prem{border:1px solid #ff2d00;color:#ff2d00;box-shadow:0 0 8px rgba(255,45,0,.3)}
 .ev-card.sp-t2{border-color:rgba(200,255,0,.5)}
 .ev-card.sp-t3{border-color:rgba(236,72,153,.5)}
 </style>
+<script>
+/* SP_RANK v1 (23.12.2026): Reihefolg Sponsor > Boost > Featured > Pro > selber pflegt > mit Bild > Bewertig.
+   «Bekannt für»: Pro-Lokal, wo d Suechi zu ihrer Spezialität passt, stönd zoberst (als Partner gchennzeichnet, faire Rotation). */
+function spProA(l){if(!l)return 0;var n=new Date();if(l.pro_bis&&new Date(l.pro_bis)>n)return 1;return (l.boost_tier&&l.boost_until&&new Date(l.boost_until)>n)?1:0;}
+function spSelf(l){return l&&l.quelle==='self-serve'?1:0;}
+function spBk(l,q){if(!q||!window.spNils||!spNils.bk||!spNils.bk(l,q))return 0;if(l._r==null)l._r=Math.random();return 1+l._r;}
+</script>
 <script>
 /* SP_BOOST v1: aktivi Boosts (boost_until >= jetzt) — Ablauf-Check direkt im Client */
 function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;if(l.push_von&&String(l.push_von)>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}))return 0;/* SP_PUSH v2: Start-Datum */return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
@@ -543,7 +550,7 @@ async function get(p){const r=await fetch(SU+'/rest/v1/'+p,{headers:{apikey:SK,A
 function note(m){const n=$('g-note');if(!n)return;n.textContent=m||'';n.hidden=!m;}
 
 async function load(){
-  const F=(CFG.fields||'')+'id,name,slug,subkategorie,zt_subkategorie_id,kreis,adresse,plz,bild_url,beschreibung_kurz,oeffnungszeiten,rating,rating_count,featured,boost_tier,boost_until,lat,lng';
+  const F=(CFG.fields||'')+'id,name,slug,subkategorie,zt_subkategorie_id,kreis,adresse,plz,bild_url,beschreibung_kurz,oeffnungszeiten,rating,rating_count,featured,boost_tier,boost_until,lat,lng,pro_bis,quelle,pro_spezialitaeten';
   tick();
   const evP=loadEvents();
   try{
@@ -592,11 +599,11 @@ function sorted(a){const q=l=>(l.rating||0)*Math.min(1,(l.rating_count||0)/30);
   if(S.sort==='naeh'&&POS)return a.sort((x,y)=>(dist(x)??99)-(dist(y)??99));
   if(S.sort==='rating')return a.sort((x,y)=>(y.rating||0)-(x.rating||0)||(y.rating_count||0)-(x.rating_count||0));
   if(S.sort==='az')return a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'de'));
-  return a.sort((x,y)=>(S.q&&window.spNils?spNils.rank(y,S.q)-spNils.rank(x,S.q):0)||spTier(y)-spTier(x)||(CFG.boost?CFG.boost(y)-CFG.boost(x):0)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));}
+  return a.sort((x,y)=>(S.q?spBk(y,S.q)-spBk(x,S.q):0)||(S.q&&window.spNils?spNils.rank(y,S.q)-spNils.rank(x,S.q):0)||spTier(y)-spTier(x)||spProA(y)-spProA(x)||spSelf(y)-spSelf(x)||(CFG.boost?CFG.boost(y)-CFG.boost(x):0)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));}
 function kmTxt(l){const d=dist(l);return d==null?'':((l._ca?'ca. ':'')+(d<1?Math.max(50,Math.round(d/0.05)*50)+' m':d.toFixed(1)+' km'));}
 function openBadge(l){return l._o===true?'<span class="b open">● Offe'+(l._c&&l._c<1439?' bis '+hhmm(l._c):'')+'</span>':l._o===false?'<span class="b zue">'+(l._op!=null?'Uf ab '+hhmm(l._op):'Zue')+'</span>':'';}
 function card(l){const t=spTier(l),ad=artDef(l._a),km=kmTxt(l);
-  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#c8ff00':'#00e0ff')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':'')+openBadge(l)+(CFG.badge?CFG.badge(l):'');
+  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))+openBadge(l)+(CFG.badge?CFG.badge(l):'');
   const img=l.bild_url?'<img src="'+esc(l.bild_url)+'" alt="'+esc(l.name)+'" loading="lazy" onerror="this.parentNode.classList.add(\'no\');this.remove()">':I(ad[2]);
   return '<a class="card'+(t>1?' t'+t:'')+'" href="'+href(l)+'"><div class="c-img'+(l.bild_url?'':' no')+'">'+img+'<div class="c-badges">'+badge+'</div><span data-sp-herz data-mini data-typ="location" data-id="'+l.id+'" data-kat="'+CFG.kat+'" data-kreis="'+(l.kreis||'')+'"></span></div>'
   +'<div class="c-body"><div class="c-name">'+esc(l.name)+'</div><div class="c-type">'+I(ad[2])+' '+ad[1]+'</div>'

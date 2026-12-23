@@ -26,8 +26,8 @@
 {"@type":"Offer","name":"Pro-Profil","price":"249","priceCurrency":"CHF","priceSpecification":{"@type":"UnitPriceSpecification","price":"249","priceCurrency":"CHF","unitText":"pro Jahr"},"description":"Pro-Design, Galerie mit 6 Bildern, Speisekarte/Programm, «Bekannt für» zuoberst in der Suche, 1 Event-Push-Tag pro Monat."},
 {"@type":"Offer","name":"Featured (inkl. Pro)","price":"35","priceCurrency":"CHF","priceSpecification":{"@type":"UnitPriceSpecification","price":"35","priceCurrency":"CHF","unitText":"pro Monat"},"description":"Oben in der Kategorie-Liste mit Badge, monatlich kündbar."},
 {"@type":"Offer","name":"Boost (inkl. Pro)","price":"90","priceCurrency":"CHF","priceSpecification":{"@type":"UnitPriceSpecification","price":"90","priceCurrency":"CHF","unitText":"pro Monat"},"description":"Weiter oben, Boost-Highlight und Sichtbarkeit auf der Kreis-Seite."},
-{"@type":"Offer","name":"Sponsor (inkl. Pro)","price":"240","priceCurrency":"CHF","priceSpecification":{"@type":"UnitPriceSpecification","price":"240","priceCurrency":"CHF","unitText":"pro Monat"},"description":"Auf der Startseite, exklusiv 1 Platz pro Kreis."},
-{"@type":"Offer","name":"Event eintragen","price":"0","priceCurrency":"CHF","description":"Events gratis auf depuls.ch/events/; Push pro Tag: Hervorgehoben, Top-Event, Mega-Event."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was choschtet es Profil uf Stadtpuls?","acceptedAnswer":{"@type":"Answer","text":"Es Profil isch gratis, für immer. S Pro-Profil mit Galerie, Spiischarte und «Bekannt für» choschtet CHF 249 im Johr."}},{"@type":"Question","name":"Was choschtet Sichtbarkeit?","acceptedAnswer":{"@type":"Answer","text":"Featured CHF 35, Boost CHF 90 und Sponsor CHF 240 im Monet, monetlich kündbar. Jährlich zahlt gits rund 2 Mönet gratis. Jedi Sichtbarkeit enthaltet s Pro-Profil."}},{"@type":"Question","name":"Was choschtet en Event?","acceptedAnswer":{"@type":"Answer","text":"Events iitrage isch gratis. En Push ganz obe choschtet pro Tag: Hervorghobe ab CHF 5, Top-Event ab CHF 12, Mega-Event ab CHF 39 (Gründerpriis)."}}]}]}</script>
+{"@type":"Offer","name":"Sponsor (inkl. Pro)","price":"240","priceCurrency":"CHF","priceSpecification":{"@type":"UnitPriceSpecification","price":"240","priceCurrency":"CHF","unitText":"pro Monat"},"description":"Königsklasse: auf der Startseite, zuoberst in Kategorie und Kreis-Seite, exklusiv 1 Platz pro Kreis (12 Plätze), rotes Sponsor-Profil, «Sponsor vom Kreis» auf dem Profil, 4 Top-Event-Push-Tage pro Monat."},
+{"@type":"Offer","name":"Event eintragen","price":"0","priceCurrency":"CHF","description":"Events gratis auf depuls.ch/events/; Push pro Tag: Hervorgehoben, Top-Event, Mega-Event."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie wird d Reihefolg uf Stadtpuls gmacht?","acceptedAnswer":{"@type":"Answer","text":"Zersch chömed Sponsor, Boost und Featured, denn Pro-Profil, denn Lokal, wo ihres Profil selber pfleged, denn alli andere nach Bild und echte Bewertige. Wer öppis sueched, gseht zersch, was passt. Alli bezahlte Plätz sind als «Gsponsert» oder «Partner» gchennzeichnet."}},{"@type":"Question","name":"Was choschtet es Profil uf Stadtpuls?","acceptedAnswer":{"@type":"Answer","text":"Es Profil isch gratis, für immer. S Pro-Profil mit Galerie, Spiischarte und «Bekannt für» choschtet CHF 249 im Johr."}},{"@type":"Question","name":"Was choschtet Sichtbarkeit?","acceptedAnswer":{"@type":"Answer","text":"Featured CHF 35, Boost CHF 90 und Sponsor CHF 240 im Monet, monetlich kündbar. Jährlich zahlt gits rund 2 Mönet gratis. Jedi Sichtbarkeit enthaltet s Pro-Profil."}},{"@type":"Question","name":"Was choschtet en Event?","acceptedAnswer":{"@type":"Answer","text":"Events iitrage isch gratis. En Push ganz obe choschtet pro Tag: Hervorghobe ab CHF 5, Top-Event ab CHF 12, Mega-Event ab CHF 39 (Gründerpriis)."}}]}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- SP_PRIISE v1 (18.12.2026): Priis-Siite — Priise live us sp_preise -->
 <style>
@@ -61,15 +61,39 @@ a{color:inherit}
 .tog button em{font-style:normal;color:#c8ff00;margin-left:6px}
 .tog button.on em{color:#04040a;opacity:.7}
 /* Stufe-Charte */
-.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-@media(max-width:1100px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder{display:grid;grid-template-columns:minmax(0,2fr) 30px minmax(0,3fr);gap:0;align-items:stretch}
+/* SP_PRIISE v2 (23.12.2026): gliichs Design, aber 2 Gruppe — Profil | + | Sichtbarkeit */
+.grp{display:flex;flex-direction:column;min-width:0}
+.grp-h{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;padding:0 2px 10px;box-sizing:border-box;margin-bottom:14px;border-bottom:1px solid #ffffff1a;position:relative}
+.grp-h::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:64px;border-radius:2px}
+.g1 .grp-h::after{background:#f2c14e}.g2 .grp-h::after{background:#c8ff00}
+.grp-t{display:flex;align-items:baseline;gap:10px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#e8e4d9}
+.grp-t b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:0;line-height:.8}
+.g1 .grp-t b{color:#f2c14e}.g2 .grp-t b{color:#c8ff00}
+.grp-t i{font-style:normal;color:#8a877f;letter-spacing:1.5px}
+.grp-c{display:grid;gap:12px;flex:1}
+.g1 .grp-c{grid-template-columns:repeat(2,minmax(0,1fr))}.g2 .grp-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grp .tog{transform:scale(.86);transform-origin:right center}
+.grp-plus{display:flex;flex-direction:column;align-items:center;padding-top:66px}
+.grp-plus::before,.grp-plus::after{content:'';width:1px;flex:1;background:linear-gradient(#ffffff00,#ffffff33,#ffffff00)}
+.grp-plus span{width:26px;height:26px;border-radius:50%;border:1px solid #c8ff0080;color:#c8ff00;display:flex;align-items:center;justify-content:center;font-size:18px;margin:10px 0;background:#04040a}
+@media(max-width:1100px){.ladder{grid-template-columns:1fr}.grp-plus{flex-direction:row;padding:22px 0}.grp-plus::before,.grp-plus::after{width:auto;height:1px;flex:1;background:linear-gradient(90deg,#ffffff00,#ffffff33,#ffffff00)}.grp-plus span{margin:0 14px}}
+@media(max-width:760px){.g1 .grp-c,.g2 .grp-c{grid-template-columns:1fr}.grp-h{flex-wrap:wrap;height:auto}.grp .tog{transform:none}}
 .tc{--c:#8a877f;position:relative;border:1px solid #ffffff17;border-radius:18px;background:#0a0a12;padding:22px 18px 20px;display:flex;flex-direction:column;overflow:hidden}
 .tc::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
 .tc.pro{--c:#f2c14e;border-color:#f2c14e55;background:linear-gradient(180deg,#f2c14e10,#0a0a12 45%)}
 .tc.fea{--c:#c8ff00;border-color:#c8ff0066;box-shadow:0 0 0 1px #c8ff0026,0 18px 50px #c8ff0012}
 .tc.boo{--c:#00e0ff}
 .tc.spo{--c:#ff2d00}
+/* SP_KOENIGSKLASSE v1 (23.12.2026): Sponsor edel hervorhebe */
+.tc.spo{border-color:#ff2d0099;box-shadow:0 0 0 1px #ff2d0040,0 24px 70px #ff2d0030;transform:translateY(-12px);background:linear-gradient(180deg,#1a0a0a 0%,#0a0a12 55%);padding-top:44px}
+.spo-band{position:absolute;left:0;right:0;top:0;background:#ff2d00;color:#ffffff;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;text-align:center;padding:7px 6px;font-weight:500}
+.tc.spo .tc-cta{background:#ff2d00;color:#ffffff;border-color:#ff2d00;box-shadow:0 10px 30px #ff2d0040}
+.spo-frei{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:11px;color:#e8e4d9}
+.spo-frei i{width:7px;height:7px;border-radius:50%;background:#ff2d00;box-shadow:0 0 0 0 #ff2d0099;animation:spoPuls 1.8s infinite}
+.spo-frei b{color:#ff2d00;font-weight:500}
+@keyframes spoPuls{0%{box-shadow:0 0 0 0 #ff2d0099}70%{box-shadow:0 0 0 8px #ff2d0000}100%{box-shadow:0 0 0 0 #ff2d0000}}
+@media(max-width:1100px){.tc.spo{transform:none}}
 .tc-tag{position:absolute;top:14px;right:14px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 8px;border-radius:20px;background:var(--c);color:#04040a;font-weight:500}
 .tc-step{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63}
 .tc-name{font-size:34px;color:var(--c);margin-top:8px}
@@ -185,16 +209,15 @@ footer.pf a{text-decoration:none}
   <!-- 1 · LOKAL -->
   <section class="sec" id="lokal">
     <div class="sh">
-      <h2 class="cond"><span class="num">1</span>Dis Lokal<small>Vo gratis bis ganz obe. Jedi Stufe enthaltet alles vo de Stufe vorher.</small></h2>
-      <div class="tog" role="group" aria-label="Zahlig">
-        <button type="button" class="on" data-p="mt" onclick="setPer('mt')">Monetlich</button>
-        <button type="button" data-p="jahr" onclick="setPer('jahr')">Jährlich<em>2 Mönet gratis</em></button>
-      </div>
+      <h2 class="cond"><span class="num">1</span>Dis Lokal<small>Zersch wählsch dis Profil. Wenn du wotsch, chasch denn no Sichtbarkeit dezue bueche.</small></h2>
     </div>
 
     <div class="ladder">
+      <div class="grp g1">
+        <div class="grp-h"><div class="grp-t"><b>1</b>Dis Profil<i>· wähl eis</i></div></div>
+        <div class="grp-c">
       <article class="tc gra">
-        <div class="tc-step">Stufe 1</div>
+        <div class="tc-step">Basis</div>
         <h3 class="tc-name cond">Gratis</h3>
         <p class="tc-what">Dis Lokal isch uf Stadtpuls und wird gfunde.</p>
         <div class="tc-price"><span class="chf">CHF</span><span class="val">0</span><span class="per">für immer</span></div>
@@ -209,7 +232,7 @@ footer.pf a{text-decoration:none}
       </article>
 
       <article class="tc pro">
-        <div class="tc-step">Stufe 2</div>
+        <div class="tc-step">Premium</div>
         <h3 class="tc-name cond">Pro</h3>
         <p class="tc-what">Dis Profil gseht nach öppis us.</p>
         <div class="tc-price"><span class="chf">CHF</span><span class="val" id="p-pro">249</span><span class="per">pro Johr</span></div>
@@ -225,9 +248,20 @@ footer.pf a{text-decoration:none}
         <a class="tc-cta" href="#sogahts">Pro wähle</a>
       </article>
 
+        </div>
+      </div>
+      <div class="grp-plus" aria-hidden="true"><span>+</span></div>
+      <div class="grp g2">
+        <div class="grp-h"><div class="grp-t"><b>2</b>Meh Sichtbarkeit<i>· optional</i></div>
+          <div class="tog" role="group" aria-label="Zahlig">
+            <button type="button" class="on" data-p="mt" onclick="setPer('mt')">Monetlich</button>
+            <button type="button" data-p="jahr" onclick="setPer('jahr')">Jährlich<em>2 Mönet gratis</em></button>
+          </div>
+        </div>
+        <div class="grp-c">
       <article class="tc fea">
         <span class="tc-tag">Empfehlig</span>
-        <div class="tc-step">Stufe 3 · Sichtbarkeit</div>
+        <div class="tc-step">I de Kategorie</div>
         <h3 class="tc-name cond">Featured</h3>
         <p class="tc-what">Du stahsch obe i dinere Kategorie.</p>
         <div class="tc-price"><span class="chf">CHF</span><span class="val" data-t="featured">35</span><span class="per">pro Monet</span></div>
@@ -242,7 +276,7 @@ footer.pf a{text-decoration:none}
       </article>
 
       <article class="tc boo">
-        <div class="tc-step">Stufe 4 · Sichtbarkeit</div>
+        <div class="tc-step">+ Kreis-Siite</div>
         <h3 class="tc-name cond">Boost</h3>
         <p class="tc-what">No wiiter obe, au uf de Kreis-Siite.</p>
         <div class="tc-price"><span class="chf">CHF</span><span class="val" data-t="boost">90</span><span class="per">pro Monet</span></div>
@@ -257,8 +291,8 @@ footer.pf a{text-decoration:none}
       </article>
 
       <article class="tc spo">
-        <span class="tc-tag">1 pro Kreis</span>
-        <div class="tc-step">Stufe 5 · Sichtbarkeit</div>
+        <div class="spo-band">★ Königsklasse</div>
+        <div class="tc-step">+ Startsiite</div>
         <h3 class="tc-name cond">Sponsor</h3>
         <p class="tc-what">Dis Lokal uf de Startsiite.</p>
         <div class="tc-price"><span class="chf">CHF</span><span class="val" data-t="premium">240</span><span class="per">pro Monet</span></div>
@@ -268,9 +302,14 @@ footer.pf a{text-decoration:none}
           <li class="prev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8a877f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Alles vo Boost</li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Uf de Startsiite</li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Sponsor vo dim Kreis, exklusiv</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>4 Top-Event-Push-Täg pro Monet</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>«Sponsor vom Kreis» uf dim Profil</li>
         </ul>
+        <div class="spo-frei" id="spo-frei"><i></i><span>Nur 12 Plätz, 1 pro Kreis</span></div>
         <a class="tc-cta" href="#sogahts">Sponsor wärde</a>
       </article>
+        </div>
+      </div>
     </div>
     <div class="ladder-foot">
       <span>Sichtbarkeit: jede Monet kündbar.</span>
@@ -293,14 +332,15 @@ footer.pf a{text-decoration:none}
           <tr><th scope="row">Events gratis iitrage</th><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td class="colpro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">Bilder</th><td>1</td><td class="colpro">6</td><td>6</td><td>6</td><td>6</td></tr>
           <tr class="grp"><td colspan="6">Pro</td></tr>
-          <tr><th scope="row">Goldigs Pro-Design</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Pro-Design (Sponsor i Rot)</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">Spiischarte, Programm oder Priisliste</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">«Bekannt für»: bi de Suechi zoberst</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
-          <tr><th scope="row">1 Event-Push-Tag pro Monet</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Top-Event-Push-Täg pro Monet</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro">1</td><td>1</td><td>1</td><td>4</td></tr>
           <tr class="grp"><td colspan="6">Sichtbarkeit</td></tr>
           <tr><th scope="row">Obe i dinere Kategorie-Liste</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><span class="no" aria-label="nei">—</span></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">Uf dinere Kreis-Siite</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><span class="no" aria-label="nei">—</span></td><td><span class="no" aria-label="nei">—</span></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">Uf de Startsiite (1 pro Kreis)</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><span class="no" aria-label="nei">—</span></td><td><span class="no" aria-label="nei">—</span></td><td><span class="no" aria-label="nei">—</span></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+<tr><th scope="row">«Sponsor vom Kreis» uf em Profil</th><td><span class="no" aria-label="nei">—</span></td><td class="colpro"><span class="no" aria-label="nei">—</span></td><td><span class="no" aria-label="nei">—</span></td><td><span class="no" aria-label="nei">—</span></td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="ja"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
         </tbody>
       </table>
     </div>
@@ -342,6 +382,7 @@ footer.pf a{text-decoration:none}
   <section class="sec" id="froge">
     <div class="sh"><h2 class="cond">Frage &amp; Antworte</h2></div>
     <div class="faq">
+      <details><summary>Wie wird d Reihefolg uf Stadtpuls gmacht?</summary><p>Zersch chömed Sponsor, Boost und Featured, denn Pro-Profil, denn Lokal, wo ihres Profil selber pfleged, denn alli andere nach Bild und echte Bewertige. Wer öppis sueched, gseht zersch, was passt. Alli bezahlte Plätz sind als «Gsponsert» oder «Partner» gchennzeichnet.</p></details>
       <details><summary>Chan ich jederzit kündige?</summary><p>Ja. Sichtbarkeit (Featured, Boost, Sponsor) isch jede Monet kündbar. Wenn du jährlich zahlsch, lauft sie 1 Johr. S Pro-Profil lauft immer 1 Johr.</p></details>
       <details><summary>Wie zahl ich?</summary><p>Du überchunnsch e Rechnig, zahlbar per TWINT oder Überwiisig. Bald chasch au direkt online zahle.</p></details>
       <details><summary>Bruch ich Pro, wenn ich Sichtbarkeit bueche?</summary><p>Nei. Pro isch i jedere Sichtbarkeit scho dinne, du zahlsch nüt extra.</p></details>
@@ -437,5 +478,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(fa
 window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
 </script>
 <!-- /SP_MENU -->
+<script>
+/* SP_KOENIGSKLASSE v1: freii Sponsor-Kreis live us de Datebank zelle */
+(function(){try{
+  if(typeof SU==='undefined'||typeof SK==='undefined')return;var U=SU,K=SK;
+  fetch(U+'/rest/v1/locations?select=kreis&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString()),
+    {headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!Array.isArray(d))return;var b={};d.forEach(function(x){if(x.kreis)b[x.kreis]=1;});
+    var frei=Math.max(0,12-Object.keys(b).length),el=document.querySelector('#spo-frei span');if(!el)return;
+    el.innerHTML=frei>0?'Nur 12 Plätz · no <b>'+frei+' vo 12</b> frei':'<b>Alli 12 Plätz vergeh</b> · Warteliste uf Aafrog';
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>

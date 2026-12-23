@@ -218,6 +218,32 @@ def mark_clean(locs):
             CLEAN_IDS.add(l.get('id'))
 
 
+# SP_PRO_SSR v1 (23.12.2026): Pro-Inhält («Bekannt für», Galerie, Charte) au für Google & KI (ohni JS)
+def _pro_aktiv(loc):
+    import datetime as _dt
+    now = _dt.datetime.now(_dt.timezone.utc)
+    def _ok(v):
+        try:
+            t = _dt.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=_dt.timezone.utc)
+            return t > now
+        except Exception:
+            return False
+    if loc.get('pro_bis') and _ok(loc.get('pro_bis')):
+        return True
+    return bool(loc.get('boost_tier') and loc.get('boost_until') and _ok(loc.get('boost_until')))
+
+def _pro_daten(loc):
+    if not _pro_aktiv(loc):
+        return [], [], ''
+    sp = [str(x).strip() for x in (loc.get('pro_spezialitaeten') or []) if str(x or '').strip()][:6]
+    gal = [u for u in (loc.get('pro_galerie') or []) if isinstance(u, str) and u.startswith('https://')][:6]
+    k = loc.get('pro_karte_url') or ''
+    k = k if isinstance(k, str) and k.startswith('https://') else ''
+    return sp, gal, k
+
+
 def render_page(template, loc, cat_key, cfg):
     slug = loc_slug(loc, cat_key)
     url_path = f"/{cfg['out_dir']}/{slug}/"
@@ -284,6 +310,15 @@ def render_page(template, loc, cat_key, cfg):
     if cat_key == 'gastro':
         schema["servesCuisine"] = sub
         schema["priceRange"] = "CHF"
+    _psp, _pgal, _pk = _pro_daten(loc)
+    if _psp:
+        if cat_key == 'gastro':
+            schema["servesCuisine"] = [sub] + [x for x in _psp if x != sub]
+        schema["keywords"] = ', '.join(_psp)
+    if _pgal:
+        schema["image"] = [bild] + [u for u in _pgal if u != bild]
+    if _pk and cat_key == 'gastro':
+        schema["hasMenu"] = _pk
     _oh = _schema_opening_hours(loc.get('oeffnungszeiten'))
     if _oh:
         schema["openingHours"] = _oh
@@ -325,6 +360,12 @@ def render_page(template, loc, cat_key, cfg):
         rich_html = ''.join(f'<p style="font-size:13px;line-height:1.6;margin:0 0 10px">{p_}</p>' for p_ in _ps)
         if loc.get('quelle') != 'self-serve' and loc.get('beschreibung'):
             rich_html += '<p style="font-size:11px;opacity:.6;margin:0 0 14px">Beschriibig: Zürich Tourismus</p>'
+        if _psp:
+            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">{name_esc} isch bekannt für</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
+                          + ''.join(f'<li>{_html.escape(x)}</li>' for x in _psp) + '</ul>')
+        if _pk:
+            _kl = {'gastro': 'Spiischarte', 'nachtleben': 'Charte', 'shopping': 'Sortiment & Priis', 'kultur': 'Programm'}.get(cat_key, 'Charte')
+            rich_html += f'<p style="font-size:13px;margin:0 0 14px"><a href="{_html.escape(_pk)}">{_kl} vo {name_esc}</a></p>'
         _hl = _hours_lines(loc.get('oeffnungszeiten'))
         if _hl:
             rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Öffnigsziite {name_esc}</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'

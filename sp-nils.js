@@ -108,9 +108,15 @@
 
   var DESC={},loaded=false,loading=false,waiters=[],CACHE={},CQ='';
   function txt(o){return DESC[o.id]||'';}
+  /* SP_RANK v1 (23.12.2026): «Bekannt für» vo aktive Pro-Lokal zählt wie de Name */
+  function isPro(o){var n=new Date();if(o.pro_bis&&new Date(o.pro_bis)>n)return true;return !!(o.boost_tier&&o.boost_until&&new Date(o.boost_until)>n);}
+  function spez(o){return (isPro(o)&&Array.isArray(o.pro_spezialitaeten))?norm(o.pro_spezialitaeten.join(' · ')):'';}
+  function bkHit(z,w){if(!z||w.length<3)return false;if(z.indexOf(w)>=0)return true;var g=group(w);
+    if(g)for(var i=0;i<g.t.length;i++)if(has(z,g.t[i]))return true;return false;}
   function tier(o,w){
     var n=norm(o._s||''),d=txt(o),g=group(w);
     if(n.indexOf(w)>=0)return 3;
+    if(bkHit(spez(o),w))return 3;
     if(g){
       for(var i=0;i<g.t.length;i++)if(has(n,g.t[i]))return 3;
       if(d)for(i=0;i<g.t.length;i++)if(has(d,g.t[i]))return 2;
@@ -125,6 +131,9 @@
   var N={
     stop:function(w){return !!STOPSET[norm(w)];},
     hit:function(o,w){return tier(o,norm(w))>0;},
+    bk:function(o,q){var z=spez(o);if(!z)return 0;
+      var t=norm(q).split(/\s+/).filter(function(w){return w&&!STOPSET[w]&&!/^\d+$/.test(w)&&w!=='kreis';});
+      for(var i=0;i<t.length;i++)if(bkHit(z,t[i]))return 1;return 0;},
     rank:function(o,q){
       if(q!==CQ){CACHE={};CQ=q;}
       if(CACHE[o.id]!=null)return CACHE[o.id];

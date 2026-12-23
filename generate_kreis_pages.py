@@ -134,10 +134,42 @@ footer{{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spac
 
 TODAY = datetime.date.today().isoformat()
 total = 0
+
+# SP_RANK v1 (23.12.2026): Sponsor > Boost > Featured > Pro > selber pflegt > Bewertig — bezahlti gchennzeichnet
+def _sp_ts(v):
+    try:
+        return datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+    except Exception:
+        return None
+_SP_NOW = datetime.datetime.now(datetime.timezone.utc)
+def _sp_aktiv(v):
+    t = _sp_ts(v)
+    if t is None:
+        return False
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    return t > _SP_NOW
+def _sp_tier(l):
+    if not l.get('boost_tier') or not _sp_aktiv(l.get('boost_until')):
+        return 0
+    return {'premium': 3, 'boost': 2, 'featured': 1}.get(l.get('boost_tier'), 0)
+def _sp_pro(l):
+    return 1 if (_sp_aktiv(l.get('pro_bis')) or _sp_tier(l)) else 0
+def _sp_key(l):
+    return (-_sp_tier(l), -_sp_pro(l), -(1 if l.get('quelle') == 'self-serve' else 0),
+            -(l.get('rating') or 0), -(l.get('rating_count') or 0))
+def _sp_label(l):
+    t = _sp_tier(l)
+    if t:
+        return ' <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;border:1px solid #ff2d0066;border-radius:20px;padding:2px 7px;margin-left:6px">Gsponsert</span>'
+    if _sp_pro(l):
+        return ' <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#f2c14e;border:1px solid #f2c14e66;border-radius:20px;padding:2px 7px;margin-left:6px">Partner</span>'
+    return ''
 qde_map = {1:'Altstadt und City',2:'Enge und Wollishofen',3:'Wiedikon',4:'Langstrasse',5:'Industriequartier',6:'Unterstrass und Oberstrass',7:'Hottingen und Fluntern',8:'Seefeld',9:'Altstetten und Albisrieden',10:'Höngg und Wipkingen',11:'Oerlikon und Affoltern',12:'Schwamendingen'}
 for kat, K in KATEGORIEN.items():
   for n, (qname, intro) in KREIS.items():
-    locs = fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count&kategorie=eq.{kat}&aktiv=eq.true&kreis=eq.{n}&order=rating.desc.nullslast,rating_count.desc.nullslast&limit=10")
+    locs = fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count,boost_tier,boost_until,pro_bis,quelle&kategorie=eq.{kat}&aktiv=eq.true&kreis=eq.{n}&order=rating.desc.nullslast,rating_count.desc.nullslast&limit=500")
+    locs = sorted(locs, key=_sp_key)[:10]
     if len(locs) < MIN_LOKALE:
         print(f"SKIP {kat}/kreis-{n}: nur {len(locs)} Lokal (< {MIN_LOKALE})")
         continue
@@ -148,12 +180,12 @@ for kat, K in KATEGORIEN.items():
         r = l.get('rating')
         rtxt = f"★ {r:.1f}" if r else "—"
         href = K['profil'](l)
-        rows.append(f'  <a class="loc" href="{href}"><span><b>{name}</b><br><span class="sub">{sub}</span></span><span class="r">{rtxt}</span></a>')
+        rows.append(f'  <a class="loc" href="{href}"><span><b>{name}</b>{_sp_label(l)}<br><span class="sub">{sub}</span></span><span class="r">{rtxt}</span></a>')
         items.append({"@type":"ListItem","position":i+1,"name":l.get('name') or '',"url":D+href})
     qde = qde_map[n]
     faq_pairs = [
-      (f"Wo {K['faqv']} am beste im Kreis {n}?", f"Di Top-Adresse vom Kreis {n} stönd grad obe uf dere Siite — sortiert nach echte Bewertige. Für alli mit Filter: d Live-Liste.",
-       f"Wo {K['faqv_de']} am besten in Zürich Kreis {n}?", f"Die Top-Adressen im Kreis {n} ({qde}) sind auf dieser Seite nach echten Bewertungen sortiert. Die vollständige, filterbare Liste gibt es auf depuls.ch/{K['pfad']}.html."),
+      (f"Wo {K['faqv']} am beste im Kreis {n}?", f"Di Top-Adresse vom Kreis {n} stönd grad obe uf dere Siite — sortiert nach echte Bewertige. Partner und gsponserti Iiträg stönd zoberst und sind gchennzeichnet. Für alli mit Filter: d Live-Liste.",
+       f"Wo {K['faqv_de']} am besten in Zürich Kreis {n}?", f"Die Top-Adressen im Kreis {n} ({qde}) sind auf dieser Seite nach echten Bewertungen sortiert, Partner und gesponserte Einträge stehen oben und sind gekennzeichnet. Die vollständige, filterbare Liste gibt es auf depuls.ch/{K['pfad']}.html."),
       (f"Was hät im Kreis {n} jetzt offe?", "D Live-Liste zeigt de OFFE-Status in Echtzeit — berechnet uf Züri-Zit.",
        f"Was hat im Kreis {n} jetzt geöffnet?", "Die Live-Liste auf Stadtpuls zeigt den Öffnungsstatus in Echtzeit, berechnet auf Zürcher Zeit.")]
     faq_html = '\n'.join(f'  <details><summary>{esc(q)}</summary><div>{esc(a)}</div></details>' for q,a,_,_ in faq_pairs)

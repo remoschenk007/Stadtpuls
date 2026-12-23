@@ -192,6 +192,8 @@ def clean_footer(s):
     s = s.replace('raimondo*', 'raimondo').replace('RAIMONDO*', 'RAIMONDO')
     # SP_FOOTER v11 (18.12.2026): «Partner werde» heisst jetzt «Priise» (partners.html = Priis-Siite)
     s = s.replace('partners.html">Partner werde</a>', 'partners.html">Priise</a>')
+    # SP_FOOTER v13 (23.12.2026): «Kooperatione» weg — zeigt uf di gliich Siite wie «Priise»
+    s = re.sub(r'\s*<li><a href="/?partners\.html">Kooperatione</a></li>', '', s)
     # SP_FOOTER v12 (18.12.2026): Rechts-Links absolut (au i Unterordner) + AGB-Link
     s = s.replace('href="impressum.html"', 'href="/impressum.html"').replace('href="datenschutz.html"', 'href="/datenschutz.html"')
     if 'href="/agb.html"' not in s:
