@@ -149,6 +149,10 @@ select{appearance:none;-webkit-appearance:none}
     <label class="f">Beschrieb</label>
     <textarea id="f-desc" placeholder="Was macht dis Lokal uus?" oninput="updSeo()"></textarea>
     <div class="hint" id="cc">0 Zeiche</div>
+    <!-- SP_EIGE_TEXT v1 (23.12.2026): bi übernoh Profil en eigene Beschrieb (gege Second Content) -->
+    <div id="own-hint" style="display:none;border:1px solid #c8ff0055;background:#c8ff000a;border-radius:10px;padding:11px 13px;margin-top:8px;font-size:11px;line-height:1.6;color:#d8d5cc">
+      <b style="color:#c8ff00;font-weight:500">Schriib dis Lokal i dine eigene Wort.</b> Bis jetzt stoht do en Text vo Zürich Tourismus. En eigene Beschrieb macht dis Profil einzigartig, und Google zeigt's besser. Mindestens 120 Zeiche, z. B.: Was isch eues Ding? Für wen? Was mached ihr anders?
+    </div>
 
     <div class="seo" id="seo">
       <div class="l">● So gseht's bi Google & KI uus</div>
@@ -298,7 +302,9 @@ async function boot(){
     setv('f-name',data.name); setv('f-sub',data.subkategorie); setv('f-adr',data.adresse);
     setv('f-plz',data.plz); setv('f-ort',data.stadt||'Zürich');
     setv('f-tel',data.telefon); setv('f-email',data.email); setv('f-web',data.website);
-    setv('f-desc',stripHtml(data.beschreibung));
+    ST.oldDesc=stripHtml(data.beschreibung);ST.needOwn=data.quelle!=='self-serve';
+    if(ST.needOwn){document.getElementById('own-hint').style.display='block';document.getElementById('f-desc').placeholder='Zum Biispiil: Mir sind es chliises Familie-Restaurant im Kreis 4 und mached sit 1998 Holzofe-Pizza …';}
+    else setv('f-desc',ST.oldDesc);
     if(data.oeffnungszeiten){const alt=Array.isArray(data.oeffnungszeiten)?data.oeffnungszeiten.join(' · '):String(data.oeffnungszeiten);const e=document.getElementById('oz-alt');if(e&&alt&&alt!=='[object Object]')e.innerHTML='▸ Aktuell hinterlegt: <b>'+esc(alt)+'</b> — unten scho iitreit — bitte prüefe.';}
     if(window.spHoursPrefill)window.spHoursPrefill(data.oeffnungszeiten);
     // Sparte + Unterkategorie vorwähle (SP_SPARTE_PICKER)
@@ -345,6 +351,10 @@ async function uploadImg(file){
   if(error) throw error;
   return sb.storage.from('self-serve').getPublicUrl(path).data.publicUrl;
 }
+/* SP_EIGE_TEXT v1: wie viel vom neue Text isch us em alte kopiert? (5-Wort-Stück) */
+function spAehnlich(a,b){const w=x=>String(x||'').toLowerCase().replace(/[^a-z0-9äöüàéèç]+/g,' ').trim().split(' ').filter(Boolean);
+  const A=w(a),B=w(b);if(!B.length||A.length<5)return false;const set=new Set();for(let i=0;i+5<=B.length;i++)set.add(B.slice(i,i+5).join(' '));
+  let n=0,t=0;for(let i=0;i+5<=A.length;i++){t++;if(set.has(A.slice(i,i+5).join(' ')))n++;}return t>0&&n/t>0.4;}
 function showErr(t){const e=document.getElementById('err');e.textContent=t;e.className='msg err';}
 function clearErr(){document.getElementById('err').className='msg';}
 
@@ -353,6 +363,9 @@ window.submitEdit=async function(){
   if(!val('f-name')){showErr('De Lokal-Name darf nöd leer sii.');return;}
   {const pe=window.spPickCheck&&window.spPickCheck();if(pe){showErr(pe);return;}}
   if(!val('p-vn')||!val('p-nn')||!val('p-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon).');return;}
+  if(ST.needOwn){const d=val('f-desc');
+    if(d.length<120){showErr('Bitte schriib en eigene Beschrieb vo mindestens 120 Zeiche (jetzt '+d.length+').');return;}
+    if(spAehnlich(d,ST.oldDesc)){showErr('De Beschrieb isch fascht de gliich wie de alt Text. Bitte schriib en i dine eigene Wort.');return;}}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('p-mail'))){showErr('Bitte e gültigi E-Mail für d Bestätigung iigäh — dörthi schicked mir dir de Code.');return;}
   const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
   try{
