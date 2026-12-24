@@ -341,6 +341,7 @@ body.np-spo .np-ph{border-color:#ff2d0066;background:linear-gradient(135deg,#ff2
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
 <script src="/sp-herz.js"></script><!-- SP_HERZ v1 -->
+<script src="/sp-sponsor.js"></script><!-- SP_SPONSOR v1 -->
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
 <body data-location-id="35442060-8c2f-42c0-b0bd-44d4faad72d7">
@@ -628,12 +629,15 @@ function renderProfil(l,similar){
   +'</div>'
   +'<h1 class="np-name profil-name">'+l.name+'</h1>'
   +'<div class="np-sub"><span class="np-pin">◉</span> '+adresseVoll+(l.rating?' &nbsp;·&nbsp; <span class="np-rate">★ '+l.rating+'</span>':'')+'</div>'
+  +(window.spS?spS.hero(l,'gastro'):'')
   +'</div></section>'
 
   +'<div class="np-wrap"><div class="np-grid"><main>'
     +'<div class="np-gps"><div class="np-gps-ic"><i class=spi-compass></i></div><div class="np-gps-tx"><div class="np-gps-t1">Wie chum ich hi?</div><div class="np-gps-t2">Live Fussweg + ÖV ab dim Standort</div></div><div class="np-gps-btn" id="jnyGoBtn" onclick="'+jnyOnclick+'"><i class=spi-pin></i> GPS an</div></div><div id="jnyResult"></div>'
+    +(window.spS?spS.top(l,'gastro'):'')
     +npProHTML(l)
     +((l.beschreibung||l.beschreibung_kurz)?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Über '+sub.n+'</h2></div><p class="np-about">'+(l.beschreibung||l.beschreibung_kurz)+'</p></section>':'')
+    +(window.spS?spS.bottom(l,'gastro'):'')
     +'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Öffnigsziite</h2></div>'+npHours(l.oeffnungszeiten,offeStatus)+'</section>'
     +(l.adresse?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Standort</h2></div><div class="np-map"><iframe src="https://www.google.com/maps?q='+mapQuery+'&output=embed&z=16&hl=de" loading="lazy" allowfullscreen></iframe></div></section>':'')
   +'</main>'
@@ -647,6 +651,7 @@ function renderProfil(l,similar){
       +(offeStatus===true?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-open"><span class="np-dot"></span>Jetzt offe</span></div>':offeStatus===false?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-cl"><span class="np-dot"></span>Geschlosse</span></div>':'')
       +(l.rating?'<div class="np-irow"><span class="np-k">Rating</span><span class="np-v np-rate">'+l.rating+' ★</span></div>':'')
       +(l.telefon?'<div class="np-irow"><span class="np-k">Telefon</span><span class="np-v">'+l.telefon+'</span></div>':'')
+      +(window.spS?spS.info(l):'')
       +(l.website?'<div class="np-irow"><span class="np-k">Website</span><span class="np-v"><a href="'+l.website+'" target="_blank" rel="noopener">öffne →</a></span></div>':'')
     +'</div>'
     +'<div class="np-mini">'
@@ -671,7 +676,7 @@ function renderProfil(l,similar){
   +'</aside>'
   +'</div></div>'
 
-  +(simCards?'<div class="np-wrap"><section class="np-sim"><div class="np-sh"><span class="np-bar"></span><h2>Ähnlichi Lokal</h2></div><div class="np-sim-grid">'+simCards+'</div></section></div>':'');
+  +(simCards&&!(window.spS&&spS.isSpo(l))?'<div class="np-wrap"><section class="np-sim"><div class="np-sh"><span class="np-bar"></span><h2>Ähnlichi Lokal</h2></div><div class="np-sim-grid">'+simCards+'</div></section></div>':'');
 }
 
 // SP_PRO v1 (18.12.2026) — Pro-Profil: aktiv solang pro_bis i de Zuekunft ODER e Sichtbarkeit (boost) lauft

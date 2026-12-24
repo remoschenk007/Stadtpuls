@@ -316,6 +316,7 @@ body.np-spo .np-ph{border-color:#ff2d0066;background:linear-gradient(135deg,#ff2
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
 <script src="/sp-herz.js"></script><!-- SP_HERZ v1 -->
+<script src="/sp-sponsor.js"></script><!-- SP_SPONSOR v1 -->
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
 <body data-location-id="ee71f0ef-29bc-4a07-8d14-21f9e8fb1407">
@@ -615,11 +616,14 @@ function renderProfil(l,similar,venueEvents){
   +'</div>'
   +'<h1 class="np-name">'+l.name+'</h1>'
   +'<div class="np-sub"><span class="np-pin">◉</span> '+adresseVoll+(l.rating?' &nbsp;·&nbsp; <span class="np-rate">★ '+l.rating+'</span>':'')+'</div>'
+  +(window.spS?spS.hero(l,'kultur'):'')
   +'</div></section>'
   +'<div class="np-wrap"><div class="np-grid"><main>'
     +'<div class="np-gps"><div class="np-gps-ic"><i class=spi-compass></i></div><div class="np-gps-tx"><div class="np-gps-t1">Wie chum ich hi?</div><div class="np-gps-t2">Live Fussweg + ÖV ab dim Standort</div></div><div class="np-gps-btn" id="jnyGoBtn" onclick="'+jnyOnclick+'"><i class=spi-pin></i> GPS an</div></div><div id="jnyResult"></div>'
+    +(window.spS?spS.top(l,'kultur'):'')
     +npProHTML(l)
     +((l.beschreibung||l.beschreibung_kurz)?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Über de Ort</h2></div><p class="np-about">'+(l.beschreibung||l.beschreibung_kurz)+'</p></section>':'')
+    +(window.spS?spS.bottom(l,'kultur'):'')
     +'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Öffnigsziite</h2></div>'+npHours(l.oeffnungszeiten,offeStatus)+'</section>'
     +(veList.length?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Events do</h2></div><div class="np-hours">'+veList.map(function(ev){var dt=ev.datum_start?new Date(ev.datum_start).toLocaleDateString("de-CH",{day:"2-digit",month:"short"}):"";var ut=ev.uhrzeit_start?ev.uhrzeit_start.slice(0,5):"";return '<div class="np-hrow"><span class="np-day" style="min-width:78px;color:#c8ff00">'+dt+'</span><span class="np-time">'+(ev.titel||"")+(ut?' <span class="np-sep">·</span> '+ut:"")+'</span></div>';}).join('')+'</div></section>':'')
     +(l.adresse?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Standort</h2></div><div class="np-map"><iframe src="https://www.google.com/maps?q='+npMap+'&output=embed&z=16&hl=de" loading="lazy" allowfullscreen></iframe></div></section>':'')
@@ -633,6 +637,7 @@ function renderProfil(l,similar,venueEvents){
       +(offeStatus===true?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-open"><span class="np-dot"></span>Jetzt offe</span></div>':offeStatus===false?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-cl"><span class="np-dot"></span>Geschlosse</span></div>':'')
       +(l.rating?'<div class="np-irow"><span class="np-k">Rating</span><span class="np-v np-rate">'+l.rating+' ★</span></div>':'')
       +(l.telefon?'<div class="np-irow"><span class="np-k">Telefon</span><span class="np-v">'+l.telefon+'</span></div>':'')
+      +(window.spS?spS.info(l):'')
       +(l.website?'<div class="np-irow"><span class="np-k">Website</span><span class="np-v"><a href="'+l.website+'" target="_blank" rel="noopener">öffne →</a></span></div>':'')
     +'</div>'
     +'<div class="np-mini">'
@@ -656,7 +661,7 @@ function renderProfil(l,similar,venueEvents){
     +'<a class="np-back" href="/kultur.html">← Zrugg</a>'
   +'</aside>'
   +'</div></div>'
-  +(simCards?'<div class="np-wrap"><section class="np-sim"><div class="np-sh"><span class="np-bar"></span><h2>Ähnlichi Kultur-Orte</h2></div><div class="np-sim-grid">'+simCards+'</div></section></div>':'');
+  +(simCards&&!(window.spS&&spS.isSpo(l))?'<div class="np-wrap"><section class="np-sim"><div class="np-sh"><span class="np-bar"></span><h2>Ähnlichi Kultur-Orte</h2></div><div class="np-sim-grid">'+simCards+'</div></section></div>':'');
 }
 
 // SP_PRO v1 (18.12.2026) — Pro-Profil: aktiv solang pro_bis i de Zuekunft ODER e Sichtbarkeit (boost) lauft
@@ -730,7 +735,9 @@ async function loadProfil(){
     // GRAD DIS ZIT DA — echti Eventfrog-Events am gliche Ort (erschte Wort vom Name als Match)
     let venueEvents=[];
     try{
-      const firstWord=(l.name||'').split(' ')[0];
+      const _w=(l.name||'').split(' ');
+      /* SP_VENUE_FIX v1: «Galerie …», «Museum …» usw. mit 2 Wörter sueche, susch chömed fremdi Events */
+      const firstWord=/^(galerie|gallery|museum|theater|kino|atelier|kunst|kunstraum|kulturhaus|kultur|haus|zentrum|verein|forum|studio|club|bar|das|der|die|the|zürich|zürcher|züri)$/i.test(_w[0])&&_w[1]?_w[0]+' '+_w[1]:_w[0];
       if(firstWord&&firstWord.length>2){
         const today=new Date().toISOString().split('T')[0];
         venueEvents=await sbGet('eventfrog_events?select=id,ef_id,titel,datum_start,uhrzeit_start,venue_name,eintritt_typ&aktiv=eq.true&venue_name=ilike.*'+encodeURIComponent(firstWord)+'*&datum_start=gte.'+today+'&order=datum_start.asc&limit=5');
