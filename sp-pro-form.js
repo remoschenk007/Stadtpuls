@@ -101,21 +101,36 @@ var CSS='.spp{margin-top:26px}.spp-l{font-size:9px;letter-spacing:2px;text-trans
 +'.spp-k{display:flex;align-items:center;gap:12px;border:1px dashed #ffffff33;border-radius:12px;padding:10px;cursor:pointer}.spp-k.has{border-style:solid}'
 +'.spp-kt{width:54px;height:70px;border-radius:6px;background:#14141d center top/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:1px;color:#f2c14e}'
 +'.spp-ks{font-size:12px;color:#cdcabf}.spp-ks small{display:block;font-size:10px;color:#8a877f;margin-top:3px}'
++'.spp-o,.spp-vo{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.spp-ch.d{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.spp-ch.d{grid-template-columns:1fr}}.spp-o.vis.on{border-color:#00e0ff;background:#00e0ff0f}.spp-o.vis .spp-n{color:#00e0ff}.spp-o.vis.on .spp-r{border-color:#00e0ff;background:radial-gradient(circle,#00e0ff 45%,transparent 50%)}.spp-v{display:none;margin-top:14px;border:1px solid #00e0ff55;border-radius:14px;padding:16px}.spp-v.on{display:block}.spp-vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:560px){.spp-vg{grid-template-columns:1fr}}.spp-vo{font:inherit;font-size:13px;line-height:1.5;text-align:left;border:1px solid #ffffff33;border-radius:11px;background:none;color:#cdcabf;padding:13px;cursor:pointer}.spp-vo b{display:block;font-size:16px;font-weight:500;color:var(--vc)}.spp-vo.on{border-color:var(--vc);background:#ffffff0a}.spp-vp{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.spp-fest{border:1px solid var(--vc);border-radius:14px;padding:16px;font-size:13px;line-height:1.6;color:#cdcabf}.spp-fest b{display:block;font-size:17px;font-weight:500;color:var(--vc)}'
 +'.spp-sum{margin-top:14px;font-size:11px;color:#cdcabf;border-top:1px solid #f2c14e33;padding-top:12px}.spp-sum b{color:#f2c14e;font-weight:500}';
 
 function card(pro){
-  if(!pro)return '<button type="button" class="spp-o'+(S.pro?'':' on')+'" onclick="spPro.pick(false)"><span class="spp-r"></span><div class="spp-n">Gratis</div><div class="spp-p"><b>CHF 0</b> · für immer</div><ul><li>'+OK.replace('#f2c14e','#8a877f')+'Profil mit 1 Titelbild</li><li>'+OK.replace('#f2c14e','#8a877f')+'Events gratis iitrage</li></ul></button>';
-  return '<button type="button" class="spp-o pro'+(S.pro?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Johr · ca. CHF <span class="spp-pm">21</span> im Monet</div>'
+  if(!pro)return '<button type="button" class="spp-o'+(S.pro||S.paket?'':' on')+'" onclick="spPro.pick(false)"><span class="spp-r"></span><div class="spp-n">Gratis</div><div class="spp-p"><b>CHF 0</b> · für immer</div><ul><li>'+OK.replace('#f2c14e','#8a877f')+'Profil mit 1 Titelbild</li><li>'+OK.replace('#f2c14e','#8a877f')+'Events gratis iitrage</li></ul></button>';
+  return '<button type="button" class="spp-o pro'+(S.pro&&!S.paket?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Johr · ca. CHF <span class="spp-pm">21</span> im Monet</div>'
    +'<ul><li>'+OK+'Goldigs Pro-Design</li><li>'+OK+'Galerie mit 6 Bilder</li><li>'+OK+'<span class="spp-kl">Spiischarte</span> zum Aaluege</li><li>'+OK+'«Bekannt für»: bi de Suechi zoberst</li><li>'+OK+'1 Event-Push-Tag pro Monet</li></ul></button>';
 }
+/* SP_PAKET v1 (24.12.2026): 3. Charte «Meh Sichtbarkeit» — Pro isch drin inklusiv, Bstellig gaht grad mit */
+var VIS={featured:{n:'Featured',c:'#c8ff00',mt:35,jahr:29,s:'Obe i dinere Kategorie'},boost:{n:'Boost',c:'#00e0ff',mt:90,jahr:75,s:'Au uf dinere Kreis-Siite'},premium:{n:'Sponsor',c:'#ff2d00',mt:240,jahr:199,s:'Uf de Startsiite, 1 pro Kreis'}};
+var VERGEH=[];
+function visPreis(k,d){var v=VIS[k];return d==='jahr'?v.jahr*12:v.mt*3;} /* SP_BINDIG v1: Start 3 Mönet im Voruus */
+function visText(){var v=VIS[S.paket];return 'CHF '+visPreis(S.paket,S.dauer).toLocaleString('de-CH')+(S.dauer==='jahr'?' für 1 Johr (CHF '+v.jahr+' im Monet)':' für 3 Mönet (CHF '+v.mt+' im Monet)');}
+function kreisJetzt(){var m={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12},p=$('f-plz');return m[p?p.value.trim():'']||S.kreis||'';}
+function visCard(){return '<button type="button" class="spp-o vis'+(S.paket?' on':'')+'" onclick="spPro.vis(\'\')"><span class="spp-r"></span><div class="spp-n">Meh Sichtbarkeit</div><div class="spp-p"><b>ab CHF '+VIS.featured.jahr+'</b> im Monet</div><ul><li>'+OK+'Pro isch inklusiv</li><li>'+OK+'Obe i dinere Kategorie</li><li>'+OK+'Uf Wunsch Kreis- und Startsiite</li></ul></button>';}
+function visBox(){if(!S.paket)return '';
+  return '<div class="spp-v on"><div class="spp-l">Wo wotsch gseh wärde?</div><div class="spp-vg">'+Object.keys(VIS).map(function(k){var v=VIS[k];return '<button type="button" class="spp-vo'+(S.paket===k?' on':'')+'" aria-pressed="'+(S.paket===k)+'" style="--vc:'+v.c+'" onclick="spPro.vis(\''+k+'\')"><b>'+v.n+'</b>CHF '+(S.dauer==='jahr'?v.jahr:v.mt)+' im Monet<br>'+v.s+'</button>';}).join('')+'</div>'
+   +'<div class="spp-vp">'+[['mt','3 Mönet Start'],['jahr','1 Johr, 2 Mönet günschtiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
+   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusiv. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Online gaht s nach de Zahlig. '+(S.dauer==='jahr'?'Verlängeret sich um 1 Johr, mir erinnered dich 30 Täg vorher.':'Nach de 3 Mönet lauft s monetlich wiiter und isch jede Monet kündbar.')+'</div></div>';}
 function render(){
   var w=$('spp');if(!w)return;
   var sp=sparte(),kl=KARTE[sp]||'Charte';
-  var h='<div class="spp-l">Dis Profil</div><div class="spp-ch">'+card(false)+card(true)+'</div>'
-   +'<a class="spp-lnk" href="/partners.html#lokal" target="_blank" rel="noopener">Alli Priise aaluege ↗</a>'
+  var h='<div class="spp-l">Dis Profil</div>'+(S.inkl?'<div class="spp-fest" style="--vc:'+VIS[S.inkl.tier].c+'"><b>Dis '+VIS[S.inkl.tier].n+'-Paket isch aktiv</b>Bis '+esc(S.inkl.bis)+'. Pro isch inklusiv, du zahlsch nüt extra. Unte chasch dini Inhält aapasse.</div>'
+    :'<div class="spp-ch d">'+card(false)+card(true)+visCard()+'</div>'
+   +'<a class="spp-lnk" href="/partners.html#lokal" target="_blank" rel="noopener">Alli Priise aaluege ↗</a>'+visBox())
    +'<div class="spp-box'+(S.pro?' on':'')+'" id="spp-box">';
   if(S.aktivBis)h+='<div class="spp-akt">Dis Pro-Profil isch aktiv bis '+esc(S.aktivBis)+'. Du chasch d Inhält do aapasse, kosts nüt extra.</div>';
-  if(S.mode==='wish'){
+  if(S.mode==='wish'&&S.paket){
+    h+='<div class="spp-ks">Pro isch bi dir scho drin. Galerie, '+esc(kl)+' und Spezialitäte chasch nach de Freigab über «Mis Lokal» ergänze.</div>';
+  }else if(S.mode==='wish'){
     h+='<div class="spp-ks">Super! Nach de Freigab vo dim Profil schicked mir dir d Rechnig. Galerie, '+esc(kl)+' und Spezialitäte chasch denn über «Mis Lokal» uf dim Profil ergänze.</div>';
   }else{
     var chips=chipList();
@@ -132,12 +147,14 @@ function render(){
      +'<div class="spp-ks">'+(S.karte?esc(kl)+' isch drin':esc(kl)+' ufelade')+'<small>'+(S.karte?'Tipp zum Ersetze.':'Foto oder PDF, max. 5 MB. Eifach abfotografiere goht au.')+'</small></div>'
      +(S.karte?'<button type="button" class="spp-x" style="position:static;margin-left:auto" aria-label="Entferne" onclick="event.stopPropagation();spPro.delKarte()">×</button>':'')+'</div>';
   }
-  h+='<div class="spp-sum">'+(S.aktivBis?'Pro lauft wiiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Johr</b>. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Pro gaht erscht nach de Zahlig online.')+'</div></div>';
+  h+=(S.inkl||S.paket)?'</div>':'<div class="spp-sum">'+(S.aktivBis?'Pro lauft wiiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Johr</b>. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Pro gaht erscht nach de Zahlig online.')+'</div></div>';
   w.innerHTML=h;
   w.querySelectorAll('.spp-kl').forEach(function(e){e.textContent=kl;});
   price();
 }
 var PRO_PREIS=249;
+function preise(){if(!S.sb)return;S.sb.from('sp_preise').select('produkt,liste,vorteil').in('produkt',['lokal_featured','lokal_boost','lokal_sponsor']).then(function(r){((r&&r.data)||[]).forEach(function(x){var v=VIS[{lokal_featured:'featured',lokal_boost:'boost',lokal_sponsor:'premium'}[x.produkt]];if(v){if(x.liste)v.mt=+x.liste;if(x.vorteil)v.jahr=+x.vorteil;}});render();});
+  S.sb.from('locations').select('id,kreis').eq('aktiv',true).eq('boost_tier','premium').gt('boost_until',new Date().toISOString()).then(function(r){VERGEH=(r&&r.data)||[];});}
 function price(){document.querySelectorAll('.spp-pr').forEach(function(e){e.textContent=PRO_PREIS;});document.querySelectorAll('.spp-pm').forEach(function(e){e.textContent=Math.round(PRO_PREIS/12);});}
 function pickFile(accept,cb){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){if(i.files&&i.files[0])cb(i.files[0]);};i.click();}
 function tooBig(f){if(f.size>5*1024*1024){alert('Die Datei isch z gross (max. 5 MB).');return true;}return false;}
@@ -154,15 +171,20 @@ window.spPro={
       if(l.pro_karte_url){S.pro=true;S.karte={url:l.pro_karte_url,pdf:/\.pdf(\?|#|$)/i.test(l.pro_karte_url)};}
     }
     if(/[?&]pro=1/.test(location.search))S.pro=true;
+    S.locId=l?l.id:'';S.kreis=l&&l.kreis||'';S.paket='';S.dauer=/[?&]dauer=jahr/.test(location.search)?'jahr':'mt';S.inkl=null;
+    if(l&&VIS[l.boost_tier]&&l.boost_until&&new Date(l.boost_until)>new Date()){S.pro=true;S.aktivBis='';S.inkl={tier:l.boost_tier,bis:new Date(l.boost_until).toLocaleDateString('de-CH')};}
+    else{var pm=location.search.match(/[?&]paket=(featured|boost|premium)(&|$)/);if(pm){S.paket=pm[1];S.pro=true;}}
     var anchor=document.querySelector('#form .owner');if(!anchor||$('spp'))return;
     var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
     var d=document.createElement('div');d.className='spp';d.id='spp';anchor.parentNode.insertBefore(d,anchor);
     var sw=$('sp-sparten');if(sw)sw.addEventListener('click',function(){setTimeout(render,0);});
     var sb2=$('sp-subs');if(sb2){sb2.addEventListener('click',function(){setTimeout(render,0);});sb2.addEventListener('change',function(){setTimeout(render,0);});}
-    render();
+    render();preise();
     if(S.sb){S.sb.from('sp_preise').select('liste').eq('produkt','pro_profil').maybeSingle().then(function(r){if(r&&r.data&&r.data.liste){PRO_PREIS=+r.data.liste;price();}});}
   },
-  pick:function(p){S.pro=!!p;render();},
+  pick:function(p){S.pro=!!p;S.paket='';render();},
+  vis:function(k){S.paket=k||S.paket||'featured';S.pro=true;render();},
+  dauer:function(d){S.dauer=d==='jahr'?'jahr':'mt';render();},
   huus:function(v){S.huus=v;},
   chip:function(b){var c=b.getAttribute('data-c'),i=S.sel.indexOf(c);
     if(i>-1)S.sel.splice(i,1);else{if(S.sel.length+(S.huus.trim()?1:0)>=MAXSP){alert('Maximal '+MAXSP+' Begriff.');return;}S.sel.push(c);}
@@ -172,9 +194,21 @@ window.spPro={
   addKarte:function(){pickFile('image/jpeg,image/png,image/webp,application/pdf',function(f){if(tooBig(f))return;var pdf=f.type==='application/pdf';S.karte={file:f,pdf:pdf,prev:pdf?'':URL.createObjectURL(f)};render();});},
   delKarte:function(){S.karte=null;render();},
   /* Für s Iireiche */
-  check:function(){return '';},
+  check:function(){
+    if(S.paket==='premium'){var k=kreisJetzt();if(!k)return 'Für Sponsor bruuched mir e Zürcher PLZ, wil s nur 1 Platz pro Kreis git.';
+      if(VERGEH.some(function(x){return String(x.kreis)===String(k)&&String(x.id)!==String(S.locId);}))return 'De Sponsor-Platz im Kreis '+k+' isch scho vergeh. Wähl bitte Boost oder Featured.';}
+    return '';},
+  /* Sichtbarkeits-Bstellig (boost_requests) grad mit em Profil abschicke. o={id,name,kreis,rolle,person,email,tel} → '' (nüt bstellt) | {ok,text} */
+  order:async function(o){
+    if(!S.paket||S.inkl)return '';
+    var t=VIS[S.paket].n+', '+visText();
+    try{var r=await S.sb.from('boost_requests').insert({listing_id:o.id||null,listing_typ:'location',listing_name:o.name,kreis:o.kreis?parseInt(o.kreis,10):null,
+      rolle:/besitz/i.test(o.rolle)?'inhaber':/führ/i.test(o.rolle)?'gf':/agentur/i.test(o.rolle)?'auftrag':'mitarbeiter',name:o.person,email:o.email,telefon:o.tel,
+      tier:S.paket,tage:S.dauer==='jahr'?365:90,preis_chf:visPreis(S.paket,S.dauer),nachricht:(o.id?'Zersch d Profil-Änderig freigäh.':'NEUS LOKAL: zersch s Profil freigäh.')+' Pro isch inklusiv, kei separati Pro-Rechnig.',status:'neu',bezahlt:false,zahlart:'manual'});
+      if(r.error)throw r.error;return {ok:true,text:t};}
+    catch(e){return {ok:false,text:t};}},
   collect:async function(){
-    if(!S.pro)return {pro_gewuenscht:false};
+    if(!S.pro||(S.mode==='wish'&&S.paket))return {pro_gewuenscht:false};
     if(S.mode==='wish')return {pro_gewuenscht:true};
     async function up(f){
       var ext=((f.name.split('.').pop())||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';

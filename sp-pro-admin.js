@@ -13,13 +13,15 @@ var GOLD='#f2c14e';
 window.spProEditBlock=function(r){
   if(!r||!r.pro_gewuenscht)return '';
   var sp=Array.isArray(r.pro_spezialitaeten)?r.pro_spezialitaeten:[],gal=Array.isArray(r.pro_galerie)?r.pro_galerie:[],k=r.pro_karte_url||'';
+  /* SP_PAKET v1: Pro isch i jedere Sichtbarkeit inklusiv → kei separati Rechnig */
+  var ink='';try{var lid=String(r.location_id||''),v=(typeof VERKAUF!=='undefined'?VERKAUF:[]).find(function(x){return x.listing_typ!=='event'&&x.status!=='abgelehnt'&&(lid?String(x.listing_id)===lid:(!x.listing_id&&x.listing_name===r.name));})||(typeof BOOSTS!=='undefined'?BOOSTS:[]).find(function(x){return lid&&x.status==='aktiv'&&String(x.ziel_id)===lid;});if(v)ink=({featured:'Featured',boost:'Boost',premium:'Sponsor'})[v.tier]||v.tier;}catch(x){}
   var h='<div style="border:1px solid '+GOLD+'66;background:'+GOLD+'0d;border-radius:10px;padding:10px 12px;margin:8px 0">'
-   +'<div style="font-size:10px;letter-spacing:2px;color:'+GOLD+';text-transform:uppercase;margin-bottom:6px">★ Pro gwünscht · Rechnig schicke</div>';
+   +'<div style="font-size:10px;letter-spacing:2px;color:'+GOLD+';text-transform:uppercase;margin-bottom:6px">'+(ink?'★ Pro isch inklusiv i '+e(ink)+' · KEI Pro-Rechnig':'★ Pro gwünscht · Rechnig schicke')+'</div>';
   if(sp.length)h+='<div style="font-size:12px;margin-bottom:6px">Bekannt für: '+sp.map(function(x,i){return '<b style="color:'+(i?'#e8e4d9':GOLD)+'">'+e(x)+'</b>';}).join(' · ')+'</div>';
   if(gal.length)h+='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">'+gal.map(function(u){return '<a href="'+e(u)+'" target="_blank" rel="noopener"><img src="'+e(u)+'" alt="" style="width:64px;height:48px;object-fit:cover;border-radius:5px"></a>';}).join('')+'</div>';
   if(k)h+='<div style="font-size:12px"><a href="'+e(k)+'" target="_blank" rel="noopener" style="color:'+GOLD+'">Charte aaluege ↗</a></div>';
   if(!sp.length&&!gal.length&&!k)h+='<div style="font-size:12px;color:#8a877f">Inhalt chunnt spöter über «Mis Lokal».</div>';
-  h+='<div style="font-size:11px;color:#8a877f;margin-top:6px">Bim Freischalte werded d Pro-Inhält übernoh. Online erscht, wenn du under «Pro» «Bezahlt» drucksch.</div></div>';
+  h+='<div style="font-size:11px;color:#8a877f;margin-top:6px">Bim Freischalte werded d Pro-Inhält übernoh. '+(ink?'Online, sobald s '+e(ink)+'-Paket freigschalte isch.':'Online erscht, wenn du under «Pro» «Bezahlt» drucksch.')+'</div></div>';
   return h;
 };
 

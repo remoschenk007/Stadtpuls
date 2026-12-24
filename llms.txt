@@ -22,7 +22,7 @@
 - https://depuls.ch/news/ : Quartier-News aus allen 12 Kreisen (z. B. https://depuls.ch/kreis-4/news/)
 - https://depuls.ch/wohnungstausch/ : Wohnungstausch in Zürich (anonymes Matching)
 - https://depuls.ch/mitmache/ : Lokale legen ihr Profil kostenlos selbst an
-- https://depuls.ch/partners.html : Preise für Lokale und Events — Profil gratis; Pro-Profil CHF 249 pro Jahr; Sichtbarkeit Featured CHF 35, Boost CHF 90, Sponsor CHF 240 pro Monat (monatlich kündbar, jede Sichtbarkeit inkl. Pro); Events gratis eintragen, Push pro Tag
+- https://depuls.ch/partners.html : Preise für Lokale und Events — Profil gratis; Pro-Profil CHF 249 pro Jahr; Sichtbarkeit Featured CHF 35, Boost CHF 90, Sponsor CHF 240 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar; jede Sichtbarkeit inkl. Pro); Events gratis eintragen, Push pro Tag
 - Sponsor (CHF 240/Monat) ist die Königsklasse: Startseite, zuoberst in Kategorie und Kreis-Seite, rotes Sponsor-Profil, «Sponsor vom Kreis», 4 Top-Event-Push-Tage pro Monat, exklusiv 1 Platz pro Kreis (12 Plätze).
 - Reihenfolge in den Listen: Sponsor, Boost, Featured, dann Pro-Profile, dann selbst gepflegte Profile, dann nach Bild und echten Bewertungen. Bezahlte Plätze sind als «Gsponsert» oder «Partner» gekennzeichnet. In der Suche zählt zuerst, was passt.
 - https://depuls.ch/sitemap.xml : Sitemap-Index (Seiten, alle Lokal-Profile, alle Events, News)

@@ -138,7 +138,7 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
 
   <div class="done" id="gatewrap" style="display:none">
     <div class="big bc" style="color:#c8ff00">ZERSCHT PFLEGE</div>
-    <p id="gate-txt">Dis Profil isch no vo üs importiert und no nöd vom Inhaber übernoh. Pfleg es churz (Name, Ziite, Beschriibig) — sobald mir s freigäbed, chasch do d Sichtbarkeit bueche.</p>
+    <p id="gate-txt">Dis Profil isch no vo üs importiert und no nöd vom Inhaber übernoh. Pfleg es churz (Name, Ziite, Beschriibig) — d Sichtbarkeit chasch im gliiche Formular grad mitbstelle.</p>
     <a class="cta" id="gate-btn" href="#" style="display:inline-block;text-decoration:none;margin-top:6px">Jetzt mis Profil pflege →</a>
     <div class="note" style="margin-top:14px">So isch sichergstellt, dass nur echti Inhaber ihres Profil booste.</div>
   </div>
@@ -161,13 +161,16 @@ const EVENT={
   premium:{key:'mega',label:'Mega-Event',liste:79,g:39,desc:'Gross uf de Startsite. Nur 2 Plätz glichziitig.'}
 };
 let R={gruender:true,rabatt7:0.20,min:10,megaMax:2};
-const DUR_LOKAL=[[30,'1 Monet'],[90,'3 Mönet'],[365,'1 Johr']];
+const DUR_LOKAL=[[90,'3 Mönet Start'],[365,'1 Johr']]; /* SP_BINDIG v1 (24.12.2026): 3 Mönet, denn monetlich kündbar */
 const DUR_EVENT=[[0,'Am Event-Tag'],[3,'3 Täg vorher'],[7,'1 Wuche vorher'],[14,'2 Wuche vorher']];
 
 const p=new URLSearchParams(location.search);
 const LISTING={id:p.get('id')||'',typ:p.get('typ')==='event'?'event':'location',name:p.get('name')||'',kreis:p.get('kreis')||''};
 const IS_EV=LISTING.typ==='event';
-let sel={tier:'featured',dur:IS_EV?7:30};
+let sel={tier:'featured',dur:IS_EV?7:90};
+/* SP_PAKET v1: Uswahl vo de Priis-Siite übernäh */
+const PAKET=(['featured','boost','premium'].includes(p.get('paket'))&&!IS_EV)?p.get('paket'):'';
+if(PAKET){sel.tier=PAKET;if(p.get('dauer')==='jahr')sel.dur=365;}
 let EV={start:null,ende:null,vorbii:false};
 let SPONSOR_VERGAE=false,MEGA_VOLL=[];
 
@@ -196,7 +199,7 @@ function renderTiers(){
   const T=IS_EV?EVENT:LOKAL;
   document.getElementById('seg-tier').innerHTML=Object.keys(T).map(k=>{
     const x=T[k];const off=(!IS_EV&&k==='premium'&&SPONSOR_VERGAE);
-    const pr=IS_EV?((R.gruender?'CHF '+x.g:'CHF '+x.liste)+' / Tag'):('ab CHF '+x.jahr+' / Mt');
+    const pr=IS_EV?((R.gruender?'CHF '+x.g:'CHF '+x.liste)+' / Tag'):('CHF '+(sel.dur>=365?x.jahr:x.mt)+' / Mt');
     return '<div class="opt'+(sel.tier===k?' active':'')+(off?' off':'')+'" onclick="pickTier(\''+k+'\')"><span class="t">'+x.label+'</span><span class="p">'+(off?'Kreis vergäh':pr)+'</span></div>';
   }).join('');
   const D=IS_EV?DUR_EVENT:DUR_LOKAL;
@@ -220,8 +223,8 @@ function upd(){
   }else{
     if(sel.tier==='premium'&&SPONSOR_VERGAE){pe.textContent='—';det.textContent='De Sponsor-Platz i dim Kreis isch scho vergäh.';dd.textContent='Wähl Boost oder Featured — oder schriib üs, mir setzed di uf d Warteliste.';cta.disabled=true;return;}
     pe.textContent=chf(preis());
-    if(sel.dur>=365){det.textContent=x.label+' · 1 Johr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: du sparsch '+chf((x.mt-x.jahr)*12)+' im Johr. Rechnig eimol pro Johr.';}
-    else{det.textContent=x.label+' · '+(sel.dur===30?'1 Monet':'3 Mönet')+' · CHF '+x.mt+' / Mt';dd.textContent='Lauft automatisch us — kei Abo, kei Kündigung nötig.';}
+    if(sel.dur>=365){det.textContent=x.label+' · 1 Johr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: du sparsch '+chf((x.mt-x.jahr)*12)+' im Johr. Verlängeret sich um 1 Johr, mir erinnered dich 30 Täg vorher.';}
+    else{det.textContent=x.label+' · '+'3 Mönet im Voruus · CHF '+x.mt+' / Mt';dd.textContent='Nach de 3 Mönet lauft s jede Monet wiiter für CHF '+x.mt+' und isch jede Monet kündbar.';}
   }
 }
 function pickTier(t){sel.tier=t;upd();if(IS_EV&&t==='premium')checkMega();}
@@ -271,7 +274,7 @@ async function checkGate(){
     if(loc&&loc.name){LISTING.name=loc.name;document.getElementById('t-name').textContent=loc.name;}
     if(loc&&loc.kreis!=null){LISTING.kreis=String(loc.kreis);document.getElementById('t-meta').textContent='Kreis '+loc.kreis;}
     if(loc&&ALLOW_QUELLE.includes(loc.quelle)){fw.style.display='';await checkSponsor(LISTING.kreis);upd();return;}
-    document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(LISTING.id);
+    document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(LISTING.id)+'&paket='+(PAKET||'featured')+(p.get('dauer')==='jahr'?'&dauer=jahr':'');
     document.getElementById('gatewrap').style.display='block';
   }catch(e){fw.style.display='';}
 }
