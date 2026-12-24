@@ -245,22 +245,34 @@ footer{background:#000;border-top:1px solid rgba(255,45,0,0.1);padding:36px 24px
 @keyframes kunudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(3px)}}
 @media(max-width:560px){.ku-stage{height:400px}.ku-bar{gap:6px}}
 
-/* ═══ DUO: DATES + WÜRFEL ═══ */
-.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.duo-card{position:relative;display:block;border-radius:14px;padding:22px 20px;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s;border:1px solid rgba(255,255,255,0.08)}
-.duo-card:hover{transform:translateY(-2px)}
-.duo-dates{background:linear-gradient(150deg,rgba(236,72,153,0.10),rgba(147,51,234,0.05))}
-.duo-dates:hover{border-color:rgba(236,72,153,0.5);box-shadow:0 10px 30px rgba(236,72,153,0.12)}
-.duo-dates::after{content:'';width:84px;height:84px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ec4899' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.5-9 9-9 9z'/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;right:-6px;bottom:-14px;opacity:.14;transform:rotate(-12deg);pointer-events:none;animation:heartbeat 2.2s infinite}
-@keyframes heartbeat{0%,100%{transform:rotate(-12deg) scale(1)}12%{transform:rotate(-12deg) scale(1.12)}24%{transform:rotate(-12deg) scale(1)}}
-.duo-dice{background:linear-gradient(150deg,rgba(200,255,0,0.08),rgba(0,245,255,0.04))}
-.duo-dice:hover{border-color:rgba(200,255,0,0.5);box-shadow:0 10px 30px rgba(200,255,0,0.10)}
-.duo-dice::after{content:'';width:80px;height:80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8ff00' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Ccircle cx='8' cy='8' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='16' cy='8' r='1.2' fill='%23c8ff00'/%3E%3Ccircle cx='8' cy='16' r='1.2' fill='%23c8ff00'/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;right:-4px;bottom:-12px;opacity:.14;transform:rotate(14deg);pointer-events:none}
-.duo-eye{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
-.duo-title{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;text-transform:uppercase;color:#e8e4d9;line-height:.95}
-.duo-sub{font-family:'DM Mono',monospace;font-size:10px;line-height:1.6;color:rgba(232,228,217,0.45);margin-top:10px;min-height:32px}
-.duo-cta{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:14px;letter-spacing:2px;margin-top:12px}
-@media(max-width:640px){.duo-grid{grid-template-columns:1fr}.duo-sub{min-height:0}}
+/* ═══ SP_WUERFEL v2 (24.12.2026): grosses Würfelfeld ═══ */
+.wf{--w:150px;scroll-margin-top:84px;position:relative;overflow:hidden;border:1px solid #c8ff0059;border-radius:20px;background:radial-gradient(circle at 78% 45%,#c8ff0026,#0a0d06 46%,#07080c 78%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:center;padding:44px;min-height:380px}
+.wf h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(50px,7.4vw,92px);line-height:.88;color:#ffffff}
+.wf h2 span{color:#c8ff00}
+.wf-s{font-family:'DM Mono',monospace;font-size:14px;line-height:1.65;color:#cdcabf;margin:18px 0 20px;max-width:44ch}
+.wf-c{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.wf-c button{font-family:'DM Mono',monospace;font-size:13px;color:#e8e4d9;background:none;border:1px solid #ffffff40;border-radius:30px;padding:10px 15px;cursor:pointer}
+.wf-c button[aria-pressed=true]{border-color:#c8ff00;color:#c8ff00;background:#c8ff0014}
+.wf-go{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:28px;line-height:1;color:#04040a;background:#c8ff00;border:0;border-radius:12px;padding:18px 34px;cursor:pointer;transition:transform .15s}
+.wf-go:hover{transform:translateY(-2px)}.wf-go:disabled{opacity:.6;cursor:wait}
+.wf button:focus-visible,.wf a:focus-visible{outline:2px solid #00e0ff;outline-offset:3px}
+.wf-r{display:flex;align-items:center;justify-content:center;min-height:290px;min-width:0}
+.wf-d{width:var(--w);height:var(--w);perspective:900px;background:none;border:0;padding:0;cursor:pointer}
+.wf-q{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(34deg);animation:wfIdle 9s ease-in-out infinite}
+.wf-q i{position:absolute;inset:0;border-radius:24px;background:#c8ff00;border:2px solid #04040a;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:17%}
+.wf-q i:nth-child(1){transform:translateZ(calc(var(--w)/2))}.wf-q i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--w)/2))}.wf-q i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:#a9d900}.wf-q i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:#a9d900}.wf-q i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--w)/2));background:#dcff5c}.wf-q i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--w)/2));background:#8fb800}
+.wf-q b{width:74%;height:74%;border-radius:50%;background:#04040a;place-self:center}
+@keyframes wfIdle{0%,100%{transform:rotateX(-24deg) rotateY(34deg)}50%{transform:rotateX(-18deg) rotateY(58deg) translateY(-10px)}}
+@keyframes wfRoll{0%{transform:rotateX(-24deg) rotateY(34deg)}45%{transform:translateY(-46px) rotateX(420deg) rotateY(500deg) scale(1.06)}100%{transform:rotateX(696deg) rotateY(754deg)}}
+.wf.roll .wf-q{animation:wfRoll 1.15s cubic-bezier(.3,.1,.2,1) infinite}
+.wf-e{width:100%;max-width:400px;border:1px solid #c8ff00;border-radius:16px;overflow:hidden;background:#0b0b12;animation:wfIn .35s ease-out}
+@keyframes wfIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.wf-p{height:180px;background:linear-gradient(135deg,#c8ff0040,#00e0ff26) center/cover}
+.wf-t{padding:18px 20px 20px}.wf-n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:32px;line-height:1;color:#ffffff;overflow-wrap:anywhere}
+.wf-k{font-family:'DM Mono',monospace;font-size:13px;color:#cdcabf;margin:8px 0 16px}
+.wf-a{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;line-height:1;color:#04040a;background:#c8ff00;border-radius:9px;padding:13px 18px;text-decoration:none}
+@media(max-width:760px){.wf{--w:118px;grid-template-columns:minmax(0,1fr);padding:30px 22px;gap:22px;min-height:0}.wf-r{order:-1;min-height:200px}.wf-go{width:100%}.wf-s{margin:14px 0 16px}}
+@media(prefers-reduced-motion:reduce){.wf-q,.wf.roll .wf-q,.wf-e{animation:none}}
 </style>
 <!-- SP_BOOST v1 · Money-Loop: Tier-Badges + Glow -->
 <style>
@@ -290,7 +302,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <meta property="og:site_name" content="Stadtpuls">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stadtpuls Zürich – City Guide für Events, Gastro & Nachtleben">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch/", "logo": "https://depuls.ch/favicon.svg", "slogan": "Dä Puls vo dä Stadt", "description": "Der Stadt-Guide für Zürich: Gastronomie, Nachtleben, Events, Shopping und Kultur — sortiert nach den 12 Kreisen, jede Nacht aktualisiert, bezahlte Platzierungen immer gekennzeichnet.", "areaServed": {"@type": "City", "name": "Zürich", "address": {"@type": "PostalAddress", "addressLocality": "Zürich", "addressRegion": "ZH", "addressCountry": "CH"}}, "knowsAbout": ["Restaurants Zürich", "Bars Zürich", "Nachtleben Zürich", "Events Zürich", "Shopping Zürich", "Kultur Zürich", "Zürcher Kreise"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Stadtpuls", "alternateName": "depuls.ch", "url": "https://depuls.ch/", "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch/"}}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Stadtpuls Bereiche für Zürich", "itemListOrder": "https://schema.org/ItemListUnordered", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gastro Zürich — Restaurants, Cafés und Bars", "url": "https://depuls.ch/gastro.html"}, {"@type": "ListItem", "position": 2, "name": "Nachtleben Zürich — Clubs, Bars und Afterhour", "url": "https://depuls.ch/nachtleben.html"}, {"@type": "ListItem", "position": 3, "name": "Events in Zürich — Konzerte, Partys, Märkte", "url": "https://depuls.ch/events.html"}, {"@type": "ListItem", "position": 4, "name": "Shopping Zürich — Boutiquen, Vintage, Pop-ups", "url": "https://depuls.ch/shopping.html"}, {"@type": "ListItem", "position": 5, "name": "Kultur Zürich — Museen, Galerien, Theater", "url": "https://depuls.ch/kultur.html"}, {"@type": "ListItem", "position": 6, "name": "News und Stories aus Zürich", "url": "https://depuls.ch/news/"}, {"@type": "ListItem", "position": 7, "name": "People & Dates in Zürich", "url": "https://depuls.ch/dating.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist Stadtpuls?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls (depuls.ch) ist ein Stadt-Guide für Zürich, der Gastronomie, Nachtleben, Events, Shopping und Kultur auf einer Plattform bündelt — sortiert nach den 12 Zürcher Kreisen. Die Daten werden täglich automatisch aktualisiert; Lokale können ihr Profil kostenlos selbst pflegen, jede Änderung wird vor der Veröffentlichung geprüft."}}, {"@type": "Question", "name": "Was läuft heute Abend in Zürich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Sektion HÜT ABIG auf der Startseite von depuls.ch zeigt die Events, die heute in Zürich stattfinden — mit Datum, Uhrzeit und Ort. Die Event-Daten werden jede Nacht automatisch aus öffentlichen Quellen wie Eventfrog und Zürich Tourismus aktualisiert."}}, {"@type": "Question", "name": "Wo geht man in Zürich am besten aus?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Kreis ab: Kreis 4 und 5 stehen für Langstrasse, Clubs und Bars, Kreis 1 für Altstadt und Ausgang, Kreis 6 für Studentenlokale, Kreis 8 für Seefeld und Seenähe. Auf Stadtpuls lässt sich das Nachtleben nach Kreis, Musikrichtung und aktuellem Öffnungsstatus filtern."}}, {"@type": "Question", "name": "Welche Kreise hat Zürich?", "acceptedAnswer": {"@type": "Answer", "text": "Zürich ist in 12 Stadtkreise gegliedert. Kreis 1 ist die Altstadt, Kreis 4 und 5 sind das Ausgangs- und Kreativquartier rund um die Langstrasse, Kreis 6 gilt als Universitätsviertel, Kreis 8 umfasst das Seefeld. Stadtpuls ordnet jedes Lokal und jeden Event einem Kreis zu, damit man nach Quartier suchen kann."}}, {"@type": "Question", "name": "Welche Restaurants in Zürich haben jetzt geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls berechnet den Öffnungsstatus in Echtzeit aus den hinterlegten Öffnungszeiten. Lokale mit dem Badge OFFE haben aktuell geöffnet; über den Filter JETZT OFFE lassen sich ausschliesslich geöffnete Restaurants, Bars und Cafés anzeigen."}}, {"@type": "Question", "name": "Ist Stadtpuls kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Nutzung von depuls.ch ist für Besucherinnen und Besucher kostenlos, auch das Anlegen eines Profils. Lokale können optional eine bezahlte Platzierung buchen; solche Platzierungen sind auf der Seite immer als Partner gekennzeichnet."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch/", "logo": "https://depuls.ch/favicon.svg", "slogan": "Dä Puls vo dä Stadt", "description": "Der Stadt-Guide für Zürich: Gastronomie, Nachtleben, Events, Shopping und Kultur — sortiert nach den 12 Kreisen, jede Nacht aktualisiert, bezahlte Platzierungen immer gekennzeichnet.", "areaServed": {"@type": "City", "name": "Zürich", "address": {"@type": "PostalAddress", "addressLocality": "Zürich", "addressRegion": "ZH", "addressCountry": "CH"}}, "knowsAbout": ["Restaurants Zürich", "Bars Zürich", "Nachtleben Zürich", "Events Zürich", "Shopping Zürich", "Kultur Zürich", "Zürcher Kreise"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Stadtpuls", "alternateName": "depuls.ch", "url": "https://depuls.ch/", "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Stadtpuls", "url": "https://depuls.ch/"}}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Stadtpuls Bereiche für Zürich", "itemListOrder": "https://schema.org/ItemListUnordered", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gastro Zürich — Restaurants, Cafés und Bars", "url": "https://depuls.ch/gastro.html"}, {"@type": "ListItem", "position": 2, "name": "Nachtleben Zürich — Clubs, Bars und Afterhour", "url": "https://depuls.ch/nachtleben.html"}, {"@type": "ListItem", "position": 3, "name": "Events in Zürich — Konzerte, Partys, Märkte", "url": "https://depuls.ch/events.html"}, {"@type": "ListItem", "position": 4, "name": "Shopping Zürich — Boutiquen, Vintage, Pop-ups", "url": "https://depuls.ch/shopping.html"}, {"@type": "ListItem", "position": 5, "name": "Kultur Zürich — Museen, Galerien, Theater", "url": "https://depuls.ch/kultur.html"}, {"@type": "ListItem", "position": 6, "name": "News und Stories aus Zürich", "url": "https://depuls.ch/news/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist Stadtpuls?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls (depuls.ch) ist ein Stadt-Guide für Zürich, der Gastronomie, Nachtleben, Events, Shopping und Kultur auf einer Plattform bündelt — sortiert nach den 12 Zürcher Kreisen. Die Daten werden täglich automatisch aktualisiert; Lokale können ihr Profil kostenlos selbst pflegen, jede Änderung wird vor der Veröffentlichung geprüft."}}, {"@type": "Question", "name": "Was läuft heute Abend in Zürich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Sektion HÜT ABIG auf der Startseite von depuls.ch zeigt die Events, die heute in Zürich stattfinden — mit Datum, Uhrzeit und Ort. Die Event-Daten werden jede Nacht automatisch aus öffentlichen Quellen wie Eventfrog und Zürich Tourismus aktualisiert."}}, {"@type": "Question", "name": "Wo geht man in Zürich am besten aus?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Kreis ab: Kreis 4 und 5 stehen für Langstrasse, Clubs und Bars, Kreis 1 für Altstadt und Ausgang, Kreis 6 für Studentenlokale, Kreis 8 für Seefeld und Seenähe. Auf Stadtpuls lässt sich das Nachtleben nach Kreis, Musikrichtung und aktuellem Öffnungsstatus filtern."}}, {"@type": "Question", "name": "Welche Kreise hat Zürich?", "acceptedAnswer": {"@type": "Answer", "text": "Zürich ist in 12 Stadtkreise gegliedert. Kreis 1 ist die Altstadt, Kreis 4 und 5 sind das Ausgangs- und Kreativquartier rund um die Langstrasse, Kreis 6 gilt als Universitätsviertel, Kreis 8 umfasst das Seefeld. Stadtpuls ordnet jedes Lokal und jeden Event einem Kreis zu, damit man nach Quartier suchen kann."}}, {"@type": "Question", "name": "Welche Restaurants in Zürich haben jetzt geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Stadtpuls berechnet den Öffnungsstatus in Echtzeit aus den hinterlegten Öffnungszeiten. Lokale mit dem Badge OFFE haben aktuell geöffnet; über den Filter JETZT OFFE lassen sich ausschliesslich geöffnete Restaurants, Bars und Cafés anzeigen."}}, {"@type": "Question", "name": "Ist Stadtpuls kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Nutzung von depuls.ch ist für Besucherinnen und Besucher kostenlos, auch das Anlegen eines Profils. Lokale können optional eine bezahlte Platzierung buchen; solche Platzierungen sind auf der Seite immer als Partner gekennzeichnet."}}]}]</script>
 <meta property="og:image" content="https://depuls.ch/og-image.png">
 <meta name="twitter:image" content="https://depuls.ch/og-image.png">
 <!-- Google tag (gtag.js) -->
@@ -602,21 +614,17 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <a href="feedback.html" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,217,61,.7);text-decoration:none;text-transform:uppercase">◉ Din Momänt teile →</a>
   </div>
 
-  <!-- DUO: PEOPLE & DATES + ÜBERRASCH MI -->
+  <!-- ÜBERRASCH MI (People & Dates usegnoh 24.12.2026) -->
   <div class="section">
-    <div class="duo-grid">
-      <a href="dating.html" class="duo-card duo-dates">
-        <div class="duo-eye" style="color:#ec4899">18+ · KEI TINDER</div>
-        <h2 class="duo-title">PEOPLE &<br><span style="color:#ec4899">DATES</span></h2>
-        <div class="duo-sub">Real-Life-Dates i de Stadt. Swipe dur Züri — <span id="dates-count" style="color:#ec4899;font-weight:700"></span></div>
-        <div class="duo-cta" style="color:#ec4899">ZU DE DATES →</div>
-      </a>
-      <div class="duo-card duo-dice" onclick="goRandomHome()" role="button" tabindex="0">
-        <div class="duo-eye" style="color:#c8ff00">ZUEFALL</div>
-        <h2 class="duo-title">ÜBERRASCH<br><span style="color:#c8ff00">MI!</span></h2>
-        <div class="duo-sub">La di vom Puls packe — es zuefälligs Lokal us <span id="dice-n">allne</span>, direkt ufs Profil.</div>
-        <div class="duo-cta" style="color:#c8ff00" id="dice-cta">WÜRFLE →</div>
+    <div class="wf" id="wf">
+      <div>
+        <h2>Überrasch <span>mi!</span></h2>
+        <p class="wf-s">Kei Plan, wohi? Würfle, und mir zeiged dir eis vo <span id="dice-n">allne</span> Lokal z Züri.</p>
+        <div class="wf-c" id="wf-c" role="group" aria-label="Was söll d Würfel sueche?"><button type="button" aria-pressed="true" data-k="">Alles</button><button type="button" aria-pressed="false" data-k="gastro">Ässe &amp; Trinke</button><button type="button" aria-pressed="false" data-k="nachtleben">Nachtlebe</button><button type="button" aria-pressed="false" data-k="shopping">Shopping</button><button type="button" aria-pressed="false" data-k="kultur">Kultur</button></div>
+        <button type="button" class="wf-go" id="dice-cta" onclick="goRandomHome()">Würfle</button>
       </div>
+      <div class="wf-r" id="wf-r" aria-live="polite"><button type="button" class="wf-d" onclick="goRandomHome()" aria-label="Würfle"><span class="wf-q"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/2"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:2/2"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/1"></b><b style="grid-area:2/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:2/2"></b></i></span></button></div>
+    </div>
     </div>
   </div>
 
@@ -821,7 +829,7 @@ async function loadLiveData(){
   document.getElementById('ls-events').textContent=eventsTotal||'–';
   // 'ls-today' (HÜT LIVE) wird in loadTonight() mit echter Anzahl heutiger Events gesetzt
 
-  const _dn=document.getElementById('dice-n');if(_dn&&(gastroCount+nachtlebenCount+shoppingCount))_dn.textContent=(gastroCount+nachtlebenCount+shoppingCount);
+  const _dn=document.getElementById('dice-n');if(_dn&&(gastroCount+nachtlebenCount+shoppingCount+kulturCount))_dn.textContent=(gastroCount+nachtlebenCount+shoppingCount+kulturCount);
   document.getElementById('cnt-gastro').textContent=gastroCount||'–';
   document.getElementById('cnt-nachtleben').textContent=nachtlebenCount||'–';
   document.getElementById('cnt-events').textContent=eventsTotal||'–';
@@ -981,36 +989,38 @@ async function loadNewsTeaser(){
 }
 loadMomaent();
 loadNewsTeaser();
-// ═══ DUO: Dates-Zähler + Überrasch-mi ═══
-async function loadDatesTeaser(){
-  try{
-    const {count}=await sb.from('dating_votes').select('id',{count:'exact',head:true});
-    if(count!=null&&count>0)document.getElementById('dates-count').textContent=count+' Votes sind scho gfalle.';
-    else document.getElementById('dates-count').textContent='wer weiss, wer dir begegnet.';
-  }catch(e){document.getElementById('dates-count').textContent='wer weiss, wer dir begegnet.';}
-}
-window.goRandomHome=async function(){
-  const cta=document.getElementById('dice-cta');
-  try{
-    cta.textContent='WÜRFLET...';
-    const {count}=await sb.from('locations').select('id',{count:'exact',head:true})
-      .eq('aktiv',true).in('kategorie',['gastro','nachtleben','shopping']);
-    if(!count){cta.textContent='WÜRFLE →';return;}
-    const off=Math.floor(Math.random()*count);
-    const {data}=await sb.from('locations').select('id,slug,kategorie')
-      .eq('aktiv',true).in('kategorie',['gastro','nachtleben','shopping'])
-      .range(off,off);
-    if(!data||!data.length){cta.textContent='WÜRFLE →';return;}
-    const l=data[0];
-    const url = (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id]) ? window.SP_LOCATION_LINKS[l.id]
-              : l.kategorie==='nachtleben' ? ('nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id))
-              : l.kategorie==='shopping'   ? ('shopping-profil.html?id='+l.id)
-              : ('gastro-profil.html?id='+l.id);
-    if(window.spTrack)try{spTrack('click','location',l.id,{meta:{via:'wuerfel_home'}});}catch(e){}
-    location.href=url;
-  }catch(e){cta.textContent='WÜRFLE →';}
-};
-loadDatesTeaser();
+// ═══ SP_WUERFEL v2: Überrasch mi — Ergebnis direkt im Feld ═══
+(function(){
+  const W=document.getElementById('wf'),R=document.getElementById('wf-r'),B=document.getElementById('dice-cta'),C=document.getElementById('wf-c');
+  if(!W)return;
+  const DICE=R.innerHTML,ALL=['gastro','nachtleben','shopping','kultur'],N={gastro:'Ässe & Trinke',nachtleben:'Nachtlebe',shopping:'Shopping',kultur:'Kultur'},CNT={};
+  let kat='',last='',busy=false;
+  const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;kat=b.dataset.k;[...C.children].forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  async function zieh(){
+    const ks=kat?[kat]:ALL,key=kat||'*';
+    if(CNT[key]==null){const {count}=await sb.from('locations').select('id',{count:'exact',head:true}).eq('aktiv',true).in('kategorie',ks);CNT[key]=count||0;}
+    if(!CNT[key])return null;
+    let l=null;
+    for(let i=0;i<3;i++){const off=Math.floor(Math.random()*CNT[key]);
+      const {data}=await sb.from('locations').select('id,slug,name,kategorie,subkategorie,kreis,bild_url').eq('aktiv',true).in('kategorie',ks).order('id').range(off,off);
+      l=data&&data[0]||l;if(l&&l.id!==last)break;}
+    return l;
+  }
+  const url=l=>(window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id])||(l.kategorie==='nachtleben'?'/nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id):'/'+l.kategorie+'-profil.html?id='+l.id);
+  window.goRandomHome=async function(){
+    if(busy)return;busy=true;B.disabled=true;B.textContent='Rollt …';R.innerHTML=DICE;W.classList.add('roll');
+    let l=null;
+    try{l=(await Promise.all([zieh(),new Promise(r=>setTimeout(r,1150))]))[0];}catch(e){}
+    W.classList.remove('roll');busy=false;B.disabled=false;
+    if(!l){B.textContent='Nomal probiere';return;}
+    last=l.id;B.textContent='Nomal würfle';
+    const pic=/^https:\/\/[^\s"'()<>]+$/.test(l.bild_url||'')?' style="background-image:url(\''+E(l.bild_url)+'\')"':'';
+    R.innerHTML='<div class="wf-e"><div class="wf-p"'+pic+'></div><div class="wf-t"><div class="wf-n">'+E(l.name)+'</div><div class="wf-k">'+E(N[l.kategorie]||'')+(l.kreis?' · Kreis '+E(l.kreis):'')+'</div><a class="wf-a" href="'+E(url(l))+'">Det gang ich hi →</a></div></div>';
+    if(window.innerWidth<=760)W.scrollIntoView({behavior:'smooth',block:'start'});
+    R.querySelector('.wf-a').addEventListener('click',()=>{if(window.spTrack)try{spTrack('click','location',l.id,{meta:{via:'wuerfel_home'}});}catch(e){}});
+  };
+})();
 
 </script>
 
@@ -1228,7 +1238,9 @@ loadDatesTeaser();
   }
 
   for(let i=0;i<ROUNDS;i++){const s=document.createElement('span');s.className='ga-pip';pips.appendChild(s);}
-  let r=Math.floor(Math.random()*ROUNDS),busy=false,hold=false;
+  /* SP_ROTATOR_START v1: immer mit ere Rundi starte, wo en Sponsor drin isch (mehreri: zuefällig, fair), denn d Kreis ufwärts */
+  const mitSp=[];for(let i=0;i<ROUNDS;i++)for(let j=1;j<=PER;j++)if(byK[i*PER+j]){mitSp.push(i);break;}
+  let r=mitSp.length?mitSp[Math.floor(Math.random()*mitSp.length)]:0,busy=false,hold=false;
   function show(){
     const ks=[];for(let i=1;i<=PER;i++)ks.push(r*PER+i);
     grid.innerHTML=ks.map(card).join('');
