@@ -249,6 +249,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
 <script src="/sp-herz.js"></script>
+<script src="/sp-fiirtig.js"></script>
 <script src="/sp-nils.js"></script><!-- SP_HERZ v2 -->
 <style>.c-img.no{padding-right:62px}</style>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
@@ -281,7 +282,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <button class="chip" data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
     <button class="chip" data-q="lang" onclick="toggleQ('lang')">Lang offe · nach 2</button>
     <button class="chip" data-q="naehe" onclick="toggleQ('naehe')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>In der Nächi</button>
-    <button class="chip" data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
     <span class="chip-sep"></span>
     <span id="art-chips" style="display:contents"></span>
   </div>
@@ -315,7 +315,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <div class="g-sort">
       <button class="on" data-s="empf" onclick="setSort('empf')">Empfohle</button>
       <button data-s="lang" onclick="setSort('lang')">Längscht offe</button>
-      <button data-s="rating" onclick="setSort('rating')">Bewertig</button>
     </div>
   </div>
   <div class="g-note" id="g-note" hidden></div>
@@ -335,7 +334,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
         <button data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
         <button data-q="lang" onclick="toggleQ('lang')">Lang offe (nach 2 Uhr)</button>
         <button data-q="naehe" onclick="toggleQ('naehe')">In der Nächi (2 km)</button>
-        <button data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
       </div></div>
   </div>
   <div class="sh-foot"><button class="sh-reset" onclick="resetAll()">Zruggsetze</button><button class="sh-go" onclick="closeSheet()">Zeige <b id="sh-n">—</b> Lokal</button></div>
@@ -426,7 +424,7 @@ const I=n=>'<i class="spi-'+n+'"></i>';
 const KN={1:'Altstadt',2:'Enge · Wollishofe',3:'Wiedike',4:'Aussersihl',5:'Industriequartier',6:'Unterstrass · Oberstrass',7:'Hottinge · Hirslande',8:'Riesbach · Seefeld',9:'Altstette · Albisriede',10:'Höngg · Wipkinge',11:'Oerlike · Affoltere',12:'Schwamendinge'};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-function offe(oz){try{let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}
+function offe(oz){if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */try{let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}
   if(!Array.isArray(a)||!a.length)return null;
   const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
   const D=['Su','Mo','Tu','We','Th','Fr','Sa'],td=D[n.getDay()],yd=D[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
@@ -468,13 +466,13 @@ function lines(oz){let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e
 const tm=x=>{const p=String(x).split(':');return(+p[0])*60+(+p[1]||0);};
 const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 /* Wänn macht s zue? (nume wenn jetzt offe) */
-function closes(l){try{const n=zh(),td=DK[n.getDay()],yd=DK[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
+function closes(l){if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */try{const n=zh(),td=DK[n.getDay()],yd=DK[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
   for(const line of lines(l.oeffnungszeiten)){const r=String(line).match(/^([A-Za-z,]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)-(\d{1,2}:\d{2}(?::\d{2})?)/);if(!r)continue;
     const d=r[1].split(','),a=tm(r[2]),b=tm(r[3]);
     if(b<=a){if(d.includes(td)&&m>=a)return b+1440;if(d.includes(yd)&&m<b)return b;}else if(d.includes(td)&&m>=a&&m<b)return b;}
   return null;}catch(e){return null;}}
 /* Het hüt z Nacht bis nach 2 Uhr offe? */
-function late(l){try{const n=zh(),td=DK[n.getDay()],yd=DK[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
+function late(l){if(window.spFT&&spFT())return false;/* SP_FIIRTIG v1 */try{const n=zh(),td=DK[n.getDay()],yd=DK[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
   for(const line of lines(l.oeffnungszeiten)){const r=String(line).match(/^([A-Za-z,]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)-(\d{1,2}:\d{2}(?::\d{2})?)/);if(!r)continue;
     const d=r[1].split(','),a=tm(r[2]),b=tm(r[3]);
     if(b<=a&&b>=120&&(d.includes(td)||(m<b&&d.includes(yd))))return true;}
@@ -488,7 +486,7 @@ async function load(){
     ALL=await get('locations?select='+F+'&kategorie=eq.nachtleben&aktiv=eq.true&limit=1000');
     ALL.forEach(l=>{l._a=artOf(l);l._o=offe(l.oeffnungszeiten);l._c=l._o?closes(l):null;l._lang=late(l);l._s=(ARTN(l._a)+' '+l.name+' '+(l.adresse||'')+' '+(l.subkategorie||'')).toLowerCase();});
     $('st-all').textContent=ALL.length;
-    $('st-open').textContent=ALL.filter(l=>l._o===true).length;
+    $('st-open').textContent=window.spFT&&spFT()?'–':ALL.filter(l=>l._o===true).length;
     $('st-lang').textContent=ALL.filter(l=>l._lang).length;
     const k=parseInt(new URLSearchParams(location.search).get('kreis'),10);if(k>=1&&k<=12)S.kreis=k;
     render();tick();
@@ -498,7 +496,7 @@ async function load(){
 }
 function tick(){const n=zh(),W=['Sunntig','Määntig','Ziischtig','Mittwuch','Dunschtig','Friitig','Samschtig'];
   const o=ALL.length?ALL.filter(l=>offe(l.oeffnungszeiten)===true).length:null;
-  $('n-clock').innerHTML='<b>'+hhmm(n.getHours()*60+n.getMinutes())+'</b> '+W[n.getDay()]+' z Züri'+(o!=null?' · '+o+' Lokal grad offe':'');}
+  $('n-clock').innerHTML='<b>'+hhmm(n.getHours()*60+n.getMinutes())+'</b> '+W[n.getDay()]+' z Züri'+(window.spFT&&spFT()?' · '+spFT()+': Ziite prüefe':o!=null?' · '+o+' Lokal grad offe':'');}
 
 async function loadEvents(){try{
   const r=await fetch('/events-data.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
@@ -535,8 +533,8 @@ function sorted(a){const q=l=>(l.rating||0)*Math.min(1,(l.rating_count||0)/40);
   if(S.sort==='rating')return a.sort((x,y)=>(y.rating||0)-(x.rating||0)||(y.rating_count||0)-(x.rating_count||0));
   return a.sort((x,y)=>(S.q?spBk(y,S.q)-spBk(x,S.q):0)||(S.q&&window.spNils?spNils.rank(y,S.q)-spNils.rank(x,S.q):0)||spTier(y)-spTier(x)||spProA(y)-spProA(x)||spSelf(y)-spSelf(x)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));}
 function card(l){const t=spTier(l),d=dist(l);
-  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))
-   +(l._o===true?'<span class="b open">● Offe'+(l._c&&l._c!==1439?' bis '+hhmm(l._c):'')+'</span>':l._o===false?'<span class="b zue">Zue</span>':'')+(l._lang?'<span class="b lang">Lang offe</span>':'');
+  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':'Gsponsert')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))
+   +(l._o===true?'<span class="b open">● Offe'+(l._c&&l._c!==1439?' bis '+hhmm(l._c):'')+'</span>':l._o===false?'<span class="b zue">Zue</span>':(l._o==null&&l.oeffnungszeiten&&window.spFT&&spFT()?'<span class="b zue">'+spFT()+': Ziite prüefe</span>':''))+(l._lang?'<span class="b lang">Lang offe</span>':'');
   const img=l.bild_url?`<img src="${esc(l.bild_url)}" alt="${esc(l.name)}" loading="lazy" onerror="this.parentNode.classList.add('no');this.remove()">`:I(ARTI(l._a));
   const km=d==null?'':((l._ca?'ca. ':'')+(d<1?Math.max(50,Math.round(d/0.05)*50)+' m':d.toFixed(1)+' km'));
   return `<a class="card${t>1?' t'+t:''}" href="${href(l)}"><div class="c-img${l.bild_url?'':' no'}">${img}<div class="c-badges">${badge}</div><span data-sp-herz data-mini data-typ="location" data-id="${l.id}" data-kat="nachtleben" data-kreis="${l.kreis||''}"></span></div>

@@ -34,7 +34,9 @@ function main(l,kat){var s=String(l.subkategorie||'').toLowerCase();
   if(kat==='gastro')return /caf|kaffee|tea/.test(s)?{t:'Aafrag schicke',typ:'allgemein'}:{t:'Tisch reserviere',typ:'tisch'};
   if(kat==='nachtleben')return {t:'Tisch reserviere',typ:'tisch'};
   if(kat==='kultur')return /galerie|atelier|kunst/.test(s)?{t:'Beratig aafröge',typ:'beratung'}:{t:'Aafrag schicke',typ:'allgemein'};
-  return {t:'Termin aafröge',typ:'termin'};}
+  /* Termin nume, wo's Sinn macht (Coiffeur, Optik, Schmuck, Mass …) */
+  if(kat!=='shopping'||/coiff|hoor|barber|beauty|kosmet|nail|massage|tattoo|studio|optik|brill|schmuck|uhr|schneider|mass|atelier|handw/.test(s))return {t:'Termin aafröge',typ:'termin'};
+  return {t:'Aafrag schicke',typ:'allgemein'};}
 var IM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>';
 var IT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
 function buttons(l,kat){var o=[],m=mail(l),t=tel(l);

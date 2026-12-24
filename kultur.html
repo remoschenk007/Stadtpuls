@@ -307,6 +307,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
 <script src="/sp-herz.js"></script>
+<script src="/sp-fiirtig.js"></script>
 <script src="/sp-nils.js"></script><!-- SP_HERZ v2 -->
 <style>.c-img.no{padding-right:62px}</style>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
@@ -334,7 +335,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <button class="chip" data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
     <button class="chip x" data-q="x" onclick="toggleQ('x')">Hüt im Programm</button>
     <button class="chip" data-q="naehe" onclick="toggleQ('naehe')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>In der Nächi</button>
-    <button class="chip" data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
     <span class="chip-sep"></span>
     <span id="art-chips" style="display:contents"></span>
   </div>
@@ -378,7 +378,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <div class="g-sort">
       <button class="on" data-s="empf" onclick="setSort('empf')">Empfohle</button>
       <button data-s="naeh" onclick="setSort('naeh')">Nächi</button>
-      <button data-s="rating" onclick="setSort('rating')">Bewertig</button>
       <button data-s="az" onclick="setSort('az')">A–Z</button>
     </div>
   </div>
@@ -399,7 +398,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
         <button data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
         <button data-q="x" onclick="toggleQ('x')">Hüt im Programm</button>
         <button data-q="naehe" onclick="toggleQ('naehe')">In der Nächi (2 km)</button>
-        <button data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
       </div></div>
   </div>
   <div class="sh-foot"><button class="sh-reset" onclick="resetAll()">Zruggsetze</button><button class="sh-go" onclick="closeSheet()">Zeige <b id="sh-n">—</b> Orte</button></div>
@@ -524,15 +522,15 @@ const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padSt
 function lines(oz){let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}return Array.isArray(a)?a:[];}
 const RX=/^([A-Za-z,]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)-(\d{1,2}:\d{2}(?::\d{2})?)/;
 /* Jetzt offe? → true/false/null (kei Date) */
-function offe(l){const L=lines(l.oeffnungszeiten);if(!L.length)return null;const n=zh(),td=DK[n.getDay()],yd=DK[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
+function offe(l){if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */const L=lines(l.oeffnungszeiten);if(!L.length)return null;const n=zh(),td=DK[n.getDay()],yd=DK[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
   for(const line of L){const r=String(line).match(RX);if(!r)continue;const d=r[1].split(','),a=tm(r[2]),b=tm(r[3]);
     if(b<=a){if(d.includes(td)&&m>=a)return true;if(d.includes(yd)&&m<b)return true;}else if(d.includes(td)&&m>=a&&m<b)return true;}return false;}
 /* Bis wänn hüt offe (spöteschti Schliessziit hüt, Minute) */
-function closeToday(l){const n=zh(),td=DK[n.getDay()];let mx=null;
+function closeToday(l){if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */const n=zh(),td=DK[n.getDay()];let mx=null;
   for(const line of lines(l.oeffnungszeiten)){const r=String(line).match(RX);if(!r)continue;const d=r[1].split(','),a=tm(r[2]),b=tm(r[3]);
     if(d.includes(td)){const e=b<=a?b+1440:b;if(mx==null||e>mx)mx=e;}}return mx;}
 /* Wänn macht's hüt uf (wenn no zue) */
-function opensToday(l){const n=zh(),td=DK[n.getDay()],m=n.getHours()*60+n.getMinutes();let mn=null;
+function opensToday(l){if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */const n=zh(),td=DK[n.getDay()],m=n.getHours()*60+n.getMinutes();let mn=null;
   for(const line of lines(l.oeffnungszeiten)){const r=String(line).match(RX);if(!r)continue;const d=r[1].split(','),a=tm(r[2]);
     if(d.includes(td)&&a>m&&(mn==null||a<mn))mn=a;}return mn;}
 function pos(l){if(l.lat!=null&&l.lng!=null&&!isNaN(+l.lat))return[+l.lat,+l.lng,false];const p=PLZ[parseInt(l.plz,10)];if(p)return[p[0],p[1],true];const k=KZ[+l.kreis];return k?[k[0],k[1],true]:null;}
@@ -567,7 +565,7 @@ async function load(){
 }
 function refresh(){ALL.forEach(l=>{l._o=offe(l);l._c=l._o?closeToday(l):null;l._ct=closeToday(l);l._op=l._o===false?opensToday(l):null;});}
 function tick(){const n=zh(),o=ALL.length?ALL.filter(l=>l._o===true).length:null;
-  $('n-clock').innerHTML='<b>'+hhmm(n.getHours()*60+n.getMinutes())+'</b> '+WT[n.getDay()]+' z Züri'+(o!=null?' · '+o+' '+CFG.noun[1]+' grad offe':'');}
+  $('n-clock').innerHTML='<b>'+hhmm(n.getHours()*60+n.getMinutes())+'</b> '+WT[n.getDay()]+' z Züri'+(window.spFT&&spFT()?' · '+spFT()+': Ziite prüefe':o!=null?' · '+o+' '+CFG.noun[1]+' grad offe':'');}
 async function loadEvents(){try{
   const r=await fetch('/events-data.json?d='+todayISO(),{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
   const td=todayISO(),m=zh().getHours()*60+zh().getMinutes();
@@ -601,9 +599,9 @@ function sorted(a){const q=l=>(l.rating||0)*Math.min(1,(l.rating_count||0)/30);
   if(S.sort==='az')return a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'de'));
   return a.sort((x,y)=>(S.q?spBk(y,S.q)-spBk(x,S.q):0)||(S.q&&window.spNils?spNils.rank(y,S.q)-spNils.rank(x,S.q):0)||spTier(y)-spTier(x)||spProA(y)-spProA(x)||spSelf(y)-spSelf(x)||(CFG.boost?CFG.boost(y)-CFG.boost(x):0)||(y._o===true)-(x._o===true)||(y.bild_url?1:0)-(x.bild_url?1:0)||q(y)-q(x));}
 function kmTxt(l){const d=dist(l);return d==null?'':((l._ca?'ca. ':'')+(d<1?Math.max(50,Math.round(d/0.05)*50)+' m':d.toFixed(1)+' km'));}
-function openBadge(l){return l._o===true?'<span class="b open">● Offe'+(l._c&&l._c<1439?' bis '+hhmm(l._c):'')+'</span>':l._o===false?'<span class="b zue">'+(l._op!=null?'Uf ab '+hhmm(l._op):'Zue')+'</span>':'';}
+function openBadge(l){return l._o===true?'<span class="b open">● Offe'+(l._c&&l._c<1439?' bis '+hhmm(l._c):'')+'</span>':l._o===false?'<span class="b zue">'+(l._op!=null?'Uf ab '+hhmm(l._op):'Zue')+'</span>':(l._o==null&&l.oeffnungszeiten&&window.spFT&&spFT()?'<span class="b zue">'+spFT()+': Ziite prüefe</span>':'');}
 function card(l){const t=spTier(l),ad=artDef(l._a),km=kmTxt(l);
-  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))+openBadge(l)+(CFG.badge?CFG.badge(l):'');
+  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':'Gsponsert')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))+openBadge(l)+(CFG.badge?CFG.badge(l):'');
   const img=l.bild_url?'<img src="'+esc(l.bild_url)+'" alt="'+esc(l.name)+'" loading="lazy" onerror="this.parentNode.classList.add(\'no\');this.remove()">':I(ad[2]);
   return '<a class="card'+(t>1?' t'+t:'')+'" href="'+href(l)+'"><div class="c-img'+(l.bild_url?'':' no')+'">'+img+'<div class="c-badges">'+badge+'</div><span data-sp-herz data-mini data-typ="location" data-id="'+l.id+'" data-kat="'+CFG.kat+'" data-kreis="'+(l.kreis||'')+'"></span></div>'
   +'<div class="c-body"><div class="c-name">'+esc(l.name)+'</div><div class="c-type">'+I(ad[2])+' '+ad[1]+'</div>'
@@ -735,7 +733,7 @@ const CFG={kat:'kultur',profil:'/kultur-profil.html?id=',noun:['Ort','Orte'],xNa
 CFG.fields='beschreibung,';
 CFG.artOf=l=>{const s=(l.subkategorie||'').toLowerCase().split(',')[0];for(const a of CFG.ART)if(a[4]&&a[4].test(s))return a[0];
   const t=((l.name||'')+' '+(l.beschreibung_kurz||'')+' '+(l.beschreibung||'')).toLowerCase();for(const a of CFG.ART)if(a[4]&&a[4].test(t))return a[0];return 'kultur';};
-function stats(){$('st-all').textContent=ALL.length;$('st-open').textContent=ALL.filter(l=>l._o===true).length;
+function stats(){$('st-all').textContent=ALL.length;$('st-open').textContent=window.spFT&&spFT()?'–':ALL.filter(l=>l._o===true).length;
   $('st-mg').textContent=ALL.filter(l=>['museum','galerie'].includes(l._a)).length;$('st-prog').textContent=ALL.filter(l=>l._ev&&l._ev.length).length;}
 
 load();

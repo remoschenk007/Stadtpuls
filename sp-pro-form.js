@@ -90,7 +90,7 @@ var CSS='.spp{margin-top:26px}.spp-l{font-size:9px;letter-spacing:2px;text-trans
 +'.spp-p{font-size:12px;color:#8a877f;margin-top:6px}.spp-p b{color:#ffffff;font-weight:500}'
 +'.spp-o ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}.spp-o li{font-size:11px;color:#cdcabf;display:flex;gap:7px;align-items:flex-start}.spp-o li svg{flex:none;margin-top:2px}'
 +'.spp-r{position:absolute;top:14px;right:14px;width:18px;height:18px;border-radius:50%;border:1.5px solid #ffffff40}.spp-o.on .spp-r{border-color:#e8e4d9;background:radial-gradient(circle,#e8e4d9 45%,transparent 50%)}.spp-o.pro.on .spp-r{border-color:#f2c14e;background:radial-gradient(circle,#f2c14e 45%,transparent 50%)}'
-+'.spp-lnk{display:inline-block;margin-top:10px;font-size:11px;color:#f2c14e;text-decoration:none}'
++'.spp-n{padding-right:24px}.spp-o.vis .spp-n{font-size:23px}.spp-lnk{display:inline-block;margin-top:10px;font-size:11px;color:#f2c14e;text-decoration:none}'
 +'.spp-box{display:none;margin-top:14px;border:1px solid #f2c14e55;border-radius:14px;padding:16px;background:#f2c14e08}.spp-box.on{display:block}'
 +'.spp-akt{font-size:11px;color:#c8ff00;border:1px solid #c8ff0055;border-radius:10px;padding:10px 12px;margin-bottom:12px}'
 +'.spp-chips{display:flex;flex-wrap:wrap;gap:7px}.spp-c{font:inherit;font-size:11px;padding:8px 12px;border-radius:30px;border:1px solid #ffffff26;background:none;color:#cdcabf;cursor:pointer}.spp-c.on{border-color:#f2c14e;background:#f2c14e;color:#04040a}'
@@ -106,20 +106,20 @@ var CSS='.spp{margin-top:26px}.spp-l{font-size:9px;letter-spacing:2px;text-trans
 
 function card(pro){
   if(!pro)return '<button type="button" class="spp-o'+(S.pro||S.paket?'':' on')+'" onclick="spPro.pick(false)"><span class="spp-r"></span><div class="spp-n">Gratis</div><div class="spp-p"><b>CHF 0</b> · für immer</div><ul><li>'+OK.replace('#f2c14e','#8a877f')+'Profil mit 1 Titelbild</li><li>'+OK.replace('#f2c14e','#8a877f')+'Events gratis iitrage</li></ul></button>';
-  return '<button type="button" class="spp-o pro'+(S.pro&&!S.paket?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Johr · ca. CHF <span class="spp-pm">21</span> im Monet</div>'
-   +'<ul><li>'+OK+'Goldigs Pro-Design</li><li>'+OK+'Galerie mit 6 Bilder</li><li>'+OK+'<span class="spp-kl">Spiischarte</span> zum Aaluege</li><li>'+OK+'«Bekannt für»: bi de Suechi zoberst</li><li>'+OK+'1 Event-Push-Tag pro Monet</li></ul></button>';
+  return '<button type="button" class="spp-o pro'+(S.pro&&!S.paket?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Jahr · ca. CHF <span class="spp-pm">21</span> im Monet</div>'
+   +'<ul><li>'+OK+'Goldigs Pro-Design</li><li>'+OK+'Galerie mit 6 Bilder</li><li>'+OK+'<span class="spp-kl">Spiischarte</span> zum Aaluege</li><li>'+OK+'«Bekannt für»: bi de Suechi zoberst</li><li>'+OK+'1 Event-Tag «Hervorghobe» pro Monet</li></ul></button>';
 }
 /* SP_PAKET v1 (24.12.2026): 3. Charte «Meh Sichtbarkeit» — Pro isch drin inklusiv, Bstellig gaht grad mit */
 var VIS={featured:{n:'Featured',c:'#c8ff00',mt:35,jahr:29,s:'Obe i dinere Kategorie'},boost:{n:'Boost',c:'#00e0ff',mt:90,jahr:75,s:'Au uf dinere Kreis-Siite'},premium:{n:'Sponsor',c:'#ff2d00',mt:240,jahr:199,s:'Uf de Startsiite, 1 pro Kreis'}};
 var VERGEH=[];
 function visPreis(k,d){var v=VIS[k];return d==='jahr'?v.jahr*12:v.mt*3;} /* SP_BINDIG v1: Start 3 Mönet im Voruus */
-function visText(){var v=VIS[S.paket];return 'CHF '+visPreis(S.paket,S.dauer).toLocaleString('de-CH')+(S.dauer==='jahr'?' für 1 Johr (CHF '+v.jahr+' im Monet)':' für 3 Mönet (CHF '+v.mt+' im Monet)');}
+function visText(){var v=VIS[S.paket];return 'CHF '+visPreis(S.paket,S.dauer).toLocaleString('de-CH')+(S.dauer==='jahr'?' für 1 Jahr (CHF '+v.jahr+' im Monet)':' für 3 Mönet (CHF '+v.mt+' im Monet)');}
 function kreisJetzt(){var m={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12},p=$('f-plz');return m[p?p.value.trim():'']||S.kreis||'';}
-function visCard(){return '<button type="button" class="spp-o vis'+(S.paket?' on':'')+'" onclick="spPro.vis(\'\')"><span class="spp-r"></span><div class="spp-n">Meh Sichtbarkeit</div><div class="spp-p"><b>ab CHF '+VIS.featured.jahr+'</b> im Monet</div><ul><li>'+OK+'Pro isch inklusiv</li><li>'+OK+'Obe i dinere Kategorie</li><li>'+OK+'Uf Wunsch Kreis- und Startsiite</li></ul></button>';}
+function visCard(){return '<button type="button" class="spp-o vis'+(S.paket?' on':'')+'" onclick="spPro.vis(\'\')"><span class="spp-r"></span><div class="spp-n">Meh Sichtbarkeit</div><div class="spp-p"><b>ab CHF '+VIS.featured.mt+'</b> im Monet</div><ul><li>'+OK+'Pro isch inklusiv</li><li>'+OK+'Obe i dinere Kategorie</li><li>'+OK+'Uf Wunsch Kreis- und Startsiite</li></ul></button>';}
 function visBox(){if(!S.paket)return '';
   return '<div class="spp-v on"><div class="spp-l">Wo wotsch gseh wärde?</div><div class="spp-vg">'+Object.keys(VIS).map(function(k){var v=VIS[k];return '<button type="button" class="spp-vo'+(S.paket===k?' on':'')+'" aria-pressed="'+(S.paket===k)+'" style="--vc:'+v.c+'" onclick="spPro.vis(\''+k+'\')"><b>'+v.n+'</b>CHF '+(S.dauer==='jahr'?v.jahr:v.mt)+' im Monet<br>'+v.s+'</button>';}).join('')+'</div>'
-   +'<div class="spp-vp">'+[['mt','3 Mönet Start'],['jahr','1 Johr, 2 Mönet günschtiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
-   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusiv. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Online gaht s nach de Zahlig. '+(S.dauer==='jahr'?'Verlängeret sich um 1 Johr, mir erinnered dich 30 Täg vorher.':'Nach de 3 Mönet lauft s monetlich wiiter und isch jede Monet kündbar.')+'</div></div>';}
+   +'<div class="spp-vp">'+[['mt','3 Mönet Start'],['jahr','1 Jahr, 2 Mönet günschtiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
+   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusiv. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Online gaht s nach de Zahlig. '+(S.dauer==='jahr'?'Verlängeret sich um 1 Jahr, mir erinnered dich 30 Täg vorher.':'Nach de 3 Mönet lauft s monetlich wiiter und isch jede Monet kündbar.')+'</div></div>';}
 function render(){
   var w=$('spp');if(!w)return;
   var sp=sparte(),kl=KARTE[sp]||'Charte';
@@ -127,7 +127,7 @@ function render(){
     :'<div class="spp-ch d">'+card(false)+card(true)+visCard()+'</div>'
    +'<a class="spp-lnk" href="/partners.html#lokal" target="_blank" rel="noopener">Alli Priise aaluege ↗</a>'+visBox())
    +'<div class="spp-box'+(S.pro?' on':'')+'" id="spp-box">';
-  if(S.aktivBis)h+='<div class="spp-akt">Dis Pro-Profil isch aktiv bis '+esc(S.aktivBis)+'. Du chasch d Inhält do aapasse, kosts nüt extra.</div>';
+  if(S.aktivBis)h+='<div class="spp-akt">Dis Pro-Profil isch aktiv bis '+esc(S.aktivBis)+'. Du chasch d Inhält da aapasse, kosts nüt extra.</div>';
   if(S.mode==='wish'&&S.paket){
     h+='<div class="spp-ks">Pro isch bi dir scho drin. Galerie, '+esc(kl)+' und Spezialitäte chasch nach de Freigab über «Mis Lokal» ergänze.</div>';
   }else if(S.mode==='wish'){
@@ -147,7 +147,7 @@ function render(){
      +'<div class="spp-ks">'+(S.karte?esc(kl)+' isch drin':esc(kl)+' ufelade')+'<small>'+(S.karte?'Tipp zum Ersetze.':'Foto oder PDF, max. 5 MB. Eifach abfotografiere goht au.')+'</small></div>'
      +(S.karte?'<button type="button" class="spp-x" style="position:static;margin-left:auto" aria-label="Entferne" onclick="event.stopPropagation();spPro.delKarte()">×</button>':'')+'</div>';
   }
-  h+=(S.inkl||S.paket)?'</div>':'<div class="spp-sum">'+(S.aktivBis?'Pro lauft wiiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Johr</b>. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Pro gaht erscht nach de Zahlig online.')+'</div></div>';
+  h+=(S.inkl||S.paket)?'</div>':'<div class="spp-sum">'+(S.aktivBis?'Pro lauft wiiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Jahr</b>. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Pro gaht erscht nach de Zahlig online.')+'</div></div>';
   w.innerHTML=h;
   w.querySelectorAll('.spp-kl').forEach(function(e){e.textContent=kl;});
   price();

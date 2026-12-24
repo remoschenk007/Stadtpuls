@@ -151,7 +151,7 @@ const H={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/js
 
 /* Priis-Standard — wird bim Lade us sp_preise / sp_einstellungen übersschribe */
 const LOKAL={
-  featured:{label:'Featured',mt:35,jahr:29,desc:'Dis Profil mit Featured-Badge — obe i dinere Kategorie, vor de normale Iiträg.'},
+  featured:{label:'Featured',mt:35,jahr:29,desc:'Dis Profil obe i dinere Kategorie, markiert als «Gsponsert», vor de normale Iiträg.'},
   boost:{label:'Boost',mt:90,jahr:75,desc:'No wiiter obe, mit Boost-Highlight — und uf de Kreis-Site sichtbar.'},
   premium:{label:'Sponsor',mt:240,jahr:199,desc:'Königsklasse: uf de Startsiite, zoberst i dinere Kategorie und uf de Kreis-Siite, rots Sponsor-Profil und 4 Top-Event-Push-Täg pro Monet. Nur 1 Platz pro Kreis.'}
 };
@@ -161,7 +161,7 @@ const EVENT={
   premium:{key:'mega',label:'Mega-Event',liste:79,g:39,desc:'Gross uf de Startsite. Nur 2 Plätz glichziitig.'}
 };
 let R={gruender:true,rabatt7:0.20,min:10,megaMax:2};
-const DUR_LOKAL=[[90,'3 Mönet Start'],[365,'1 Johr']]; /* SP_BINDIG v1 (24.12.2026): 3 Mönet, denn monetlich kündbar */
+const DUR_LOKAL=[[90,'3 Mönet Start'],[365,'1 Jahr']]; /* SP_BINDIG v1 (24.12.2026): 3 Mönet, denn monetlich kündbar */
 const DUR_EVENT=[[0,'Am Event-Tag'],[3,'3 Täg vorher'],[7,'1 Wuche vorher'],[14,'2 Wuche vorher']];
 
 const p=new URLSearchParams(location.search);
@@ -223,7 +223,7 @@ function upd(){
   }else{
     if(sel.tier==='premium'&&SPONSOR_VERGAE){pe.textContent='—';det.textContent='De Sponsor-Platz i dim Kreis isch scho vergäh.';dd.textContent='Wähl Boost oder Featured — oder schriib üs, mir setzed di uf d Warteliste.';cta.disabled=true;return;}
     pe.textContent=chf(preis());
-    if(sel.dur>=365){det.textContent=x.label+' · 1 Johr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: du sparsch '+chf((x.mt-x.jahr)*12)+' im Johr. Verlängeret sich um 1 Johr, mir erinnered dich 30 Täg vorher.';}
+    if(sel.dur>=365){det.textContent=x.label+' · 1 Jahr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: du sparsch '+chf((x.mt-x.jahr)*12)+' im Jahr. Verlängeret sich um 1 Jahr, mir erinnered dich 30 Täg vorher.';}
     else{det.textContent=x.label+' · '+'3 Mönet im Voruus · CHF '+x.mt+' / Mt';dd.textContent='Nach de 3 Mönet lauft s jede Monet wiiter für CHF '+x.mt+' und isch jede Monet kündbar.';}
   }
 }

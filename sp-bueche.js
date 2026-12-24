@@ -24,7 +24,7 @@ var css='.bu{position:fixed;inset:0;z-index:100001;background:#04040af2;display:
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var o=document.createElement('div');o.className='bu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Lokal sueche');document.body.appendChild(o);
 function $(s){return o.querySelector(s);}
-function preis(){try{if(paket==='pro')return 'CHF '+P.pro+' pro Johr';var x=P[paket];return per()==='jahr'?'CHF '+x.jahr+' pro Monet, jährlich zahlt':'CHF '+x.mt+' pro Monet, Start 3 Mönet';}catch(e){return '';}}
+function preis(){try{if(paket==='pro')return 'CHF '+P.pro+' pro Jahr';var x=P[paket];return per()==='jahr'?'CHF '+x.jahr+' pro Monet, jährlich zahlt':'CHF '+x.mt+' pro Monet, Start 3 Mönet';}catch(e){return '';}}
 function open(p){
   paket=p;rows=[];zrugg=document.activeElement;o.style.setProperty('--bc',C[p]);
   o.innerHTML='<div class="bu-b"><div class="bu-h"><div><div class="bu-p">'+N[p]+' · '+E(preis())+(p==='pro'?'':' · Pro inklusiv')+'</div><h2>Wie heisst dis Lokal?</h2></div><button type="button" class="bu-x" aria-label="Schliesse">×</button></div>'

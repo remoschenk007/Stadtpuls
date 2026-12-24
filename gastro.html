@@ -297,6 +297,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
 <script src="/sp-herz.js"></script>
+<script src="/sp-fiirtig.js"></script>
 <script src="/sp-nils.js"></script><!-- SP_HERZ v2 -->
 <style>.c-img.no{padding-right:62px}</style>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
@@ -327,7 +328,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   <div class="g-chips" id="g-chips">
     <button class="chip" data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
     <button class="chip" data-q="naehe" onclick="toggleQ('naehe')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>In der Nächi</button>
-    <button class="chip" data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
     <button class="chip" data-q="res" onclick="toggleQ('res')">Reservierbar</button>
     <span class="chip-sep"></span>
     <button class="chip t" data-typ="restaurant" onclick="setTyp('restaurant')">Restaurant</button>
@@ -361,7 +361,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     <div><b id="r-count">—</b> <span id="r-label">Lokal</span></div>
     <div class="g-sort">
       <button class="on" data-s="empf" onclick="setSort('empf')">Empfohle</button>
-      <button data-s="rating" onclick="setSort('rating')">Bewertig</button>
       <button data-s="az" onclick="setSort('az')">A–Z</button>
     </div>
   </div>
@@ -390,7 +389,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
       <div class="tg" id="sh-q">
         <button data-q="offe" onclick="toggleQ('offe')"><i class="dot"></i>Jetzt offe</button>
         <button data-q="naehe" onclick="toggleQ('naehe')">In der Nächi (2 km)</button>
-        <button data-q="top" onclick="toggleQ('top')">★ Top bewertet</button>
         <button data-q="res" onclick="toggleQ('res')">Online reservierbar</button>
       </div></div>
   </div>
@@ -515,7 +513,7 @@ const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','
 const sub=l=>SUBKAT[l.zt_subkategorie_id]||['fork',l.subkategorie||'Gastro','restaurant'];
 const href=l=>(window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id])||(l.kategorie==='nachtleben'?'/nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id):'/gastro-profil.html?id='+l.id);
 
-function offe(oz){try{let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}
+function offe(oz){if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */try{let a=oz;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}
   if(!Array.isArray(a)||!a.length)return null;
   const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
   const D=['Su','Mo','Tu','We','Th','Fr','Sa'],td=D[n.getDay()],yd=D[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes();
@@ -540,7 +538,7 @@ async function load(){
     ALL=[...g,...n.filter(l=>barIds.includes(+l.zt_subkategorie_id))];
     ALL.forEach(l=>{l._o=offe(l.oeffnungszeiten);l._s=(sub(l)[1]+' '+l.name+' '+(l.adresse||'')+' '+(l.subkategorie||'')).toLowerCase();});
     $('st-all').textContent=ALL.length;
-    $('st-open').textContent=ALL.filter(l=>l._o===true).length;
+    $('st-open').textContent=window.spFT&&spFT()?'–':ALL.filter(l=>l._o===true).length;
     $('st-res').textContent=ALL.filter(l=>l.reservation_url).length;
     const p=new URLSearchParams(location.search),k=parseInt(p.get('kreis'),10);if(k>=1&&k<=12)S.kreis=k;
     if(['restaurant','bar','cafe'].includes(p.get('typ')))S.typ=p.get('typ');
@@ -583,7 +581,7 @@ function sorted(a){
 }
 function card(l){
   const sb=sub(l),t=spTier(l),d=dist(l);
-  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':t===2?'Boost':'Featured')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))+(l._o===true?'<span class="b open">● Offe</span>':l._o===false?'<span class="b zue">Zue</span>':'')+(l.reservation_url?'<span class="b res">Reservierbar</span>':'');
+  const badge=(t?'<span class="b" style="color:'+(t===3?'#ff2d00':t===2?'#00e0ff':'#c8ff00')+'">'+(t===3?'Sponsor':'Gsponsert')+'</span>':((spProA(l)||(S.q&&spBk(l,S.q)))?'<span class="b" style="color:#f2c14e">Partner</span>':''))+(l._o===true?'<span class="b open">● Offe</span>':l._o===false?'<span class="b zue">Zue</span>':(l._o==null&&l.oeffnungszeiten&&window.spFT&&spFT()?'<span class="b zue">'+spFT()+': Ziite prüefe</span>':''))+(l.reservation_url?'<span class="b res">Reservierbar</span>':'');
   const img=l.bild_url?`<img src="${esc(l.bild_url)}" alt="${esc(l.name)}" loading="lazy" onerror="this.parentNode.classList.add('no');this.remove()">`:I(sb[0]);
   const km=d==null?'':((l._ca?'ca. ':'')+(d<1?Math.max(50,Math.round(d/0.05)*50)+' m':d.toFixed(1)+' km'));
   return `<a class="card${t>1?' t'+t:''}" href="${href(l)}"><div class="c-img${l.bild_url?'':' no'}">${img}<div class="c-badges">${badge}</div><span data-sp-herz data-mini data-typ="location" data-id="${l.id}" data-kat="gastro" data-kreis="${l.kreis||''}"></span></div>

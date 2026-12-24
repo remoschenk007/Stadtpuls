@@ -48,14 +48,14 @@ window.spProList=async function(el){
       if(l.pro_bis)return ['#ff2d00','Abgloffe am '+new Date(l.pro_bis).toLocaleDateString('de-CH')];
       return [GOLD,'Wartet uf Zahlig'];
     }
-    var h='<div style="font-size:12px;color:#8a877f;margin-bottom:12px">Pro choschtet CHF 249 pro Johr. «Bezahlt» schaltet 1 Johr frei (bzw. verlängeret um 1 Johr).</div>';
+    var h='<div style="font-size:12px;color:#8a877f;margin-bottom:12px">Pro choschtet CHF 249 pro Jahr. «Bezahlt» schaltet 1 Jahr frei (bzw. verlängeret um 1 Jahr).</div>';
     if(!L.length&&!W.length)h+='<div class="empty">No kei Pro-Lokal.</div>';
     h+=L.map(function(l){var s=st(l),lbl=e((l.name||'').replace(/'/g,'’'));
       var n=(l.pro_galerie||[]).length;
       return '<div class="mrow"><div class="mrow-top"><div><div class="mrow-src">PRO · '+e(l.kategorie||'')+' · Kreis '+(l.kreis||'?')+'</div><div class="mrow-meta">'+n+' Bilder'+(l.pro_karte_url?' · Charte':'')+((l.pro_spezialitaeten||[]).length?' · '+e(l.pro_spezialitaeten[0]):'')+'</div></div>'
         +'<span class="kibadge" style="color:'+s[0]+';border-color:'+s[0]+'66">'+e(s[1])+'</span></div>'
         +'<div class="mrow-text"><b>'+e(l.name||'')+'</b></div>'
-        +'<div class="mrow-actions"><button class="btn btn-ok" onclick="spProPay(\''+l.id+'\',\''+lbl+'\')">✓ Bezahlt → +1 Johr</button>'
+        +'<div class="mrow-actions"><button class="btn btn-ok" onclick="spProPay(\''+l.id+'\',\''+lbl+'\')">✓ Bezahlt → +1 Jahr</button>'
         +(l.pro_bis?'<button class="btn btn-no" onclick="spProStop(\''+l.id+'\',\''+lbl+'\')">Pro stoppe</button>':'')+'</div></div>';}).join('');
     if(W.length)h+='<div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;margin:20px 0 8px">Neui Profil mit Pro-Wunsch · Rechnig schicke, Inhalt chunnt über «Mis Lokal»</div>'
       +W.map(function(w){return '<div class="mrow"><div class="mrow-text"><b>'+e(w.name||'')+'</b> · Kreis '+(w.kreis||'?')+'<br><span style="font-size:12px;color:#8a877f">'+e([((w.kontakt_vorname||'')+' '+(w.kontakt_name||'')).trim(),w.kontakt_email,w.kontakt_tel].filter(Boolean).join(' · '))+'</span></div></div>';}).join('');
@@ -63,7 +63,7 @@ window.spProList=async function(el){
   }catch(x){el.innerHTML='<div class="empty">Pro-Liste nöd glade: '+e(x.message||x)+'</div>';}
 };
 window.spProPay=async function(id,label){
-  if(!confirm('«'+label+'» hät zahlt? Pro für 1 Johr aktiviere / verlängere?'))return;
+  if(!confirm('«'+label+'» hät zahlt? Pro für 1 Jahr aktiviere / verlängere?'))return;
   try{var j=await get('locations?id=eq.'+encodeURIComponent(id)+'&select=pro_bis&limit=1');var cur=j&&j[0]&&j[0].pro_bis?new Date(j[0].pro_bis):null;
     var base=cur&&cur>new Date()?cur:new Date();var bis=new Date(base);bis.setFullYear(bis.getFullYear()+1);
     var ok=await patch('locations',id,{pro_bis:bis.toISOString()});
