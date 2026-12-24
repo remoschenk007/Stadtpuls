@@ -446,6 +446,18 @@ async function load(){try{
 }catch(e){} render();}
 render();load();
 </script>
+<script>
+/* SP_KOENIGSKLASSE v1: freii Sponsor-Kreis live us de Datebank zelle */
+(function(){try{
+  if(typeof SU==='undefined'||typeof SK==='undefined')return;var U=SU,K=SK;
+  fetch(U+'/rest/v1/locations?select=kreis&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString()),
+    {headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!Array.isArray(d))return;var b={};d.forEach(function(x){if(x.kreis)b[x.kreis]=1;});
+    var frei=Math.max(0,12-Object.keys(b).length),el=document.querySelector('#spo-frei span');if(!el)return;
+    el.innerHTML=frei>0?'Nur 12 Plätz · no <b>'+frei+' vo 12</b> frei':'<b>Alli 12 Plätz vergeh</b> · Warteliste uf Aafrog';
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 <!-- SP_MENU v7 -->
 <div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
@@ -478,17 +490,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(fa
 window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
 </script>
 <!-- /SP_MENU -->
-<script>
-/* SP_KOENIGSKLASSE v1: freii Sponsor-Kreis live us de Datebank zelle */
-(function(){try{
-  if(typeof SU==='undefined'||typeof SK==='undefined')return;var U=SU,K=SK;
-  fetch(U+'/rest/v1/locations?select=kreis&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString()),
-    {headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(!Array.isArray(d))return;var b={};d.forEach(function(x){if(x.kreis)b[x.kreis]=1;});
-    var frei=Math.max(0,12-Object.keys(b).length),el=document.querySelector('#spo-frei span');if(!el)return;
-    el.innerHTML=frei>0?'Nur 12 Plätz · no <b>'+frei+' vo 12</b> frei':'<b>Alli 12 Plätz vergeh</b> · Warteliste uf Aafrog';
-  }).catch(function(){});
-}catch(e){}})();
-</script>
 </body>
 </html>
