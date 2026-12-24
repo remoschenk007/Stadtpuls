@@ -316,6 +316,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
 <body>
+<script src="/sp-fiirtig.js"></script>
 <script src="/location-links.js"></script>
 <div id="dot"></div><div id="ring"></div>
 <div class="scan"></div><div class="gridl"></div>
@@ -1191,6 +1192,7 @@ loadNewsTeaser();
 
   /* Offe/Zue us oeffnungszeiten (Array wie "Mo,Tu,We 11:30:00-14:00:00") */
   function offe(oz){
+    if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */
     try{
       let arr=oz;if(typeof arr==='string'){try{arr=JSON.parse(arr);}catch(e){arr=[arr];}}
       if(!Array.isArray(arr)||!arr.length)return null;
@@ -1225,7 +1227,7 @@ loadNewsTeaser();
       return '<a class="ga-card" href="'+href(l)+'">'+
         (l.bild_url?'<div class="ga-ph" style="background-image:url(\''+esc(l.bild_url).replace(/'/g,'%27')+'\')"></div>':'<div class="ga-ph noimg"></div><span class="ga-num">'+k+'</span>')+
         '<div class="ga-shade"></div>'+
-        '<div class="ga-top"><span class="ga-chip cat">'+esc(CAT[l.kategorie]||l.kategorie||'Lokal')+'</span><span class="ga-chip vo">Partner</span></div>'+
+        '<div class="ga-top"><span class="ga-chip cat">'+esc(CAT[l.kategorie]||l.kategorie||'Lokal')+'</span><span class="ga-chip vo">Gsponsert</span></div>'+
         '<div class="ga-bot"><div class="ga-mask"><div class="ga-nm">'+esc(l.name)+'</div></div>'+
         '<div class="ga-fade"><div class="ga-sub"><span style="color:#ff2d00">●</span> Kreis '+k+' · '+Q[k]+'</div>'+
         (l.beschreibung_kurz?'<div class="ga-txt">'+esc(l.beschreibung_kurz)+'</div>':'')+
