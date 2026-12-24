@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title id="page-title">Shop — Shopping Zürich | Stadtpuls</title>
+<meta name="description" id="page-desc" content="Shop Profil — Shopping Zürich | Stadtpuls">
+<link rel="canonical" id="page-canonical" href="https://depuls.ch/shopping-profil.html">
+<meta property="og:title" content="Shopping-Profil — Zürich | Stadtpuls">
+<meta property="og:description" content="Laden-Profile aus Zürich: Öffnungszeiten, Kreis und Charakter — handkuratiert auf Stadtpuls.">
+<meta property="og:url" content="https://depuls.ch/shopping-profil.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Stadtpuls">
+<meta property="og:image" content="https://depuls.ch/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopping-Profil — Zürich | Stadtpuls">
+<meta name="twitter:description" content="Laden-Profile aus Zürich: Öffnungszeiten, Kreis und Charakter — handkuratiert auf Stadtpuls.">
+<meta name="twitter:image" content="https://depuls.ch/og-image.png">
+<script type="application/ld+json" id="schema-ld"></script>
+<script src="/location-links.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 4px);pointer-events:none;z-index:9997}
+#cur{position:fixed;width:8px;height:8px;background:#ff2d00;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur2{position:fixed;width:34px;height:34px;border:1px solid rgba(255,45,0,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0s,top 0s}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:54px;border-bottom:1px solid rgba(255,45,0,.1);position:sticky;top:0;background:#04040a;z-index:300}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#e8e4d9;letter-spacing:4px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.ldot{width:7px;height:7px;border-radius:50%;background:#ff2d00;animation:blink 2s infinite}
+.nav-links{display:flex;gap:28px}
+.nl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,228,217,.2);text-decoration:none;transition:.15s}
+.nl:hover{color:#e8e4d9}.nl.on{color:#ff2d00}
+.btn-mm{background:#ff2d00;color:#e8e4d9;border:none;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:10px 18px;cursor:none;text-decoration:none}
+.sp-burger{display:none;background:none;border:1px solid rgba(232,228,217,.15);width:48px;height:48px;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;z-index:1001}
+.sp-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.sp-nav-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:1000;display:none;flex-direction:column;justify-content:center;padding:40px;gap:2px}
+.sp-nav-ov.open{display:flex}
+.sp-nav-ov a{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:32px;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(232,228,217,.06);cursor:pointer}
+.sp-nav-ov a:hover{color:#ff2d00}
+.sp-nav-ov .sp-nav-cta{color:#ff2d00}
+.sp-nav-x{position:absolute;top:22px;right:22px;background:none;border:none;color:#e8e4d9;font-size:26px;cursor:pointer;font-family:'DM Mono',monospace}
+
+.breadcrumb{padding:10px 40px;border-bottom:1px solid rgba(255,45,0,.06);display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:rgba(232,228,217,.2)}
+.breadcrumb a{color:rgba(232,228,217,.2);text-decoration:none;cursor:none;transition:.15s}
+.breadcrumb a:hover{color:#ff2d00}
+.breadcrumb span{color:rgba(232,228,217,.1)}
+
+#main-content{min-height:60vh}
+
+/* HERO IMG */
+.hero-wrap{position:relative;overflow:hidden}
+.hero-img{width:100%;height:400px;object-fit:cover;display:block;filter:brightness(.75) saturate(.8)}
+.hero-gradient{position:absolute;bottom:0;left:0;right:0;height:220px;background:linear-gradient(to top,#04040a,transparent);pointer-events:none}
+
+/* OFFE/ZU BANNER — links blinkend wie Shopping */
+.offe-banner{padding:12px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,45,0,.08);background:rgba(255,45,0,.02)}
+.ob-left{display:flex;align-items:center;gap:10px}
+.ob-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ob-dot.offe{background:#c8ff00;animation:blink 2s infinite;box-shadow:0 0 8px rgba(200,255,0,.6)}
+.ob-dot.zu{background:#ff2d00;animation:blink 2s infinite}
+.ob-meta{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase}
+.ob-right{}
+.ob-badge{font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid;display:flex;align-items:center;gap:5px}
+.ob-badge.offe{border-color:rgba(200,255,0,.3);color:#c8ff00;background:rgba(200,255,0,.05)}
+.ob-badge.zu{border-color:rgba(255,45,0,.3);color:rgba(255,45,0,.6)}
+
+/* PROFIL GRID */
+.profil-wrap{display:grid;grid-template-columns:1fr 340px;gap:0;padding:0 40px;margin-top:32px}
+
+/* LINKS */
+.pl-head{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,45,0,.07)}
+.pl-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;font-family:'DM Mono',monospace}
+.badge.red{background:#ff2d00;color:#e8e4d9}
+.badge.volt{background:#c8ff00;color:#04040a}
+.badge.ghost{border:1px solid rgba(232,228,217,.1);color:rgba(232,228,217,.25)}
+.badge.offe-b{background:#c8ff00;color:#04040a;display:flex;align-items:center;gap:4px}
+.badge-dot{width:4px;height:4px;border-radius:50%;background:#04040a;animation:blink 1s infinite}
+.pl-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(42px,6vw,76px);text-transform:uppercase;line-height:.86;color:#e8e4d9;margin-bottom:8px}
+.pl-sub{font-size:12px;color:#ff2d00;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.pl-adresse{font-size:10px;color:rgba(232,228,217,.3);line-height:1.7}
+
+/* BESCHREIBUNG */
+.section{margin-bottom:28px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px;color:#e8e4d9}
+.section-title::before{content:'—';color:#ff2d00}
+.section-desc{font-size:11px;color:rgba(232,228,217,.4);line-height:1.9}
+
+/* ÖFFNUNGSZEITEN — exakt wie gastro-profil */
+.oz-grid{display:flex;flex-direction:column;margin-bottom:28px}
+.oz-row{display:grid;grid-template-columns:72px 1fr;padding:8px 0;border-bottom:1px solid rgba(255,45,0,.05)}
+.oz-row:last-child{border-bottom:none}
+.oz-row.today{background:rgba(255,45,0,.04);padding:8px 10px;margin:0 -10px;border-left:2px solid #ff2d00;border-bottom:none}
+.oz-day{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:rgba(232,228,217,.25)}
+.oz-row.today .oz-day{color:#ff2d00}
+.oz-time{font-size:10px;color:rgba(232,228,217,.5)}
+.oz-row.today .oz-time{color:#e8e4d9;font-weight:bold}
+.oz-closed{color:rgba(232,228,217,.18)!important}
+
+/* KI PRED */
+.ki-pred{border-left:2px solid #ff2d00;padding:12px 16px;margin-bottom:24px;background:rgba(255,45,0,.03)}
+.ki-pred-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.ki-pred-icon{font-size:16px}
+.ki-pred-label{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:#ff2d00}
+.ki-pred-txt{font-size:10px;color:rgba(255,100,80,.6);line-height:1.8}
+.ki-pred-txt strong{color:#ff2d00}
+
+/* ÄHNLICHE */
+.ae-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,45,0,.06)}
+.ae-card{background:#04040a;padding:14px;transition:.15s;cursor:none}
+.ae-card:hover{background:#07070f}
+.ae-img{width:100%;height:70px;object-fit:cover;display:block;filter:brightness(.65) saturate(.7);margin-bottom:8px}
+.ae-img-ph{width:100%;height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#07070f;margin-bottom:8px;opacity:.3}
+.ae-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;color:#e8e4d9;line-height:1;margin-bottom:2px}
+.ae-sub{font-size:7px;color:#ff2d00;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.ae-kr{font-size:7px;color:rgba(232,228,217,.2);letter-spacing:1px}
+
+/* SIDEBAR */
+.profil-right{padding-left:32px;border-left:1px solid rgba(255,45,0,.07)}
+
+/* VOLT BUTTON GROSS */
+.btn-volt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;background:#c8ff00;color:#04040a;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:none;margin-bottom:10px;transition:.2s;min-height:56px}
+.btn-volt:hover{background:#d4ff33;box-shadow:0 0 24px rgba(200,255,0,.3)}
+
+/* PRIMARY BTN */
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;background:#ff2d00;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:none;margin-bottom:10px;transition:.2s;border:none;min-height:54px;box-shadow:0 0 20px rgba(255,45,0,.2)}
+.btn-primary:hover{background:#ff4422;box-shadow:0 0 30px rgba(255,45,0,.4)}
+
+/* GHOST BUTTONS */
+.btn-ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:transparent;color:rgba(232,228,217,.3);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:none;margin-bottom:8px;transition:.2s;border:1px solid rgba(232,228,217,.1);text-decoration:none;min-height:48px}
+.btn-ghost:hover{color:#e8e4d9;border-color:rgba(255,45,0,.3)}
+
+/* 4 ACTION BUTTONS */
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.act-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 8px;background:transparent;border:1px solid rgba(255,45,0,.07);color:rgba(232,228,217,.22);font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;cursor:none;transition:.15s;min-height:52px}
+.act-btn:hover{color:#e8e4d9;border-color:rgba(255,45,0,.25);background:rgba(255,45,0,.03)}
+
+/* INFO CARD */
+.info-card{border:1px solid rgba(255,45,0,.1);padding:18px;margin-bottom:14px;background:#07070f;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,#ff2d00,transparent)}
+.ic-title{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,45,0,.5);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.ic-title::before{content:'';width:3px;height:3px;border-radius:50%;background:#ff2d00}
+.ir{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,45,0,.04)}
+.ir:last-child{border-bottom:none}
+.ir-l{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.18);min-width:60px;flex-shrink:0}
+.ir-r{font-size:10px;color:#e8e4d9;text-align:right}
+.ir-r a{color:#ff2d00;text-decoration:none}
+.ir-r.volt{color:#c8ff00}.ir-r.red{color:#ff2d00}
+
+/* WIE CHUM ICH HI — SP_JNY v1 */
+.jny-card-wrap{border:1px solid rgba(0,245,255,.15);background:#07070f;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.jny-card-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,#00f5ff,transparent)}
+.jny-head{display:flex;align-items:center;gap:12px}
+.jny-head-txt{flex:1}
+.jny-head-lbl{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#00f5ff;margin-bottom:3px}
+.jny-head-sub{font-size:10px;color:rgba(232,228,217,.35)}
+.jny-go{min-height:44px;padding:0 14px;font-size:8px;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(0,245,255,.3);color:#00f5ff;display:flex;align-items:center;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.jny-status{margin-top:10px;font-size:10px;color:rgba(232,228,217,.35);line-height:1.7}
+.jny-card{position:relative;border:1px solid rgba(0,245,255,.18);background:linear-gradient(135deg,rgba(0,245,255,.035),rgba(200,255,0,.015));padding:14px 16px;margin-top:10px;overflow:hidden}
+.jny-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jny-dur{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#00f5ff;line-height:1}
+.jny-dur span{font-size:.32em;letter-spacing:1px;margin-left:5px;color:rgba(232,228,217,.3);font-style:normal}
+.jny-clock{font-size:10px;color:#e8e4d9;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jny-arrow{color:rgba(232,228,217,.15)}
+.jny-soon{background:rgba(255,45,0,.15);color:#ff2d00;font-size:7.5px;letter-spacing:1px;padding:2px 5px;text-transform:uppercase}
+.jny-legs{display:flex;align-items:center;gap:0;margin-top:12px;flex-wrap:wrap}
+.jny-leg{display:flex;align-items:center;gap:5px}
+.jny-ico{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(232,228,217,.06);flex-shrink:0}
+.jny-leg.tr .jny-ico{background:rgba(0,245,255,.14);border:1px solid rgba(0,245,255,.35)}
+.jny-lbl{font-size:8.5px;letter-spacing:.5px;color:#00f5ff;white-space:nowrap}
+.jny-sep{width:14px;height:1px;background:repeating-linear-gradient(90deg,rgba(232,228,217,.15) 0 3px,transparent 3px 6px);margin:0 4px;flex-shrink:0}
+.jny-meta{margin-top:10px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.3)}
+.jny-walk-hero{display:flex;align-items:center;gap:12px}
+
+/* LOADING */
+.loading-wrap{padding:80px 40px;text-align:center}
+.loading-dots{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+.loading-dot{width:10px;height:10px;border-radius:50%;background:#ff2d00;animation:bounce 1.2s infinite;box-shadow:0 0 8px rgba(255,45,0,.4)}
+.loading-dot:nth-child(2){animation-delay:.2s}.loading-dot:nth-child(3){animation-delay:.4s}
+.loading-txt{font-size:10px;letter-spacing:3px;color:rgba(255,45,0,.3);text-transform:uppercase}
+
+/* TICKER + FOOTER */
+.btw{border-top:1px solid rgba(255,45,0,.07);margin-top:56px;overflow:hidden}
+.tr{padding:6px 0;overflow:hidden;border-bottom:1px solid rgba(255,45,0,.04)}
+.tick{display:flex;white-space:nowrap}
+.tick.l{animation:tL 24s linear infinite}.tick.r{animation:tR 24s linear infinite}
+.ti{font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:0 28px;color:rgba(255,45,0,.25)}.ti b{color:#ff2d00;font-weight:400}
+footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
+.ftk{background:rgba(255,45,0,.06);padding:.4rem 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,45,0,.1)}
+.fti{display:inline-block;animation:tkr 22s linear infinite}
+.fti span{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;color:rgba(255,45,0,.45);text-transform:uppercase;margin:0 2rem}
+@keyframes tkr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;max-width:1320px;margin:0 auto;padding:2.5rem 1.5rem 2rem}
+@media(max-width:768px){.fg{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}.footer-brand{grid-column:span 2}}
+.fbl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:1.6rem;letter-spacing:.1em;display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;color:#e8e4d9}
+.fbdot{width:8px;height:8px;background:#ff2d00;border-radius:50%;box-shadow:0 0 8px #ff2d00;flex-shrink:0}
+.footer-brand p{font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(232,228,217,0.4);line-height:1.9;max-width:280px}
+.fc h5{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#ff2d00;margin-bottom:1rem;font-weight:500}
+.fc ul{list-style:none;margin:0;padding:0}
+.fc li{font-family:'DM Mono',monospace;font-size:.75rem;margin-bottom:.6rem}
+.fc li a{color:rgba(232,228,217,0.45);text-decoration:none;cursor:pointer;transition:color .2s}
+.fc li a:hover{color:#e8e4d9}
+.fbot{max-width:1320px;margin:0 auto;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,0.05)}
+.fbot p{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:rgba(232,228,217,0.25);text-transform:uppercase;margin:0}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes tL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+@media(max-width:768px){
+#cur,#cur2{display:none}body{cursor:auto}
+nav{padding:0 16px;height:48px}.nav-links{display:none}.sp-burger{display:flex}
+.breadcrumb{padding:8px 16px}
+.hero-img{height:260px}
+.offe-banner{padding:10px 16px}
+.profil-wrap{grid-template-columns:1fr;padding:0 16px;margin-top:20px}
+.pl-name{font-size:clamp(38px,9vw,56px)}
+.profil-right{padding-left:0;border-left:none;border-top:1px solid rgba(255,45,0,.07);padding-top:24px;margin-top:24px}
+.btn-volt{min-height:60px;font-size:12px;padding:20px}
+.btn-primary{min-height:58px;font-size:11px}
+.btn-ghost{min-height:52px;font-size:10px}
+.act-btn{min-height:52px;font-size:9px}
+.ae-grid{grid-template-columns:1fr 1fr}
+.oz-row{grid-template-columns:70px 1fr}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R1B1HL5W61');
+</script>
+<style id="np-style">
+.np-hero{position:relative;height:clamp(300px,44vw,460px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+.np-hero-img{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#14141d}
+.np-hero-img.np-noimg{background:radial-gradient(120% 120% at 70% 15%,#2a2130,#14141d 40%,#05050b 80%)}
+.np-hero-ov{position:absolute;inset:0;background:linear-gradient(0deg,#04040a 3%,rgba(4,4,10,.55) 42%,rgba(4,4,10,.1) 100%)}
+.np-hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 24px 30px}
+.np-chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.np-chip{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:30px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.4);color:#e8e4d9;display:inline-flex;align-items:center;gap:6px}
+.np-chip.cat{background:#ff2d00;border-color:#ff2d00;color:#fff}
+.np-chip.open{border-color:rgba(200,255,0,.5);color:#c8ff00;background:rgba(200,255,0,.08)}
+.np-chip.closed{border-color:rgba(255,45,0,.5);color:#ff7a5c;background:rgba(255,45,0,.08)}
+.np-chip.top{border-color:rgba(200,255,0,.4);color:#c8ff00}
+.np-chip .np-dot{width:7px;height:7px;border-radius:50%}
+.np-chip.open .np-dot{background:#c8ff00;box-shadow:0 0 8px #c8ff00}
+.np-chip.closed .np-dot{background:#ff2d00;box-shadow:0 0 8px #ff2d00}
+.np-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.92;font-size:clamp(46px,9vw,104px);color:#fff;margin:0;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.np-sub{margin-top:9px;font-size:13px;color:#e8e4d9;letter-spacing:.5px}
+.np-sub .np-pin{color:#ff2d00}
+.np-sub .np-rate{color:#c8ff00}
+.np-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.np-grid{display:grid;grid-template-columns:1fr 340px;gap:44px;padding:40px 0 70px}
+@media(max-width:900px){.np-grid{grid-template-columns:1fr;gap:30px;padding:30px 0 50px}}
+.np-sec+.np-sec{margin-top:36px}
+.np-sh{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.np-sh .np-bar{width:24px;height:3px;background:#ff2d00}
+.np-sh h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;line-height:1;margin:0}
+.np-bot{border-left:2px solid #ff2d00;padding:2px 0 2px 16px;margin-bottom:26px}
+.np-bot-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6c6a63;margin-bottom:7px}
+.np-bot-q{font-size:15px;color:#ff2d00;font-style:italic}
+.np-gps{display:flex;align-items:center;gap:15px;border:1px solid rgba(0,224,255,.25);background:rgba(0,224,255,.03);border-radius:12px;padding:15px 17px;margin-bottom:30px}
+.np-gps-ic{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,224,255,.35);display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.np-gps-tx{flex:1}
+.np-gps-t1{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#00e0ff}
+.np-gps-t2{font-size:11px;color:#8a877f}
+.np-gps-btn{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#00e0ff;border:1px solid rgba(0,224,255,.35);padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer}
+.np-about{font-size:14.5px;color:#cdcabf;line-height:1.75}
+.np-hours{border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.np-hrow{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+.np-hrow:first-child{border-top:none}
+.np-hrow.today{background:rgba(200,255,0,.05)}
+.np-hrow .np-day{font-size:11px;letter-spacing:2px;color:#8a877f;text-transform:uppercase}
+.np-hrow.today .np-day{color:#c8ff00}
+.np-time .np-sep,.np-time .np-pause{color:#6c6a63}
+.np-time .np-pause{font-size:11px}
+.np-zu{color:#6c6a63}
+.np-now{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#c8ff00;border:1px solid rgba(200,255,0,.4);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.np-now.np-now-c{color:#ff7a5c;border-color:rgba(255,45,0,.4)}
+.np-map{border:1px solid rgba(0,224,255,.12);border-radius:12px;overflow:hidden}
+.np-map iframe{width:100%;height:260px;border:0;display:block;filter:invert(90%) hue-rotate(180deg)}
+.np-side{align-self:start;position:sticky;top:76px;display:flex;flex-direction:column;gap:13px}
+@media(max-width:900px){.np-side{position:static}}
+.np-cta{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;border-radius:11px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:1px;text-transform:uppercase;transition:.15s;text-decoration:none}
+.np-cta:hover{filter:brightness(1.08)}
+.np-cta.primary{background:#ff2d00;color:#fff}
+.np-info{border:1px solid rgba(255,255,255,.08);background:#0b0b12;border-radius:14px;padding:4px 16px 8px}
+.np-irow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px}
+.np-irow:first-child{border-top:none}
+.np-irow .np-k{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6c6a63}
+.np-irow .np-v{text-align:right;color:#e8e4d9}
+.np-irow .np-v a{color:#ff2d00;text-decoration:none}
+.np-v.np-open{color:#c8ff00;display:inline-flex;align-items:center;gap:6px}
+.np-v.np-open .np-dot{width:6px;height:6px;border-radius:50%;background:#c8ff00;box-shadow:0 0 7px #c8ff00}
+.np-v.np-cl{color:#ff7a5c;display:inline-flex;align-items:center;gap:6px}
+.np-v.np-cl .np-dot{width:6px;height:6px;border-radius:50%;background:#ff2d00;box-shadow:0 0 7px #ff2d00}
+.np-v.np-rate{color:#c8ff00}
+.np-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.np-mini a{border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:13px 10px;text-align:center;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8a877f;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s}
+.np-mini a:hover{border-color:#ff2d00;color:#e8e4d9}
+.np-mini .np-mic{font-size:16px}
+.np-back{display:block;text-align:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6c6a63;padding:10px;text-decoration:none}
+.np-back:hover{color:#ff2d00}
+.np-sim{padding:46px 0;border-top:1px solid rgba(255,255,255,.08)}
+.np-sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+@media(max-width:760px){.np-sim-grid{grid-template-columns:1fr}}
+.sim-card{border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;background:#0b0b12;transition:.15s;text-decoration:none;display:block}
+.sim-card:hover{border-color:rgba(255,45,0,.4);transform:translateY(-3px)}
+.sim-img{width:100%;height:150px;object-fit:cover;display:block;background:#15151d}
+.sim-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#e8e4d9;padding:14px 16px 0}
+.sim-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;padding:6px 16px 0}
+.sim-kreis{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6c6a63;padding:3px 16px 15px}
+.np-claim{flex-direction:column;border:1px dashed rgba(200,255,0,.4);border-radius:14px;padding:16px;margin-top:2px}
+.np-claim-t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#c8ff00;line-height:1}
+.np-claim-s{font-size:11px;color:#8a877f;margin:7px 0 13px;line-height:1.6}
+.np-claim-b{display:flex;gap:8px;flex-wrap:wrap}
+.np-cb{flex:1;text-align:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.5px;padding:11px 8px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.np-cb.red{background:#c8ff00;color:#04040a}
+.np-cb.out{border:1px solid #c8ff00;color:#c8ff00}
+/* SP_EVENT_BTN v2 */
+.np-ev{position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#ff2d00 0%,#e02500 55%,#a81a00 100%);color:#ffffff;border-radius:12px;padding:15px 14px 13px;margin-bottom:8px;text-decoration:none;animation:npEvPuls 2.4s ease-out infinite}
+.np-ev-ekg{position:absolute;left:0;right:0;top:50%;width:100%;height:60px;transform:translateY(-50%);opacity:.18;pointer-events:none}
+.np-ev-ekg path{stroke-dasharray:420;stroke-dashoffset:420;animation:npEvEkg 2.4s linear infinite}
+.np-ev-row{position:relative;display:flex;align-items:center;gap:12px}
+.np-ev-ic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#04040a;display:flex;align-items:center;justify-content:center}
+.np-ev-t{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;letter-spacing:.3px;line-height:.95}
+.np-ev-s{display:block;font-family:'DM Mono',monospace;font-size:10px;color:#ffe0d6;margin-top:4px;line-height:1.3}
+.np-ev-a{margin-left:auto;flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1.5px solid #ffffff;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.np-ev:hover .np-ev-a{transform:translateX(4px)}
+.np-ev-chips{position:relative;display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.np-ev-c{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 7px;border-radius:20px;border:1px solid #ffb8a6;color:#ffffff;line-height:1}
+.np-ev-c.mega{background:#c8ff00;border-color:#c8ff00;color:#04040a;font-weight:700}
+@keyframes npEvPuls{0%{box-shadow:0 0 0 0 #ff2d0099}70%{box-shadow:0 0 0 12px #ff2d0000}100%{box-shadow:0 0 0 0 #ff2d0000}}
+@keyframes npEvEkg{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.np-ev,.np-ev-ekg path{animation:none}.np-ev-ekg path{stroke-dashoffset:0}}
+.np-cb svg{vertical-align:-2px;margin-right:5px}
+/* SP_PRO v1 (18.12.2026) — Pro-Profil: Gold-Akzent, Bekannt-für, Galerie, Spiischarte */
+.np-chip.pro{background:#f2c14e;border-color:#f2c14e;color:#04040a;font-weight:700}
+.np-pro .np-hero{border-bottom:2px solid #f2c14e}
+.np-pro .np-sh .np-bar{background:#f2c14e}
+.np-pro .np-info{border-color:#f2c14e59}
+.np-bk{border:1px solid #f2c14e59;background:linear-gradient(135deg,#f2c14e14,#f2c14e03);border-radius:14px;padding:18px 18px 16px;margin-bottom:30px}
+.np-bk-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#f2c14e;margin-bottom:8px}
+.np-bk-h{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(26px,4vw,34px);color:#ffffff;line-height:1}
+.np-bk-c{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.np-bk-c span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 11px;border-radius:30px;border:1px solid #f2c14e66;color:#f2c14e}
+.np-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.np-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.np-gal button{aspect-ratio:4/3;border:0;padding:0;margin:0;border-radius:10px;overflow:hidden;background:#14141d;cursor:zoom-in;display:block;width:100%}
+.np-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.np-gal button:hover img{transform:scale(1.04)}
+.np-karte{display:flex;align-items:center;gap:16px;border:1px solid #ffffff14;background:#0b0b12;border-radius:14px;padding:12px;text-decoration:none;color:#e8e4d9;transition:.15s}
+.np-karte:hover{border-color:#f2c14e80}
+.np-karte-th{width:68px;height:88px;border-radius:7px;background:#1a1a22 center top/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:2px;color:#f2c14e;border:1px solid #ffffff14}
+.np-karte-t{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1}
+.np-karte-s{display:block;font-size:11px;color:#8a877f;margin-top:6px}
+.np-karte-a{margin-left:auto;color:#f2c14e;font-size:20px;padding-right:6px}
+.np-lb{position:fixed;inset:0;z-index:100001;background:#04040af2;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.np-lb img{max-width:100%;max-height:88vh;border-radius:8px;display:block}
+.np-lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:1px solid #e8e4d933;background:none;color:#e8e4d9;font-size:24px;cursor:pointer;font-family:'DM Mono',monospace}
+/* SP_SPONSOR_ROT v1 (23.12.2026): Sponsor-Profil rot statt gold */
+.np-chip.spo{background:#ff2d00;border-color:#ff2d00;color:#ffffff;font-weight:700}
+body.np-spo .np-hero{border-bottom-color:#ff2d00}
+body.np-spo .np-sh .np-bar{background:#ff2d00}
+body.np-spo .np-info{border-color:#ff2d0059}
+body.np-spo .np-bk{border-color:#ff2d0059;background:linear-gradient(135deg,#ff2d0014,#ff2d0003)}
+body.np-spo .np-bk-l,body.np-spo .np-karte-th,body.np-spo .np-karte-a,body.np-spo .np-ph-t,body.np-spo .np-ph-l a{color:#ff2d00}
+body.np-spo .np-bk-c span{border-color:#ff2d0066;color:#ff2d00}
+body.np-spo .np-karte:hover{border-color:#ff2d0080}
+body.np-spo .np-ph{border-color:#ff2d0066;background:linear-gradient(135deg,#ff2d0014,#ff2d0003)}
+/* SP_PRO_HINT v1 */
+.np-ph{display:block;text-decoration:none;border:1px solid #f2c14e66;background:linear-gradient(135deg,#f2c14e14,#f2c14e03);border-radius:11px;padding:12px 13px;margin:0 0 10px;color:#e8e4d9}
+.np-ph-t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px;color:#f2c14e;line-height:1}
+.np-ph-s{display:block;font-size:10.5px;color:#b8b5ac;line-height:1.55;margin-top:6px}
+.np-ph-l{display:flex;gap:12px;margin-top:9px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.np-ph-l a{color:#f2c14e;text-decoration:none}
+</style>
+<style id="np-ae">
+.np-sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;background:none;margin-top:6px}
+@media(max-width:760px){.np-sim-grid{grid-template-columns:1fr}}
+.np-sim-grid .ae-card{background:#0b0b12;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;padding:0 0 15px;transition:.15s;cursor:pointer}
+.np-sim-grid .ae-card:hover{border-color:rgba(255,45,0,.4);transform:translateY(-3px);background:#0b0b12}
+.np-sim-grid .ae-img{width:100%;height:150px;object-fit:cover;display:block}
+.np-sim-grid .ae-img-ph{height:150px;display:flex;align-items:center;justify-content:center;font-size:40px;background:#15151d}
+.np-sim-grid .ae-name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:#e8e4d9;padding:14px 16px 0}
+.np-sim-grid .ae-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;padding:6px 16px 0}
+.np-sim-grid .ae-kr{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6c6a63;padding:3px 16px 0}
+</style>
+<style id="spi-css">[class^="spi-"]{display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--spi) center/contain no-repeat;mask:var(--spi) center/contain no-repeat}.spi-fork{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%203v8M5%203v5a2%202%200%200%200%204%200V3M7%2011v10M17%203c-2%201-3%204-3%207h3v11%22%2F%3E%3C%2Fsvg%3E")}.spi-coffee{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h12v6a4%204%200%200%201-4%204H8a4%204%200%200%201-4-4z%22%2F%3E%3Cpath%20d%3D%22M16%2011h2a2%202%200%200%201%200%204h-2M8%203v3M12%203v3%22%2F%3E%3C%2Fsvg%3E")}.spi-glass{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h14l-7%208z%22%2F%3E%3Cpath%20d%3D%22M12%2012v8M8%2020h8%22%2F%3E%3C%2Fsvg%3E")}.spi-music{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018V5l11-2v13%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2216%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}.spi-theater{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v6a8%208%200%200%201-16%200z%22%2F%3E%3Cpath%20d%3D%22M9%2010h.01M15%2010h.01M9%2015a4%204%200%200%200%206%200%22%2F%3E%3C%2Fsvg%3E")}.spi-film{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%204v16M17%204v16M3%209h4M3%2015h4M17%209h4M17%2015h4%22%2F%3E%3C%2Fsvg%3E")}.spi-frame{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M3%2016l5-5%204%204%203-3%206%206%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%228.5%22%20r%3D%221.5%22%2F%3E%3C%2Fsvg%3E")}.spi-building{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021h18M5%2021V8l7-5%207%205v13M9%2021v-6h6v6%22%2F%3E%3C%2Fsvg%3E")}.spi-bag{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%208h14l-1%2013H6z%22%2F%3E%3Cpath%20d%3D%22M9%208a3%203%200%200%201%206%200%22%2F%3E%3C%2Fsvg%3E")}.spi-leaf{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2019C5%2010%2011%205%2020%204c-1%209-6%2015-15%2015z%22%2F%3E%3Cpath%20d%3D%22M5%2019l8-8%22%2F%3E%3C%2Fsvg%3E")}.spi-globe{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203a14%2014%200%200%201%200%2018M12%203a14%2014%200%200%200%200%2018%22%2F%3E%3C%2Fsvg%3E")}.spi-star{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l2.7%205.6%206.1.9-4.4%204.3%201%206.1L12%2017l-5.4%202.9%201-6.1-4.4-4.3%206.1-.9z%22%2F%3E%3C%2Fsvg%3E")}.spi-compass{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M15.5%208.5l-2%205-5%202%202-5z%22%2F%3E%3C%2Fsvg%3E")}.spi-pin{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s-7-6.5-7-12a7%207%200%200%201%2014%200c0%205.5-7%2012-7%2012z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222.5%22%2F%3E%3C%2Fsvg%3E")}.spi-map{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206l6-2%206%202%206-2v14l-6%202-6-2-6%202z%22%2F%3E%3Cpath%20d%3D%22M9%204v14M15%206v14%22%2F%3E%3C%2Fsvg%3E")}.spi-share{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%202L11%2013M22%202l-7%2020-4-9-9-4z%22%2F%3E%3C%2Fsvg%3E")}.spi-tram{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%2212%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M6%2012h12M9%2021l1-3M15%2021l-1-3M10%202h4M12%202v3%22%2F%3E%3C%2Fsvg%3E")}.spi-bus{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M4%2010h16M7%2021v-3M17%2021v-3M8%2014h.01M16%2014h.01%22%2F%3E%3C%2Fsvg%3E")}.spi-train{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M5%2010h14M8%2021l2-4M16%2021l-2-4M9%2014h.01M15%2014h.01%22%2F%3E%3C%2Fsvg%3E")}.spi-boat{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2015l2%205h14l2-5zM6%2015V8h12v7M12%208V4%22%2F%3E%3C%2Fsvg%3E")}.spi-cable{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%204l20%204M12%206v5%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M6%2015h12%22%2F%3E%3C%2Fsvg%3E")}.spi-moon{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2014A8%208%200%201%201%2010%204a7%207%200%200%200%2010%2010z%22%2F%3E%3C%2Fsvg%3E")}.spi-stop{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021V11%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%228%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E")}.spi-walk{--spi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2021l2-6%203%203v3M10%2012l1-5%204%203%203%201M11%207L7%2010v3%22%2F%3E%3C%2Fsvg%3E")}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/sp-track.js"></script>
+<script src="/sp-herz.js"></script><!-- SP_HERZ v1 -->
+<!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div>
+
+<nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
+
+
+<div class="breadcrumb">
+  <a href="/index.html">HOME</a>
+  <span>›</span>
+  <a href="/shopping.html">SHOPPING</a>
+  <span>›</span>
+  <span id="bc-name">—</span>
+</div>
+
+<div id="main-content">
+  <div class="loading-wrap">
+    <div class="loading-dots"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>
+    <div class="loading-txt">LÄDT PROFIL...</div>
+  </div>
+</div>
+
+<div class="btw">
+  <div class="tr"><div class="tick l" id="ta"></div></div>
+  <div class="tr"><div class="tick r" id="tb"></div></div>
+</div>
+
+
+<script>
+function spClaim(id,typ,name,kreis){try{
+  const a=document.getElementById('sp-claim-link');
+  a.href='/platzierung.html?id='+encodeURIComponent(id||'')+'&typ='+encodeURIComponent(typ||'location')+'&name='+encodeURIComponent(name||'')+'&kreis='+encodeURIComponent(kreis||'');
+  var ed=document.getElementById('sp-edit-link');if(ed)ed.href='/mein-lokal/?id='+encodeURIComponent(id||'');
+  document.getElementById('sp-claim').style.display='flex';
+}catch(e){}}
+</script>
+<footer>
+  <div class="fg">
+    <div class="footer-brand"><div class="fbl"><div class="fbdot"></div>STADTPULS</div><p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle & City Guide für Zürich. Social Media & Marktplattform.<br><br>© 2026 <a href="https://www.byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo</a> — Zürich</p></div>
+    <div class="fc">
+      <h5>Entdecken</h5>
+      <ul>
+        <li><a href="/gastro.html">Gastro & Bars</a></li>
+        <li><a href="/nachtleben.html">Nachtleben</a></li>
+        <li><a href="/shopping.html">Shopping</a></li>
+        <li><a href="/kultur.html">Kultur</a></li>
+        <li><a href="/events.html">Events</a></li>
+        <li><a href="/mobilitaet.html">Mobilität</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Community</h5>
+      <ul>
+        <li><a href="/news.html">News & Storys</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Mitmache</h5>
+      <ul>
+        <li><a href="/login.html">Einlogge</a></li>
+        <li><a href="/login.html">Profil aalege</a></li>
+        <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
+        <li><a href="/partners.html">Priise</a></li>
+        <li><a href="/kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 depuls.ch — <a href="https://www.byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo</a> — Zürich</p>
+    <p style="display:flex;gap:14px"><a href="/datenschutz.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Datenschutz</a> · <a href="/impressum.html" style="color:rgba(232,228,217,0.25);text-decoration:none">Impressum</a> · <a href="/agb.html" style="color:rgba(232,228,217,0.25);text-decoration:none">AGB</a></p>
+  </div>
+</footer>
+
+<script>
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+
+const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+
+function spNavToggle(){document.getElementById('spNavOv').classList.toggle('open');} // SP_NAV_FIX v1
+
+// SP_PRETTY_LOC v1 -- huebsche URLs aus location-links.js (naechtlich generiert)
+function spLocPath(id){return (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[id])||('/shopping-profil.html?id='+id);}
+
+// Shopping Subkategorien — aus Supabase Masterplan
+const SUBKAT={
+  104:{e:'<i class=spi-bag></i>',n:'FASHION'},105:{e:'<i class=spi-bag></i>',n:'SCHUHE'},106:{e:'<i class=spi-bag></i>',n:'BEAUTY'},
+  107:{e:'<i class=spi-bag></i>',n:'SCHMUCK'},108:{e:'<i class=spi-bag></i>',n:'BÜCHER'},109:{e:'<i class=spi-music></i>',n:'MUSIK'},
+  110:{e:'<i class=spi-frame></i>',n:'KUNST'},111:{e:'<i class=spi-building></i>',n:'WOHNEN'},112:{e:'<i class=spi-leaf></i>',n:'NATUR & BIO'},
+  113:{e:'<i class=spi-frame></i>',n:'DESIGN'},114:{e:'⌚',n:'UHREN'},115:{e:'<i class=spi-bag></i>',n:'KOSMETIK'},
+  164:{e:'<i class=spi-bag></i>',n:'SHOPPING'},165:{e:'<i class=spi-bag></i>',n:'HERRENMODE'},166:{e:'<i class=spi-bag></i>',n:'ACCESSOIRES'},
+  167:{e:'<i class=spi-bag></i>',n:'GESCHENKE'},168:{e:'<i class=spi-building></i>',n:'CONCEPT STORE'},
+};
+
+const VIBES=[
+  '«Genau das richtige Stück für dich — garantiert.»',
+  '«Züri Shopping at its finest — nur echti Labels.»',
+  '«Langstrasse Style trifft Bahnhofstrasse Qualität.»',
+  '«Dini Kreditkarte isch ready — loss go.»',
+  '«Einmalig in Züri — kei Kette, kei Bullshit.»',
+];
+
+const DAYS_EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+function isOffe(oz){
+  /* SP_OFFE v3: Zürcher Ziit · über Mitternacht (17:00-01:00) · Vortag nach Mitternacht · Bereich (Di-So) · mehreri Fänschter */
+  if(!oz)return null;
+  var list=Array.isArray(oz)?oz:[String(oz)];if(!list.length)return null;
+  var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+  var m=n.getHours()*60+n.getMinutes(),td=n.getDay(),yd=(td+6)%7;
+  var DE=['So','Mo','Di','Mi','Do','Fr','Sa'],EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  function idx(x){var i=DE.indexOf(x);return i>=0?i:EN.indexOf(x);}
+  function hasDay(o,d){
+    var part=(String(o).replace(/([A-Za-z]{2})\s*-\s*([A-Za-z]{2})/g,'$1-$2').split(/\s+/)[0]||'');
+    var toks=part.split(',');
+    for(var i=0;i<toks.length;i++){var t=toks[i].trim(),r=t.match(/^([A-Za-z]{2})-([A-Za-z]{2})$/);
+      if(r){var a=idx(r[1]),b=idx(r[2]);if(a<0||b<0)continue;var k=a;for(var g=0;g<7;g++){if(k===d)return true;if(k===b)break;k=(k+1)%7;}}
+      else if(idx(t)===d)return true;}
+    return false;}
+  var known=false;
+  for(var i=0;i<list.length;i++){var o=list[i];if(!o)continue;
+    var isT=hasDay(o,td),isY=hasDay(o,yd);if(!isT&&!isY)continue;
+    if(/geschlossen|closed|ruhetag/i.test(o)){if(isT)known=true;continue;}
+    var r=String(o).match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*-\s*(\d{1,2}):(\d{2})/);if(!r)continue;
+    if(isT)known=true;
+    var a=(+r[1])*60+(+r[2]),b=(+r[3])*60+(+r[4]);if(b===0)b=1440;
+    if(b>a){if(isT&&m>=a&&m<b)return true;}
+    else{if(isT&&m>=a)return true;if(isY&&m<b)return true;}
+  }
+  return known?false:null;
+}
+
+// OZ Grid — exakt wie gastro-profil
+function buildOzGrid(oz){
+  const today=new Date().getDay();
+  const list=oz||[];
+  const toMin=(h,m)=>parseInt(h,10)*60+parseInt(m,10);
+  return '<div class="oz-grid">'+DAYS.map((d,i)=>{
+    const en=DAYS_EN[i];
+    const wins=list.filter(function(o){
+      if(!o)return false;
+      const dp=(String(o).split(/\s+/)[0]||'').split(',').map(function(t){return t.trim();});
+      return dp.indexOf(d)>=0||dp.indexOf(en)>=0;
+    }).map(function(o){
+      const m=String(o).match(/(\d{2}):(\d{2})(?::\d{2})?-(\d{2}):(\d{2})(?::\d{2})?/);
+      return m?{s:m[1]+':'+m[2],e:m[3]+':'+m[4],sMin:toMin(m[1],m[2]),eMin:toMin(m[3],m[4])}:null;
+    }).filter(Boolean).sort((a,b)=>a.sMin-b.sMin);
+    const isToday=i===today;
+    let txt;
+    if(!wins.length){txt='GESCHLOSSEN';}
+    else{
+      txt=wins.map(w=>w.s+' – '+w.e).join('<span style="color:#6c6a63"> · </span>');
+      for(let j=0;j<wins.length-1;j++){
+        if(wins[j].eMin<wins[j+1].sMin){
+          txt+='<span style="color:#6c6a63;font-size:.85em"> · Pause '+wins[j].e+'–'+wins[j+1].s+'</span>';
+        }
+      }
+    }
+    return`<div class="oz-row${isToday?' today':''}"><div class="oz-day">${d}${isToday?' ◀':''}</div><div class="oz-time${!wins.length?' oz-closed':''}\">${txt}</div></div>`;
+  }).join('')+'</div>';
+}
+
+// SP_PRO v1 (18.12.2026) — Pro-Profil: aktiv solang pro_bis i de Zuekunft ODER e Sichtbarkeit (boost) lauft
+function npEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function npOkUrl(u){return typeof u==='string'&&/^(https:\/\/|data:image\/)/.test(u);}
+function npIsPro(l){if(!l)return false;var n=new Date();
+  if(l.pro_bis&&new Date(l.pro_bis)>n)return true;
+  return !!(l.boost_tier&&l.boost_until&&new Date(l.boost_until)>n); /* jedi Sichtbarkeit enthaltet Pro */
+}
+/* SP_SPONSOR_ROT v1: Sponsor = aktivi Stufe «premium» (mit Start-Datum) */
+function npIsSpo(l){if(!l||l.boost_tier!=='premium'||!l.boost_until)return false;var n=new Date();if(new Date(l.boost_until)<=n)return false;
+  if(l.push_von&&String(l.push_von)>n.toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}))return false;return true;}
+function npIsVis(l){return !!(l&&l.boost_tier&&l.boost_until&&new Date(l.boost_until)>new Date());}
+function npProHTML(l){
+  var mc=document.getElementById('main-content');if(mc)mc.classList.toggle('np-pro',npIsPro(l));
+  document.body.classList.toggle('np-spo',npIsSpo(l));
+  var mc=document.getElementById('main-content');if(mc)mc.classList.toggle('np-pro',npIsPro(l));
+  if(!npIsPro(l))return '';
+  var sp=(Array.isArray(l.pro_spezialitaeten)?l.pro_spezialitaeten:[]).filter(Boolean).slice(0,6);
+  var gal=(Array.isArray(l.pro_galerie)?l.pro_galerie:[]).filter(npOkUrl).slice(0,6);
+  var k=npOkUrl(l.pro_karte_url)?l.pro_karte_url:'';
+  window.NP_GAL=gal;
+  var h='';
+  if(sp.length)h+='<div class="np-bk"><div class="np-bk-l">Bekannt für</div><div class="np-bk-h">'+npEsc(sp[0])+'</div>'
+    +(sp.length>1?'<div class="np-bk-c">'+sp.slice(1).map(function(x){return '<span>'+npEsc(x)+'</span>';}).join('')+'</div>':'')+'</div>';
+  if(gal.length)h+='<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Iidrück</h2></div><div class="np-gal">'
+    +gal.map(function(u,i){return '<button type="button" onclick="npLb('+i+')" aria-label="Bild '+(i+1)+' gross aaluege"><img src="'+npEsc(u)+'" alt="'+npEsc(l.name)+' – Bild '+(i+1)+'" loading="lazy"></button>';}).join('')+'</div></section>';
+  if(k){var pdf=/\.pdf(\?|#|$)/i.test(k);
+    h+='<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Sortiment &amp; Priis</h2></div>'
+    +'<a class="np-karte" href="'+npEsc(k)+'" '+(pdf?'target="_blank" rel="noopener"':'onclick="npLbUrl(this.getAttribute(\'href\'));return false"')+'>'
+    +'<span class="np-karte-th"'+(pdf?'>PDF':' style="background-image:url(\''+npEsc(k)+'\')">')+'</span>'
+    +'<span><span class="np-karte-t">Priisliste aaluege</span><span class="np-karte-s">'+(pdf?'PDF · gaht i neuem Fänschter uf':'Tipp druf zum Vergrössere')+'</span></span>'
+    +'<span class="np-karte-a">→</span></a></section>';}
+  return h;
+}
+window.npLb=function(i){npLbUrl((window.NP_GAL||[])[i]);};
+window.npLbUrl=function(u){if(!npOkUrl(u))return;var d=document.createElement('div');d.className='np-lb';
+  d.innerHTML='<button type="button" class="np-lb-x" aria-label="Zuemache">×</button><img alt="" src="'+npEsc(u)+'">';
+  d.onclick=function(){d.remove();};document.body.appendChild(d);};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('.np-lb');if(d)d.remove();}});
+
+async function loadProfil(){
+  const p=new URLSearchParams(window.location.search);
+  // SP_ID_FIX v1: Pretty-URL-Siite hei kei ?id= im Link, nume s data-location-id am body
+  const id=document.body.dataset.locationId||p.get('id'),slug=p.get('slug');
+  if(!id&&!slug){showError('Kein Shop angegeben');return;}
+  try{
+    const q='locations?select=*&limit=1&aktiv=eq.true'+(id?`&id=eq.${id}`:`&slug=eq.${slug}`);
+    const r=await fetch(SU+'/rest/v1/'+q,{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+    const data=await r.json();
+    if(!data?.length){showError('Shop nöd gfunde');return;}
+    const l=data[0];
+    renderProfil(l);
+    // Ähnliche laden
+    const sid=parseInt(l.zt_subkategorie_id)||164;
+    const sr=await fetch(SU+`/rest/v1/locations?select=id,name,slug,zt_subkategorie_id,kreis,bild_url&aktiv=eq.true&zt_subkategorie_id=eq.${sid}&id=neq.${l.id}&limit=6`,{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+    renderSimilar(await sr.json(),sid);
+  }catch(e){showError('Verbindungsfehler');}
+}
+
+function npHours(arr,offe){
+  var DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
+  var EN=['Mo','Tu','We','Th','Fr','Sa','Su'];
+  var deToday=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date().getDay()];
+  var byDay={};
+  (Array.isArray(arr)?arr:[]).forEach(function(o){
+    var str=String(o);var dp=(str.split(/\s+/)[0]||'').split(',').map(function(t){return t.trim();});
+    var m=str.match(/(\d{2}:\d{2})(?::\d{2})?-(\d{2}:\d{2})(?::\d{2})?/);if(!m)return;
+    DAYS.forEach(function(d,i){if(dp.indexOf(d)>=0||dp.indexOf(EN[i])>=0){(byDay[d]=byDay[d]||[]).push({s:m[1],e:m[2]});}});
+  });
+  return '<div class="np-hours">'+DAYS.map(function(d){
+    var w=(byDay[d]||[]).sort(function(a,b){return a.s.localeCompare(b.s);});
+    var isT=(d===deToday);var t;
+    if(!w.length){t='<span class="np-zu">Geschlosse</span>';}
+    else{
+      t=w.map(function(x){return x.s+' – '+x.e;}).join('<span class="np-sep"> · </span>');
+      for(var j=0;j<w.length-1;j++){if(w[j].e<w[j+1].s){t+='<span class="np-pause"> · Pause '+w[j].e+'–'+w[j+1].s+'</span>';}}
+    }
+    var badge=isT?(offe===true?'<span class="np-now">● Jetzt offe</span>':offe===false?'<span class="np-now np-now-c">● Zue</span>':''):'';
+    return '<div class="np-hrow'+(isT?' today':'')+'"><span class="np-day">'+d+'</span><span class="np-time">'+t+'</span>'+badge+'</div>';
+  }).join('')+'</div>';
+}
+function renderProfil(l){
+  const sid=parseInt(l.zt_subkategorie_id)||164;
+  const sub=SUBKAT[sid]||{e:'<i class=spi-bag></i>',n:'SHOPPING'};
+  const offeStatus=isOffe(l.oeffnungszeiten);
+  const rating=l.rating||0; /* SP_NO_FAKE_RATING v1: nur echti Werte */
+  const jnyLatArg=(typeof l.lat==='number')?l.lat:'null';
+  const jnyLngArg=(typeof l.lng==='number')?l.lng:'null';
+  const jnyOnclick=`jnyStart('${l.id}',${jnyLatArg},${jnyLngArg})`;
+
+  document.title=`${l.name} — Shopping Zürich | Stadtpuls`;
+  document.getElementById('bc-name').textContent=l.name;
+  spClaim(l.id,'location',l.name,l.kreis); // SP_BOOST Claim
+
+  // OFFE Banner
+  const offeBanner=`<div class="offe-banner">
+    <div class="ob-left">
+      <div class="ob-dot ${offeStatus===true?'offe':'zu'}"></div>
+      <div class="ob-meta" style="color:${offeStatus===true?'#c8ff00':offeStatus===false?'rgba(255,45,0,.6)':'rgba(232,228,217,.3)'}">
+        KREIS ${l.kreis||'?'} · ${l.adresse||''} · ${sub.n}
+      </div>
+    </div>
+    <div class="ob-right">
+      ${offeStatus===true?'<div class="ob-badge offe"><div style="width:5px;height:5px;border-radius:50%;background:#c8ff00;animation:blink 1s infinite"></div> JETZT OFFE</div>':''}
+      ${offeStatus===false?'<div class="ob-badge zu">● GESCHLOSSEN</div>':''}
+    </div>
+  </div>`;
+
+  // OZ Grid
+  const ozGrid=buildOzGrid(l.oeffnungszeiten);
+
+  var adresseVoll=(l.adresse&&l.plz?l.adresse+', '+l.plz+' Zürich':l.adresse?l.adresse+', Zürich':'—');
+  var mapQuery=encodeURIComponent((l.adresse||l.name)+' Zürich');
+  document.getElementById('main-content').innerHTML=
+   '<section class="np-hero">'
+  +(l.bild_url?'<div class="np-hero-img" style="background-image:url(\''+l.bild_url+'\')"></div>':'<div class="np-hero-img np-noimg"></div>')
+  +'<div class="np-hero-ov"></div>'
+  +'<div class="np-hero-in"><div class="np-chips">'
+    +'<span class="np-chip cat">'+sub.e+' '+sub.n+'</span>'
+    +(npIsSpo(l)?'<span class="np-chip spo">'+(l.kreis?'Sponsor vom Kreis '+l.kreis:'Sponsor')+'</span>':npIsPro(l)?'<span class="np-chip pro">Pro</span>':'')
+    +'<span class="np-chip">Kreis '+(l.kreis||'?')+'</span>'
+    +(offeStatus===true?'<span class="np-chip open"><span class="np-dot"></span>Jetzt offe</span>':'')
+    +(offeStatus===false?'<span class="np-chip closed"><span class="np-dot"></span>Geschlosse</span>':'')
+    +(l.featured?'<span class="np-chip top">★ Top Pick</span>':'')
+  +'</div>'
+  +'<h1 class="np-name">'+l.name+'</h1>'
+  +'<div class="np-sub"><span class="np-pin">◉</span> '+adresseVoll+(rating?' &nbsp;·&nbsp; <span class="np-rate">★ '+rating.toFixed(1)+'</span>':'')+'</div>'
+  +'</div></section>'
+  +'<div class="np-wrap"><div class="np-grid"><main>'
+    +'<div class="np-gps"><div class="np-gps-ic"><i class=spi-compass></i></div><div class="np-gps-tx"><div class="np-gps-t1">Wie chum ich hi?</div><div class="np-gps-t2">Live Fussweg + ÖV ab dim Standort</div></div><div class="np-gps-btn" id="jnyGoBtn" onclick="'+jnyOnclick+'"><i class=spi-pin></i> GPS an</div></div><div id="jnyResult"></div>'
+    +npProHTML(l)
+    +((l.beschreibung||l.beschreibung_kurz)?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Über de Shop</h2></div><p class="np-about">'+(l.beschreibung||l.beschreibung_kurz)+'</p></section>':'')
+    +'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Öffnigsziite</h2></div>'+npHours(l.oeffnungszeiten,offeStatus)+'</section>'
+    +(l.adresse?'<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>Standort</h2></div><div class="np-map"><iframe src="https://www.google.com/maps?q='+mapQuery+'&output=embed&z=16&hl=de" loading="lazy" allowfullscreen></iframe></div></section>':'')
+  +'</main>'
+  +'<aside class="np-side">'
+    +(l.website?'<a class="np-cta primary" href="'+l.website+'" target="_blank" rel="noopener"><i class=spi-globe></i> Website öffne →</a>':'')
+    +'<div class="np-info">'
+      +'<div class="np-irow"><span class="np-k">Adrässe</span><span class="np-v">'+adresseVoll+'</span></div>'
+      +'<div class="np-irow"><span class="np-k">Kreis</span><span class="np-v">Kreis '+(l.kreis||'?')+'</span></div>'
+      +'<div class="np-irow"><span class="np-k">Kategorie</span><span class="np-v">'+sub.e+' '+sub.n+'</span></div>'
+      +(offeStatus===true?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-open"><span class="np-dot"></span>Jetzt offe</span></div>':offeStatus===false?'<div class="np-irow"><span class="np-k">Status</span><span class="np-v np-cl"><span class="np-dot"></span>Geschlosse</span></div>':'')
+      +(rating?'<div class="np-irow"><span class="np-k">Rating</span><span class="np-v np-rate">'+rating.toFixed(1)+' ★</span></div>':'')
+      +(l.telefon?'<div class="np-irow"><span class="np-k">Telefon</span><span class="np-v">'+l.telefon+'</span></div>':'')
+      +(l.website?'<div class="np-irow"><span class="np-k">Website</span><span class="np-v"><a href="'+l.website+'" target="_blank" rel="noopener">öffne →</a></span></div>':'')
+    +'</div>'
+    +'<div class="np-mini">'
+      +'<a onclick="window.open(\'https://maps.google.com?q='+mapQuery+'\',\'_blank\')"><span class="np-mic"><i class=spi-map></i></span>Karte</a>'
+      +'<a href="#" data-sp-herz data-typ="location" data-id="'+l.id+'" data-kat="shopping" data-kreis="'+(l.kreis||'')+'"><span class="np-mic">♡</span>Merke</a>'
+      
+      +'<a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert(\'Link kopiert!\')}"><span class="np-mic"><i class=spi-share></i></span>Teile</a>'
+    +'</div>'
+    +'<div class="np-claim">'
+      +'<div class="np-claim-t">Bisch du de Inhaber?</div>'
+      +'<div class="np-claim-s">Pfleg dis Profil, trag dini Events ii — oder hol dir meh Sichtbarkeit, ganz obe i dinere Kategorie.</div>'
+      +'<a class="np-ev" href="/events/iigeh/?loc='+encodeURIComponent(l.id)+'"><svg class="np-ev-ekg" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h110l8-14 10 30 12-44 10 40 8-12h142" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg><span class="np-ev-row"><span class="np-ev-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span><span><span class="np-ev-t">Event iitrage</span><span class="np-ev-s">Dis Event uf Stadtpuls — mit Push ganz obe</span></span><span class="np-ev-a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="np-ev-chips"><span class="np-ev-c">Gratis</span><span class="np-ev-c">Hervorghobe</span><span class="np-ev-c">Top</span><span class="np-ev-c mega">Mega</span></span></a>'
+    +(npIsPro(l)
+      ?(npIsSpo(l)?'<div class="np-ph"><span class="np-ph-t">★ Dis Sponsor-Profil isch aktiv</span><span class="np-ph-s">Du bisch uf de Startsiite und zoberst i dinere Kategorie. Pro isch inklusiv.</span></div>':npIsVis(l)?'<div class="np-ph"><span class="np-ph-t">★ Pro + Sichtbarkeit aktiv</span><span class="np-ph-s">Du stahsch obe i dinere Kategorie. Pro isch inklusiv.</span></div>':'<div class="np-ph"><span class="np-ph-t">★ Dis Pro-Profil isch aktiv</span><span class="np-ph-s">Jetzt bring d Lüt druf: mit Sichtbarkeit stahsch obe i dinere Kategorie.</span></div>')
+      :'<div class="np-ph"><span class="np-ph-t">★ Pro-Profil</span><span class="np-ph-s">Galerie mit 6 Bilder, Priisliste, «Bekannt für» zoberst bi de Suechi und 1 Event-Push-Tag pro Monet. CHF 249 im Johr.</span><span class="np-ph-l"><a href="/mein-lokal/?id='+encodeURIComponent(l.id)+'&pro=1">Pro wähle →</a><a href="/partners.html#lokal">Priise</a></span></div>')
+      +'<div class="np-claim-b">'
+        +'<a class="np-cb red" href="/mein-lokal/?id='+encodeURIComponent(l.id)+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Mis Lokal</a>'
+        +'<a class="np-cb out" href="/platzierung.html?id='+encodeURIComponent(l.id)+'&typ=location&name='+encodeURIComponent(l.name)+'&kreis='+encodeURIComponent(l.kreis||'')+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Sichtbarkeit</a>'
+      +'</div>'
+    +'</div>'
+    +'<a class="np-back" href="/shopping.html">← Alli Lokal i Züri</a>'
+  +'</aside>'
+  +'</div></div>'
+  +'<div class="np-wrap"><section class="np-sim"><div class="np-sh"><span class="np-bar"></span><h2>Ähnlichi Shops</h2></div><div class="np-sim-grid" id="similar-grid"><div style="grid-column:1/-1;padding:20px;text-align:center;font-size:9px;color:rgba(232,228,217,.15)">LÄDT…</div></div></section></div>';
+}
+
+function renderSimilar(locs,sid){
+  const g=document.getElementById('similar-grid');if(!g)return;
+  const sub=SUBKAT[sid]||{e:'<i class=spi-bag></i>',n:'SHOPPING'};
+  if(!locs?.length){g.innerHTML='<div style="grid-column:1/-1;padding:20px;text-align:center;font-size:9px;color:rgba(232,228,217,.12)">NÜÜT GFUNDE</div>';return;}
+  g.innerHTML=locs.slice(0,6).map(l=>`
+    <div class="ae-card" onclick="window.location=spLocPath('${l.id}')">
+      ${l.bild_url?`<img class="ae-img" src="${l.bild_url}" loading="lazy" alt="${l.name}">`:`<div class="ae-img-ph">${sub.e}</div>`}
+      <div class="ae-name">${l.name}</div>
+      <div class="ae-sub">${sub.n}</div>
+      <div class="ae-kr">K${l.kreis||'?'}</div>
+    </div>`).join('');
+}
+
+function showError(msg){
+  document.getElementById('main-content').innerHTML=`<div class="loading-wrap"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:56px;color:rgba(255,45,0,.15);text-transform:uppercase;margin-bottom:10px">FEHLER</div><div style="font-size:10px;color:rgba(232,228,217,.2)">${msg}</div><a href="/shopping.html" style="display:inline-block;margin-top:20px;font-size:9px;letter-spacing:2px;color:#ff2d00;border:1px solid rgba(255,45,0,.3);padding:10px 18px;text-decoration:none">← SHOPPING</a></div>`;
+}
+
+// SP_JNY v1 — "Wie chum ich hi?" Live Fussweg + OeV-Verbindig
+function haversine(lat1,lng1,lat2,lng2){
+  var R=6371000;
+  var toRad=function(d){return d*Math.PI/180;};
+  var dLat=toRad(lat2-lat1), dLng=toRad(lng2-lng1);
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
+  var c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  return R*c;
+}
+var JNY_TR='https://transport.opendata.ch/v1';
+function jnyGet(path){
+  return fetch(JNY_TR+path).then(function(r){ if(!r.ok) throw new Error('http'+r.status); return r.json(); });
+}
+function jnyFmtZeit(iso){
+  if(!iso) return '–';
+  var d=new Date(iso);
+  var hh=('0'+d.getHours()).slice(-2), mm=('0'+d.getMinutes()).slice(-2);
+  return hh+':'+mm;
+}
+function jnyTotalMin(dur){
+  var m=(dur||'').match(/(\d+)d(\d+):(\d+):(\d+)/);
+  if(!m) return null;
+  return parseInt(m[1],10)*1440+parseInt(m[2],10)*60+parseInt(m[3],10);
+}
+var JNY_KAT_CODE={T:'Tram',B:'Bus',S:'S-Bahn',IR:'IR',IC:'IC',RE:'RE',NFB:'Nachtbus',NFT:'Nachttram',BAT:'Schiff',FUN:'Standseilbahn',PB:'Seilbahn',TGV:'TGV',EC:'EC'};
+var JNY_KAT_ICON={T:'<i class=spi-tram></i>',B:'<i class=spi-bus></i>',S:'<i class=spi-train></i>',IR:'<i class=spi-train></i>',IC:'<i class=spi-train></i>',RE:'<i class=spi-train></i>',NFB:'<i class=spi-moon></i>',NFT:'<i class=spi-moon></i>',BAT:'<i class=spi-boat></i>',FUN:'<i class=spi-cable></i>',PB:'<i class=spi-cable></i>',TGV:'<i class=spi-train></i>',EC:'<i class=spi-train></i>'};
+function jnyFmtKat(cat,num){ var label=JNY_KAT_CODE[cat]||cat||''; return (label+' '+(num||'')).replace(/\s+$/,''); }
+function jnyLegIcon(cat){ return JNY_KAT_ICON[cat]||'<i class=spi-stop></i>'; }
+
+function jnyStart(locId,lat,lng){
+  var btn=document.getElementById('jnyGoBtn');
+  var result=document.getElementById('jnyResult');
+  if(!navigator.geolocation){
+    result.innerHTML='<div class="jny-status">Standort wird vo dim Browser nid unterstützt.</div>';
+    return;
+  }
+  if(lat==null||lng==null||isNaN(lat)||isNaN(lng)){
+    result.innerHTML='<div class="jny-status">Standort für dä Shop isch (no) nid hinterlegt.</div>';
+    return;
+  }
+  btn.textContent='… sueched Standort';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    jnyResolve(pos.coords.latitude,pos.coords.longitude,lat,lng,btn,result);
+  }, function(err){
+    btn.innerHTML='<i class=spi-pin></i> GPS AN';
+    if(err&&err.code===1){ result.innerHTML='<div class="jny-status">Standort-Zugriff verweigeret.</div>'; }
+    else { result.innerHTML='<div class="jny-status">Standort hät nid klappt.</div>'; }
+  }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+}
+
+function jnyResolve(uLat,uLng,dLat,dLng,btn,result){
+  var dist=haversine(uLat,uLng,dLat,dLng);
+  if(dist<400){
+    btn.innerHTML='<i class=spi-pin></i> GPS AN';
+    var walkMin=Math.max(1,Math.round(dist/75));
+    result.innerHTML='<div class="jny-card"><div class="jny-walk-hero"><div style="font-size:24px"><i class=spi-walk></i></div><div><div class="jny-dur">'+walkMin+'<span>MIN Z FUESS</span></div><div class="jny-clock">'+Math.round(dist)+' m Luftlinie</div></div></div></div>';
+    return;
+  }
+  btn.textContent='… berechnet Route';
+  Promise.all([
+    jnyGet('/locations?x='+uLat+'&y='+uLng+'&type=station'),
+    jnyGet('/locations?x='+dLat+'&y='+dLng+'&type=station')
+  ]).then(function(res){
+    var fromStations=(res[0]&&res[0].stations)||[];
+    var toStations=(res[1]&&res[1].stations)||[];
+    var fromSt=null,toSt=null;
+    for(var i=0;i<fromStations.length;i++){ if(fromStations[i]&&fromStations[i].id){ fromSt=fromStations[i]; break; } }
+    for(var j=0;j<toStations.length;j++){ if(toStations[j]&&toStations[j].id){ toSt=toStations[j]; break; } }
+    btn.innerHTML='<i class=spi-pin></i> GPS AN';
+    if(!fromSt||!toSt){
+      result.innerHTML='<div class="jny-status">Kei Haltestell i dr Nöchi gfunde.</div>';
+      return;
+    }
+    if(fromSt.id===toSt.id){
+      var walkMin2=Math.max(1,Math.round(dist/75));
+      result.innerHTML='<div class="jny-card"><div class="jny-walk-hero"><div style="font-size:24px"><i class=spi-walk></i></div><div><div class="jny-dur">'+walkMin2+'<span>MIN Z FUESS</span></div><div class="jny-clock">'+Math.round(dist)+' m Luftlinie · gliichi Haltestell</div></div></div></div>';
+      return;
+    }
+    return jnyGet('/connections?from='+encodeURIComponent(fromSt.name)+'&to='+encodeURIComponent(toSt.name)+'&limit=1').then(function(cdata){
+      var conns=(cdata&&cdata.connections)||[];
+      if(!conns.length){
+        result.innerHTML='<div class="jny-status">Kei ÖV-Verbindig gfunde grad. Versuechs später nomal.</div>';
+        return;
+      }
+      var c=conns[0];
+      var depIso=c.from&&c.from.departure;
+      var dep=jnyFmtZeit(depIso);
+      var arr=jnyFmtZeit(c.to&&c.to.arrival);
+      var transitMin=jnyTotalMin(c.duration)||0;
+      var walk1=Math.max(1,Math.round((fromSt.distance||0)/75));
+      var walk2=Math.max(1,Math.round((toSt.distance||0)/75));
+      var heroTotal=walk1+transitMin+walk2;
+      var transfers=c.transfers||0;
+      var sections=(c.sections||[]).filter(function(s){ return s&&(s.journey||s.walk); });
+      var legsHtml='<div class="jny-leg"><div class="jny-ico"><i class=spi-walk></i></div><div class="jny-lbl">'+Math.round(fromSt.distance||0)+' m</div></div>';
+      for(var k=0;k<sections.length;k++){
+        legsHtml+='<div class="jny-sep"></div>';
+        var s=sections[k];
+        if(s.journey){
+          legsHtml+='<div class="jny-leg tr"><div class="jny-ico">'+jnyLegIcon(s.journey.category)+'</div><div class="jny-lbl">'+jnyFmtKat(s.journey.category,s.journey.number)+'</div></div>';
+        } else {
+          legsHtml+='<div class="jny-leg"><div class="jny-ico"><i class=spi-walk></i></div></div>';
+        }
+      }
+      legsHtml+='<div class="jny-sep"></div><div class="jny-leg"><div class="jny-ico"><i class=spi-walk></i></div><div class="jny-lbl">'+Math.round(toSt.distance||0)+' m</div></div>';
+      var soonHtml='';
+      if(depIso){
+        var diffMin=Math.round((new Date(depIso).getTime()-Date.now())/60000);
+        if(diffMin>=0&&diffMin<=90){ soonHtml='<span class="jny-soon">IN '+diffMin+' MIN</span>'; }
+      }
+      result.innerHTML='<div class="jny-card">'
+        +'<div class="jny-top"><div class="jny-dur">'+heroTotal+'<span>MIN GSAMT</span></div>'
+        +'<div class="jny-clock">Ab '+fromSt.name+' '+dep+'<span class="jny-arrow">&rarr;</span>'+arr+' i '+toSt.name+soonHtml+'</div></div>'
+        +'<div class="jny-legs">'+legsHtml+'</div>'
+        +'<div class="jny-meta">'+transfers+' Umstieg'+(transfers===1?'':'e')+' · '+fromSt.name+' → '+toSt.name+'</div>'
+        +'</div>';
+    });
+  }).catch(function(){
+    btn.innerHTML='<i class=spi-pin></i> GPS AN';
+    result.innerHTML='<div class="jny-status">Route-Berechnig hät grad nid klappt — versuechs nomal.</div>';
+  });
+}
+
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur2.style.left=e.clientX+'px';cur2.style.top=e.clientY+'px';});
+
+const TI=['ZÜRI SHOPPT','BAHNHOFSTRASSE','LANGSTRASSE STYLE','CONCEPT STORES','KREIS 4 FINDS'];
+const TIG=['FASHION ZÜRI','DESIGN OBJECTS','VINTAGE ZÜRICH','BY RAIMONDO','STADTPULS'];
+['ta','tb'].forEach((id,i)=>{const t=document.getElementById(id);if(!t)return;const items=i===0?TI:TIG;t.innerHTML=[...items,...items].map(x=>`<span class="ti"><b>●</b> ${x}</span>`).join('');});
+
+loadProfil();
+</script>
+<!-- SP_MENU v7 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html" class="on">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
+<style id="spm-css">
+.spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
+.spm-nav .spm-logo{display:flex;align-items:center;gap:9px;text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;background:none!important}
+.spm-nav .spm-dot{width:9px;height:9px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00;flex-shrink:0;animation:spmP 2s ease-in-out infinite}
+@keyframes spmP{0%,100%{opacity:1}50%{opacity:.45}}
+.spm-nav .spm-brand{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;letter-spacing:1px;color:#e8e4d9;line-height:1}
+.spm-nav .spm-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.spm-nav .spm-cta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:500;color:#04040a!important;background:#ff2d00;padding:0 14px;height:44px;display:inline-flex;align-items:center;text-decoration:none!important;border:none!important;border-radius:2px;white-space:nowrap}
+.spm-nav .spm-cta:hover{background:#c8ff00}
+.spm-burger{width:44px;height:44px;border:1px solid rgba(232,228,217,.18)!important;background:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0!important;margin:0!important;border-radius:2px}
+.spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.spm-burger:hover{border-color:#ff2d00!important}
+.ftk,.gps-strip{display:none!important}
+.spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
+.spm-ov.open{display:flex}
+.spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
+.spm-ov a{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(232,228,217,.07);text-transform:uppercase}
+.spm-ov a:hover{color:#ff2d00}
+.spm-ov a.on{color:#ff2d00}
+.spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
+@media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
+</style>
+<script id="spm-js">
+function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':'';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
+window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
+</script>
+<!-- /SP_MENU -->
+</body>
+</html>
