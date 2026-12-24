@@ -362,6 +362,7 @@ window.submitEdit=async function(){
   clearErr();
   if(!val('f-name')){showErr('De Lokal-Name darf nöd leer sii.');return;}
   {const pe=window.spPickCheck&&window.spPickCheck();if(pe){showErr(pe);return;}}
+  {const pc=window.spPro&&spPro.check();if(pc){showErr(pc);return;}}
   if(!val('p-vn')||!val('p-nn')||!val('p-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon).');return;}
   if(ST.needOwn){const d=val('f-desc');
     if(d.length<120){showErr('Bitte schriib en eigene Beschrieb vo mindestens 120 Zeiche (jetzt '+d.length+').');return;}
@@ -399,6 +400,8 @@ window.submitEdit=async function(){
     };
     const {error}=await sb.from('self_serve_edit').insert(row);
     if(error) throw error;
+    const b=window.spPro?await spPro.order({id:ST.locId,name:val('f-name'),kreis:ST.kreis,rolle:val('p-role'),person:val('p-vn')+' '+val('p-nn'),email:val('p-mail').toLowerCase(),tel:val('p-tel')}):''; /* SP_PAKET v1 */
+    if(b){document.querySelector('#done .upsell').style.display='none';document.querySelector('#done p').textContent+=' '+ (b.ok?'Dini Buechig: '+b.text+'. D Rechnig chunnt nach de Freigab.':'Dini Buechig ('+b.text+') het leider nöd klappt. Bitte schriib üs churz übers Kontaktformular.');}
     // Upsell-Link mit Lokal-Kontext
     document.getElementById('up-link').href='/platzierung.html?id='+encodeURIComponent(ST.locId)+'&typ=location&name='+encodeURIComponent(val('f-name'))+'&kreis='+encodeURIComponent(ST.kreis||'');
     document.getElementById('form').style.display='none';
