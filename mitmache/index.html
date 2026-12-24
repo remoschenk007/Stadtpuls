@@ -326,6 +326,7 @@ window.submitProfile=async function(){
   const name=val('f-name');
   if(!name){showErr('Gib bitte de Lokal-Name aa.');return;}
   {const pe=window.spPickCheck&&window.spPickCheck();if(pe){showErr(pe);return;}}
+  {const pc=window.spPro&&spPro.check();if(pc){showErr(pc);return;}}
   if(!val('p-vn')||!val('p-nn')||!val('p-tel')){showErr('Bitte dini Kontaktdaten uusfülle (Vorname, Name, Telefon) — das gseht nur de Betreiber.');return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('p-mail'))){showErr('Bitte e gültigi E-Mail für d Bestätigung iigäh — dörthi schicked mir dir de Code.');return;}
   const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
@@ -363,9 +364,10 @@ window.submitProfile=async function(){
     };
     const {error}=await sb.from('self_serve_profile').insert(row);
     if(error) throw error;
+    const b=window.spPro?await spPro.order({id:'',name,kreis:ST.kreis,rolle:val('p-role'),person:val('p-vn')+' '+val('p-nn'),email:val('p-mail').toLowerCase(),tel:val('p-tel')}):''; /* SP_PAKET v1 */
     document.getElementById('form').style.display='none';
     document.getElementById('done').classList.add('on');
-    document.getElementById('done-txt').textContent='„'+name+'" isch bi öis iigange und i Prüefig. Mir lueged\'s aa und schalted\'s bald frei — denn isch dis Lokal live uf Stadtpuls.';
+    document.getElementById('done-txt').textContent='„'+name+'" isch bi öis iigange und i Prüefig. Mir lueged\'s aa und schalted\'s bald frei — denn isch dis Lokal live uf Stadtpuls.'+(b?' '+ (b.ok?'Dini Buechig: '+b.text+'. D Rechnig chunnt nach de Freigab.':'Dini Buechig ('+b.text+') het leider nöd klappt. Bitte schriib üs churz übers Kontaktformular.'):'');
     window.scrollTo({top:0,behavior:'smooth'});
   }catch(e){
     showErr('Oops — het nöd klappt: '+(e.message||e)+'. Versuech\'s bitte nomal.');
