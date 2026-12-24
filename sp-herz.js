@@ -79,7 +79,7 @@
     });
   }
 
-  async function toggle(el) {
+  async function toggle(el, replay) { /* SP_HERZ_FIX v1: replay = Zrugg vom Login, nie nomal umleite */
     var typ = el.getAttribute('data-typ') || 'location', id = el.getAttribute('data-id');
     if (!window.spBookmarkToggle) return;
     el.classList.add('busy');
@@ -91,6 +91,7 @@
       repaintAll(typ, id, r.bookmarked, isMini(el) ? null : await count(typ, id));
       document.dispatchEvent(new CustomEvent('sp-herz', { detail: { typ: typ, id: id, on: r.bookmarked } }));
     } else if (r && r.reason === 'login') {
+      if (replay) return;
       try { sessionStorage.setItem(PENDING, JSON.stringify({ typ: typ, id: id })); } catch (e) {}
       location.href = '/login.html?next=' + encodeURIComponent(location.pathname + location.search);
     }
@@ -116,7 +117,7 @@
       var p = JSON.parse(sessionStorage.getItem(PENDING) || 'null');
       if (p && p.typ === typ && p.id === id) {
         sessionStorage.removeItem(PENDING);
-        if (!on) { await toggle(el); return; }
+        if (!on && loggedIn()) { await toggle(el, true); return; }
       }
     } catch (e) {}
 
