@@ -528,7 +528,7 @@ function updateSEO(l,sub){
     "image": l.bild_url||""
   };
   var _oh=npSchemaHours(l.oeffnungszeiten);if(_oh)schema.openingHoursSpecification=_oh;
-  if(l.rating)schema.aggregateRating={"@type":"AggregateRating","ratingValue":l.rating,"reviewCount":l.rating_count||1};
+  if(l.rating&&l.rating_count>0)schema.aggregateRating={"@type":"AggregateRating","ratingValue":l.rating,"reviewCount":l.rating_count}; /* SP_NO_FAKE_RATING v1 */
   document.getElementById('schema-ld').textContent=JSON.stringify(schema);
 }
 
