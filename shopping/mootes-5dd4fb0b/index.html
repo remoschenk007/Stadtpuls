@@ -641,7 +641,7 @@ function renderProfil(l){
   const sid=parseInt(l.zt_subkategorie_id)||164;
   const sub=SUBKAT[sid]||{e:'<i class=spi-bag></i>',n:'SHOPPING'};
   const offeStatus=isOffe(l.oeffnungszeiten);
-  const rating=l.rating||4.3;
+  const rating=l.rating||0; /* SP_NO_FAKE_RATING v1: nur echti Werte */
   const jnyLatArg=(typeof l.lat==='number')?l.lat:'null';
   const jnyLngArg=(typeof l.lng==='number')?l.lng:'null';
   const jnyOnclick=`jnyStart('${l.id}',${jnyLatArg},${jnyLngArg})`;
