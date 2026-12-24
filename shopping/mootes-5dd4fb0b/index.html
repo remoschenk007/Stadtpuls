@@ -399,6 +399,7 @@ body.np-spo .np-ph{border-color:#ff2d0066;background:linear-gradient(135deg,#ff2
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
 <script src="/sp-herz.js"></script><!-- SP_HERZ v1 -->
+<script src="/sp-fiirtig.js"></script>
 <script src="/sp-sponsor.js"></script><!-- SP_SPONSOR v1 -->
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
@@ -501,6 +502,7 @@ const VIBES=[
 
 const DAYS_EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
 function isOffe(oz){
+  if(window.spFT&&spFT())return null;/* SP_FIIRTIG v1 */
   /* SP_OFFE v3: Zürcher Ziit · über Mitternacht (17:00-01:00) · Vortag nach Mitternacht · Bereich (Di-So) · mehreri Fänschter */
   if(!oz)return null;
   var list=Array.isArray(oz)?oz:[String(oz)];if(!list.length)return null;
@@ -680,7 +682,8 @@ function renderProfil(l){
     +'<span class="np-chip">Kreis '+(l.kreis||'?')+'</span>'
     +(offeStatus===true?'<span class="np-chip open"><span class="np-dot"></span>Jetzt offe</span>':'')
     +(offeStatus===false?'<span class="np-chip closed"><span class="np-dot"></span>Geschlosse</span>':'')
-    +(l.featured?'<span class="np-chip top">★ Top Pick</span>':'')
+    +(window.spFT&&spFT()&&l.oeffnungszeiten?'<span class="np-chip">'+spFT()+': Ziite prüefe</span>':'')
+    +(npIsVis(l)?(npIsSpo(l)?'':'<span class="np-chip top">Gsponsert</span>'):l.featured?'<span class="np-chip top">★ Top Pick</span>':'')
   +'</div>'
   +'<h1 class="np-name">'+l.name+'</h1>'
   +'<div class="np-sub"><span class="np-pin">◉</span> '+adresseVoll+(rating?' &nbsp;·&nbsp; <span class="np-rate">★ '+rating.toFixed(1)+'</span>':'')+'</div>'
@@ -719,7 +722,7 @@ function renderProfil(l){
       +'<a class="np-ev" href="/events/iigeh/?loc='+encodeURIComponent(l.id)+'"><svg class="np-ev-ekg" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h110l8-14 10 30 12-44 10 40 8-12h142" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg><span class="np-ev-row"><span class="np-ev-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff2d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span><span><span class="np-ev-t">Event iitrage</span><span class="np-ev-s">Dis Event uf Stadtpuls — mit Push ganz obe</span></span><span class="np-ev-a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="np-ev-chips"><span class="np-ev-c">Gratis</span><span class="np-ev-c">Hervorghobe</span><span class="np-ev-c">Top</span><span class="np-ev-c mega">Mega</span></span></a>'
     +(npIsPro(l)
       ?(npIsSpo(l)?'<div class="np-ph"><span class="np-ph-t">★ Dis Sponsor-Profil isch aktiv</span><span class="np-ph-s">Du bisch uf de Startsiite und zoberst i dinere Kategorie. Pro isch inklusiv.</span></div>':npIsVis(l)?'<div class="np-ph"><span class="np-ph-t">★ Pro + Sichtbarkeit aktiv</span><span class="np-ph-s">Du stahsch obe i dinere Kategorie. Pro isch inklusiv.</span></div>':'<div class="np-ph"><span class="np-ph-t">★ Dis Pro-Profil isch aktiv</span><span class="np-ph-s">Jetzt bring d Lüt druf: mit Sichtbarkeit stahsch obe i dinere Kategorie.</span></div>')
-      :'<div class="np-ph"><span class="np-ph-t">★ Pro-Profil</span><span class="np-ph-s">Galerie mit 6 Bilder, Priisliste, «Bekannt für» zoberst bi de Suechi und 1 Event-Push-Tag pro Monet. CHF 249 im Johr.</span><span class="np-ph-l"><a href="/mein-lokal/?id='+encodeURIComponent(l.id)+'&pro=1">Pro wähle →</a><a href="/partners.html#lokal">Priise</a></span></div>')
+      :'<div class="np-ph"><span class="np-ph-t">★ Pro-Profil</span><span class="np-ph-s">Galerie mit 6 Bilder, Priisliste, «Bekannt für» zoberst bi de Suechi und 1 Event-Tag «Hervorghobe» pro Monet. CHF 249 im Jahr.</span><span class="np-ph-l"><a href="/mein-lokal/?id='+encodeURIComponent(l.id)+'&pro=1">Pro wähle →</a><a href="/partners.html#lokal">Priise</a></span></div>')
       +'<div class="np-claim-b">'
         +'<a class="np-cb red" href="/mein-lokal/?id='+encodeURIComponent(l.id)+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Mis Lokal</a>'
         +'<a class="np-cb out" href="/platzierung.html?id='+encodeURIComponent(l.id)+'&typ=location&name='+encodeURIComponent(l.name)+'&kreis='+encodeURIComponent(l.kreis||'')+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Sichtbarkeit</a>'
