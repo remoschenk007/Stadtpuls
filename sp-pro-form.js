@@ -1,4 +1,5 @@
-/* SP_PRO_FORM v1 (18.12.2026) — Gratis / Pro wähle i /mitmache/ und /mein-lokal/
+/* SP_PRO_FORM v2 (24.12.2026) — «Bekannt für» pro Unterkategorie
+   SP_PRO_FORM v1 (18.12.2026) — Gratis / Pro wähle i /mitmache/ und /mein-lokal/
    Iibinde: script-Tag mit src=/sp-pro-form.js, denn im Modul-Script: spPro.init({mode:"full"|"wish", sb, loc})
    'full' (Mis Lokal): Spezialitäte, Galerie (6 Bilder), Charte (Bild/PDF)
    'wish' (Mitmache):  nur d Wahl — Inhalt chunnt nach de Freigab über «Mis Lokal» */
@@ -11,6 +12,67 @@ var CHIPS={
   'Kultur':['Usstellig','Zeitgenössischi Kunst','Fotografie','Konzert','Theater','Kino','Lesig','Kurs'],
   'Gwärb & Service':[]
 };
+var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) */
+  'Restaurant':['Zmittag','Znacht','Mittagsmenü','Saisonal','Terrasse','Gruppe'],
+  'Café':['Kafi','Brunch','Zmorge','Kuchen','Gipfeli','Hafermilch','Laptop-freundlich'],
+  'Bar':['Cocktails','Wein','Bier','Apéro','Afterwork','Terrasse'],
+  'Bistro':['Zmittag','Apéro','Wein','Tagesmenü','Terrasse'],
+  'Schwiizerisch':['Fondue','Raclette','Rösti','Zürcher Gschnätzlets','Cordon bleu','Älplermagronen','Wurst-Käsesalat','Schnitzel'],
+  'Italienisch':['Pizza','Pasta','Risotto','Antipasti','Tiramisu','Wein'],
+  'Asiatisch':['Sushi','Ramen','Thai','Dim Sum','Curry','Poke Bowl','Bao'],
+  'Orientalisch':['Kebab','Mezze','Falafel','Hummus','Shawarma'],
+  'Mexikanisch':['Tacos','Burritos','Nachos','Margarita','Guacamole'],
+  'Mediterran':['Tapas','Fisch','Mezze','Olivenöl','Wein'],
+  'Französisch':['Entrecôte','Croissant','Crêpes','Fromage','Wein'],
+  'Spanisch':['Tapas','Paella','Jamón','Sangria','Wein'],
+  'Burger & American':['Burger','Fries','Wings','Ribs','Milkshake'],
+  'Gourmet':['Degustationsmenü','Weinbegleitung','Saisonal','Regional'],
+  'Grill':['Steak','Spare Ribs','Grilliertes Gmües','Dry Aged'],
+  'Fisch':['Fisch','Meeresfrücht','Sushi','Austere'],
+  'Vegetarisch':['Vegi','Vegan','Bowls','Saisonal'],
+  'Vegan':['Vegan','Glutenfrei','Bowls','Kuchen'],
+  'International':['Brunch','Bowls','Burger','Curry','Zmittag'],
+  'Club':['Techno','House','DJ','Party','Spat offe'],
+  'Cocktailbar':['Signature-Cocktails','Gin','Rum','Whisky','Mocktails'],
+  'Techno':['Techno','House','DJ','Spat offe'],
+  'Jazz':['Live-Jazz','Wein','Cocktails','Jam Session'],
+  'Hip-Hop':['Hip-Hop','R&B','DJ','Party'],
+  'Rock':['Live-Musig','Rock','Bier','Konzert'],
+  'Afterhour':['Afterhour','Techno','House','DJ'],
+  'Live-Musig':['Konzert','Live-Musig','Jam Session','Open Mic'],
+  'Latin':['Salsa','Reggaeton','Tanzkurs','Party'],
+  'Party':['Party','DJ','Gruppe','Geburi'],
+  'Mode':['Damemode','Herremode','Streetwear','Schue','Accessoires','Nachhaltig','Lokal gmacht'],
+  'Vintage & Secondhand':['Vintage','Secondhand','Designer-Vintage','Möbel','Platte'],
+  'Concept Store':['Design','Gschänk','Wohnaccessoires','Lokal gmacht','Mode'],
+  'Swiss Made & Design':['Swiss Made','Möbel','Wohndesign','Handgmacht','Gschänk'],
+  'Uhre & Schmuck':['Uhre','Schmuck','Handgmacht','Silber','Gold','Reparatur'],
+  'Optik & Brille':['Designbrille','Sonnebrille','Handgmacht','Gleitsicht','Kontaktlinse','Sehtest'],
+  'Food & Deli':['Chäs','Schoggi','Wein','Kafi','Delikatesse','Bio','Gschänk'],
+  'Souvenirs':['Souvenirs','Swiss Made','Schoggi','Gschänk'],
+  'Buech & Papeterie':['Büecher','Comics','Papeterie','Platte','Gschänk'],
+  'Velo':['Velo','E-Bike','Reparatur','Zuebehör','Miete'],
+  'Galerie':['Zeitgenössischi Kunst','Fotografie','Malerei','Skulptur','Vernissage'],
+  'Museum':['Usstellig','Füehrig','Familie','Kafi im Museum'],
+  'Theater':['Theater','Komödie','Premiere','Kindertheater'],
+  'Oper & Tanz':['Oper','Ballett','Tanz','Konzert'],
+  'Kino':['Arthouse','Originalversion','Premiere','Open Air'],
+  'Konzertlokal':['Konzert','Klassik','Jazz','Pop'],
+  'Atelier':['Kurs','Workshop','Handgmacht','Usstellig'],
+  'Coiffeur':['Herreschnitt','Dameschnitt','Farb','Barber','Bart'],
+  'Beauty & Kosmetik':['Gsichtsbehandlig','Manicure','Massage','Wimpere','Naturkosmetik'],
+  'Studio & Fitness':['Yoga','Pilates','Personal Training','Probelektion'],
+  'Handwärch':['Reparatur','Massarbeit','Handgmacht','Restaurierig'],
+  'Dienstleistig':['Beratig','Termin online','Schnell']
+};
+var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgmachti Lederjagge','Kultur':'z.B. Fotografie','Gwärb & Service':'z.B. Herreschnitt'};
+var PHSUB={'Optik & Brille':'z.B. Handgmachti Titan-Brille','Uhre & Schmuck':'z.B. Silberring nach Mass','Mode':'z.B. Lederjagge nach Mass','Food & Deli':'z.B. Alpchäs','Café':'z.B. Flat White','Italienisch':'z.B. Pizza Napoletana','Coiffeur':'z.B. Fade-Cut','Galerie':'z.B. Schwarz-wiissi Fotografie','Velo':'z.B. Gravel-Bikes'};
+function subs(){var e=$('f-sub');return String((e&&e.value)||'').split(/[,·\/]+/).map(function(x){return x.trim();}).filter(Boolean);}
+function chipList(){var sp=sparte(),out=[];subs().forEach(function(u){(SUBCHIPS[u]||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});});
+  if(!out.length)out=(CHIPS[sp]||[]).slice();
+  S.sel.forEach(function(c){if(out.indexOf(c)<0)out.unshift(c);}); /* scho gwählti bliibe sichtbar */
+  return out.slice(0,18);}
+function placeholder(){var u=subs();for(var i=0;i<u.length;i++)if(PHSUB[u[i]])return PHSUB[u[i]];return PH[sparte()]||'z.B. eui Spezialität';}
 var KARTE={'Gastro':'Spiischarte','Nachtleben':'Charte','Shopping':'Priisliste','Kultur':'Programm','Gwärb & Service':'Priisliste'};
 var S={mode:'full',sb:null,pro:false,aktivBis:null,sel:[],huus:'',gal:[],karte:null};
 // gal: [{url}|{file,prev}] · karte: {url,pdf}|{file,pdf,prev}
@@ -56,9 +118,9 @@ function render(){
   if(S.mode==='wish'){
     h+='<div class="spp-ks">Super! Nach de Freigab vo dim Profil schicked mir dir d Rechnig. Galerie, '+esc(kl)+' und Spezialitäte chasch denn über «Mis Lokal» uf dim Profil ergänze.</div>';
   }else{
-    var chips=CHIPS[sp]||[];
+    var chips=chipList();
     h+='<div class="spp-l">Bekannt für <span style="color:#f2c14e">· bis '+MAXSP+'</span></div>'
-     +'<label class="f" for="spp-huus" style="margin-top:0">Huus-Spezialität (optional)</label><input class="inp" id="spp-huus" maxlength="40" placeholder="z.B. Wurst-Käsesalat" value="'+esc(S.huus)+'" oninput="spPro.huus(this.value)">'
+     +'<label class="f" for="spp-huus" style="margin-top:0">Huus-Spezialität (optional)</label><input class="inp" id="spp-huus" maxlength="40" placeholder="'+esc(placeholder())+'" value="'+esc(S.huus)+'" oninput="spPro.huus(this.value)">'
      +'<div class="spp-h">Ein Begriff, kei Satz. «Die bescht…» bitte nöd, das chömmer nöd bewiise.</div>'
      +(chips.length?'<div class="spp-chips" style="margin-top:12px">'+chips.map(function(c){return '<button type="button" class="spp-c'+(S.sel.indexOf(c)>-1?' on':'')+'" onclick="spPro.chip(this)" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>':'')
      +'<div class="spp-l" style="margin-top:20px">Galerie <span style="color:#f2c14e">· bis '+MAXG+' Bilder</span></div><div class="spp-g">';
@@ -86,7 +148,7 @@ window.spPro={
     if(l){
       if(l.pro_bis&&new Date(l.pro_bis)>new Date()){S.pro=true;S.aktivBis=new Date(l.pro_bis).toLocaleDateString('de-CH');}
       var sp=Array.isArray(l.pro_spezialitaeten)?l.pro_spezialitaeten.slice():[];
-      if(sp.length){S.pro=true;var all=[].concat.apply([],Object.keys(CHIPS).map(function(k){return CHIPS[k];}));
+      if(sp.length){S.pro=true;var all=[].concat.apply([],Object.keys(CHIPS).map(function(k){return CHIPS[k];}).concat(Object.keys(SUBCHIPS).map(function(k){return SUBCHIPS[k];})));
         if(all.indexOf(sp[0])<0){S.huus=sp.shift();}S.sel=sp;}
       if(Array.isArray(l.pro_galerie)&&l.pro_galerie.length){S.pro=true;S.gal=l.pro_galerie.slice(0,MAXG).map(function(u){return {url:u};});}
       if(l.pro_karte_url){S.pro=true;S.karte={url:l.pro_karte_url,pdf:/\.pdf(\?|#|$)/i.test(l.pro_karte_url)};}
@@ -96,6 +158,7 @@ window.spPro={
     var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
     var d=document.createElement('div');d.className='spp';d.id='spp';anchor.parentNode.insertBefore(d,anchor);
     var sw=$('sp-sparten');if(sw)sw.addEventListener('click',function(){setTimeout(render,0);});
+    var sb2=$('sp-subs');if(sb2){sb2.addEventListener('click',function(){setTimeout(render,0);});sb2.addEventListener('change',function(){setTimeout(render,0);});}
     render();
     if(S.sb){S.sb.from('sp_preise').select('liste').eq('produkt','pro_profil').maybeSingle().then(function(r){if(r&&r.data&&r.data.liste){PRO_PREIS=+r.data.liste;price();}});}
   },
