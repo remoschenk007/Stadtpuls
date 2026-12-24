@@ -244,6 +244,46 @@ def _pro_daten(loc):
     return sp, gal, k
 
 
+# SP_SPONSOR_SSR v1 (24.12.2026): Sponsor-Blöck (Aktuell, Aagebot, Satz, Gschicht) für Google & KI
+def _sponsor_daten(loc):
+    if loc.get('boost_tier') != 'premium' or not _pro_aktiv(dict(loc, pro_bis=None)):
+        return {}
+    d = loc.get('sponsor')
+    if isinstance(d, str):
+        try:
+            d = json.loads(d)
+        except Exception:
+            d = None
+    return d if isinstance(d, dict) else {}
+
+def _sponsor_html(d, name_esc):
+    import datetime as _dt
+    e = lambda x: _html.escape(str(x or ''))
+    h3 = '<h3 style="font-size:13px;margin:18px 0 6px">%s</h3>'
+    ul = '<ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">%s</ul>'
+    out = ''
+    a = d.get('aktuell') if isinstance(d.get('aktuell'), dict) else {}
+    bis = str(a.get('bis') or '')
+    if a.get('titel') and not (bis and bis < _dt.date.today().isoformat()):
+        out += h3 % f"Aktuell bei {name_esc}: {e(a.get('titel'))}"
+        z = [e(a.get('art'))] if a.get('art') else []
+        z += [e(x) for x in (a.get('zeilen') or [])]
+        m = re.match(r'^(\d{4})-(\d\d)-(\d\d)$', bis)
+        if m:
+            z.append(f'Bis {m.group(3)}.{m.group(2)}.{m.group(1)}')
+        out += ul % ''.join(f'<li>{x}</li>' for x in z)
+    o = [x for x in (d.get('angebote') or []) if isinstance(x, dict) and x.get('t')]
+    if o:
+        out += h3 % f'Angebot von {name_esc}'
+        out += ul % ''.join(f"<li>{e(x.get('t'))}: {e(x.get('s'))}</li>" for x in o)
+    if d.get('satz'):
+        out += f"<blockquote style=\"font-size:13px;line-height:1.6;margin:0 0 14px\">«{e(d.get('satz'))}» {e(d.get('satz_name'))}</blockquote>"
+    z = [x for x in (d.get('zeitleiste') or []) if isinstance(x, dict) and x.get('jahr')]
+    if z:
+        out += ul % ''.join(f"<li>{e(x.get('jahr'))}: {e(x.get('t'))}</li>" for x in z)
+    return out
+
+
 def render_page(template, loc, cat_key, cfg):
     slug = loc_slug(loc, cat_key)
     url_path = f"/{cfg['out_dir']}/{slug}/"
@@ -319,6 +359,17 @@ def render_page(template, loc, cat_key, cfg):
         schema["image"] = [bild] + [u for u in _pgal if u != bild]
     if _pk and cat_key == 'gastro':
         schema["hasMenu"] = _pk
+    _spo = _sponsor_daten(loc)
+    if _pro_aktiv(loc):
+        _same = [str(loc.get('website') or '').strip()]
+        _ig = str(_spo.get('instagram') or '').lstrip('@')
+        if re.match(r'^[A-Za-z0-9_.]{2,40}$', _ig):
+            _same.append(f'https://www.instagram.com/{_ig}/')
+        _same = [x for x in _same if x.startswith('http')]
+        if _same:
+            schema["sameAs"] = _same
+        if loc.get('email'):
+            schema["email"] = loc.get('email')
     _oh = _schema_opening_hours(loc.get('oeffnungszeiten'))
     if _oh:
         schema["openingHours"] = _oh
@@ -360,6 +411,8 @@ def render_page(template, loc, cat_key, cfg):
         rich_html = ''.join(f'<p style="font-size:13px;line-height:1.6;margin:0 0 10px">{p_}</p>' for p_ in _ps)
         if loc.get('quelle') != 'self-serve' and loc.get('beschreibung'):
             rich_html += '<p style="font-size:11px;opacity:.6;margin:0 0 14px">Beschriibig: Zürich Tourismus</p>'
+        if _spo:
+            rich_html += _sponsor_html(_spo, name_esc)
         if _psp:
             rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">{name_esc} isch bekannt für</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
                           + ''.join(f'<li>{_html.escape(x)}</li>' for x in _psp) + '</ul>')
