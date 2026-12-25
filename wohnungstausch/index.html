@@ -35,7 +35,7 @@ main{flex:1;padding:64px 22px 40px;max-width:880px;margin:0 auto;width:100%}
 .eye{font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
 .eye::before{content:'';display:block;width:26px;height:1px;background:#ff2d00}
 h1{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(54px,12vw,116px);line-height:.9;text-transform:uppercase;letter-spacing:1px}
-h1 .a{color:#ff2d00}
+h1 .a{color:#ff2d00;font-size:min(1em,11vw)}
 h1 .b{display:block;font-size:.42em;letter-spacing:2px;color:transparent;-webkit-text-stroke:1px rgba(232,228,217,.35)}
 .teaser{margin-top:24px;font-size:12px;line-height:1.9;color:#8a8778;max-width:560px}
 .status{margin-top:26px;font-size:10px;letter-spacing:2px;color:#c8ff00;text-transform:uppercase}
@@ -147,14 +147,14 @@ footer{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spaci
 <!-- SP_SOON v2 · Vision-Siite mit Inhalt -->
 <header class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></header>
 <main>
-  <div class="eye">Immobilien · Stadtpuls · Wohnungstausch Züri</div>
-  <h1><span class="a">WOHNIG TUUSCHE</span><span class="b">ZÜRICH</span></h1>
-  <p class="teaser">Statt monatelang sueche: tuusch dini Wohnig, bevor sie überhaupt uf de Markt chunnt. Anonym, kreis-genau und gratis — mir matched im Hintergrund passendi Partner, au über Dreieckstausch (A&nbsp;→&nbsp;B&nbsp;→&nbsp;C).</p>
+  <div class="eye">Tuusche statt sueche · Stadtpuls</div>
+  <h1><span class="a">WOHNUNGSTAUSCH</span><span class="b">ZÜRICH</span></h1>
+  <p class="teaser">Tausche deine Wohnung, statt monatelang zu suchen, noch bevor sie auf den Markt kommt. Anonym, kreisgenau und gratis. Wir suchen im Hintergrund passende Partner, auch über Dreieckstausch (A&nbsp;→&nbsp;B&nbsp;→&nbsp;C).</p>
 <!-- SP_TUUSCHE v1: Tausch-Guerilla Lean-Test -->
 <section class="tg" id="tuusche">
-  <div class="tg-eye"><span style="width:8px;height:8px;background:#ff2d00;border-radius:50%;display:inline-block;animation:pls 1.6s infinite"></span>S Tuusche: Wohnig · Pilot · Gratis<span class="tg-live" id="tg-live" style="display:none"><b id="tg-count">0</b> SIND SCHO DRIN</span></div>
+  <div class="tg-eye"><span style="width:8px;height:8px;background:#ff2d00;border-radius:50%;display:inline-block;animation:pls 1.6s infinite"></span>Wohnungstausch · Pilot · Gratis<span class="tg-live" id="tg-live" style="display:none"><b id="tg-count">0</b> SIND SCHON DABEI</span></div>
   <h2>TUUSCH DINI WOHNIG.<br><span>BEVOR SIE UF EM MARKT ISCH.</span></h2>
-  <p class="tg-sub">Anonym: <b>kei Name, kei Adresse</b> — nur dini Eckdate. Mir matched im Hintergrund, au über Dreiecks-Tüüsch (A→B→C→A). Sobald sich din Kreis schliesst, meldemer öis. <b>Ehrlich gseit:</b> De Match-Motor started, sobald gnueg Lüt uf de Liste sind. Du bisch vo Aafang a drin — gratis, für immer.</p>
+  <p class="tg-sub">Anonym: <b>kein Name, keine Adresse</b>, nur deine Eckdaten. Wir suchen im Hintergrund, auch über Dreieckstausch (A→B→C→A). Sobald ein Tausch aufgeht, melden wir uns. <b>Ehrlich gesagt:</b> Das Matching startet, sobald genug Leute auf der Liste sind. Du bist von Anfang an dabei, gratis und für immer.</p>
   <form class="tg-form" id="tg-form" onsubmit="return spTuusche(event)">
     <div class="tg-cols">
       <div class="tg-col b">
@@ -167,72 +167,72 @@ footer{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spaci
         </div>
       </div>
       <div class="tg-col s">
-        <h3>Ich sueche</h3>
+        <h3>Ich suche</h3>
         <div class="tg-lbl">Kreis (oder EGAL)</div>
         <div class="tg-kreise" id="tg-sk"></div>
         <div class="tg-row" style="margin-top:12px">
           <div><div class="tg-lbl" style="margin-top:0">Zimmer</div><input type="number" id="tg-sz" min="1" max="9" step="0.5" placeholder="2.5" required></div>
-          <div><div class="tg-lbl" style="margin-top:0">E-Mail für s Match</div><input type="email" id="tg-em" placeholder="du@mail.ch" required></div>
+          <div><div class="tg-lbl" style="margin-top:0">E-Mail fürs Match</div><input type="email" id="tg-em" placeholder="du@mail.ch" required></div>
         </div>
       </div>
     </div>
     <input class="tg-hp" type="text" id="tg-web" tabindex="-1" autocomplete="off">
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-      <button class="tg-send" type="submit" id="tg-btn">Uf d Warteliste →</button>
-      <div class="tg-fine">Anonym gspeicheret · Mail nur für s Match · Löschig jederzit über Kontakt · revDSG</div>
+      <button class="tg-send" type="submit" id="tg-btn">Auf die Warteliste →</button>
+      <div class="tg-fine">Anonym gespeichert · E-Mail nur fürs Match · Löschung jederzeit über Kontakt · revDSG</div>
     </div>
   </form>
   <div class="tg-ok" id="tg-ok">
-    <h3>Du bisch drin.</h3>
-    <p>Dini Tuusch-Date sind anonym gspeicheret. Sobald de Match-Motor gnueg Lüt het und din Kreis sich schliesst, chunnt d Mail. Verzell's wiiter — je meh Lüt, desto schneller matched's: <b style="color:#c8ff00">depuls.ch/wohnungstausch/</b></p>
+    <h3>Du bist dabei.</h3>
+    <p>Deine Tauschdaten sind anonym gespeichert. Sobald ein Tausch aufgeht, bekommst du eine E-Mail. Erzähl es weiter: Je mehr Leute mitmachen, desto schneller klappt es: <b style="color:#c8ff00">depuls.ch/wohnungstausch/</b></p>
   </div>
 </section>
 
   <!-- SP_WOHNTAUSCH: SEO/GEO-Content -->
   <section class="wt">
-    <h2>Warum <span class="v">tuusche</span> statt sueche?</h2>
-    <p>Am Zürcher Wohnigsmarkt chömed uf ei Wohnig schnäll <b>hundert Bewerbige</b> — du bisch eine vo vile und hesch chuum e Chance. Bim Wohnungstausch drehsch de Spiess um: dini eigeni Wohnig isch dini beschti Karte. Du bisch nöd Bittsteller, sondern <b>d Lösig für öpper andere</b>, wo grad dini Wohnig suecht. Kei Kündigung is Nüüt ine, kei teuri Zwischelösig, kei Stress.</p>
-    <p>Und du bhaltsch d Kontrolle: du seisch, i welem <b>Kreis</b> du bliibe oder häre willsch, wie viel Zimmer und wie hoch d Miete. Genau das macht Stadtpuls Tuusche — kreis-genau für alli <b>12 Zürcher Kreis</b>, vom Kreis 1 bis Kreis 12.</p>
+    <h2>Warum <span class="v">tauschen</span> statt suchen?</h2>
+    <p>Auf dem Zürcher Wohnungsmarkt kommen auf eine Wohnung schnell <b>hundert Bewerbungen</b>. Beim Wohnungstausch drehst du den Spiess um: Deine eigene Wohnung ist deine beste Karte. Du bist nicht Bittsteller, sondern <b>die Lösung für jemand anderen</b>, der gerade deine Wohnung sucht. Keine Kündigung ins Leere, keine teure Zwischenlösung.</p>
+    <p>Und du behältst die Kontrolle: Du sagst, in welchem <b>Kreis</b> du bleiben oder wohin du willst, wie viele Zimmer und wie hoch die Miete. Kreisgenau für alle <b>12 Zürcher Kreise</b>, von Kreis 1 bis Kreis 12.</p>
 
-    <h2>So <span class="r">funktioniert</span> de Tuusch</h2>
+    <h2>So <span class="r">funktioniert</span> der Tausch</h2>
     <ol class="steps">
-      <li><b>Mit de Verwaltig rede.</b> Zerscht mit dinere Verwaltig oder em Vermieter d Zustimmig kläre — ohni ihres Okay lauft kein Wohnungstausch.</li>
-      <li><b>Biete iigäh.</b> Was du bietsch: Kreis, Zimmerzahl und Miete vo dinere jetzige Wohnig.</li>
-      <li><b>Sueche iigäh.</b> Was du suechsch: Wunsch-Kreis (oder EGAL), Zimmerzahl und e Mail fürs Match.</li>
-      <li><b>Match abwarte.</b> Stadtpuls matcht im Hintergrund passendi Partner — au über Dreieckstausch — und meldet sich per Mail.</li>
+      <li><b>Mit der Verwaltung reden.</b> Kläre zuerst mit deiner Verwaltung oder dem Vermieter die Zustimmung. Ohne ihr Okay gibt es keinen Wohnungstausch.</li>
+      <li><b>Angebot eingeben.</b> Was du bietest: Kreis, Zimmerzahl und Miete deiner jetzigen Wohnung.</li>
+      <li><b>Wunsch eingeben.</b> Was du suchst: Wunschkreis (oder EGAL), Zimmerzahl und eine E-Mail fürs Match.</li>
+      <li><b>Match abwarten.</b> Stadtpuls sucht im Hintergrund passende Partner, auch über Dreieckstausch, und meldet sich per E-Mail.</li>
     </ol>
 
-    <h3>Was isch en Dreieckstausch?</h3>
-    <p>Nöd immer passt A direkt zu B. Aber vilmal gaht e <b>Kette</b> uf: A zieht i d Wohnig vo B, B zu C und C zu A. Das isch en <b>Dreiecks- oder Kettentausch</b>. Stadtpuls sucht sonigi Ketten <b>automatisch</b> — genau das, was Kleinaazeige und Tausch-Foren nöd chönd. Je meh Lüt uf de Liste, desto meh Kette werded möglich.</p>
+    <h3>Was ist ein Dreieckstausch?</h3>
+    <p>Nicht immer passt A direkt zu B. Aber oft geht eine <b>Kette</b> auf: A zieht in die Wohnung von B, B zu C und C zu A. Das ist ein <b>Dreiecks- oder Kettentausch</b>. Stadtpuls sucht solche Ketten <b>automatisch</b>. Je mehr Leute auf der Liste sind, desto mehr Ketten werden möglich.</p>
 
-    <h3>Vermieter &amp; rechtlich: das musch wüsse</h3>
-    <p>En Wohnungstausch isch in de Schwiiz <b>nur mit Zustimmig</b> vo de Verwaltig oder em Vermieter möglich. Für jedi Wohnig wird en <b>neue Mietvertrag</b> ufgsetzt — d Konditione chönd sich dernä ändere. Drum: <b>zerscht rede, dänn tuusche</b>, und halt Abmachige schriftlich fescht. Bi mehrere Vermieter (Dreieckstausch) müend alli zuestimme. Dini Date spycheret Stadtpuls anonym und revDSG-konform.</p>
+    <h3>Vermieter &amp; Recht: das musst du wissen</h3>
+    <p>Ein Wohnungstausch ist in der Schweiz <b>nur mit Zustimmung</b> der Verwaltung oder des Vermieters möglich. Für jede Wohnung wird ein <b>neuer Mietvertrag</b> aufgesetzt, die Konditionen können sich dabei ändern. Darum: <b>zuerst reden, dann tauschen</b>, und Abmachungen schriftlich festhalten. Bei mehreren Vermietern (Dreieckstausch) müssen alle zustimmen. Stadtpuls speichert deine Daten ohne Namen und Adresse.</p>
 
-    <h2>Stadtpuls vs. <span class="v">de Rest</span></h2>
+    <h2>Stadtpuls und <span class="v">klassische Portale</span></h2>
     <div class="vs">
       <div class="col us">
-        <h4>Stadtpuls Tuusche</h4>
+        <h4>Stadtpuls Wohnungstausch</h4>
         <ul>
-          <li>Anonym: kei Name, kei Adresse</li>
-          <li>Kreis-genau für alli 12 Zürcher Kreis</li>
-          <li>Automatisch Matching inkl. Dreieckstausch</li>
-          <li>Gratis — kei Provision, kei Abo</li>
-          <li>Hyperlokal: nur Züri, kei Masse-Portal</li>
+          <li>Anonym: kein Name, keine Adresse</li>
+          <li>Kreisgenau für alle 12 Zürcher Kreise</li>
+          <li>Automatisches Matching inkl. Dreieckstausch</li>
+          <li>Gratis: keine Provision, kein Abo</li>
+          <li>Lokal: nur Zürich</li>
         </ul>
       </div>
       <div class="col">
-        <h4>Klassischi Portal</h4>
+        <h4>Klassische Portale</h4>
         <ul>
-          <li>Öffentlichi Inserat mit Name und Kontakt</li>
-          <li>Meischtens national, nöd kreis-genau</li>
-          <li>Manuell sueche statt automatisch matche</li>
+          <li>Meist öffentliche Inserate mit Kontakt</li>
+          <li>Meist national, nicht kreisgenau</li>
+          <li>Meist selbst suchen statt automatisches Matching</li>
           <li>Teils Abo oder Provision</li>
-          <li>Ketten-Tüüsch chuum unterstützt</li>
+          <li>Kettentausch kaum unterstützt</li>
         </ul>
       </div>
     </div>
 
-    <h2>Häufigi <span class="r">Frooge</span> zum Wohnungstausch</h2>
+    <h2>Häufige <span class="r">Fragen</span> zum Wohnungstausch</h2>
     <div class="faq2">
       <details><summary>Wie funktioniert Wohnungstausch in Zürich?</summary><div class="a">Du gibst an, was du bietest (Kreis, Zimmer, Miete) und was du suchst. Stadtpuls matcht im Hintergrund passende Partner, auch über Dreieckstausch. Wichtig: vorher mit der Verwaltung oder dem Vermieter sprechen, denn ohne deren Zustimmung findet kein Tausch statt.</div></details>
       <details><summary>Ist der Wohnungstausch bei Stadtpuls anonym?</summary><div class="a">Ja. Kein Name, keine Adresse — nur deine Eckdaten (Kreis, Zimmer, Miete) und eine E-Mail fürs Match. Erst wenn es matcht, nimmst du selbst Kontakt auf.</div></details>
@@ -246,21 +246,21 @@ footer{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spaci
     </div>
   </section>
 
-  <h2>Was <span class="r">susch no chunnt</span></h2>
+  <h2>Was <span class="r">noch kommt</span></h2>
   <div class="cards">
-    <div class="card"><h3>WG &amp; Zimmer</h3><p>Echti Inserat vo echte Lüt — Kreis-Filter statt Anonym-Portal.</p></div>
-    <div class="card"><h3>Ateliers &amp; Studios</h3><p>Kreativ-Rüüm, Bandrüüm, Werkstätt — was Züri würklich brucht.</p></div>
-    <div class="card"><h3>Ladelokal-Radar</h3><p>Leerständ und Zwüschenutzige für dis nöchste Projekt.</p></div>
+    <div class="card"><h3>WG &amp; Zimmer</h3><p>Echte Inserate von echten Leuten, mit Kreis-Filter.</p></div>
+    <div class="card"><h3>Ateliers &amp; Studios</h3><p>Kreativräume, Bandräume und Werkstätten.</p></div>
+    <div class="card"><h3>Ladelokal-Radar</h3><p>Leerstände und Zwischennutzungen für dein nächstes Projekt.</p></div>
   </div>
-  <h2>Scho hüt <span class="v">uf em Puls</span></h2>
+  <h2>Schon heute <span class="v">auf Stadtpuls</span></h2>
   <div class="cards live">
-    <div class="card"><h3>Über 400 Gastro-Lokal</h3><p>Restaurants, Cafés und Bars — mit Öffnigsziite, Kreis-Filter und em ZÜRI-BOT.</p><p style="margin-top:8px"><a href="gastro.html">Zur Siite &rarr;</a></p></div>
-    <div class="card"><h3>Kreis-News &amp; Storys</h3><p>Hyperlokali Nochrichte us allne 12 Zürcher Kreis — gschriebe vo Zürcher.</p><p style="margin-top:8px"><a href="news.html">Zur Siite &rarr;</a></p></div>
-    <div class="card"><h3>Shopping-Radar</h3><p>Läde vo Vintage bis Design, sortiert nach Kreis und Vibe.</p><p style="margin-top:8px"><a href="shopping.html">Zur Siite &rarr;</a></p></div>
+    <div class="card"><h3>Restaurants, Cafés &amp; Bars</h3><p>Mit Öffnungszeiten und Filter nach Kreis und Küche.</p><p style="margin-top:8px"><a href="gastro.html">Zur Seite &rarr;</a></p></div>
+    <div class="card"><h3>Kreis-News &amp; Storys</h3><p>Nachrichten aus allen 12 Zürcher Kreisen.</p><p style="margin-top:8px"><a href="news.html">Zur Seite &rarr;</a></p></div>
+    <div class="card"><h3>Shopping-Radar</h3><p>Läden von Vintage bis Design, sortiert nach Kreis.</p><p style="margin-top:8px"><a href="shopping.html">Zur Seite &rarr;</a></p></div>
   </div>
   <div class="ctas">
-    <a class="cta solid" href="index.html">Zrugg zum Puls</a>
-    <a class="cta ghost" href="feedback.html">S&auml;g &ouml;is dini Idee</a>
+    <a class="cta solid" href="index.html">Zurück zur Startseite</a>
+    <a class="cta ghost" href="feedback.html">Sag uns deine Idee</a>
   </div>
 
 
@@ -289,7 +289,7 @@ async function spTuusche(e){
   try{
     if(document.getElementById('tg-web').value)return false; // Honeypot
     var bk=document.querySelector('#tg-bk .tg-k.on'),sk=document.querySelector('#tg-sk .tg-k.on');
-    if(!bk||!sk){alert('Bitte Kreis w\u00e4hle — bi Biete und Sueche.');return false;}
+    if(!bk||!sk){alert('Bitte Kreis w\u00e4hlen, bei Angebot und Wunsch.');return false;}
     var btn=document.getElementById('tg-btn');btn.disabled=true;btn.textContent='SCHICKT...';
     var body={biete_kreis:parseInt(bk.dataset.k),biete_zimmer:parseFloat(document.getElementById('tg-bz').value),
       biete_miete:parseInt(document.getElementById('tg-bm').value),suche_kreis:parseInt(sk.dataset.k),
@@ -301,8 +301,8 @@ async function spTuusche(e){
     document.getElementById('tg-form').style.display='none';
     document.getElementById('tg-ok').style.display='block';
   }catch(err){
-    alert('Öppis isch schief gange — bitte nomal probiere.');
-    var b=document.getElementById('tg-btn');b.disabled=false;b.textContent='UF D WARTELISTE \u2192';
+    alert('Etwas ist schiefgelaufen. Bitte versuche es nochmals.');
+    var b=document.getElementById('tg-btn');b.disabled=false;b.textContent='AUF DIE WARTELISTE \u2192';
   }
   return false;
 }
