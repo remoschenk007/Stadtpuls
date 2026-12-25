@@ -168,7 +168,7 @@ const KATS=[['party','Party'],['konzert','Konzert'],['klassik','Klassik & Oper']
 let P={hervor:{l:'Hervorgehoben',liste:10,g:5},top:{l:'Top-Event',liste:25,g:12},mega:{l:'Mega-Event',liste:79,g:39}};
 let R={gruender:true,rabatt7:0.20,min:10,megaMax:2};
 const STUFEN=[['gratis','Gratis','In der Event-Liste mit Datum, immer gratis.'],['hervor','Hervorgehoben','Oben in der Event-Liste, mit Badge.'],['top','Top-Event','Zusätzlich auf der Startseite bei «Hüt Abig» und im Kreis.'],['mega','Mega-Event','Gross auf der Startseite. Nur 2 Plätze gleichzeitig.']];
-const STARTS=[[0,'Am Event-Tag'],[3,'3 Tage vorher'],[7,'1 Woche vorher'],[14,'2 Wochen vorher'],[30,'1 Monat vorher'],[-1,'Eigenes Datum']];
+const STARTS=[[-2,'Ab heute'],[0,'Am Event-Tag'],[3,'3 Tage vorher'],[7,'1 Woche vorher'],[14,'2 Wochen vorher'],[30,'1 Monat vorher'],[-1,'Eigenes Datum']];
 
 let EVENTS=[];let evSeq=0;let curEv=null;let LOC=null;
 
@@ -237,17 +237,25 @@ window.calcEv=async function(i){
   {const t=document.getElementById('e'+i+'-tod');if(t)t.min=evVal(i,'fromd');}
   if(ende<start){const t=document.getElementById('e'+i+'-tod');if(t)t.value='';return calcEv(i);}
   if(ende<today()){box.innerHTML='Der Event ist schon vorbei.';e.price=0;calcBill();return;}
+  /* SP_START v1 (25.12.2026): nur möglichi Start-Zitpünkt, jede mit Priis */
+  {const D=Math.round((start-today())/864e5),L={};STARTS.forEach(s=>L[s[0]]=s[1]);
+   const ok=v=>v===-2?D<30&&![0,3,7,14].includes(D)||D<=0:v===-1?D>0:v===0?D>0:v<=D;
+   if(!ok(e.vor)){e.vor=[7,3,0,-2].find(ok);document.getElementById('e'+i+'-ownbox').style.display='none';}
+   document.querySelectorAll('#e'+i+'-starts .chip').forEach(c=>{const v=+c.dataset.v;c.hidden=!ok(v);c.style.display=ok(v)?'':'none';c.classList.toggle('on',v===e.vor);
+     let pr='';if(v!==-1&&ok(v)){let a=v===-2?today():new Date(start);if(v>0)a.setDate(a.getDate()-v);if(a<today())a=today();const n=Math.round((ende-a)/864e5)+1;pr=' · '+chf(preis(e.stufe,n,R.gruender));}
+     c.textContent=(v>0&&v===D?'Ab heute':L[v])+pr;});}
   let von;
-  if(e.vor===-1){von=parseD(val('e'+i+'-own'));if(!von){box.innerHTML='Wähl es eigets Start-Datum für de Push.';e.price=0;calcBill();return;}}
+  if(e.vor===-1){von=parseD(val('e'+i+'-own'));if(!von){box.innerHTML='Wähle ein eigenes Startdatum für den Push.';e.price=0;calcBill();return;}}
+  else if(e.vor===-2){von=today();}
   else{von=new Date(start);von.setDate(von.getDate()-e.vor);}
   let hint='';
-  if(von<today()){von=today();hint=' (frühestens ab heute)';}
+  if(von<today())von=today();
   if(von>ende){von=new Date(ende);}
   const tage=Math.round((ende-von)/864e5)+1;
   e.von=iso(von);e.bis=iso(ende);e.tage=tage;
   e.price=preis(e.stufe,tage,R.gruender);const liste=preis(e.stufe,tage,false);const p=P[e.stufe];
   box.innerHTML='<b>'+p.l+'</b> vom '+chDate(e.von)+' bis '+chDate(e.bis)+hint+'<br>'+(tage===1?'1 Tag':tage+' Tage')+' × CHF '+(R.gruender?p.g:p.liste)+(tage>=7?' · −20 % ab 7 Tagen':'')+(e.price===R.min&&tage*(R.gruender?p.g:p.liste)<R.min?' · Minimum CHF '+R.min:'')
-    +'<br><span style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:22px">'+(R.gruender&&liste!==e.price?'<s style="color:#6c6a63;font-size:16px;margin-right:8px">'+chf(liste)+'</s>':'')+'<b>'+chf(e.price)+'</b></span>'+(R.gruender?' <span style="color:#8a877f">Gründerpriis</span>':'');
+    +'<br><span style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:22px">'+(R.gruender&&liste!==e.price?'<s style="color:#6c6a63;font-size:16px;margin-right:8px">'+chf(liste)+'</s>':'')+'<b>'+chf(e.price)+'</b></span>'+(R.gruender?' <span style="color:#8a877f">Gründerpreis</span>':'');
   calcBill();
   if(e.stufe==='mega'){
     try{const {data,error}=await sb.rpc('sp_mega_kalender',{p_von:e.von,p_tage:tage});
