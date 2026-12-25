@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://depuls.ch/">
 <link rel="canonical" href="https://depuls.ch/">
 <meta name="theme-color" content="#04040a">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none}
@@ -464,34 +464,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     </div>
   </div>
 
-  <!-- SP_TUUSCHE v1: Startsiite-Teaser -->
-  <div class="section" id="tuusche-teaser">
-    <div style="border:1px solid rgba(255,45,0,.35);background:linear-gradient(150deg,rgba(255,45,0,.06),rgba(200,255,0,.03));padding:28px 22px;position:relative;overflow:hidden">
-      <div style="position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,0,.16),transparent 70%)"></div>
-      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span style="width:8px;height:8px;background:#ff2d00;border-radius:50%;display:inline-block"></span>
-        NEU · S TUUSCHE: WOHNIG · PILOT
-        <span id="tt-live" style="margin-left:auto;color:#c8ff00;display:none"><b id="tt-count" style="font-size:13px">0</b> SIND SCHO DRIN</span>
-      </div>
-      <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,6vw,52px);line-height:.94;text-transform:uppercase;margin-top:12px">
-        TUUSCH DINI WOHNIG.<br><span style="color:#ff2d00">BEVOR SIE UF EM MARKT ISCH.</span>
-      </div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;line-height:1.8;color:#8a8778;margin-top:12px;max-width:540px">
-        Wohnungstausch in Zürich: anonym und gratis, von Zürchern für Zürcher. Auch über Dreiecks-Tausch. Je früher du dich einträgst, desto besser deine Chance.
-      </div>
-      <a href="/immobilien/#tuusche" style="display:inline-block;margin-top:18px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;background:#ff2d00;color:#04040a;padding:13px 26px;text-decoration:none">Uf d Warteliste →</a>
-    </div>
-  </div>
-  <script>
-  (function(){try{
-    var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
-    fetch('https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/rpc/stadtpuls_tuusche_count',{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
-     .then(function(r){return r.ok?r.json():null})
-     .then(function(n){if(typeof n==='number'&&n>1){document.getElementById('tt-count').textContent=n;document.getElementById('tt-live').style.display='';}})
-     .catch(function(){});
-  }catch(e){}})();
-  </script>
-
   <!-- KATEGORIEN — BENTO -->
   <div class="section" id="kategorien">
     <div class="section-head">
@@ -524,10 +496,10 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
         <div class="bt-over"></div>
         <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 14H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><div class="bt-name">Shopping</div><div class="bt-n"><span class="n" id="cnt-shopping">–</span> Shops & Sales</div></div>
       </a>
-      <a href="/wohnungstausch/" class="bt">
+      <a href="#tuusche" class="bt">
         <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80')"></div>
         <div class="bt-over"></div>
-        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></span><div class="bt-name">Tuusche</div><div class="bt-n">Wohnungen tauschen statt suchen</div></div>
+        <div class="bt-c"><span class="bt-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></span><div class="bt-name">Tuusche</div><div class="bt-n">Sachen, Können und Wohnungen</div></div>
       </a>
       <a href="/feedback.html" class="bt">
         <div class="bt-bg" style="background-image:url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&q=80')"></div>
@@ -581,6 +553,205 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 </section>
 
 
+
+<!-- SP_TAUSCH_START v1 (25.12.2026): Tuuschi + Wohnungstausch -->
+<style>
+#tuusche *{box-sizing:border-box}#tuusche h2,#tuusche h3,#tuusche p{margin:0}#tuusche{scroll-margin-top:70px;font:15px/1.55 'DM Mono',monospace;color:#e8e4d9}#tuusche button,#tuusche input{font:inherit;color:inherit;border:0;border-radius:0;background:none;letter-spacing:0;text-transform:none}#tuusche button{cursor:pointer}#tuusche :focus-visible{outline:3px solid #00e0ff;outline-offset:3px}#tuusche .tz-ft{display:block;height:78px;background:center/cover;margin:8px 0}
+#tuusche .c{font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.93}
+#tuusche .m{font-family:'Permanent Marker','Marker Felt',cursive;line-height:1.2}
+#tuusche h2{font-size:clamp(36px,4.6vw,56px)}
+#tuusche h2 span{color:#c8ff00}
+#tuusche h2 b{color:#00e0ff}
+#tuusche .tb-l{color:#b9b4a8;max-width:62ch;margin:12px 0 20px}
+#tuusche .tb-f{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid rgba(232,228,217,.45);transition:border-color .25s}
+#tuusche .tb-f input{height:56px;padding:0 18px;font-size:18px;outline:0;min-width:0}
+#tuusche .tb-f input::placeholder{color:#8f8a7e}
+#tuusche .tb-f button{background:none;color:#e8e4d9;border-left:1px solid rgba(232,228,217,.45);padding:0 26px;font-weight:500;transition:background .25s}
+#tuusche.s .tb-f{border-color:#c8ff00}
+#tuusche.s .tb-f button{background:#c8ff00;color:#071019}
+#tuusche.w .tb-f{border-color:#00e0ff}
+#tuusche.w .tb-f button{background:#00e0ff;color:#071019}
+#tuusche .tb-x{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+#tuusche .tb-x button{min-height:44px;padding:0 14px;color:#b9b4a8;text-decoration:underline;text-underline-offset:4px;padding:0 14px 0 0!important;font-size:14px;text-align:left}
+#tuusche .tb-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);transition:grid-template-columns .45s cubic-bezier(.3,1,.4,1)}
+#tuusche.w .tb-g{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+#tuusche .tz-br{position:relative;padding:26px 24px 24px;background:#15131d repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 2px,transparent 2px 9px);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#tuusche .tz-br h3,#tuusche .tz-pl h3{font-size:32px}
+#tuusche .tz-br>p,#tuusche .tz-pl>p{margin:6px 0 24px;max-width:40ch}
+#tuusche .tz-zl{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}
+#tuusche .tz-zl a{flex:1 1 0;min-width:0;background:var(--p);color:#0b0a10;padding:16px 12px 12px;transform:rotate(var(--r));position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5);text-decoration:none;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
+#tuusche .tz-zl a:hover{transform:rotate(0) translateY(-4px)}
+#tuusche .tz-zl a::before{content:'';position:absolute;left:50%;top:-10px;width:62px;height:20px;margin-left:-31px;background:rgba(255,255,255,.32);transform:rotate(-2deg)}
+#tuusche .tz-zl small{display:flex;white-space:nowrap;justify-content:space-between;gap:6px;font-size:13px}
+#tuusche .tz-zl small b{background:#0b0a10;color:#fff;font-weight:500;padding:0 6px}
+#tuusche .tz-zl .d{display:block;width:100%;height:78px;margin:8px 0;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#tuusche .tz-zl .d .f{fill:var(--a)}
+#tuusche .tz-zl .d .b{fill:currentColor}
+#tuusche .tz-zl .c{font-size:clamp(20px,2.1vw,25px);hyphens:auto;overflow-wrap:break-word}
+#tuusche .tz-zl .m{font-size:15px;margin-top:7px;overflow-wrap:break-word}
+#tuusche .tz-zl .tz-ich{animation:th .55s both cubic-bezier(.3,1.5,.5,1)}
+@keyframes th{from{opacity:0;transform:rotate(16deg) scale(1.9)}}
+#tuusche .tz-go{margin-top:auto;align-self:flex-start;min-height:50px;padding:0 20px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}
+#tuusche .tz-br .tz-go{border:1px solid #c8ff00;color:#c8ff00}
+#tuusche.s .tz-br .tz-go{background:#c8ff00;color:#0b0a10}
+#tuusche .tz-pl .tz-go{border:1px solid #00e0ff;color:#00e0ff}
+#tuusche.w .tz-pl .tz-go{background:#071019}
+#tuusche .tz-pl{--p:#0a1822;--l:rgba(0,224,255,.09);background-color:#0a1822;color:#00e0ff;transition:background-color .35s,color .35s;padding:26px 24px 24px;display:flex;flex-direction:column;min-width:0;background-image:linear-gradient(var(--l) 1px,transparent 1px),linear-gradient(90deg,var(--l) 1px,transparent 1px);background-size:22px 22px}
+#tuusche .tz-pl>p,#tuusche .tz-pl small{color:#cfe3ea}
+#tuusche.w .tz-pl{background-color:#00e0ff;color:#071019;--p:#00e0ff;--l:rgba(7,16,25,.09)}
+#tuusche.w .tz-pl>p,#tuusche.w .tz-pl small{color:#071019}
+#tuusche .tz-pw2{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(0,.86fr);align-items:center;margin-bottom:20px;text-align:center}
+#tuusche .tz-pw2 .c{font-size:26px}
+#tuusche .tz-pw2 small{font-size:14px}
+#tuusche .plan{display:block;width:100%;height:auto}
+#tuusche .plan .r{fill:rgba(0,224,255,.1)}
+#tuusche .plan .h{fill:rgba(0,224,255,.2)}
+#tuusche.w .plan .r{fill:rgba(255,255,255,.4)}
+#tuusche.w .plan .h{fill:rgba(255,255,255,.68)}
+#tuusche .plan .wa{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:square}
+#tuusche .plan .t{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tuusche .plan .g{stroke:var(--p);stroke-width:6.5;fill:none}
+#tuusche .tz-van{width:74px;overflow:visible}
+#tuusche .tz-van .f{animation:fa 3.4s infinite cubic-bezier(.6,0,.4,1)}
+@keyframes fa{0%{transform:translateX(-26px);opacity:0}18%,80%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+@media(max-width:820px){#tuusche .tb-g,#tuusche.w .tb-g{grid-template-columns:minmax(0,1fr)}
+#tuusche.w .tz-pl{order:-1}
+}
+@media(max-width:560px){#tuusche .tb-f{grid-template-columns:minmax(0,1fr)}
+#tuusche .tb-f input{font-size:16px;padding:0 12px}
+#tuusche .tb-f button{height:54px}
+#tuusche .tz-br,#tuusche .tz-pl{padding:24px 16px}
+#tuusche .tz-zl{gap:12px}
+#tuusche .tz-zl a:nth-child(n+3){display:none}
+#tuusche .tz-zl .c{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){#tuusche *{animation:none!important;transition:none!important}
+}
+</style>
+  <div class="section" id="tuusche">
+    <h2 class="c">Tuusche <span>statt chaufe.</span></h2>
+    <p class="tb-l">Eine Sache, etwas, das du kannst, oder gleich die ganze Wohnung. Ohne Geld, im eigenen Kreis.</p>
+    <form class="tb-f" id="tz-fo"><input id="tz-sa" maxlength="160" autocomplete="off" aria-label="Was hast du, was möchtest du?" placeholder="Ich tausche ein Velo gegen einen Grill, Kreis 4"><button id="tz-lo">Los geht es →</button></form>
+    <div class="tb-x" id="tz-ex"><button type="button">Ich tausche ein Velo gegen einen Haarschnitt</button><button type="button">Ich habe 3.5 Zimmer im Kreis 3 und suche 2.5 im Kreis 6</button></div>
+    <div class="tb-g">
+      <div class="tz-br"><h3 class="c">Tuuschi</h3><p>Das Anschlagbrett für Sachen, Können und Zeit.</p><div class="tz-zl" id="tz-no"></div><a class="tz-go" href="/tuuschi.html">Zum Tuuschi-Brett →</a></div>
+      <div class="tz-pl"><h3 class="c">Wohnig tuusche</h3><p>Wohnungstausch in Zürich: anonym und gratis, zu zweit oder zu dritt.<span id="tz-nr"></span></p><div class="tz-pw2" id="tz-pw"></div><a class="tz-go" href="/wohnungstausch/">Zum Wohnungstausch →</a></div>
+    </div>
+  </div>
+<script>
+/* SP_TAUSCH_START v1 */
+(()=>{
+const $=i=>document.getElementById(i==='neu'?'tuusche':'tz-'+i),esc=v=>String(v??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ',BILD='https://pnynkzrqnfoshojqfqxn.supabase.co/storage/v1/object/public/tausch/';
+const D={
+velo:'<circle cx="16" cy="43" r="12"/><circle cx="48" cy="43" r="12"/><path d="M16 43l9-20h16l7 20M25 23l7 20h-16M41 23l-9 20M21 18h8M38 16h7v5"/><circle class="f" cx="32" cy="43" r="4"/>',
+pflanze:'<path class="f" d="M32 36C14 36 10 24 11 12c14 0 21 8 21 24zM32 30c0-14 7-20 21-20 1 13-7 22-21 22z"/><path d="M32 44V28"/><path class="b" d="M19 44h26l-4 15H23z"/>',
+gitarre:'<path class="f" d="M27 34c-6-3-13 0-15 6-1 4-6 5-6 11 0 5 4 8 8 8 6 0 7-5 11-6 6-2 9-9 6-15z"/><circle class="b" cx="22" cy="44" r="4"/><path d="M27 38L52 12M48 8l9 9M53 5l7 7"/>',
+kamera:'<path class="f" d="M6 20h12l5-8h18l5 8h12v34H6z"/><circle cx="32" cy="36" r="11" fill="#fff"/><circle class="b" cx="32" cy="36" r="4"/><path d="M50 27h2"/>',
+buch:'<path class="f" d="M32 16C24 10 14 9 5 11v40c9-2 19-1 27 5z"/><path d="M32 16c8-6 18-7 27-5v40c-9-2-19-1-27 5zM39 24c5-2 9-2 13-2M39 33c5-2 9-2 13-2"/>',
+platte:'<circle class="b" cx="29" cy="33" r="24"/><circle class="f" cx="29" cy="33" r="9"/><circle cx="29" cy="33" r="1"/><path d="M58 8v28L45 47"/><circle class="f" cx="58" cy="9" r="4"/>',
+kaffee:'<path class="f" d="M21 24h22l5 32H16z"/><path d="M22 24l3-13h15l3 13M32 11V6M25 11l-9 4M43 17h11v15l-6 5M19 38h26"/>',
+stuhl:'<path class="f" d="M17 32h30v9H17z"/><path d="M17 41v17M47 41v17M17 32V7M47 32V7M17 9h30M17 19h30"/>',
+lampe:'<path class="f" d="M20 8h24l9 24H11z"/><path d="M32 32v22M19 57h26M42 32v9"/>',
+ski:'<path class="f" d="M15 5c5 0 6 5 6 10v44h-9V15c0-5 0-10 3-10zM33 5c5 0 6 5 6 10v44h-9V15c0-5 0-10 3-10z"/><path d="M52 8v48M46 50h12"/><circle class="b" cx="52" cy="8" r="3"/>',
+zelt:'<path class="f" d="M32 10L5 54h54z"/><path class="b" d="M32 26L21 54h22z"/><path d="M28 5l4 5 4-5"/>',
+sprache:'<path class="f" d="M5 9h39v27H24L13 47V36H5z"/><path d="M50 22h9v24h-7v9l-9-9H29M14 18h21M14 27h13"/>',
+werk:'<path class="f" d="M40 6a14 14 0 0 0-13 19L6 46l12 12 21-21A14 14 0 0 0 57 19l-9 8-9-3-2-9z"/><path d="M16 48h.1"/>',
+haar:'<circle class="f" cx="15" cy="49" r="8"/><circle class="f" cx="49" cy="49" r="8"/><path d="M20 43L46 7M44 43L18 7"/>',
+laptop:'<path class="f" d="M12 12h40v30H12z"/><path d="M4 51h56l-4-9H8zM27 21l-6 6 6 6M37 21l6 6-6 6"/>',
+brot:'<path class="f" d="M8 30c0-12 12-17 24-17s24 5 24 17c0 5-4 7-4 7v15H12V37s-4-2-4-7z"/><path d="M22 22l5 9M32 20l5 9M42 21l4 8"/>',
+kiste:'<path class="f" d="M6 24h52v33H6z"/><path d="M6 24l8-14h36l8 14M32 10v14M25 24v11h14V24"/>',
+katze:'<path class="f" d="M12 8l10 9h20l10-9v29c0 11-9 18-20 18S12 48 12 37z"/><path class="b" d="M29 38h6l-3 4z"/><path d="M23 30v2M41 30v2M4 34l11 3M4 45l12-2M60 34l-11 3M60 45l-12-2M32 42v4"/>',
+giess:'<path class="f" d="M20 27h26v28H20z"/><path d="M20 47L6 26M3 29l7-5M46 32c12-2 14 15 0 17M24 27c0-14 18-14 18 0M4 38v3M10 42v3"/>',
+kochen:'<path class="f" d="M10 28h44v20c0 5-4 8-8 8H18c-4 0-8-3-8-8z"/><path d="M4 34h6M54 34h6M8 28h48M24 20c-4-5 4-7 0-13M40 20c-4-5 4-7 0-13"/>',
+grill:'<path class="f" d="M8 25h48c0 13-10 20-24 20S8 38 8 25z"/><path d="M5 25h54M22 44L14 60M42 44l8 16M19 53h26M23 17c-4-5 4-6 0-11M33 17c-4-5 4-6 0-11M43 17c-4-5 4-6 0-11"/>',
+uhr:'<circle class="f" cx="32" cy="34" r="23"/><path d="M32 20v14l10 7M24 5h16"/>',
+shirt:'<path class="f" d="M22 9L5 20l7 12 7-4v28h26V28l7 4 7-12L42 9c-3 7-17 7-20 0z"/>',
+schuh:'<path class="f" d="M5 17h19l5 13 22 8c6 2 8 6 8 10H5z"/><path d="M5 48h54v7H5zM30 30l7-4M37 34l6-4"/>',
+handy:'<rect class="f" x="17" y="5" width="30" height="54" rx="5"/><path d="M28 51h8M17 44h30"/>',
+sofa:'<path class="f" d="M12 27V15h40v12c9-1 9 9 5 12v13H7V39c-4-3-4-13 5-12z"/><path d="M14 30v11h36V30M14 52v6M50 52v6M32 15v26"/>',
+tisch:'<path class="f" d="M5 20h54v9H5z"/><path d="M12 29v28M52 29v28M12 43h40"/>',
+spiel:'<rect class="f" x="10" y="10" width="44" height="44" rx="8"/><circle class="b" cx="22" cy="22" r="3"/><circle class="b" cx="42" cy="22" r="3"/><circle class="b" cx="32" cy="32" r="3"/><circle class="b" cx="22" cy="42" r="3"/><circle class="b" cx="42" cy="42" r="3"/>',
+ball:'<circle class="f" cx="32" cy="32" r="25"/><path class="b" d="M32 22l10 7-4 12H26l-4-12z"/><path d="M32 22V7M42 29l14-5M38 41l8 12M26 41l-8 12M22 29L8 24"/>',
+hund:'<path class="f" d="M16 14l-9 7v17l8 3M48 14l9 7v17l-8 3"/><path class="f" d="M16 14c10-6 22-6 32 0v24c0 11-7 18-16 18s-16-7-16-18z"/><path class="b" d="M27 36h10l-5 6z"/><path d="M25 26v2M39 26v2M32 42v5"/>',
+auto:'<path class="f" d="M5 36l5-3 6-15h29l8 15 6 3v13H5z"/><path d="M12 33h41M31 18v15"/><circle cx="18" cy="49" r="6" fill="#fff"/><circle cx="47" cy="49" r="6" fill="#fff"/>',
+note:'<path d="M23 48V12l28-6v36"/><path d="M23 22l28-6"/><ellipse class="f" cx="15" cy="49" rx="9" ry="7"/><ellipse class="f" cx="43" cy="43" rx="9" ry="7"/>',
+besen:'<path d="M50 5L32 31"/><path class="f" d="M24 27l17 12-8 21L6 42z"/><path d="M22 38l-7 9M30 42l-6 12"/>',
+wagen:'<path class="f" d="M8 26h42c0 12-9 19-21 19S8 38 8 26zM29 26V8C18 8 9 15 8 26"/><path d="M50 26l7-12M20 45l-4 6M38 45l4 6"/><circle cx="16" cy="55" r="5"/><circle cx="43" cy="55" r="5"/>',
+tasche:'<path class="f" d="M9 22h46l4 35H5z"/><path d="M21 28V16c0-14 22-14 22 0v12"/>',
+ticket:'<path class="f" d="M5 17h54v10c-7 0-7 11 0 11v10H5V38c7 0 7-11 0-11z"/><path d="M41 17v5M41 28v6M41 40v8M14 28h17M14 37h12"/>',
+hand:'<path class="f" d="M14 35V17c0-6 8-6 8 0V9c0-6 8-6 8 0V7c0-6 8-6 8 0v6c0-6 8-6 8 0v25c0 13-6 20-16 20-9 0-14-5-19-14L6 36c-2-5 4-8 8-1z"/><path d="M22 17v13M30 9v20M38 13v17"/>',
+stern:'<path class="f" d="M32 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 25l20-2z"/>'};
+
+const W=[['flick','werk','skill','Velo flicken','(velo|fahrrad|bike).*(flick|repar|service)|flicken|flicke|reparier|werkzeug|bohrmaschine|akkuschrauber|handwerk'],['shoot','kamera','skill','Fotoshooting','shooting|fotograf|portr[aä]i?t|fotos? mach|bilder von'],['zueg','kiste','ziit','Beim Zügeln helfen','z[uü]gel|umzug|umziehen|umzieh|transport|umzugskist|kisten (?:trag|schlepp)|tragen helf'],['katz','katze','ziit','Katze hüten','katze?n?|chatz|büsi|kater'],['hund','hund','ziit','Hund ausführen','hund(?!ert)|gassi'],['kinder','wagen','ziit','Kinder hüten','babysit|kinder(?![a-zäöü])|kinder(?:wagen|h[uü]|betreu)|baby(?![a-zäöü])|chind(?![a-z])'],['giess','giess','ziit','Pflanzen giessen','gies{1,2}|garten|balkon'],['putz','besen','ziit','Putzen','putz|reinig|aufräum|fenster'],['haar','haar','skill','Haarschnitt','haar|coiff|frisur|bart'],['web','laptop','skill','Website bauen','website|webseite|homepage|laptop|computer|\\bit\\b|\\bki\\b|excel|programm|logo|design'],['ital','sprache','skill','Italienisch lernen','italien|englisch|deutsch|franz[oö]s|spanisch|sprach|nachhilfe|konversation|übersetz|lektion'],['brot','brot','skill','Brot backen','brot|back|kuchen|gipfeli|zopf'],['grill','grill','sach','Grill','grill|bbq|smoker'],['koch','kochen','skill','Znacht für zwei','koch|znacht|zmittag|essen|dinner|menü|pasta|fondue|raclette|pfanne|topf'],['velo','velo','sach','Velo','velo|fahrrad|bike|rennrad|mountainbike'],['auto','auto','ziit','Fahrdienst','auto|fahrdienst|fahren|chauff|mitfahr'],['pflanze','pflanze','sach','Monstera','pflanze|monstera|ableger|kaktus|blume|kräuter'],['gitarre','gitarre','sach','Gitarre','gitarre|ukulele|geige|bass'],['musik','note','skill','Musikunterricht','musik|klavier|piano|singen|gesang|\\bdj\\b|schlagzeug|konzert(?!ticket)'],['kamera','kamera','sach','Analogkamera','kamera|foto|objektiv|hasselblad|leica|bild'],['platte','platte','sach','Schallplatten','platte|vinyl|\\blps?\\b|schallpl'],['buch','buch','sach','Krimis','buch(?!halt)|bücher|krimi|roman|comic|magazin|lesen'],['kaffee','kaffee','sach','Espressokanne','kaffee|espresso|mokka|bialetti|nespresso'],['sofa','sofa','sach','Sofa','sofa|couch|sessel|bett|matratze'],['stuhl','stuhl','sach','Vintage-Stuhl','stuhl|stühle|hocker'],['tisch','tisch','sach','Tisch','tisch|pult|möbel|regal|kommode|schrank'],['lampe','lampe','sach','Stehlampe','lampe|licht|leuchte'],['ski','ski','sach','Langlaufski','ski|snowboard|schlitten|langlauf'],['zelt','zelt','sach','Zelt','zelt|camping|schlafsack|wander'],['handy','handy','sach','Handy','handy|iphone|telefon|tablet|ipad|natel'],['schuh','schuh','sach','Sneakers','schuh|sneaker|stiefel'],['kleid','shirt','sach','Kleider','kleid|shirt|jacke|pulli|hose|mantel|hemd|nähen|schneider|leder'],['tasche','tasche','sach','Tasche','tasche|rucksack|koffer'],['spiel','spiel','sach','Brettspiele','spiel|puzzle|lego|konsole|playstation|nintendo|jass'],['ball','ball','ziit','Tschutten','ball|tschutt|sport|tennis|training|fitness|yoga'],['ticket','ticket','sach','Konzerttickets','ticket|eintritt|gutschein|kino|theater'],['massage','hand','skill','Massage','massage|hand anlegen|helfen|hilfe|mithilfe'],['zeit','uhr','ziit','Zwei Stunden Zeit','zeit(?!schr|ung)|ziit|stunden?|nachmittag|gesellschaft|besuch']].map(a=>({c:a[0],b:a[1],art:a[2],t:a[3],re:new RegExp(a[4],'i')}));
+const HA='tausche|tausch|tuusche|habe|hab|han|biete|gebe|gib|verschenke|verschenk|verschenken|kann|cha|offeriere',WI='im tausch gegen|im tausch für|gegen|suche|suech|will|möchte|möcht|wett|wetti|brauche|bruuche|hätte gern|hätte gerne|hätt gern|wünsche mir|dafür';
+function putz(s){s=' '+s.replace(/[.,;!?]+/g,' ').replace(/\s+/g,' ').trim()+' ';let v;do{v=s;s=s.replace(/^ (ich|und|aber|mir|dir|euch|gerne?|auch|noch|dafür|einfach|zum|zu|ein|eine|einen|einem|einer|es|en|e|mein|meine|meinen|mis|mini|min|den|die|das|de|di|etwas|öppis|hey|hoi|hallo|bitte) /i,' ').replace(/ (und|ich|gerne?|dafür|bitte|haben|tauschen|tuusche|verschenken|anbieten|abzugeben|zu|oder so|im|in|aus|bin|wohne) $/i,' ')}while(v!==s);s=s.trim();return s?(/^[a-zäöü][A-Z]/.test(s)?s:s[0].toUpperCase()+s.slice(1)):''}
+function lies(satz){let s=' '+satz.replace(/\s+/g,' ').trim()+' ',k=0,g=/verschenk|gratis|gschänk/i.test(s);s=s.replace(/(im |in |aus |us )?(dem )?(kreis|chreis|k) ?(1[0-2]|[1-9])(?!\d)/i,(m,a,b,c,n)=>{k=+n;return ' '});
+  const re=new RegExp('(^|[\\s,.;!?])('+WI+'|'+HA+')(?=[\\s,.;!?])','gi'),M=[];let m;while(m=re.exec(s)){M.push({i:m.index,e:m.index+m[0].length,w:new RegExp('^('+WI+')$','i').test(m[2])});re.lastIndex=m.index+m[0].length}
+  let h='',w='';if(!M.length)h=s;else{if(M[0].i>1&&putz(s.slice(0,M[0].i)))h=s.slice(0,M[0].i);M.forEach((x,i)=>{const q=s.slice(x.e,M[i+1]?M[i+1].i:s.length);if(!putz(q))return;if(x.w){if(!w)w=q}else if(!putz(h))h=q})}
+  if(!putz(w)&&!g){const p=putz(h).split(/ für /i);if(p.length===2&&W.some(x=>x.re.test(p[1]))&&!/^(zwei|drei|vier|kinder|anfänger)/i.test(p[1])){h=p[0];w=p[1]}}
+  return{h:putz(h),w:g?'':putz(w),g,k}}
+
+/* ── Grundriss aus der Zimmerzahl ── */
+function plan(z){z=Math.max(1,Math.min(7,z));const n=Math.floor(z),halb=z%1>0,B=Math.min(228,92+z*24),H=n<2?104:140,x0=(240-B)/2,y0=(160-H)/2,q=1.7;
+  const I=[['w',n<2?1.7:1.6]];for(let i=1;i<n;i++)I.push([i===1?'s':i%3===2?'b':'s',1.05]);const K=['k',halb?1.45:.9],D=['d',.62];
+  let o,u;if(n<2){o=[I[0]];u=null}else{o=[];u=[K,D];let so=0,su=K[1]+D[1];I.forEach(r=>{if(so<=su){o.push(r);so+=r[1]}else{u.push(r);su+=r[1]}})}
+  let fl='',wa='',g='',t='';const L=(x1,y1,x2,y2)=>'M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1);
+  const moe=(a,x,y,w,h)=>{const X=x+w/2,Y=y+h/2,r=(x,y,w,h,q=2)=>'M'+x+' '+(y+q)+'q0-'+q+' '+q+'-'+q+'h'+(w-2*q)+'q'+q+' 0 '+q+' '+q+'v'+(h-2*q)+'q0 '+q+'-'+q+' '+q+'h-'+(w-2*q)+'q-'+q+' 0-'+q+'-'+q+'z';
+    if(a==='s')return r(X-10,Y-13,20,26)+L(X-10,Y-3,X+10,Y-3)+r(X-7,Y-11,14,6,1);if(a==='b')return r(X-14,Y-8,28,11,1)+'M'+(X+4)+' '+(Y+9)+'a4 4 0 1 1-8 0a4 4 0 1 1 8 0';
+    if(a==='w')return r(X-17,Y-14,34,11,4)+r(X-9,Y+4,18,9,1);if(a==='d')return r(X-6,Y-11,12,22,5)+'M'+X+' '+(Y-6)+'v.1';
+    let s=r(x+6,y+h-14,Math.min(w-12,30),9,1)+'M'+(x+12)+' '+(y+h-9.5)+'h.1M'+(x+18)+' '+(y+h-9.5)+'h.1';if(w>38)s+='M'+(X+w*.18+7)+' '+(Y-6)+'a7 7 0 1 1-14 0a7 7 0 1 1 14 0';return s};
+  const reihe=(R,y,h,oben)=>{const S=R.reduce((a,r)=>a+r[1],0);let x=x0;R.forEach((r,i)=>{const w=B*r[1]/S;fl+='<rect class="r" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>';if(i)wa+=L(x,y,x,y+h);
+      const dx=x+w-Math.min(20,w*.42),dy=oben?y+h:y;if(u){g+=L(dx,dy,dx+13,dy);t+='M'+dx+' '+dy+'v'+(oben?-13:13)+'a13 13 0 0 '+(oben?1:0)+' 13 '+(oben?13:-13)}
+      const fy=oben?y:y+h,fw=Math.min(24,w*.45);g+=L(x+w/2-fw/2,fy,x+w/2+fw/2,fy);t+=L(x+w/2-fw/2,fy-1.6,x+w/2+fw/2,fy-1.6)+L(x+w/2-fw/2,fy+1.6,x+w/2+fw/2,fy+1.6);t+=moe(r[0],x,y,w,h);x+=w})};
+  if(!u){const bw=B*.3;fl+='<rect class="r" x="'+x0+'" y="'+y0+'" width="'+B+'" height="'+H+'"/>';wa+=L(x0+B-bw,y0,x0+B-bw,y0+H*.5)+L(x0+B-bw,y0+H*.5,x0+B,y0+H*.5);g+=L(x0+B-bw,y0+H*.3,x0+B-bw,y0+H*.3+13)+L(x0+18,y0,x0+48,y0);t+=L(x0+18,y0-1.6,x0+48,y0-1.6)+L(x0+18,y0+1.6,x0+48,y0+1.6)+moe('d',x0+B-bw,y0,bw,H*.5)+moe('s',x0+2,y0+6,44,50)+moe('k',x0,y0+H*.5,B*.6,H*.5)+(halb?'':'')}
+  else{const f=18,h=(H-f)/2;reihe(o,y0,h,true);reihe(u,y0+h+f,h,false);fl+='<rect class="h" x="'+x0+'" y="'+(y0+h)+'" width="'+B+'" height="'+f+'"/>';wa+=L(x0,y0+h,x0+B,y0+h)+L(x0,y0+h+f,x0+B,y0+h+f);g+=L(x0+B,y0+h+3,x0+B,y0+h+f-3)}
+  wa+='M'+x0+' '+y0+'h'+B+'v'+H+'h-'+B+'z';
+  return '<svg class="plan" viewBox="0 0 240 160" aria-hidden="true">'+fl+'<path class="wa" d="'+wa+'"/><path class="g" d="'+g+'"/><path class="t" d="'+t+'"/></svg>'}
+function liesW(s){s=' '+s.toLowerCase().replace(/’|'/g,'').replace(/(\d),(\d)/g,'$1.$2').replace(/(\d)\s*(?:1\/2|½)/g,'$1.5')+' ';const t=s.search(/ (suche|suech|möchte|möcht|wett|will|gegen|brauche|hätte gern|hätt gern) /),a=t<0?s:s.slice(0,t),b=t<0?'':s.slice(t),
+  Q={wiedikon:3,altstetten:9,albisrieden:9,oerlikon:11,affoltern:11,seebach:11,seefeld:8,höngg:10,wipkingen:10,schwamendingen:12,wollishofen:2,enge:2,aussersihl:4,langstrasse:4,altstadt:1,niederdorf:1,hottingen:7,witikon:7,unterstrass:6,oberstrass:6,industriequartier:5},
+  zi=x=>{const m=/(\d(?:\.5)?)\s*-?\s*(?:zimmer|zi\b|zi\.)/.exec(x);return m?+m[1]:0},kr=x=>{const m=/(?:kreis|chreis|\bk)\s*(1[0-2]|[1-9])(?!\d)/.exec(x);if(m)return+m[1];for(const q in Q)if(x.includes(q))return Q[q];return 0},mi=x=>{const m=/(?:^|\D)(\d{3,4})(?!\d|\.\d)/.exec(x);return m?+m[1]:0};
+  let wz=zi(b);if(!wz){const m=/\s(\d(?:\.5)?)\s+(?:im|in)\b/.exec(b);if(m)wz=+m[1]}if(!wz){const m=/\s([1-7](?:\.5)?)(?=\s)/.exec(b.replace(/(kreis|chreis|\bk)\s*\d+/g,''));if(m)wz=+m[1]}
+  return{z:zi(a),k:kr(a),m:mi(a),wz,wk:/egal|überall/.test(b)?-1:kr(b)}}
+
+const KAT={buech:['sach','Bücher & Platten'],chleider:['sach','Kleider & Schmuck'],wohne:['sach','Wohnen & Möbel'],chuchi:['sach','Küche & Essen'],tech:['sach','Elektro & Tech'],velo:['sach','Velo & Sport'],kids:['sach','Kids & Baby'],pflanze:['sach','Pflanze & Ableger'],kunst:['sach','Kunst & Handwerk'],anders:['sach','Anderes'],
+ flicke:['skill','Flicken & Reparieren'],lerne:['skill','Sprachen & Nachhilfe'],kreativ:['skill','Foto, Design & Musik'],digital:['skill','Computer & Handy'],bache:['skill','Kochen & Backen'],
+ zuegle:['ziit','Zügeln & Tragen'],tier:['ziit','Tiere hüten'],garte:['ziit','Garten & Balkon'],hilf:['ziit','Begleiten & Helfen']};
+const TK={flick:'flicke',shoot:'kreativ',zueg:'zuegle',katz:'tier',hund:'tier',kinder:'hilf',giess:'garte',putz:'hilf',haar:'kreativ',web:'digital',ital:'lerne',brot:'bache',grill:'chuchi',koch:'bache',velo:'velo',auto:'hilf',pflanze:'pflanze',gitarre:'kunst',musik:'kreativ',kamera:'tech',platte:'buech',buch:'buech',kaffee:'chuchi',sofa:'wohne',stuhl:'wohne',tisch:'wohne',lampe:'wohne',ski:'velo',zelt:'velo',handy:'tech',schuh:'chleider',kleid:'chleider',tasche:'chleider',spiel:'kids',ball:'hilf',ticket:'anders',massage:'hilf',zeit:'hilf'};
+/* Kategorie → Zeichnung, wenn das Wort unbekannt ist */
+const KB={buech:'buch',chleider:'shirt',wohne:'sofa',chuchi:'kochen',tech:'handy',velo:'velo',kids:'spiel',pflanze:'pflanze',kunst:'stern',anders:'stern',flicke:'werk',lerne:'sprache',kreativ:'kamera',digital:'laptop',bache:'brot',zuegle:'kiste',tier:'katze',garte:'giess',hilf:'hand'};
+const THEMA=Object.fromEntries(W.map(w=>[w.c,w]));
+/* Ding = {t:Titel, c:Thema, b:Bild, k:Kategorie, f:Foto, u:nur Kategorie gemeint} */
+const th=c=>({t:THEMA[c].t,c,b:THEMA[c].b,k:TK[c],f:null});
+function ding(txt,kat){txt=String(txt||'').trim();const w=W.find(w=>w.re.test(txt)&&(!kat||TK[w.c]===kat));
+  return w?{t:txt,c:w.c,b:w.b,k:TK[w.c],f:null}:{t:txt,c:'x:'+txt.toLowerCase(),b:KB[kat]||'stern',k:kat||null,f:null};}
+
+
+const zf=z=>String(z).replace(/\.0$/,'');
+/* Drei DEMO-Zettel, bis genug echte da sind. Echte kommen unten aus der Datenbank und stehen immer vorne. */
+let FIX=[{n:0,k:4,t:'Schallplatten',b:'platte',w:'wett: Velo',p:'#ffd9e4',a:'#ff2d00',r:-2},{n:0,k:3,t:'Haarschnitt',b:'haar',w:'wett: Schallplatten',p:'#ff4a22',a:'#ffe600',r:1.8},{n:0,k:10,t:'Katze hüten',b:'katze',w:'wett: Znacht für zwei',p:'#efe9d8',a:'#ff2d00',r:-1.2}];
+let lz='',la='';
+function brett(o){const L=o?[{n:'Dein Zettel',k:o.k||'?',t:o.h,b:ding(o.h).b,w:o.g?'zum Verschenken!':o.w?'wett: '+o.w:'wett: …',p:'#c8ff00',a:'#fff',r:-2.4,i:1},...FIX.slice(0,2)]:FIX,neu=!!o&&!la;la=o?'x':'';
+  $('no').innerHTML=L.map(z=>'<a href="/tuuschi.html'+(z.id?'?id='+encodeURIComponent(z.id):'')+'"'+(z.i&&neu?' class="tz-ich"':'')+' style="--p:'+z.p+';--a:'+z.a+';--r:'+z.r+'deg"><small><span>'+(z.n?esc(z.n):'<b>DEMO</b>')+'</span><span>'+(z.i?'K':'Kreis').slice(0,1)+' '+z.k+'</span></small>'+(z.f?'<span class="tz-ft" style="background-image:url(\''+esc(z.f)+'\')"></span>':'<svg class="d" viewBox="0 0 64 64" aria-hidden="true">'+(D[z.b]||D.stern)+'</svg>')+'<div class="c" lang="de">'+esc(z.t)+'</div><div class="m">'+esc(z.w)+'</div></a>').join('')}
+function wohnen(o){$('pw').innerHTML='<div>'+plan(o.z)+'<div class="c">'+zf(o.z)+' Zimmer</div><small>'+(o.k?'Kreis '+o.k:'dein Kreis')+'</small></div><svg class="tz-van" viewBox="-37 -22 74 44" aria-hidden="true"><path d="M-34 14H34" stroke="currentColor" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><g class="f" fill="#fff" stroke="#071019" stroke-width="2.6" stroke-linejoin="round"><path d="M-17-10H4V9H-17zM4-4H12L17 3V9H4"/><circle cx="-9" cy="10" r="4" fill="#071019"/><circle cx="9" cy="10" r="4" fill="#071019"/></g></svg><div>'+plan(o.wz)+'<div class="c">'+zf(o.wz)+' Zimmer</div><small>'+(o.wk>0?'Kreis '+o.wk:o.wk<0?'Kreis egal':'Wunschkreis')+'</small></div>'}
+const istW=s=>/wohnung|wohnig|zimmer|\bzi\b|\b[1-7][.,]5\b|½/i.test(s)&&!/zimmerpflanz|zimmer ?(streich|mal|putz)/i.test(s);
+function les(){const s=$('sa').value,w=istW(s),o=s.trim()?lies(s):null;$('neu').classList.toggle('w',!!s.trim()&&w);$('neu').classList.toggle('s',!!s.trim()&&!w);$('lo').textContent=!s.trim()?'Los geht es →':w?'Tausch suchen →':'Zettel aufhängen →';
+  brett(!w&&o&&o.h?o:null);const q=w?liesW(s):{};wohnen({z:q.z||3.5,k:q.k||(w?0:3),wz:q.wz||2.5,wk:q.wk||(w?0:6)})}
+$('sa').oninput=les;
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.textContent;let i=0;clearTimeout(lz);const f=()=>{$('sa').value=x.slice(0,still?99:++i);les();if($('sa').value!==x)lz=setTimeout(f,26)};f()};
+/* Weiter zur richtigen Seite, der Satz reist mit (nur in diesem Browser-Tab, nicht in der Adresse) */
+$('fo').onsubmit=e=>{e.preventDefault();const s=$('sa').value.trim();if(!s){$('sa').focus();return}try{sessionStorage.setItem('sp_satz',s)}catch(x){}location.href=istW(s)?'/wohnungstausch/':'/tuuschi.html'};
+les();
+/* Echte Daten erst laden, wenn der Block in die Nähe kommt */
+const holen=()=>{const H={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'};
+  fetch(SU+'rpc/stadtpuls_tuusche_count',{method:'POST',headers:H,body:'{}'}).then(r=>r.ok?r.json():null).then(n=>{if(typeof n==='number'&&n>1)$('nr').textContent=' '+n+' sind schon dabei.'}).catch(()=>{});
+  const heute=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+  fetch(SU+'tausch_inserate?select=id,name,titel,kat,suche_kat,suche_text,verschaenke,kreis,bild_url&status=eq.live&bis=gte.'+heute+'&order=created_at.desc&limit=3',{headers:H}).then(r=>r.ok?r.json():[]).then(L=>{if(!L.length)return;const F=[['#ffd9e4','#ff2d00',-2],['#ff4a22','#ffe600',1.8],['#efe9d8','#ff2d00',-1.2]];
+    const E=L.map(l=>{const x=ding(l.titel,l.kat),u=l.bild_url||'',ok=u.startsWith(BILD)&&/^[\w\-./%]+$/.test(u.slice(BILD.length)),z=/\/z-([a-z]+)-[^/]*$/.exec(u);return{id:l.id,n:l.name,k:l.kreis,t:l.titel,b:ok&&z&&D[z[1]]?z[1]:x.b,f:ok&&!z?u:null,w:l.verschaenke?'zum Verschenken!':l.suche_text||l.suche_kat?'wett: '+(l.suche_text||(KAT[l.suche_kat]||[])[1]):'mach en Vorschlag!'}});
+    FIX=[...E,...FIX.filter(d=>!E.some(e=>e.b===d.b))].slice(0,3).map((z,i)=>({...z,p:F[i][0],a:F[i][1],r:F[i][2]}));les()}).catch(()=>{})};
+new IntersectionObserver((x,ob)=>{if(x[0].isIntersecting){ob.disconnect();holen()}},{rootMargin:'600px'}).observe($('neu'));
+})();
+</script>
 
 <!-- SP_KREIS_GASTRO_NAV v1 · statisch, crawlbar: Startseite -> Gastro-Kreis-Seiten -->
 <style>#sp-home-gastro-kreis a{border:1px solid #14141f;padding:11px 13px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-decoration:none;color:#e8e4d9;display:block;line-height:1.4;transition:border-color .15s,color .15s}#sp-home-gastro-kreis a:hover{border-color:#ff2d00;color:#ff2d00}</style>
