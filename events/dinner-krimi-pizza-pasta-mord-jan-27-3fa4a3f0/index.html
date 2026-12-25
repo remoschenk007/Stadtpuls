@@ -454,7 +454,7 @@ function render(ev,similar,venueEvs=[]){
   const k=ev._k||'event';
   const isG=ev.eintritt_typ==='kostenlos';
   const d=new Date(ev.datum_start+'T12:00:00');
-  const dateStr=DAYS[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()]+' 2026';
+  const dateStr=DAYS[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()]+' '+d.getFullYear();
   const h=uhr(ev.uhrzeit_start);
   const em=KE[k];
   const eid=ev.ef_id||ev.id;
