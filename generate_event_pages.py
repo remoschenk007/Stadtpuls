@@ -182,10 +182,14 @@ def render_page(template, ev, termine):
                          f'{len(termine)} TERMINE</p><ul style="font-size:12px;color:#ccc;line-height:1.8;'
                          f'margin:0 0 16px;padding-left:18px">{_li}{_mehr}</ul>')
     _credit = f'<p style="color:#666;font-size:10px;margin-top:10px">Bild © {_html.escape(ev.get("bild_credit"))}</p>' if (ev.get("bild_credit") and ev.get("bild_url")) else ''
+    # SP_ALT v1 (25.12.2026): Event-Bild mit Bildbeschriftig (Google-Bildersuche)
+    _alt = _html.escape(f"{titel}, Event in Zürich" + (f", {ev.get('venue_name')}" if ev.get('venue_name') else ''))
+    _bild_html = (f'<img src="{_html.escape(ev["bild_url"])}" alt="{_alt}" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 16px" onerror="this.remove()">') if str(ev.get('bild_url') or '').startswith('http') else ''
     fallback = (
         f'<div class="ssr-fallback" style="max-width:640px;margin:40px auto;padding:0 20px;'
         f'font-family:\'DM Mono\',monospace;color:#e8e4d9">'
         f'<h1 style="font-size:22px;margin-bottom:8px">{titel_esc}</h1>'
+        f'{_bild_html}'
         f'<p style="color:#999;font-size:12px;margin-bottom:6px">'
         f'{_html.escape(fmt_date(ev))}{_zeit}'
         f' · {_html.escape(ev.get("venue_name") or "Zürich")}</p>'

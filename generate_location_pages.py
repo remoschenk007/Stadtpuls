@@ -317,6 +317,7 @@ def render_page(template, loc, cat_key, cfg):
     title = f"{name_esc}: {sub_esc} in Zürich, Kreis {kreis} | Stadtpuls" if str(kreis) != '?' else f"{name_esc}: {sub_esc} in Zürich | Stadtpuls"
     beschreibung_raw = (loc.get('beschreibung_kurz') or loc.get('beschreibung') or '').strip()
     desc_short = beschreibung_raw[:160] if beschreibung_raw else f"{name} — {sub} in Zürich, Kreis {kreis}. Details auf Stadtpuls."
+    desc_short = re.sub(r'\s+', ' ', desc_short).strip()
     desc_esc = _html.escape(desc_short)
     bild = loc.get('bild_url') or 'https://depuls.ch/og-image.png'
     adresse = loc.get('adresse') or ''
@@ -327,12 +328,12 @@ def render_page(template, loc, cat_key, cfg):
     # <title id="page-title">
     out = re.sub(
         r'<title id="page-title">[^<]*</title>',
-        f'<title id="page-title">{title}</title>', out, count=1)
+        lambda _m: f'<title id="page-title">{title}</title>', out, count=1)
 
     # meta description id="page-desc"
     out = re.sub(
         r'<meta name="description" id="page-desc" content="[^"]*">',
-        f'<meta name="description" id="page-desc" content="{desc_esc}">', out, count=1)
+        lambda _m: f'<meta name="description" id="page-desc" content="{desc_esc}">', out, count=1)
 
     # canonical id="page-canonical"
     out = re.sub(
@@ -398,7 +399,7 @@ def render_page(template, loc, cat_key, cfg):
     schema_json = json.dumps(schema, ensure_ascii=False).replace('</', '<\\/')
     out = re.sub(
         r'<script type="application/ld\+json" id="schema-ld"></script>',
-        f'<script type="application/ld+json" id="schema-ld">{schema_json}</script>', out, count=1)
+        lambda _m: f'<script type="application/ld+json" id="schema-ld">{schema_json}</script>', out, count=1)
 
     # <body> -> data-location-id
     out = out.replace('<body>', f'<body data-location-id="{loc["id"]}">', 1)
@@ -471,10 +472,14 @@ def render_page(template, loc, cat_key, cfg):
                      + (f'<h2 style="font-size:16px;font-weight:500;margin:0 0 12px">In der Nähe, Kreis {kreis}</h2><ul style="list-style:none;margin:0 0 14px;padding:0">{_li}</ul>' if _li else '')
                      + f'{_ue}<a href="/{cat_key}.html" style="color:#c8ff00">Alles zu {_nl} in Zürich →</a></section>\n')
             out = out[:_ff] + _mehr + out[_ff:]
+        # SP_ALT v1 (25.12.2026): Titelbild mit Bildbeschriftig (Google-Bildersuche)
+        _alt = _html.escape(f"{name}: {sub} in Zürich" + (f", Kreis {kreis}" if str(kreis) != '?' else ''))
+        _bild_html = (f'<img src="{_html.escape(loc["bild_url"])}" alt="{_alt}" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 16px" onerror="this.remove()">') if str(loc.get('bild_url') or '').startswith('http') else ''
         fallback = (
             f'<div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;'
             f'font-family:\'DM Mono\',monospace;color:#e8e4d9">'
             f'<h1 style="font-size:22px;margin-bottom:8px">{name_esc}</h1>'
+            f'{_bild_html}'
             f'<h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">'
             f'{sub_esc} · Kreis {kreis}{(" · " + adresse_esc) if adresse else ""}</h2>'
             f'{rich_html}'

@@ -256,7 +256,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="__CANON__">
 <meta property="og:type" content="website"><meta property="og:title" content="News Kreis __K__ Zürich – __NAME__">
-<meta property="og:description" content="__META__"><meta property="og:url" content="__CANON__"><meta property="og:locale" content="de_CH">
+<meta property="og:description" content="__META__"><meta property="og:image" content="https://depuls.ch/og-image.png"><meta property="og:url" content="__CANON__"><meta property="og:locale" content="de_CH">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">__SCHEMA_BC__</script>
 <script type="application/ld+json">__SCHEMA_FAQ__</script>
