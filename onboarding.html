@@ -303,7 +303,7 @@ const sb=createClient(SU,SK);
     if(session) return; // aagmäldet -> Onboarding normal
     await new Promise(r=>setTimeout(r,500));
   }
-  document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#04040a;color:#e8e4d9;font-family:\'DM Mono\',monospace;text-align:center;padding:24px"><div style="font-size:13px;letter-spacing:1px;line-height:1.6">DU BISCH NÖD AAGMÄLDET.<br>Bitte zerscht iilogge — oder de Bestätigungs-Link i dinere E-Mail aaklicke.</div><a href="login.html" style="margin-top:6px;padding:14px 34px;background:#ff2d00;color:#04040a;font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:2px;text-decoration:none;border-radius:4px">ZUM LOGIN →</a></div>';
+  document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#04040a;color:#e8e4d9;font-family:\'DM Mono\',monospace;text-align:center;padding:24px"><div style="font-size:13px;letter-spacing:1px;line-height:1.6">DU BISCH NÖD AAGMÄLDET.<br>Bitte zerscht iilogge — oder de Bestätigungs-Link i dinere E-Mail aaklicke.</div><a href="/login.html" style="margin-top:6px;padding:14px 34px;background:#ff2d00;color:#04040a;font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:2px;text-decoration:none;border-radius:4px">ZUM LOGIN →</a></div>';
 })();
 
 const dot=document.getElementById('dot'),ring=document.getElementById('ring');
