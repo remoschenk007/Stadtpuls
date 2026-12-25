@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event in Zürich gratis eintragen | Stadtpuls</title>
+<meta name="description" content="Trage deinen Event in Zürich gratis auf Stadtpuls ein, oder mit Push ganz oben in der Event-Liste und auf der Startseite.">
+<link rel="canonical" href="https://depuls.ch/events/iigeh/">
+<meta name="robots" content="index,follow">
+<!-- SP_EVENT_FORM v2 (16.12.2026): Stufen pro Tag, Start wählbar, Ende = Event-Ende, Priis us sp_preise, Mega-Sperrtäg, 12 Kategorie -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:.5px}
+.topbar{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.topbar .d{width:10px;height:10px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00}
+.topbar .t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;letter-spacing:2px;color:#ff2d00}
+.topbar a{margin-left:auto;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a877f;text-decoration:none}
+.topbar a:hover{color:#ff2d00}
+.eye{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#8a877f;margin:26px 0 4px}
+.eye i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2d00;margin-right:6px;vertical-align:1px}
+.big{font-size:clamp(28px,7vw,46px);margin:6px 0 6px}
+.big .v{color:#c8ff00}.big .r{color:#ff2d00}
+.sub{font-size:12px;color:#9a9890;margin-bottom:10px;line-height:1.6}
+.sub b{color:#c8ff00;font-weight:500}
+label.f,.f{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a877f;margin:16px 0 7px}
+.f .req{color:#ff2d00}
+.inp,textarea,select{width:100%;min-width:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e8e4d9;font-family:'DM Mono',monospace;font-size:14px;padding:12px 13px;outline:none;transition:.15s}
+.inp:focus,textarea:focus,select:focus{border-color:#ff2d00;background:rgba(255,255,255,.05)}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;line-height:1.2}
+.datebox{position:relative;margin-top:8px}
+.datebox svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+.datebox .inp{padding-right:42px;border-color:rgba(200,255,0,.45)}
+textarea{min-height:80px;resize:vertical;line-height:1.6}
+select{appearance:none;-webkit-appearance:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
+.hint{font-size:10px;color:#8a877f;margin-top:6px;line-height:1.5}
+.hint b{color:#c8ff00;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#ff2d00;color:#fff;border:none;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;letter-spacing:1.5px;text-transform:uppercase;padding:16px;margin-top:20px;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.1)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.up{border:1.5px dashed rgba(255,255,255,.18);border-radius:10px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#8a877f;font-size:10px;letter-spacing:1px;text-transform:uppercase;overflow:hidden;background-size:cover;background-position:center}
+.up:hover{border-color:#c8ff00;color:#c8ff00}
+.up.has{border-style:solid;border-color:rgba(200,255,0,.5)}
+/* Event-Block */
+.evblock{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 15px;margin-top:16px;background:rgba(255,255,255,.015)}
+.evb-head{display:flex;align-items:center;margin-bottom:2px}
+.evb-no{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#ff2d00;text-transform:uppercase;letter-spacing:1px}
+.evb-del{margin-left:auto;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8a877f;cursor:pointer;background:none;border:0;font-family:inherit;padding:8px}
+.evb-del:hover{color:#ff2d00}
+.addev{margin-top:14px;border:1.5px dashed rgba(200,255,0,.4);border-radius:10px;padding:14px;text-align:center;color:#c8ff00;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;width:100%;background:none}
+.addev:hover{background:rgba(200,255,0,.07);border-color:#c8ff00}
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:42px;padding:0 14px;border-radius:21px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e8e4d9;font-family:inherit;font-size:12px;cursor:pointer}
+.chip:hover{border-color:rgba(255,255,255,.35)}
+.chip.on{background:#c8ff00;border-color:#c8ff00;color:#04040a;font-weight:500}
+.chip[disabled]{opacity:.3;pointer-events:none}
+/* Stufen */
+.stufen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st{position:relative;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 13px 12px;cursor:pointer;background:rgba(255,255,255,.02);color:#e8e4d9;font-family:inherit}
+.st:hover{border-color:rgba(255,255,255,.3)}
+.st.on{border-color:#c8ff00;background:rgba(200,255,0,.06)}
+.st .n{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(15px,4.2vw,19px);text-transform:uppercase;line-height:1;overflow-wrap:anywhere}
+.st .p{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#c8ff00;margin-top:6px}
+.st .p s{color:#6c6a63;font-size:14px;margin-right:6px}
+.st .p small{font-size:12px;color:#8a877f}
+.st .d{font-size:10px;color:#9a9890;line-height:1.45;margin-top:4px}
+.st.mega{border-color:rgba(255,45,0,.4)}.st.mega.on{border-color:#ff2d00;background:rgba(255,45,0,.08)}.st.mega .p{color:#ff2d00}
+.push{border-top:1px solid rgba(255,255,255,.08);margin-top:14px;padding-top:4px}
+.calc{margin-top:12px;border-radius:10px;border:1px solid rgba(200,255,0,.3);background:rgba(200,255,0,.04);padding:12px 13px;font-size:11px;color:#c7c4ba;line-height:1.6}
+.calc b{color:#c8ff00;font-weight:500}
+.warn{margin-top:10px;border-radius:10px;border:1px solid rgba(255,45,0,.45);background:rgba(255,45,0,.08);padding:11px 13px;font-size:11px;color:#ffb3a6;line-height:1.5;display:none}
+.warn.on{display:block}
+/* Rechnig */
+.bill{border:1px solid rgba(200,255,0,.3);background:rgba(200,255,0,.03);border-radius:12px;padding:15px;margin-top:22px}
+.bill .bl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8ff00;margin-bottom:10px}
+.bill-row{display:flex;font-size:11px;color:#c7c4ba;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);gap:10px}
+.bill-row .bp{margin-left:auto;color:#e8e4d9;white-space:nowrap}
+.bill-tot{display:flex;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;margin-top:11px;color:#e8e4d9}
+.bill-tot span:last-child{margin-left:auto;color:#c8ff00}
+.payline{font-size:11px;color:#c7c4ba;margin-top:10px;line-height:1.6}
+.owner{border:1px solid rgba(0,224,255,.25);background:rgba(0,224,255,.03);border-radius:12px;padding:14px 15px;margin-top:22px}
+.owner-h{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#00e0ff;margin-bottom:2px}
+.owner-s{font-size:10px;color:#8a877f;line-height:1.5;margin-bottom:4px}
+.flag{font-size:10px;color:#8a877f;border-left:2px solid rgba(255,45,0,.4);padding:4px 0 4px 11px;margin-top:16px;line-height:1.6}
+.msg{font-size:12px;border-radius:8px;padding:12px 13px;margin-top:14px;line-height:1.5;display:none}
+.msg.err{display:block;background:rgba(255,45,0,.08);border:1px solid rgba(255,45,0,.4);color:#ffb3a6}
+.hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
+.done{display:none;text-align:center;padding:40px 0}
+.done.on{display:block}
+.done-ic{width:62px;height:62px;border-radius:50%;background:rgba(200,255,0,.12);border:1.5px solid #c8ff00;display:flex;align-items:center;justify-content:center;margin:12px auto 18px}
+.done p{font-size:12px;color:#9a9890;line-height:1.7;max-width:440px;margin:0 auto}
+.done a{display:inline-block;margin-top:22px;font-size:12px;color:#c8ff00;text-decoration:none;border:1px solid rgba(200,255,0,.4);border-radius:8px;padding:11px 20px}
+</style>
+<!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
+</head>
+<body>
+<div class="wrap">
+  <div class="spm-nav topbar"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></div>
+
+  <section id="form">
+    <div class="eye"><i></i>EVENTS · UF STADTPULS</div>
+    <h1 class="big">TRAG DIS <span class="r">EVENT</span> II<span style="display:block;font-size:.5em;line-height:1.25;margin-top:9px;color:#e8e4d9">Event in Zürich gratis eintragen</span></h1>
+    <div class="sub">Konzert, Pop-up, Apéro, Ausstellung: <b>gratis</b> in der Event-Liste. Oder mit <b>Push</b> ganz oben: Du wählst, ab wann. Der Push hört automatisch am Schluss des Events auf. Mehrere Events auf einmal gehen auch.</div>
+
+    <div id="ev-list"></div>
+    <input type="file" accept="image/*" id="ev-file" style="display:none" onchange="onEvFile()">
+    <button type="button" class="addev" onclick="addEvent()">+ Weiteren Event hinzufügen</button>
+
+    <div class="bill">
+      <div class="bl">Gesamtrechnung</div>
+      <div id="ev-bill-rows"></div>
+      <div class="bill-tot"><span>Total</span><span id="ev-total">CHF 0</span></div>
+      <div class="payline" id="ev-payline"></div>
+    </div>
+
+    <div class="owner">
+      <div class="owner-h"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Deine Kontaktdaten · nur für uns</div>
+      <div class="owner-s">Gilt für alle Events oben. Das sieht nur Stadtpuls, es ist nicht öffentlich.</div>
+      <label class="f" for="ev-role">Deine Rolle <span class="req">*</span></label>
+      <select class="inp" id="ev-role"><option>Besitzer:in</option><option>Geschäftsführer:in</option><option>Veranstalter:in</option><option>Agentur</option><option>Mitarbeiter:in</option></select>
+      <div class="row"><div><label class="f" for="ev-vn">Vorname <span class="req">*</span></label><input class="inp" id="ev-vn" placeholder="Vorname" autocomplete="given-name"></div><div><label class="f" for="ev-nn">Name <span class="req">*</span></label><input class="inp" id="ev-nn" placeholder="Nachname" autocomplete="family-name"></div></div>
+      <label class="f" for="ev-tel">Telefon (für Rückfrage) <span class="req">*</span></label><input class="inp" id="ev-tel" placeholder="079 123 45 67" inputmode="tel" autocomplete="tel">
+      <!-- SP_MAIL v1 (18.12.2026): E-Mail für die Bestätigung (Code chunnt spöter) -->
+      <label class="f" for="ev-mail">E-Mail für die Bestätigung <span class="req">*</span></label><input class="inp" id="ev-mail" type="email" inputmode="email" autocomplete="email" placeholder="du@dein-lokal.ch">
+      <div style="font-size:10px;color:#8a877f;line-height:1.6;margin-top:6px">Hierhin schicken wir dir Rechnung und Bestätigung. Nimm eine Adresse, die du selbst liest, am besten eine von deinem Lokal oder Veranstalter (z.B. @dein-lokal.ch).</div>
+    </div>
+
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" placeholder="Deine Website" aria-hidden="true">
+
+    <div class="msg" id="err" role="alert"></div>
+    <button class="btn" id="submit" onclick="submitEvents()">EVENTS IIREICHE →</button>
+    <div class="flag">Jedes Event gaht <b style="color:#e8e4d9">einzeln i Prüefig</b> und wird vo Hand freigschaltet. Gratis-Events chostet nüt. Für Pushes schicked mir dir d Rechnig erscht <b style="color:#e8e4d9">nach de Freigab</b>.</div>
+    <div class="flag" style="border-left-color:#ffffff22;margin-top:8px">Mit dem Einreichen akzeptierst du die <a href="/agb.html" target="_blank" rel="noopener" style="color:#e8e4d9">AGB</a> und die <a href="/datenschutz.html" target="_blank" rel="noopener" style="color:#e8e4d9">Datenschutzerklärung</a>.</div><!-- SP_LEGAL v2 -->
+  </section>
+
+  <!-- SP_GATE v1 (18.12.2026): Events für es Lokal erscht, wenn s Profil vom Inhaber gpflegt isch -->
+  <section class="done" id="gate">
+    <h2 class="big" style="text-align:center;color:#c8ff00">ZERSCHT PFLEGE</h2>
+    <p>Dein Profil haben wir importiert, der Inhaber hat es noch nicht übernommen. Pflege es kurz (Name, Zeiten, Beschreibung). Sobald wir es freigeben, kannst du hier deine Events eintragen.</p>
+    <a id="gate-btn" href="/mein-lokal/">Jetzt mein Profil pflegen →</a>
+    <p style="margin-top:16px;font-size:10px">So stellen wir sicher, dass nur echte Inhaber für ihr Lokal Events eintragen.</p>
+  </section>
+
+  <section class="done" id="done">
+    <div class="done-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h2 class="big" style="text-align:center"><span id="evd-count">0</span> EVENT(S) <span class="r">IIGREICHT.</span></h2>
+    <p id="done-txt">Deine Events sind bei uns eingegangen und einzeln in Prüfung. Wir schalten sie bald frei, dann erscheinen sie mit Datum in der Event-Liste.</p>
+    <a href="/">← zurück zur Startseite</a>
+  </section>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const sb=createClient(SU,SK);
+
+const PLZK={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12};
+/* Die 12 Kategorie vo /events/ (sp_kat) */
+const KATS=[['party','Party'],['konzert','Konzert'],['klassik','Klassik & Oper'],['comedy','Comedy'],['buehne','Theater & Show'],['kunst','Kunst & Ausstellung'],['fuehrig','Führungen & Vorträge'],['kurs','Kurs & Workshop'],['food','Essen & Trinken'],['sport','Sport & Gesundheit'],['familie','Familie & Kids'],['freiziit','Freizeit & Leute']];
+/* Priis: Standard — wird bim Lade us Supabase (sp_preise / sp_einstellungen) übersschribe */
+let P={hervor:{l:'Hervorgehoben',liste:10,g:5},top:{l:'Top-Event',liste:25,g:12},mega:{l:'Mega-Event',liste:79,g:39}};
+let R={gruender:true,rabatt7:0.20,min:10,megaMax:2};
+const STUFEN=[['gratis','Gratis','In der Event-Liste mit Datum, immer gratis.'],['hervor','Hervorgehoben','Oben in der Event-Liste, mit Badge.'],['top','Top-Event','Zusätzlich auf der Startseite bei «Hüt Abig» und im Kreis.'],['mega','Mega-Event','Gross auf der Startseite. Nur 2 Plätze gleichzeitig.']];
+const STARTS=[[0,'Am Event-Tag'],[3,'3 Tage vorher'],[7,'1 Woche vorher'],[14,'2 Wochen vorher'],[30,'1 Monat vorher'],[-1,'Eigenes Datum']];
+
+let EVENTS=[];let evSeq=0;let curEv=null;let LOC=null;
+
+function esc(s){return String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function evVal(i,suf){return val('e'+i+'-'+suf);}
+function evObj(i){return EVENTS.find(e=>e.i===i)||null;}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseD(s){if(!s)return null;const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function chDate(s){if(!s)return'';const p=s.split('-');return p[2]+'.'+p[1]+'.';}
+function today(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function chf(n){return 'CHF '+Math.round(n).toLocaleString('de-CH');}
+
+/* Priis rechne: Täg × Tagespriis, −20 % ab 7 Tagen, mind. CHF 10 */
+function preis(st,tage,gruender){const p=P[st];if(!p||tage<1)return 0;let t=tage*(gruender?p.g:p.liste);if(tage>=7)t*=(1-R.rabatt7);return Math.max(R.min,Math.round(t));}
+
+function evBlockHTML(i){
+  const kats=KATS.map(k=>'<button type="button" class="chip" data-k="'+k[0]+'" onclick="pickKat('+i+',this)">'+k[1]+'</button>').join('');
+  const st=STUFEN.map(s=>{const p=P[s[0]];
+    const pr=s[0]==='gratis'?'CHF 0':((R.gruender?'<s>'+p.liste+'</s>':'')+'CHF '+(R.gruender?p.g:p.liste)+' <small>/ Tag</small>');
+    return '<button type="button" class="st'+(s[0]==='mega'?' mega':'')+(s[0]==='gratis'?' on':'')+'" data-s="'+s[0]+'" onclick="pickStufe('+i+',this)"><div class="n">'+s[1]+'</div><div class="p">'+pr+'</div><div class="d">'+s[2]+'</div></button>';}).join('');
+  const starts=STARTS.map(s=>'<button type="button" class="chip'+(s[0]===7?' on':'')+'" data-v="'+s[0]+'" onclick="pickStart('+i+',this)">'+s[1]+'</button>').join('');
+  return '<div class="evblock" id="evb'+i+'">'
+   +'<div class="evb-head"><span class="evb-no">EVENT</span><button type="button" class="evb-del" onclick="delEvent('+i+')">entferne</button></div>'
+   +'<label class="f" for="e'+i+'-title">Event-Titel <span class="req">*</span></label><input class="inp" id="e'+i+'-title" placeholder="z.B. Live-Jazz Nacht" oninput="calcBill()">'
+   +'<label class="f" for="e'+i+'-host">Von wem? (Lokal / Veranstalter)</label><input class="inp" id="e'+i+'-host" placeholder="z.B. Café Plüsch">'
+   +'<div class="f">Kategorie <span class="req">*</span></div><div class="chips" id="e'+i+'-kats">'+kats+'</div>'
+   +'<div class="row"><div><label class="f" for="e'+i+'-fromd">Start · Datum &amp; Zeit <span class="req">*</span></label><div class="dt"><input class="inp" id="e'+i+'-fromd" type="date" onchange="calcEv('+i+')"><input class="inp" id="e'+i+'-fromt" type="time" value="20:00" aria-label="Startzeit"></div></div>'
+   +'<div><label class="f" for="e'+i+'-tod">Ende · Datum &amp; Zeit</label><div class="dt"><input class="inp" id="e'+i+'-tod" type="date" onchange="calcEv('+i+')"><input class="inp" id="e'+i+'-tot" type="time" value="23:00" aria-label="Endzeit"></div></div></div>'
+   +'<div class="hint">▸ Ein Datum = eintägig. Mehrtägig (z.B. Ausstellung): Enddatum setzen.</div>'
+   +'<label class="f" for="e'+i+'-where">Wo? (Adresse)</label><input class="inp" id="e'+i+'-where" placeholder="z.B. Aemtlerstrasse 16">'
+   +'<div class="row"><div><label class="f" for="e'+i+'-plz">PLZ</label><input class="inp" id="e'+i+'-plz" placeholder="8003" inputmode="numeric" maxlength="4"></div>'
+   +'<div><label class="f" for="e'+i+'-eintritt">Eintritt / Preis</label><input class="inp" id="e'+i+'-eintritt" placeholder="gratis · CHF 20 · Kollekte"></div></div>'
+   +'<label class="f" for="e'+i+'-age">Alterslimit</label><select class="inp" id="e'+i+'-age"><option>Alle Alter</option><option>ab 16</option><option>ab 18</option><option>ab 20</option></select>'
+   +'<label class="f" for="e'+i+'-desc">Beschreibung</label><textarea id="e'+i+'-desc" placeholder="Worum geht es?"></textarea>'
+   +'<div class="f">Flyer / Bild</div><div class="up" id="e'+i+'-up" role="button" tabindex="0" onclick="pickEv('+i+')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a877f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span>Flyer oder Bild hochladen</span></div>'
+   +'<div class="f">Sichtbarkeit</div><div class="stufen">'+st+'</div>'
+   +'<div class="push" id="e'+i+'-push" hidden>'
+   +'<div class="f">Push startet</div><div class="chips" id="e'+i+'-starts">'+starts+'</div>'
+   +'<div class="datebox" id="e'+i+'-ownbox" style="display:none"><div class="hint" style="margin:0 0 6px">▸ Tippe ins Feld, der Kalender öffnet sich.</div><input class="inp" id="e'+i+'-own" type="date" onchange="calcEv('+i+')" aria-label="Push-Start: Datum im Kalender wählen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg></div>'
+   +'<div class="hint">▸ Der Push hört automatisch am Ende des Events auf. Du zahlst nur die Tage, an denen gepusht wird.</div>'
+   +'<div class="calc" id="e'+i+'-calc">Gib zuerst das Startdatum des Events ein.</div>'
+   +'<div class="warn" id="e'+i+'-warn"></div>'
+   +'</div></div>';
+}
+window.addEvent=function(){const i=evSeq++;EVENTS.push({i:i,kat:null,stufe:'gratis',vor:7,von:null,bis:null,tage:0,price:0,file:null,megaVoll:null});
+  document.getElementById('ev-list').insertAdjacentHTML('beforeend',evBlockHTML(i));renumber();
+  if(LOC){const e=document.getElementById('e'+i+'-host');if(e&&!e.value)e.value=LOC.name||'';const w=document.getElementById('e'+i+'-where');if(w&&!w.value)w.value=LOC.adresse||'';const z=document.getElementById('e'+i+'-plz');if(z&&!z.value)z.value=LOC.plz||'';}
+  calcBill();};
+window.delEvent=function(i){const el=document.getElementById('evb'+i);if(el)el.remove();EVENTS=EVENTS.filter(e=>e.i!==i);if(!EVENTS.length)addEvent();renumber();calcBill();};
+function renumber(){let n=1;document.querySelectorAll('#ev-list .evblock').forEach(b=>{b.querySelector('.evb-no').textContent='EVENT '+n;n++;});}
+window.pickKat=function(i,el){const e=evObj(i);if(!e)return;e.kat=el.dataset.k;document.querySelectorAll('#e'+i+'-kats .chip').forEach(c=>c.classList.toggle('on',c===el));};
+window.pickStufe=function(i,el){const e=evObj(i);if(!e)return;e.stufe=el.dataset.s;document.querySelectorAll('#evb'+i+' .st').forEach(c=>c.classList.toggle('on',c===el));document.getElementById('e'+i+'-push').hidden=(e.stufe==='gratis');calcEv(i);};
+window.pickStart=function(i,el){const e=evObj(i);if(!e)return;e.vor=parseInt(el.dataset.v,10);document.querySelectorAll('#e'+i+'-starts .chip').forEach(c=>c.classList.toggle('on',c===el));const box=document.getElementById('e'+i+'-ownbox');box.style.display=(e.vor===-1)?'block':'none';
+  if(e.vor===-1){const o=document.getElementById('e'+i+'-own');const st=parseD(evVal(i,'fromd'));o.min=iso(today());if(st)o.max=evVal(i,'tod')||evVal(i,'fromd');
+    if(!o.value){let d=st?new Date(st):today();d.setDate(d.getDate()-7);if(d<today())d=today();o.value=iso(d);}}
+  calcEv(i);};
+
+/* Ziitruum + Priis pro Event */
+window.calcEv=async function(i){
+  const e=evObj(i);if(!e)return;const box=document.getElementById('e'+i+'-calc');const warn=document.getElementById('e'+i+'-warn');
+  warn.classList.remove('on');e.megaVoll=null;
+  if(e.stufe==='gratis'){e.price=0;e.von=e.bis=null;e.tage=0;calcBill();return;}
+  const start=parseD(evVal(i,'fromd'));if(!start){box.innerHTML='Gib zuerst das Startdatum des Events ein.';e.price=0;calcBill();return;}
+  let ende=parseD(evVal(i,'tod'))||start;
+  {const t=document.getElementById('e'+i+'-tod');if(t)t.min=evVal(i,'fromd');}
+  if(ende<start){const t=document.getElementById('e'+i+'-tod');if(t)t.value='';return calcEv(i);}
+  if(ende<today()){box.innerHTML='Der Event ist schon vorbei.';e.price=0;calcBill();return;}
+  let von;
+  if(e.vor===-1){von=parseD(val('e'+i+'-own'));if(!von){box.innerHTML='Wähl es eigets Start-Datum für de Push.';e.price=0;calcBill();return;}}
+  else{von=new Date(start);von.setDate(von.getDate()-e.vor);}
+  let hint='';
+  if(von<today()){von=today();hint=' (frühestens ab heute)';}
+  if(von>ende){von=new Date(ende);}
+  const tage=Math.round((ende-von)/864e5)+1;
+  e.von=iso(von);e.bis=iso(ende);e.tage=tage;
+  e.price=preis(e.stufe,tage,R.gruender);const liste=preis(e.stufe,tage,false);const p=P[e.stufe];
+  box.innerHTML='<b>'+p.l+'</b> vom '+chDate(e.von)+' bis '+chDate(e.bis)+hint+'<br>'+(tage===1?'1 Tag':tage+' Tage')+' × CHF '+(R.gruender?p.g:p.liste)+(tage>=7?' · −20 % ab 7 Tagen':'')+(e.price===R.min&&tage*(R.gruender?p.g:p.liste)<R.min?' · Minimum CHF '+R.min:'')
+    +'<br><span style="font-family:\'Barlow Condensed\',sans-serif;font-style:italic;font-weight:900;font-size:22px">'+(R.gruender&&liste!==e.price?'<s style="color:#6c6a63;font-size:16px;margin-right:8px">'+chf(liste)+'</s>':'')+'<b>'+chf(e.price)+'</b></span>'+(R.gruender?' <span style="color:#8a877f">Gründerpriis</span>':'');
+  calcBill();
+  if(e.stufe==='mega'){
+    try{const {data,error}=await sb.rpc('sp_mega_kalender',{p_von:e.von,p_tage:tage});
+      if(!error&&Array.isArray(data)){const voll=data.filter(d=>d.frei<=0).map(d=>chDate(d.tag));
+        if(voll.length){e.megaVoll=voll;warn.innerHTML='<b>Mega-Platz schon voll</b> am '+voll.join(', ')+'. Wähle ein späteres Startdatum oder «Top-Event».';warn.classList.add('on');}}}
+    catch(x){}
+  }
+};
+
+window.pickEv=function(i){curEv=i;document.getElementById('ev-file').click();};
+window.onEvFile=function(){
+  const f=document.getElementById('ev-file').files[0];if(!f||curEv===null)return;
+  if(f.size>5*1024*1024){showErr('Das Bild ist zu gross (max. 5 MB).');document.getElementById('ev-file').value='';return;}
+  const i=curEv;const e=evObj(i);if(e)e.file=f;
+  const url=URL.createObjectURL(f);const u=document.getElementById('e'+i+'-up');
+  if(u){u.style.backgroundImage='url('+url+')';u.classList.add('has');u.innerHTML='';}
+  document.getElementById('ev-file').value='';
+};
+
+window.calcBill=function(){
+  let rows='';let tot=0;let n=1;
+  EVENTS.forEach(e=>{tot+=e.price;const ti=evVal(e.i,'title')||('Event '+n);
+    const lbl=e.stufe==='gratis'?'Gratis':(P[e.stufe].l+(e.tage?' · '+(e.tage===1?'1 Tag':e.tage+' Tage'):''));
+    rows+='<div class="bill-row"><span>'+esc(ti)+' · '+lbl+'</span><span class="bp">'+chf(e.price)+'</span></div>';n++;});
+  document.getElementById('ev-bill-rows').innerHTML=rows;
+  document.getElementById('ev-total').textContent=chf(tot);
+  document.getElementById('ev-payline').innerHTML=tot<=0?'Alles gratis — keine Zahlung nötig.':'Zahlung: <b style="color:#c8ff00">'+chf(tot)+'</b> per TWINT oder Rechnung, erst <b style="color:#e8e4d9">nach der Freigabe</b>. Wir melden uns.';
+};
+
+async function uploadImg(file){
+  const ext=((file.name.split('.').pop())||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path='event/'+(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'.'+ext;
+  const {error}=await sb.storage.from('self-serve').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'image/jpeg'});
+  if(error) throw error;
+  return sb.storage.from('self-serve').getPublicUrl(path).data.publicUrl;
+}
+function showErr(t){const e=document.getElementById('err');e.textContent=t;e.className='msg err';e.scrollIntoView({behavior:'smooth',block:'center'});}
+function clearErr(){document.getElementById('err').className='msg';}
+
+window.submitEvents=async function(){
+  clearErr();
+  const filled=EVENTS.filter(e=>evVal(e.i,'title')||evVal(e.i,'fromd'));
+  if(!filled.length){showErr('Gib bei mindestens einem Event einen Titel und ein Startdatum an.');return;}
+  for(const e of filled){
+    const n='«'+(evVal(e.i,'title')||'Event')+'»';
+    if(!evVal(e.i,'title')||!evVal(e.i,'fromd')){showErr(n+': Titel und Start-Datum fehled.');return;}
+    if(!e.kat){showErr(n+': Wähl bitte e Kategorie.');return;}
+    if(e.stufe!=='gratis'){
+      await calcEv(e.i);
+      if(!e.von||!e.price){showErr(n+': Der Zeitraum des Pushs stimmt nicht. Bitte prüfe ihn.');return;}
+      if(e.megaVoll){showErr(n+': Der Mega-Platz ist am '+e.megaVoll.join(', ')+' schon voll.'.replace('..','.'));return;}
+    }
+  }
+  if(!val('ev-vn')||!val('ev-nn')||!val('ev-tel')){showErr('Bitte fülle deine Kontaktdaten aus (Vorname, Name, Telefon). Das sehen nur wir.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('ev-mail'))){showErr('Bitte gib eine gültige E-Mail an. Dorthin schicken wir dir die Rechnung.');return;}
+  const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='LÄDT…';
+  try{
+    const batch=crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
+    const rows=[];
+    for(const e of filled){
+      let bild=null;if(e.file){bild=await uploadImg(e.file);}
+      const plz=evVal(e.i,'plz');const paid=e.stufe!=='gratis';
+      rows.push({
+        batch_id:batch,
+        titel:evVal(e.i,'title'),
+        veranstalter:evVal(e.i,'host')||null,
+        venue_name:evVal(e.i,'host')||null,
+        kategorie:(KATS.find(k=>k[0]===e.kat)||[,''])[1],
+        sp_kat:e.kat,
+        datum_start:evVal(e.i,'fromd')||null,
+        uhrzeit_start:evVal(e.i,'fromt')||null,
+        datum_ende:evVal(e.i,'tod')||null,
+        uhrzeit_ende:evVal(e.i,'tot')||null,
+        adresse:evVal(e.i,'where')||null,
+        plz:plz||null,
+        kreis:PLZK[plz]||null,
+        beschreibung:evVal(e.i,'desc')||null,
+        bild_url:bild,
+        eintritt:evVal(e.i,'eintritt')||null,
+        alterslimit:evVal(e.i,'age')||'Alle Alter',
+        budget:paid?P[e.stufe].l:'Gratis',
+        push_stufe:paid?e.stufe:null,
+        push_von:paid?e.von:null,
+        push_bis:paid?e.bis:null,
+        push_wochen:null,
+        preis_chf:e.price,
+        zahlart:paid?'rechnig':null,
+        bezahlt:false,
+        kontakt_rolle:val('ev-role'),
+        kontakt_vorname:val('ev-vn'),
+        kontakt_name:val('ev-nn'),
+        kontakt_tel:val('ev-tel'),
+      kontakt_email:val('ev-mail').toLowerCase(),
+        hp:val('hp'),
+        status:'pruefig'
+      });
+    }
+    const {error}=await sb.from('self_serve_event').insert(rows);
+    if(error) throw error;
+    document.getElementById('evd-count').textContent=rows.length;
+    const paidN=rows.filter(r=>r.push_stufe).length;
+    if(paidN)document.getElementById('done-txt').textContent='Deine Events sind bei uns eingegangen und einzeln in Prüfung. Nach der Freigabe schicken wir dir die Rechnung für die Pushes. Der Push läuft dann genau im gewählten Zeitraum.';
+    document.getElementById('form').style.display='none';
+    document.getElementById('done').classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(x){
+    showErr('Das hat nicht geklappt: '+(x.message||x)+'. Versuche es bitte nochmals.');
+    btn.disabled=false;btn.textContent='EVENTS IIREICHE →';
+  }
+};
+
+/* Priis us Supabase lade (EI Stell für alli Priis) */
+async function loadPreise(){
+  try{
+    const [{data:pr},{data:es}]=await Promise.all([sb.from('sp_preise').select('produkt,liste,vorteil'),sb.from('sp_einstellungen').select('key,wert')]);
+    (pr||[]).forEach(x=>{const k=x.produkt.replace('event_','');if(P[k]){P[k].liste=+x.liste;P[k].g=x.vorteil!=null?+x.vorteil:+x.liste;}});
+    (es||[]).forEach(x=>{if(x.key==='gruender_aktiv')R.gruender=(x.wert==='true');if(x.key==='rabatt_ab_7_taeg')R.rabatt7=+x.wert;if(x.key==='minimum_buechig')R.min=+x.wert;if(x.key==='mega_max_pro_tag')R.megaMax=+x.wert;});
+  }catch(x){}
+}
+/* Vorusfülle us em Lokal-Profil: /events/iigeh/?loc=<id> */
+async function loadLoc(){
+  const id=new URLSearchParams(location.search).get('loc');if(!id||!/^[0-9a-f-]{36}$/i.test(id))return;
+  try{const {data}=await sb.from('locations').select('name,adresse,plz,quelle').eq('id',id).single();if(data)LOC=data;}catch(x){}
+  /* SP_GATE v1: gespiderti Profil (quelle ≠ self-serve) → zerscht pflege */
+  if(LOC&&LOC.quelle!=='self-serve'){
+    document.getElementById('form').style.display='none';
+    document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(id);
+    document.getElementById('gate').classList.add('on');
+  }
+}
+await Promise.all([loadPreise(),loadLoc()]);
+addEvent();
+</script>
+<!-- SP_MENU v7 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
+<style id="spm-css">
+.spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
+.spm-nav .spm-logo{display:flex;align-items:center;gap:9px;text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;background:none!important}
+.spm-nav .spm-dot{width:9px;height:9px;border-radius:50%;background:#ff2d00;box-shadow:0 0 10px #ff2d00;flex-shrink:0;animation:spmP 2s ease-in-out infinite}
+@keyframes spmP{0%,100%{opacity:1}50%{opacity:.45}}
+.spm-nav .spm-brand{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;letter-spacing:1px;color:#e8e4d9;line-height:1}
+.spm-nav .spm-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.spm-nav .spm-cta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:500;color:#04040a!important;background:#ff2d00;padding:0 14px;height:44px;display:inline-flex;align-items:center;text-decoration:none!important;border:none!important;border-radius:2px;white-space:nowrap}
+.spm-nav .spm-cta:hover{background:#c8ff00}
+.spm-burger{width:44px;height:44px;border:1px solid rgba(232,228,217,.18)!important;background:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0!important;margin:0!important;border-radius:2px}
+.spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
+.spm-burger:hover{border-color:#ff2d00!important}
+.ftk,.gps-strip{display:none!important}
+.spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
+.spm-ov.open{display:flex}
+.spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
+.spm-ov a{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(232,228,217,.07);text-transform:uppercase}
+.spm-ov a:hover{color:#ff2d00}
+.spm-ov a.on{color:#ff2d00}
+.spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
+@media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
+</style>
+<script id="spm-js">
+function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':'';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
+window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
+</script>
+<!-- /SP_MENU -->
+</body>
+</html>
