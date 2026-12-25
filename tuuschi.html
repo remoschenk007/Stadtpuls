@@ -407,7 +407,7 @@ body.lock{overflow:hidden}
 <!-- SP_BRETT v1 · Tuuschi als Anschlagbrett 25.12.2026 -->
 <section class="tz-hero"><div class="tz-w tz-hg"><div>
   <h1 class="tz-c">Tuusche <em>statt</em> chaufe. <span>Kei Gäld. Nur Züri.</span></h1>
-  <h2>Sag, was du hast und was du möchtest: eine Sache, etwas, das du kannst, oder deine Zeit. Wir suchen den Tausch, auch über drei Leute. Ohne Geld, im eigenen Kreis.</h2>
+  <h2>Sag, was du hast und was du möchtest: eine Sache, etwas, das du kannst, oder deine Zeit. Ihr tauscht direkt, eins gegen eins. Und wenn es zu zweit nicht passt, suchen wir zu dritt. Ohne Geld, im eigenen Kreis.</h2>
   <div class="tz-slots"><button class="tz-slot tz-p" id="sl-h" onclick="slotWahl('h')"></button><button class="tz-sw" id="sl-t" onclick="slotTausch()" aria-label="Vertauschen"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button><button class="tz-slot tz-p" id="sl-w" style="--p:#c8ff00;--a:#fff" onclick="slotWahl('w')"></button></div>
   <div class="tz-act"><button class="tz-bt" onclick="openNew()">Zettel schreiben</button><button class="tz-bt g" id="btn-mine" onclick="openMine()" hidden>Meine Tausche <em id="mine-n" hidden>0</em></button><a class="tz-bt g" id="btn-login" href="/login.html?next=/tuuschi.html">Anmelden</a><button class="tz-bt g" onclick="zumBrett()">Zum Brett ↓</button></div>
 </div><div>
@@ -648,7 +648,7 @@ function zettelVon(l,i){const h=ding(l.titel,l.kat),z=/\/z-([a-z]+)-[^/]*$/.exec
   return {id:l.id,i,n:l.name,uid:l.user_id,k:+l.kreis,h,w,g:l.verschaenke?1:0,x:ANF.some(a=>ME&&a.von_user===ME.id&&a.inserat_id===l.id)?1:0,live:l.status==='live',l};}
 const farbe=o=>o.i%PC.length;
 function bauN(){let s=0;for(const c of 'tuuschi')s+=c.charCodeAt(0);N=ALL.map(l=>{let q=0;for(const c of String(l.id))q=(q*31+c.charCodeAt(0))%9973;return zettelVon(l,q);});}
-const demos=()=>N.length>=BRETT_VOLL?[]:DEMO.slice(0,Math.min(4,BRETT_VOLL-N.length));
+const demos=()=>N.length>=BRETT_VOLL?[]:DEMO.filter(d=>!N.some(o=>o.h.c===d.h.c)).slice(0,Math.min(4,BRETT_VOLL-N.length)); /* gleiche Sache echt am Brett → Demo weg */
 
 S.h=th('velo');S.w=th('haar');
 /* ── LADE ── */
@@ -669,6 +669,10 @@ async function load(){
   if(ME)await loadMine();
   bauN();meinStart();neu();
   const id=p.get('id');if(id)openItem(id);
+  /* Sprung aus dem Dashboard: ?anfrage=… öffnet das Gespräch, ?meine=ins|anf die eigene Liste */
+  const an=p.get('anfrage'),me=p.get('meine');
+  if(an||me){try{const u=new URL(location);u.searchParams.delete('anfrage');u.searchParams.delete('meine');history.replaceState(null,'',u);}catch(e){}
+    if(!ME)needLogin('Hier siehst du deine Zettel und Nachrichten.',an?'?anfrage='+encodeURIComponent(an):'?meine='+(me==='ins'?'ins':'anf'));else if(an)openThread(an);else openMine(me==='ins'?'ins':'anf');if(ME)setInterval(refreshUnread,60000);return;}
   const ew=entwurf();if(p.get('neu')==='1'||(ME&&ew&&!ew.gezeigt)){openNew();if(ME&&ew)merke({...ew,gezeigt:1});}
   if(ME)setInterval(refreshUnread,60000);
 }
@@ -731,7 +735,7 @@ function stage(){const s=$('stage'),B=s.clientWidth,H=s.clientHeight,r=M[mi],P=B
   s.insertAdjacentHTML('beforeend','<div class="tz-mid" style="--y:'+(r?(r.length===2?59:50):76)+'%"><div class="tz-c">'+(!r?'No niemer da':r.length===2?'3er-Ring':r[0].g?'Gschänkt':'Passt!')+'</div><div class="tz-s">'+(!r?'du wärst die erste Person':r.length===2?'alle drei bekommen, was sie wollen':r[0].g?'du musst nichts geben':'ihr wollt genau das voneinander')+'</div></div>');
   s.querySelectorAll('.tz-fly').forEach(e=>wege.push([e,$('w'+e.dataset.w),+e.dataset.w]));
   const g=k=>'<b>'+esc(k.t)+'</b>';
-  $('say').innerHTML=!r?'Für '+g(S.w)+' gegen '+g(S.h)+' hängt noch kein Zettel. Häng deinen auf, dann finden dich die anderen.':r.length===1?(r[0].g?wer(r[0],0)+' verschenkt '+g(r[0].h)+'.':'Du gibst '+wer(r[0],0)+': '+g(S.h)+'. Du bekommst: '+g(r[0].h)+'.'):'Du gibst '+wer(r[0],0)+': '+g(S.h)+'. '+wer(r[0],0)+' gibt '+wer(r[1],1)+': '+g(r[0].h)+'. Und '+wer(r[1],1)+' gibt dir: '+g(r[1].h)+'.';
+  $('say').innerHTML=(r&&r.length===2&&BEISPIEL&&!S.touched?'<b style="color:#c8ff00">Zu zweit geht es direkt, eins gegen eins.</b> Und wenn das nicht passt, geht es so wie hier zu dritt: ':'')+(!r?'Für '+g(S.w)+' gegen '+g(S.h)+' hängt noch kein Zettel. Häng deinen auf, dann finden dich die anderen.':r.length===1?(r[0].g?wer(r[0],0)+' verschenkt '+g(r[0].h)+'.':'Du gibst '+wer(r[0],0)+': '+g(S.h)+'. Du bekommst: '+g(r[0].h)+'.'):'Du gibst '+wer(r[0],0)+': '+g(S.h)+'. '+wer(r[0],0)+' gibt '+wer(r[1],1)+': '+g(r[0].h)+'. Und '+wer(r[1],1)+' gibt dir: '+g(r[1].h)+'.');
   $('nxt').hidden=M.length<2;$('nxt').textContent='Andere Möglichkeit '+(mi+1)+'/'+M.length;
   $('ask').hidden=!!r&&BEISPIEL&&!S.touched;$('ask').textContent=r&&!BEISPIEL?'Tausch vorschlagen':'Diesen Zettel aufhängen';lauf();}
 function tick(t){raf=0;wege.forEach(([e,p,i])=>{const L=p.getTotalLength(),v=still?.5:((t/3400+i*.02)%1),q=v<.5?2*v*v:1-(2-2*v)**2/2,o=p.getPointAtLength(q*L);e.style.transform='translate('+o.x+'px,'+o.y+'px) scale('+(.55+.45*Math.sin(Math.PI*v)**.5)+')';});if(!still&&sicht&&wege.length&&!document.hidden)raf=requestAnimationFrame(tick);}

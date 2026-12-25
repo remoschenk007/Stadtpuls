@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stadtpuls — Din Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#04040a;--card:#0b0b12;--card2:#0e0e17;--line:rgba(255,255,255,.07);--cream:#e8e4d9;--mut:rgba(232,228,217,.68);--mut2:rgba(232,228,217,.46);--rot:#ff2d00;--volt:#c8ff00;--pur:#9333ea;--cy:#00f5ff;--pk:#ec4899;--gold:#ffd700}
@@ -202,6 +202,22 @@ select.inp{appearance:none}
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R1B1HL5W61');</script>
+<style>
+/* SP_DASH_TUUSCHI v1 (25.12.2026) */
+.tz-wait{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--volt);color:#04040a;padding:14px 16px;border-radius:12px;margin-bottom:14px;font-size:13px;line-height:1.45}.tz-wait span{flex:1 1 200px}
+.tz-wait a,.tz-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#04040a;color:var(--volt);font-size:13px;text-decoration:none;border-radius:10px}.tz-b{background:var(--volt);color:#04040a}.tz-b.g{background:none;color:var(--cream);border:1px solid rgba(232,228,217,.25)}
+.tz-h{font-size:13px;line-height:1.5;color:var(--mut);margin-bottom:14px}.tz-sub{font-size:13px;color:var(--mut);margin:18px 0 8px}
+.tz-rq{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--cream);margin-bottom:8px}.tz-rq:hover{border-color:var(--volt)}.tz-rq.neu{border-color:rgba(200,255,0,.5);background:rgba(200,255,0,.05)}
+.tz-rq div{flex:1;min-width:0}.tz-rq b{display:block;font-weight:500;font-size:14px;overflow-wrap:anywhere}.tz-rq small{font-size:12px;color:var(--mut)}.tz-rq em{font-style:normal;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}.tz-rq.neu em{background:var(--rot);border-color:var(--rot);color:#04040a}
+.tz-zs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;padding:12px 4px 6px}
+.tz-zn{position:relative;display:flex;flex-direction:column;min-height:150px;background:#c8ff00;color:#0b0a10;text-decoration:none;padding:18px 12px 12px;transform:rotate(-1.6deg);transition:transform .2s;box-shadow:0 10px 24px rgba(0,0,0,.5)}.tz-zn:nth-child(even){transform:rotate(1.4deg)}.tz-zn:hover{transform:rotate(0) translateY(-3px)}
+.tz-zn::before{content:'';position:absolute;left:50%;top:-10px;width:64px;height:20px;margin-left:-32px;background:rgba(255,255,255,.32);transform:rotate(-2deg)}
+.tz-zn .o{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}.tz-zn i{display:block;height:90px;background:center/cover;margin-bottom:10px}
+.tz-zn .t{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:.95;text-transform:uppercase;hyphens:auto;overflow-wrap:break-word}.tz-zn .w{font-family:'Permanent Marker','Marker Felt',cursive;font-size:14px;line-height:1.25;margin:8px 0 10px;overflow-wrap:break-word}.tz-zn .u{margin-top:auto;border-top:2px dashed rgba(11,10,16,.45);padding-top:8px;font-size:12px}
+.tz-zn.alt{background:#bdb8aa}.tz-zn.plus{background:none;border:3px dashed rgba(232,228,217,.3);color:var(--mut);align-items:center;justify-content:center;text-align:center;box-shadow:none}.tz-zn.plus::before{display:none}.tz-zn.plus b{font-size:40px;line-height:1;color:var(--volt);font-weight:400}.tz-zn.plus .w{margin:4px 0 0}
+#np-tuuschi a{text-decoration:none}#np-tuuschi:not(:empty)+#notif-panel-content .np-empty{display:none}.bell-dot.tz{display:block}
+@media(max-width:900px){.tz-zs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div id="dot"></div><div id="ring"></div>
@@ -217,7 +233,7 @@ select.inp{appearance:none}
   </div>
 </nav>
 
-<div class="notif-panel" id="notif-panel"><div id="notif-panel-content"></div></div>
+<div class="notif-panel" id="notif-panel"><div id="np-tuuschi"></div><div id="notif-panel-content"></div></div>
 
 <div class="wrap">
 <div class="page">
@@ -252,6 +268,12 @@ select.inp{appearance:none}
       <div class="sec-head"><div class="sec-title">FÜR <span class="r">DICH</span> HÜT</div><button class="sec-act" onclick="openVibeModal()">TYP ÄNDERE</button></div>
       <div class="hint" id="fd-hint">Usgwählt nach dim Typ und dim Kreis.</div>
       <div id="fd-content"><div class="empty"><div class="empty-big">…</div><div class="empty-txt">LÄDT</div></div></div>
+    </div>
+
+    <!-- MIS TUUSCHI (SP_DASH_TUUSCHI v1): eigene Zettel, Anfragen, Nachrichten -->
+    <div class="sec span" id="tz-sec">
+      <div class="sec-head"><div class="sec-title">MIS <span class="v">TUUSCHI</span></div><button class="sec-act" onclick="window.location.href='/tuuschi.html'">ZUM BRETT →</button></div>
+      <div id="tz-content"><p class="tz-h">Wird geladen …</p></div>
     </div>
 
     <!-- NEU BI DINE FAVORITE (SP_DASH v2) -->
@@ -303,14 +325,6 @@ select.inp{appearance:none}
       <div class="hint">Dini Storys us dim Kreis. Jedi Story wird vor em Live-Schalte prüeft.</div>
       <div id="news-content"><div class="empty"><div class="empty-big">STILL</div><div class="empty-txt">NO KÄI BEITRAG PUBLIZIERT</div><button class="BTN volt" style="max-width:240px;margin:0 auto;display:block" onclick="openNewsModal()">ERSTI STORY SCHRIIBE →</button></div></div>
     </div>
-
-    <!-- TUUSCHI (SP_DASH v2, ersetzt Mini Markt) -->
-    <div class="sec">
-      <div class="sec-head"><div class="sec-title">MIS <span class="r">TUUSCHI</span></div><button class="sec-act" onclick="window.location.href='tuuschi.html'">ZUM TUUSCHI →</button></div>
-      <div class="hint">Tuusche statt chaufe: Sache, Skills und Ziit, ohni Gäld.</div>
-      <div class="empty"><div class="empty-big">TUUSCHE</div><div class="empty-txt">Dini Inserat, Aafrooge und Nachrichte findsch im Tuuschi unter «Mis Tuusche».</div><button class="BTN red" style="max-width:240px;margin:0 auto;display:block" onclick="window.location.href='tuuschi.html'">ZUM TUUSCHI →</button></div>
-    </div>
-
 
     <!-- BSCHEID BIM: usbländet bis d Glogge Mitteilige verschickt (SP_DASH v3) -->
     <div id="notif-toggles" hidden></div>
@@ -408,7 +422,11 @@ async function loadDashboard(){
     }
   }
 
+  // Nach Google-/Apple-Login zurück zu Tuuschi, wenn man von dort kam
+  try{const n=sessionStorage.getItem('sp_next')||'';if(/^\/tuuschi\.html(\?[\w\-=&%]*)?$/.test(n)){sessionStorage.removeItem('sp_next');window.location.replace(n);return;}}catch(e){}
+
   renderProfile();
+  loadTuuschi();
   loadNotifications();
   loadMyNews();
   loadFavs();
@@ -966,6 +984,43 @@ async function loadFuerDich(){
   el.innerHTML=(evs.length?'<div class="fd-sub">'+esc2(V.t1)+'</div><div class="fgrid row1">'+evs.map(e=>evCard(e)).join('')+'</div>':'')
     +(locs.length?'<div class="fd-sub">'+esc2(V.t2)+(K?' im Kreis '+K:'')+'</div><div class="fgrid row1">'+locs.map(l=>locCard(l)).join('')+'</div>':'');
 }
+
+/* ── MIS TUUSCHI (SP_DASH_TUUSCHI v1) ── */
+const TZ_BILD=SU+'/storage/v1/object/public/tausch/';
+const tzImg=u=>typeof u==='string'&&u.startsWith(TZ_BILD)&&/^[\w\-.\/%]+$/.test(u.slice(TZ_BILD.length));
+const TZ_KAT={buech:'Bücher & Platten',chleider:'Kleider & Schmuck',wohne:'Wohnen & Möbel',chuchi:'Küche & Essen',tech:'Elektro & Tech',velo:'Velo & Sport',kids:'Kids & Baby',pflanze:'Pflanzen',kunst:'Kunst & Handwerk',anders:'Anderes',flicke:'Flicken & Reparieren',lerne:'Sprachen & Nachhilfe',kreativ:'Foto, Design & Musik',digital:'Computer & Handy',bache:'Kochen & Backen',zuegle:'Zügeln & Tragen',tier:'Tiere hüten',garte:'Garten & Balkon',hilf:'Begleiten & Helfen'};
+const TZ_ST={offe:'offen',aagnoh:'angenommen',abglehnt:'abgelehnt',erledigt:'getauscht',zrugzoge:'zurückgezogen'};
+async function loadTuuschi(){
+  const el=document.getElementById('tz-content'),me=CURRENT_USER&&CURRENT_USER.id;if(!el||!me)return;
+  let m,a,n;
+  try{[m,a,n]=await Promise.all([
+    sb.from('tausch_inserate').select('id,titel,suche_text,suche_kat,verschaenke,kreis,bild_url,status,bis,created_at').eq('user_id',me).order('created_at',{ascending:false}),
+    sb.from('tausch_anfrage').select('*,i:tausch_inserate!tausch_anfrage_inserat_fk(id,titel,name)').or('von_user.eq.'+me+',an_user.eq.'+me).order('updated_at',{ascending:false}).limit(100),
+    sb.from('tausch_nachricht').select('anfrage_id').eq('gelese',false).neq('von_user',me).limit(500)]);}catch(e){m={error:e};}
+  if(m.error||a.error){el.innerHTML='<p class="tz-h">Deine Zettel konnten gerade nicht geladen werden.</p><a class="tz-b" href="/tuuschi.html">Zum Brett</a>';return;}
+  const Z=m.data||[],A=a.data||[],neu=new Set((n.data||[]).map(x=>x.anfrage_id)),heute=isoDay(0);
+  const wartet=x=>neu.has(x.id)||(x.an_user===me&&x.status==='offe');
+  const w=A.filter(wartet),rest=A.filter(x=>!wartet(x)&&(x.status==='offe'||x.status==='aagnoh'));
+  let ent=null;try{ent=JSON.parse(localStorage.getItem('sp_tuuschi_entwurf')||'null');if(ent&&!(Date.now()-ent.zeit<7*864e5&&ent.h))ent=null;}catch(e){}
+  const was=x=>x.an_user===me?(x.status==='offe'?esc2(x.von_name)+' möchte tauschen':'Mit '+esc2(x.von_name)):'Deine Anfrage an '+esc2((x.i||{}).name||'jemanden');
+  const zeile=x=>'<a class="tz-rq'+(wartet(x)?' neu':'')+'" href="/tuuschi.html?anfrage='+encodeURIComponent(x.id)+'"><div><b>'+esc2((x.i||{}).titel||'Zettel nicht mehr da')+'</b><small>'+was(x)+'</small></div><em>'+(neu.has(x.id)?'neue Nachricht':wartet(x)?'antworten':TZ_ST[x.status]||'')+'</em></a>';
+  const tage=d=>Math.round((new Date(d+'T12:00:00Z')-new Date(heute+'T12:00:00Z'))/864e5);
+  const unten=z=>{if(z.status==='versteckt')return 'wird geprüft';if(z.status==='tuuscht')return 'getauscht';const t=tage(z.bis);if(t<0)return 'abgelaufen, verlängern?';return (z.status==='reserviert'?'reserviert, ':'')+(t===0?'hängt noch heute':t===1?'hängt noch 1 Tag':'hängt noch '+t+' Tage');};
+  const aktiv=z=>(z.status==='live'||z.status==='reserviert')&&z.bis>=heute;
+  const zettel=z=>'<a class="tz-zn'+(aktiv(z)?'':' alt')+'" lang="de" href="/tuuschi.html?'+(aktiv(z)?'id='+encodeURIComponent(z.id):'meine=ins')+'"><span class="o"><span>Kreis '+esc2(z.kreis)+'</span></span>'+(tzImg(z.bild_url)?'<i style="background-image:url(\''+esc2(z.bild_url)+'\')"></i>':'')+'<span class="t">'+esc2(z.titel)+'</span><span class="w">'+(z.verschaenke?'zum Verschenken!':z.suche_text||z.suche_kat?'wett: '+esc2(z.suche_text||TZ_KAT[z.suche_kat]||'Vorschläge'):'mach en Vorschlag!')+'</span><span class="u">'+unten(z)+'</span></a>';
+  const S=[...Z].sort((x,y)=>aktiv(y)-aktiv(x)),zeig=S.slice(0,7);
+  el.innerHTML=(ent?'<div class="tz-wait"><span>Dein Zettel «'+esc2(ent.h)+'» ist fertig geschrieben, hängt aber noch nicht.</span><a href="/tuuschi.html?neu=1">Jetzt aufhängen</a></div>':'')
+    +(w.length?'<div class="tz-sub" style="margin-top:0">'+(w.length===1?'Hier wartet jemand auf dich:':'Hier warten '+w.length+' Leute auf dich:')+'</div>'+w.slice(0,5).map(zeile).join(''):'')
+    +(Z.length?'<div class="tz-sub">Deine Zettel am Brett:</div><div class="tz-zs">'+zeig.map(zettel).join('')+'<a class="tz-zn plus" href="/tuuschi.html?neu=1"><b>+</b><span class="w">No en Zettel</span></a></div>'
+      :'<p class="tz-h">Du hast noch keinen Zettel am Brett. Ein Satz genügt: was du hast und was du dafür möchtest. Ohne Geld.</p><a class="tz-b'+(ent?' g':'')+'" href="/tuuschi.html'+(ent?'':'?neu=1')+'">'+(ent?'Zum Brett':'Ersten Zettel schreiben')+'</a>')
+    +(rest.length?'<div class="tz-sub">Deine laufenden Tausche:</div>'+rest.slice(0,5).map(zeile).join(''):'')
+    +(Z.length||A.length?'<div style="margin-top:16px"><a class="tz-b g" href="/tuuschi.html?meine='+(Z.length?'ins':'anf')+'">'+(Z.length?'Zettel verwalten':'Alle Anfragen')+'</a></div>':'');
+  // Wartet jemand, rückt das Feld ganz nach oben, und die Glocke zeigt es an
+  const sec=document.getElementById('tz-sec');if((w.length||ent)&&sec.parentNode.firstElementChild!==sec)sec.parentNode.prepend(sec);
+  document.getElementById('bell-dot').classList.toggle('tz',!!w.length);
+  document.getElementById('np-tuuschi').innerHTML=w.slice(0,5).map(x=>'<a class="np-item" href="/tuuschi.html?anfrage='+encodeURIComponent(x.id)+'"><span class="np-icon np-dot"></span><div><div class="np-title">Tuuschi: '+esc2((x.i||{}).titel||'Zettel')+'</div><div class="np-text">'+(neu.has(x.id)?'Neue Nachricht':was(x))+'</div></div></a>').join('');
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CURRENT_USER)loadTuuschi();});
 
 loadDashboard();
 
