@@ -183,6 +183,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px
 <style id="np-style">
 .np-hero{position:relative;height:clamp(300px,44vw,460px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
 .np-hero-img{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#14141d}
+img.np-hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;color:transparent}
 .np-hero-img.np-noimg{background:radial-gradient(120% 120% at 70% 15%,#2a2130,#14141d 40%,#05050b 80%)}
 .np-hero-ov{position:absolute;inset:0;background:linear-gradient(0deg,#04040a 3%,rgba(4,4,10,.55) 42%,rgba(4,4,10,.1) 100%)}
 .np-hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 24px 30px}
@@ -285,7 +286,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px
   <span class="bc-current" id="bc-title">—</span>
 </div>
 
-<div id="page"><div class="ssr-fallback" style="max-width:640px;margin:40px auto;padding:0 20px;font-family:'DM Mono',monospace;color:#e8e4d9"><h1 style="font-size:22px;margin-bottom:8px">Board Games at The Alehouse</h1><p style="color:#999;font-size:12px;margin-bottom:6px">Do, 7. Jan 2027 · 18:30–21:30 Uhr · The Alehouse - Palmhof</p><p style="color:#999;font-size:12px;margin-bottom:14px">Veranstalter: The Alehouse</p><div style="font-size:13px;line-height:1.7"><p>2017 or 2018?&nbsp; What was our first game?&nbsp; And what was our first name?&nbsp; Eight years later, we changed our group's name to 'Board Games At The Alehouse.'&nbsp; &nbsp;</p> <p>Witches, pirates, fascists, saboteurs or simply 'infected,' you are always welcome to Board Games at The Alehouse.</p> <p>We meet every two weeks on Thursdays.&nbsp; Same time and place 😁</p> <p>Register on MeetUp then just turn up. To reserve your space on THURSDAYS, you'll need a ticket which guarantees your seat and includes your first drink up to CHF.10.50).</p> <p>Feel free to bring your favourite game with you, just be prepared to explain the rules to others. It is preferable that games are either in English or language-independent, so that anyone can play. Games available on spot: Saboteur, Skull King, Coup, What do you meme?, Uno, Druids, Codenames, Catan and many others. Feel free to come without any game as well!</p></div><p style="color:#666;font-size:10px;margin-top:10px">Bild © Kyle P Bullus / ChatGPT</p></div>
+<div id="page"><div class="ssr-fallback" style="max-width:640px;margin:40px auto;padding:0 20px;font-family:'DM Mono',monospace;color:#e8e4d9"><h1 style="font-size:22px;margin-bottom:8px">Board Games at The Alehouse</h1><img src="https://res.eventfrog.net/c265a015-8163-426e-915b-7e9bee4bf8b9-1KYY4JPR.webp" alt="Board Games at The Alehouse, Event in Zürich, The Alehouse - Palmhof" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 16px" onerror="this.remove()"><p style="color:#999;font-size:12px;margin-bottom:6px">Do, 7. Jan 2027 · 18:30–21:30 Uhr · The Alehouse - Palmhof</p><p style="color:#999;font-size:12px;margin-bottom:14px">Veranstalter: The Alehouse</p><div style="font-size:13px;line-height:1.7"><p>2017 or 2018?&nbsp; What was our first game?&nbsp; And what was our first name?&nbsp; Eight years later, we changed our group's name to 'Board Games At The Alehouse.'&nbsp; &nbsp;</p> <p>Witches, pirates, fascists, saboteurs or simply 'infected,' you are always welcome to Board Games at The Alehouse.</p> <p>We meet every two weeks on Thursdays.&nbsp; Same time and place 😁</p> <p>Register on MeetUp then just turn up. To reserve your space on THURSDAYS, you'll need a ticket which guarantees your seat and includes your first drink up to CHF.10.50).</p> <p>Feel free to bring your favourite game with you, just be prepared to explain the rules to others. It is preferable that games are either in English or language-independent, so that anyone can play. Games available on spot: Saboteur, Skull King, Coup, What do you meme?, Uno, Druids, Codenames, Catan and many others. Feel free to come without any game as well!</p></div><p style="color:#666;font-size:10px;margin-top:10px">Bild © Kyle P Bullus / ChatGPT</p></div>
   <div class="loading-wrap">
     <div class="loading-dots"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>
     <div class="loading-txt">EVENT WIRD GELADEN...</div>
@@ -319,6 +320,7 @@ function spClaim(id,typ,name,kreis){try{
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+function spA(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');} // SP_ALT v1: Text für Attribut
 // SP_PRETTY v1 — huebsche URLs aus event-links.js (wird naechtlich generiert)
 function spEventPath(id){return (window.SP_EVENT_LINKS&&window.SP_EVENT_LINKS[id])||('/event-profil.html?id='+id);}
 function spEventUrl(id){return 'https://depuls.ch'+spEventPath(id);}
@@ -436,7 +438,7 @@ async function toggleBm(){
 function _st(x){x=(x||'').trim();if(x.length<=160)return x;var c=x.slice(0,160),p=c.lastIndexOf(' ');return (p>60?c.slice(0,p):c).replace(/[ ,;:–-]+$/,'')+'…';}
 function evSimCard(s){var sk=s._k||gk(s);var sh=uhr(s.uhrzeit_start);var sd=new Date(s.datum_start+'T12:00:00');
   return '<a href="'+spEventPath(s.ef_id||s.id)+'" class="sim-card">'
-   +(s.bild_url?'<img class="sim-img" src="'+s.bild_url+'" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=sim-ph>'+(KE[sk]||'⚡')+'</div>\'">':'<div class="sim-ph">'+(KE[sk]||'⚡')+'</div>')
+   +(s.bild_url?'<img class="sim-img" src="'+s.bild_url+'" alt="'+spA(s.titel||'')+'" loading="lazy" onerror="this.outerHTML=\'<div class=sim-ph>'+(KE[sk]||'⚡')+'</div>\'">':'<div class="sim-ph">'+(KE[sk]||'⚡')+'</div>')
    +'<div class="sim-name">'+s.titel+'</div>'
    +'<div class="sim-sub">'+DAYS[sd.getDay()]+' · '+sd.getDate()+'. '+MONTHS[sd.getMonth()]+' · '+sh+' Uhr</div></a>';
 }
@@ -509,7 +511,7 @@ function render(ev,similar,venueEvs=[]){
 
   document.getElementById('page').innerHTML=`
   <section class="np-hero">
-    ${ev.bild_url?`<div class="np-hero-img" style="background-image:url('${ev.bild_url}')"></div>`:`<div class="np-hero-img np-noimg"></div>`}
+    ${ev.bild_url?`<img class="np-hero-img" src="${spA(ev.bild_url)}" alt="${spA(ev.titel+', Event in Zürich'+(ev.venue_name?', '+ev.venue_name:''))}" fetchpriority="high" onerror="this.remove()">`:`<div class="np-hero-img np-noimg"></div>`}
     <div class="np-hero-ov"></div>
     <div class="np-hero-in">
       <div class="np-chips">
