@@ -407,6 +407,8 @@ addEventListener('keydown',e=>{if($('ov').hidden)return;if(e.key==='Escape')zu()
 /* Zähler: nur die Zahl */
 function zahl(){fetch(SU+'rpc/stadtpuls_tuusche_count',{method:'POST',headers:HD,body:'{}'}).then(r=>r.ok?r.json():null).then(n=>{if(typeof n==='number'&&n>0){$('tg-count').textContent=n;$('tg-live').style.display=''}}).catch(()=>{})}
 neu();ergebnis();zahl();frag();
+/* Satz von der Startseite übernehmen */
+try{const z=sessionStorage.getItem('sp_satz');if(z){sessionStorage.removeItem('sp_satz');$('sz').value=z.slice(0,180);$('sz').oninput({target:$('sz')})}}catch(e){}
 })();
 </script>
 
