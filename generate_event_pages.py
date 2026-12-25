@@ -280,6 +280,133 @@ def write_fast_list(links):
           f"{len(items)} Events als HTML in events.html.")
 
 
+# SP_KATSEITEN v1 (25.12.2026): 12 festi Übersichtssiite, wo uf ALLI Events verlinked (susch findt Google sie nur i de Sitemap)
+KATSEITEN = {
+    'konzert': ('konzerte', 'Konzerte', 'Konzerte und Live-Musik'), 'party': ('party', 'Partys', 'Partys und Clubnächte'),
+    'klassik': ('klassik-oper', 'Klassik & Oper', 'Klassische Konzerte und Opern'), 'comedy': ('comedy', 'Comedy', 'Comedy, Stand-up und Impro'),
+    'buehne': ('theater-show', 'Theater & Show', 'Theater, Musicals und Shows'), 'kunst': ('kunst-ausstellungen', 'Kunst & Ausstellungen', 'Ausstellungen, Kunst und Vernissagen'),
+    'fuehrig': ('fuehrungen-vortraege', 'Führungen & Vorträge', 'Führungen, Vorträge und Lesungen'), 'kurs': ('kurse-workshops', 'Kurse & Workshops', 'Kurse und Workshops'),
+    'food': ('essen-trinken', 'Essen & Trinken', 'Kulinarische Events, Tastings und Märkte'), 'sport': ('sport-gesundheit', 'Sport & Gesundheit', 'Sport, Yoga und Gesundheit'),
+    'familie': ('familie-kids', 'Familie & Kids', 'Events für Familien und Kinder'), 'freiziit': ('freizeit', 'Freizeit', 'Freizeit, Treffen und Community'),
+}
+KAT_DIRS = {v[0] for v in KATSEITEN.values()}
+MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+
+
+def kat_key(ev):
+    k = ev.get('sp_kat')
+    return k if k in KATSEITEN else 'freiziit'
+
+
+def kommend(termine):
+    """Nächster Termin ab heute; bei laufenden Events (z.B. Ausstellung) der laufende."""
+    for x in termine:
+        if (x.get('datum_start') or '') >= TODAY:
+            return x
+    return termine[-1]
+
+
+def mehr_block(kat, slug, liste):
+    """6 weitere Events derselben Kategorie + Link auf die Übersicht."""
+    pfad, name, _ = KATSEITEN[kat]
+    pos = next((i for i, x in enumerate(liste) if x[0] == slug), 0)
+    nb = [liste[(pos + i) % len(liste)] for i in range(1, min(7, len(liste)))]
+    li = ''.join(f'<li style="margin:0 0 8px"><a href="/events/{s}/" style="color:#e8e4d9">{_html.escape(e.get("titel") or "Event")}</a> <span style="color:#999">· {_html.escape(fmt_date(e))}</span></li>'
+                 for s, e in nb)
+    return ('<!-- SP_MEHR v1 --><section style="max-width:900px;margin:40px auto;padding:0 20px;font-family:\'DM Mono\',monospace;font-size:13px;line-height:1.6;color:#e8e4d9">'
+            f'<h2 style="font-size:16px;font-weight:500;margin:0 0 12px">Weitere Events: {_html.escape(name)}</h2><ul style="list-style:none;margin:0 0 14px;padding:0">{li}</ul>'
+            f'<a href="/events/{pfad}/" style="color:#c8ff00">Alle {_html.escape(name)} in Zürich →</a></section>\n')
+
+
+def write_kat_pages(nach_kat):
+    nav_alle = [(v[0], v[1]) for k, v in KATSEITEN.items() if nach_kat.get(k)]
+    for kat, (pfad, name, wort) in KATSEITEN.items():
+        liste = nach_kat.get(kat) or []
+        monate, items = {}, []
+        for i, (s, e) in enumerate(liste):
+            d = max(e.get('datum_start') or TODAY, TODAY)[:7]
+            wann = fmt_date(e) if (e.get('datum_start') or '') >= TODAY else 'läuft bereits'
+            us = (e.get('uhrzeit_start') or '')[:5]
+            if us and us != '00:00' and (e.get('datum_start') or '') >= TODAY:
+                wann += f' · {us}'
+            meta = ' · '.join(str(x) for x in [wann, e.get('venue_name'), f"Kreis {e['kreis']}" if e.get('kreis') else None] if x)
+            monate.setdefault(d, []).append(f'<li><a href="/events/{s}/">{_html.escape(e.get("titel") or "Event")}</a><span>{_html.escape(meta)}</span></li>')
+            if i < 100:
+                items.append({"@type": "ListItem", "position": i + 1, "name": e.get('titel') or 'Event', "url": f"https://depuls.ch/events/{s}/"})
+        bloecke = ''.join(f'<h2>{MONATE[int(m[5:7]) - 1]} {m[:4]}</h2><ul class="l">{"".join(v)}</ul>' for m, v in sorted(monate.items()))
+        if not bloecke:
+            bloecke = '<p class="i">Im Moment ist hier nichts angekündigt. Schau bei den anderen Kategorien vorbei.</p>'
+        nav = ''.join(f'<a href="/events/{p}/"{" class=on" if p == pfad else ""}>{_html.escape(n)}</a>' for p, n in nav_alle)
+        n = _html.escape(name)
+        titel = f'{n} in Zürich: alle Termine | Stadtpuls'
+        desc = _html.escape(f'{wort} in Zürich: {len(liste)} kommende Events mit Datum, Ort und Kreis. Jede Nacht aktualisiert.')
+        url = f'https://depuls.ch/events/{pfad}/'
+        ld = json.dumps([{"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{name} in Zürich", "url": url, "inLanguage": "de-CH",
+                          "mainEntity": {"@type": "ItemList", "numberOfItems": len(liste), "itemListElement": items}},
+                         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                             {"@type": "ListItem", "position": 1, "name": "Stadtpuls", "item": "https://depuls.ch/"},
+                             {"@type": "ListItem", "position": 2, "name": "Events", "item": "https://depuls.ch/events.html"},
+                             {"@type": "ListItem", "position": 3, "name": name, "item": url}]}], ensure_ascii=False).replace('</', '<\\/')
+        page = f"""<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{titel}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{titel}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Stadtpuls">
+<meta property="og:image" content="https://depuls.ch/og-events.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-height:100vh}}
+header{{padding:18px 22px;border-bottom:1px solid #14141f}}
+main{{max-width:900px;margin:0 auto;padding:44px 22px 70px}}
+.e{{font-size:12px;color:#ff2d00}}.e a{{color:inherit;text-decoration:none}}
+h1{{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(40px,9vw,76px);line-height:.95;margin:14px 0 0;overflow-wrap:anywhere}}
+h1 span{{color:#ff2d00;display:block}}
+.i{{font-size:14px;line-height:1.7;color:#bdb9ae;margin-top:18px;max-width:600px}}
+.k{{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}}
+.k a{{border:1px solid #ffffff2e;border-radius:30px;padding:10px 14px;font-size:13px;color:#e8e4d9;text-decoration:none}}
+.k a.on{{background:#c8ff00;border-color:#c8ff00;color:#04040a}}
+h2{{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:28px;color:#c8ff00;margin:44px 0 8px}}
+.l{{list-style:none}}.l li{{padding:13px 0;border-bottom:1px solid #ffffff14}}
+.l a{{display:block;font-size:15px;line-height:1.45;color:#ffffff;text-decoration:none}}.l a:hover{{color:#ff2d00}}
+.l span{{display:block;font-size:12px;line-height:1.5;color:#a5a196;margin-top:4px}}
+.c{{display:inline-block;margin-top:40px;color:#c8ff00;font-size:14px}}
+footer{{padding:20px 22px;border-top:1px solid #14141f;font-size:12px;color:#8a8778}}footer a{{color:inherit}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-R1B1HL5W61');</script>
+</head>
+<body>
+<!-- SP_KATSEITEN v1 -->
+<header><a href="/">STADTPULS</a></header>
+<main>
+<p class="e"><a href="/events.html">Events</a> › {n}</p>
+<h1>{n}<span>in Zürich</span></h1>
+<p class="i">{_html.escape(wort)} in Zürich: {len(liste)} kommende Events mit Datum, Ort und Kreis. Jede Nacht aktualisiert.</p>
+<nav class="k" aria-label="Event-Kategorien">{nav}</nav>
+{bloecke}
+<a class="c" href="/events/iigeh/">Eigenen Event gratis eintragen →</a>
+</main>
+<footer>© 2026 depuls.ch · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/agb.html">AGB</a></footer>
+</body>
+</html>
+"""
+        os.makedirs(os.path.join(OUT_DIR, pfad), exist_ok=True)
+        open(os.path.join(OUT_DIR, pfad, 'index.html'), 'w', encoding='utf-8').write(page)
+    return len(nav_alle)
+
+
 def main():
     base = (f"/rest/v1/eventfrog_events?select=id,ef_id,titel,beschreibung,datum_start,datum_ende,"
             f"uhrzeit_start,uhrzeit_ende,veranstalter,bild_credit,venue_name,adresse,plz,kreis,eintritt_typ,ticket_url,bild_url,aktiv,sp_kat"
@@ -309,10 +436,19 @@ def main():
     links = {}
     valid = set()
     stubs = 0
+    nach_kat = {}
     for key, termine in series.items():
         termine.sort(key=lambda x: (x.get('datum_start') or '', x.get('uhrzeit_start') or ''))
+        nach_kat.setdefault(kat_key(termine[0]), []).append((series_slug(termine[0]), kommend(termine)))
+    for v in nach_kat.values():
+        v.sort(key=lambda x: (max(x[1].get('datum_start') or '', TODAY), x[1].get('uhrzeit_start') or '', x[0]))
+    for key, termine in series.items():
         main_ev = termine[0]
         html_out, slug, url_path = render_page(template, main_ev, termine)
+        _k = kat_key(main_ev)
+        _f = html_out.rfind('<footer>')
+        if _f > 0:
+            html_out = html_out[:_f] + mehr_block(_k, slug, nach_kat[_k]) + html_out[_f:]
         valid.add(slug)
         d = os.path.join(OUT_DIR, slug)
         os.makedirs(d, exist_ok=True)
@@ -330,17 +466,27 @@ def main():
                 valid.add(old)
                 stubs += 1
 
-    removed = 0
+    removed = behalten = 0
     if os.path.isdir(OUT_DIR):
         for name in os.listdir(OUT_DIR):
             full = os.path.join(OUT_DIR, name)
-            if os.path.isdir(full) and name not in valid and name != 'iigeh':
+            if os.path.isdir(full) and name not in valid and name != 'iigeh' and name not in KAT_DIRS:
+                # SP_ALTLINK v1: Tag isch verbii, aber d Serie lauft wiiter -> Wiiterleitig behalte (kei 404 bi Google)
+                try:
+                    _z = re.search(r'http-equiv="refresh" content="0; url=/events/([^/"]+)/"', open(os.path.join(full, 'index.html'), encoding='utf-8').read(3000))
+                except OSError:
+                    _z = None
+                if _z and _z.group(1) in valid:
+                    behalten += 1
+                    continue
                 shutil.rmtree(full)
                 removed += 1
 
     open('event-links.js', 'w', encoding='utf-8').write('window.SP_EVENT_LINKS=' + json.dumps(links, ensure_ascii=False) + ';')
     open('event-links.json', 'w', encoding='utf-8').write(json.dumps(links, ensure_ascii=False))
     write_fast_list(links)
+    n_kat = write_kat_pages(nach_kat)
+    print(f"generate_event_pages.py: {n_kat} Kategorie-Seiten, {behalten} alte Adressen laufender Serien behalten.")
 
     print(f"generate_event_pages.py: {len(series)} Event-Seiten (Serien) aus {len(evs)} Terminen, "
           f"{stubs} Weiterleitungen, {removed} veraltete entfernt, Kategorie-Filter {'aktiv' if has_kat else 'AUS (sp_kat fehlt)'}.")

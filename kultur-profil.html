@@ -493,8 +493,7 @@ function isOffe(oz){
 
 function updateSEO(l,sub){
   const title=l.name+' — '+sub.n+' Kreis '+(l.kreis||'?')+' | Stadtpuls Zürich';
-  document.title=title;
-  document.getElementById('page-title').textContent=title;
+  if(!document.body.dataset.locationId){document.title=title;document.getElementById('page-title').textContent=title;}
   if(!document.body.dataset.locationId){
     const c=document.getElementById('page-canonical'); if(c) c.href=spLocUrl(l.id);
     const ogt=document.getElementById('og-title'); if(ogt) ogt.content=title;
@@ -507,7 +506,7 @@ function updateSEO(l,sub){
     "@type":sub.schema||"TouristAttraction",
     "name":l.name||"",
     "description":l.beschreibung||"",
-    "url":"https://depuls.ch/kultur-profil.html?id="+l.id,
+    "url":spLocUrl(l.id),
     "address":{"@type":"PostalAddress","streetAddress":l.adresse||"","postalCode":l.plz||"","addressLocality":"Zürich","addressCountry":"CH"},
     "telephone":l.telefon||"",
     "image":l.bild_url||""

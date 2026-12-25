@@ -185,6 +185,14 @@ def sub_de(rows):
     return rows
 
 
+
+# SP_TYP v1 (25.12.2026): schöni Typen-Name für Titel und Listene
+TYP = {'cafe': 'Café', 'italienisch': 'Italienisches Restaurant', 'restaurant': 'Restaurant', 'schweizer': 'Schweizer Restaurant', 'asiatisch': 'Asiatisches Restaurant', 'mediterran': 'Mediterranes Restaurant', 'american': 'Burger & American', 'vegetarisch': 'Vegetarisches Restaurant', 'gourmet': 'Gourmet-Restaurant', 'bistro': 'Bistro', 'nahost': 'Orientalisches Restaurant', 'fisch': 'Fischrestaurant', 'spanisch': 'Spanisches Restaurant', 'französisch': 'Französisches Restaurant', 'mexikanisch': 'Mexikanisches Restaurant', 'bar': 'Bar', 'restbar': 'Restaurant & Bar', 'weinbar': 'Weinbar', 'quartierbar': 'Quartierbar', 'hotelbar': 'Hotelbar', 'pub': 'Pub', 'jazz': 'Jazz & Live-Musik', 'hiphop': 'Hip-Hop-Club', 'techno': 'Techno-Club', 'party': 'Club', 'casino': 'Casino', 'mode': 'Mode & Boutique', 'shopping': 'Laden', 'uhren': 'Uhren & Schmuck', 'food': 'Delikatessen', 'souvenirs': 'Souvenirs', 'markt': 'Markt', 'velo': 'Velo', 'swissmade': 'Swiss Made & Design', 'mall': 'Einkaufszentrum', 'vintage': 'Vintage & Secondhand', 'kultur': 'Kulturort', 'theater': 'Theater', 'musik': 'Konzertort', 'film': 'Kino & Film', 'museum': 'Museum', 'galerie': 'Galerie'}
+def typ_name(s, ersatz):
+    s = str(s or "").strip()
+    return TYP.get(s.lower()) or (s[:1].upper() + s[1:] if s else ersatz)
+
+
 def fetch(path):
     req = urllib.request.Request(SU + path, headers={"apikey": SK, "Authorization": "Bearer " + SK})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -304,9 +312,9 @@ def render_page(template, loc, cat_key, cfg):
     name_esc = _html.escape(name)
     kreis = loc.get('kreis') or '?'
     sub_defaults = {'gastro': 'Restaurant', 'shopping': 'Laden', 'nachtleben': 'Club', 'kultur': 'Kultur-Ort'}
-    sub = loc.get('subkategorie') or sub_defaults.get(cat_key, 'Lokal')
+    sub = typ_name(loc.get('subkategorie'), sub_defaults.get(cat_key, 'Lokal'))
     sub_esc = _html.escape(sub)
-    title = f"{name_esc} — {sub_esc} Kreis {kreis}{cfg['title_suffix']}"
+    title = f"{name_esc}: {sub_esc} in Zürich, Kreis {kreis} | Stadtpuls" if str(kreis) != '?' else f"{name_esc}: {sub_esc} in Zürich | Stadtpuls"
     beschreibung_raw = (loc.get('beschreibung_kurz') or loc.get('beschreibung') or '').strip()
     desc_short = beschreibung_raw[:160] if beschreibung_raw else f"{name} — {sub} in Zürich, Kreis {kreis}. Details auf Stadtpuls."
     desc_esc = _html.escape(desc_short)
@@ -360,12 +368,14 @@ def render_page(template, loc, cat_key, cfg):
         "telephone": loc.get('telefon') or '', "image": bild,
     }
     if cat_key == 'gastro':
-        schema["servesCuisine"] = sub
+        _ku = str(loc.get('subkategorie') or sub)
+        _ku = _ku[:1].upper() + _ku[1:]
+        schema["servesCuisine"] = _ku
         schema["priceRange"] = "CHF"
     _psp, _pgal, _pk = _pro_daten(loc)
     if _psp:
         if cat_key == 'gastro':
-            schema["servesCuisine"] = [sub] + [x for x in _psp if x != sub]
+            schema["servesCuisine"] = [_ku] + [x for x in _psp if x != _ku]
         schema["keywords"] = ', '.join(_psp)
     if _pgal:
         schema["image"] = [bild] + [u for u in _pgal if u != bild]
@@ -451,6 +461,16 @@ def render_page(template, loc, cat_key, cfg):
                     _seen.add(x[0]); _uniq.append(x)
             rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Mehr {_NB_LABEL.get(cat_key, "Lokal")} im Kreis {kreis}</h3><ul style="font-size:13px;line-height:1.6;margin:0;padding-left:18px">'
                           + ''.join(f'<li><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> · {_html.escape(x[3])}</li>' for x in _uniq) + '</ul>')
+        _ff = out.rfind('<footer>')
+        if _ff > 0:  # SP_MEHR v1: feschti Links (bliibed au, wenn s JS s Profil ufbaut)
+            _nl = {'gastro': 'Gastro', 'nachtleben': 'Nachtleben', 'shopping': 'Shopping', 'kultur': 'Kultur'}.get(cat_key, 'Lokale')
+            _li = ''.join(f'<li style="margin:0 0 8px"><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> <span style="color:#999">· {_html.escape(x[3])}</span></li>' for x in (_uniq if _nb else []))
+            _kr = f'/{cat_key}/kreis-{kreis}/'
+            _ue = f'<a href="{_kr}" style="color:#c8ff00">{_nl} im Kreis {kreis} →</a> &nbsp; ' if os.path.exists(_kr.strip('/') + '/index.html') else ''
+            _mehr = ('<!-- SP_MEHR v1 --><section style="max-width:900px;margin:40px auto;padding:0 20px;font-family:\'DM Mono\',monospace;font-size:13px;line-height:1.6;color:#e8e4d9">'
+                     + (f'<h2 style="font-size:16px;font-weight:500;margin:0 0 12px">In der Nähe, Kreis {kreis}</h2><ul style="list-style:none;margin:0 0 14px;padding:0">{_li}</ul>' if _li else '')
+                     + f'{_ue}<a href="/{cat_key}.html" style="color:#c8ff00">Alles zu {_nl} in Zürich →</a></section>\n')
+            out = out[:_ff] + _mehr + out[_ff:]
         fallback = (
             f'<div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;'
             f'font-family:\'DM Mono\',monospace;color:#e8e4d9">'
@@ -494,7 +514,7 @@ def main():
         # SP_SSR_RICH v1: Nachbar-Lokal pro Kreis (für interni Links)
         for l in locs:
             if l.get('id') and l.get('name'):
-                _sub = l.get('subkategorie') or ''
+                _sub = typ_name(l.get('subkategorie'), '')
                 NEARBY.setdefault((cat_key, str(l.get('kreis') or '?')), []).append(
                     (l['id'], l['name'], f"/{cfg['out_dir']}/{loc_slug(l, cat_key)}/", _sub))
 

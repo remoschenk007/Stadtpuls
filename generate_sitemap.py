@@ -28,6 +28,7 @@ PAGES = ['','gastro.html','nachtleben.html','events.html','shopping.html','kultu
  'wohnungstausch/','mobilitaet.html','gps.html','partners.html','tuuschi.html','mitmache/','events/iigeh/']
 # SP_SITEMAP v2 (25.12.2026): Seiten im Bau (dating, quartiere, musik, jobs, community) gehören nicht hinein
 import glob as _g
+PAGES += [f'events/{k}/' for k in ('konzerte','party','klassik-oper','comedy','theater-show','kunst-ausstellungen','fuehrungen-vortraege','kurse-workshops','essen-trinken','sport-gesundheit','familie-kids','freizeit') if __import__('os').path.exists(f'events/{k}/index.html')]
 PAGES += sorted(p.replace('index.html','') for b in ('gastro','nachtleben','kultur','shopping') for p in _g.glob(b+'/kreis-*/index.html'))  # nur real existierende Kreis-Seiten (nöd Events, wo zfällig mit kreis- afanged)
 open('sitemap-pages.xml','w',encoding='utf-8').write(urlset([(BASE+p, TODAY) for p in PAGES]))
 print(f"sitemap-pages.xml: {len(PAGES)} URLs")

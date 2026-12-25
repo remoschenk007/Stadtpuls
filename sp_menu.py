@@ -189,6 +189,16 @@ RAIMONDO = ('<a href="https://www.byraimondo.com" target="_blank" rel="noopener"
 FTK_RE = re.compile(r'\s*<div class="ftk">\s*<div class="fti">.*?</div>\s*</div>', re.S)
 
 
+ROOT_PAGES = {f for f in os.listdir('.') if f.endswith('.html')}
+
+
+def fix_links(s):
+    """SP_LINKS v1 (25.12.2026): relativi Links wie href="gastro.html" gönd i Unterordner is Leere -> immer absolut."""
+    s = re.sub(r'(<a\b[^>]*\bhref=")([a-z0-9-]+\.html)(?=["?#])', lambda m: m.group(1) + '/' + m.group(2) if m.group(2) in ROOT_PAGES else m.group(0), s)
+    s = re.sub(r'(<a\b[^>]*\bhref=")/news\.html"', r'\1/news/"', s)
+    return re.sub(r'(<a\b[^>]*\bhref=")/index\.html"', r'\1/"', s)
+
+
 def clean_footer(s):
     s = FOOTER_DROP.sub('', s)
     s = s.replace('<span>AGB</span> · ', '')
@@ -259,6 +269,7 @@ def process(path, rel):
     s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tauschbörse Tuuschi</a>', s)
     s = s.replace('>News &amp; Stories</a>', '>News &amp; Storys</a>').replace('>News & Stories</a>', '>News & Storys</a>')
     s = clean_footer(s)
+    s = fix_links(s)
     i = s.lower().rfind("</body>")
     s = s[:i] + overlay(rel) + "\n" + s[i:]
     if s != orig:

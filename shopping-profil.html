@@ -610,6 +610,7 @@ async function loadProfil(){
     const data=await r.json();
     if(!data?.length){showError('Laden nicht gefunden');return;}
     const l=data[0];
+    if(!document.body.dataset.locationId&&window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id]){location.replace(window.SP_LOCATION_LINKS[l.id]);return;} // SP_PRETTY_LOC v2: alti ?id=-Adrässe -> schöni Adrässe
     renderProfil(l);
     // Ähnliche laden
     const sid=parseInt(l.zt_subkategorie_id)||164;
@@ -649,7 +650,7 @@ function renderProfil(l){
   const jnyLngArg=(typeof l.lng==='number')?l.lng:'null';
   const jnyOnclick=`jnyStart('${l.id}',${jnyLatArg},${jnyLngArg})`;
 
-  document.title=`${l.name} — Shopping Zürich | Stadtpuls`;
+  if(!document.body.dataset.locationId)document.title=`${l.name} — Shopping Zürich | Stadtpuls`;
   document.getElementById('bc-name').textContent=l.name;
   spClaim(l.id,'location',l.name,l.kreis); // SP_BOOST Claim
 

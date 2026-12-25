@@ -168,7 +168,7 @@ def story_card(k, o):
     kat=o.get("kategorie") or "Quartier"; kat={"Nachtlebe":"Nachtleben","Eröffnig":"Eröffnung"}.get(kat,kat)
     autor=o.get("autor") or "@stadtpuls"
     slug=o.get("slug") or slugify(titel)
-    surl=f"/kreis-{k}/news/{slug}"
+    surl=f"/kreis-{k}/news/{slug}/"
     alt=f"{titel} / Stadtpuls Kreis {k} Zürich"
     img=o.get("bild_url") or ""
     imgtag=f'<img class="cimg" src="{esc(img)}" alt="{esc(alt)}" loading="lazy">' if img else ""
@@ -183,7 +183,7 @@ def faq_schema(faq):
 def breadcrumb_schema(k):
     return json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Stadtpuls","item":SITE},
-        {"@type":"ListItem","position":2,"name":"News","item":SITE+"/news"},
+        {"@type":"ListItem","position":2,"name":"News","item":SITE+"/news/"},
         {"@type":"ListItem","position":3,"name":f"News Kreis {k} Zürich","item":f"{SITE}/kreis-{k}/news/"}]}, ensure_ascii=False)
 
 def collection_schema(k, stories):
@@ -192,7 +192,7 @@ def collection_schema(k, stories):
     for i,o in enumerate(stories):
         titel=o.get("titel") or o.get("title") or "Ohne Titel"
         slug=o.get("slug") or slugify(titel)
-        items.append({"@type":"ListItem","position":i+1,"name":titel,"url":f"{SITE}/kreis-{k}/news/{slug}"})
+        items.append({"@type":"ListItem","position":i+1,"name":titel,"url":f"{SITE}/kreis-{k}/news/{slug}/"})
     return json.dumps({"@context":"https://schema.org","@type":"CollectionPage",
         "name":f"News Kreis {k} Zürich","url":f"{SITE}/kreis-{k}/news/","inLanguage":"de-CH",
         "isPartOf":{"@type":"WebSite","name":"Stadtpuls","url":SITE},
@@ -492,7 +492,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1);margin-top:40p
 <button class="sp-nav-burger" onclick="spNavToggle()" aria-label="Menü"><span></span><span></span><span></span></button>
 </nav>
 <div class="wrap">
-  <div class="crumb"><a href="/">Stadtpuls</a> › <a href="news.html">News</a> › <a href="/kreis-__K__/news/">Kreis __K__</a> › <span>__H1__</span></div>
+  <div class="crumb"><a href="/">Stadtpuls</a> › <a href="/news/">News</a> › <a href="/kreis-__K__/news/">Kreis __K__</a> › <span>__H1__</span></div>
   <article>
     <span class="art-tag">KREIS __K__ · __NAME__ · __KAT__</span>
     <h1 class="art">__H1__</h1>
@@ -552,16 +552,16 @@ def story_page(k, o):
     slug=o.get("slug") or slugify(titel)
     img=o.get("bild_url") or ""
     date=iso_date(o)
-    canon=f"{SITE}/kreis-{k}/news/{slug}"
+    canon=f"{SITE}/kreis-{k}/news/{slug}/"
     alt=f"{titel} / Stadtpuls Kreis {k} Zürich"
     plain=re.sub(r"\s+"," ",inhalt or teaser or "").strip()
     wordcount=len(plain.split())
     kws=keywords_for(k,kat)
     author_obj={"@type":"Organization","name":autor} if autor.lower().startswith("redakt") else {"@type":"Person","name":autor}
-    na={"@context":"https://schema.org","@type":"NewsArticle","headline":titel[:110],"description":(teaser or titel)[:250],"datePublished":date,"dateModified":date,"articleSection":kat,"inLanguage":"gsw-CH","isAccessibleForFree":True,"wordCount":wordcount,"keywords":kws,"articleBody":plain,"author":author_obj,"publisher":{"@type":"Organization","name":"Stadtpuls","url":SITE,"logo":{"@type":"ImageObject","url":SITE+"/favicon.svg"}},"contentLocation":{"@type":"Place","name":f"Kreis {k}, Zürich","address":{"@type":"PostalAddress","addressLocality":"Zürich","addressRegion":"ZH","addressCountry":"CH"}},"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1.art",".tldr"]},"mainEntityOfPage":{"@type":"WebPage","@id":canon},"url":canon}
+    na={"@context":"https://schema.org","@type":"NewsArticle","headline":titel[:110],"description":(teaser or titel)[:250],"datePublished":date,"dateModified":date,"articleSection":kat,"inLanguage":"de-CH","isAccessibleForFree":True,"wordCount":wordcount,"keywords":kws,"articleBody":plain,"author":author_obj,"publisher":{"@type":"Organization","name":"Stadtpuls","url":SITE,"logo":{"@type":"ImageObject","url":SITE+"/favicon.svg"}},"contentLocation":{"@type":"Place","name":f"Kreis {k}, Zürich","address":{"@type":"PostalAddress","addressLocality":"Zürich","addressRegion":"ZH","addressCountry":"CH"}},"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1.art",".tldr"]},"mainEntityOfPage":{"@type":"WebPage","@id":canon},"url":canon}
     if img: na["image"]=[img]
     faq_json=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d["faq"]]},ensure_ascii=False)
-    bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stadtpuls","item":SITE},{"@type":"ListItem","position":2,"name":"News","item":SITE+"/news"},{"@type":"ListItem","position":3,"name":f"News Kreis {k} Zürich","item":f"{SITE}/kreis-{k}/news/"},{"@type":"ListItem","position":4,"name":titel,"item":canon}]}
+    bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Stadtpuls","item":SITE},{"@type":"ListItem","position":2,"name":"News","item":SITE+"/news/"},{"@type":"ListItem","position":3,"name":f"News Kreis {k} Zürich","item":f"{SITE}/kreis-{k}/news/"},{"@type":"ListItem","position":4,"name":titel,"item":canon}]}
     imgtag=f'<img class="hero-img" src="{esc(img)}" alt="{esc(alt)}" loading="lazy">' if img else ""
     body=render_body(inhalt,teaser)
     tldr=f'<div class="tldr"><span class="l">Kurz &amp; knapp</span><p>{linkify(esc(teaser))}</p></div>' if teaser else ""

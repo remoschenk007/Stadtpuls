@@ -55,6 +55,14 @@ def sub_de(rows):
     return rows
 
 
+
+# SP_TYP v1 (25.12.2026): schöni Typen-Name für Titel und Listene
+TYP = {'cafe': 'Café', 'italienisch': 'Italienisches Restaurant', 'restaurant': 'Restaurant', 'schweizer': 'Schweizer Restaurant', 'asiatisch': 'Asiatisches Restaurant', 'mediterran': 'Mediterranes Restaurant', 'american': 'Burger & American', 'vegetarisch': 'Vegetarisches Restaurant', 'gourmet': 'Gourmet-Restaurant', 'bistro': 'Bistro', 'nahost': 'Orientalisches Restaurant', 'fisch': 'Fischrestaurant', 'spanisch': 'Spanisches Restaurant', 'französisch': 'Französisches Restaurant', 'mexikanisch': 'Mexikanisches Restaurant', 'bar': 'Bar', 'restbar': 'Restaurant & Bar', 'weinbar': 'Weinbar', 'quartierbar': 'Quartierbar', 'hotelbar': 'Hotelbar', 'pub': 'Pub', 'jazz': 'Jazz & Live-Musik', 'hiphop': 'Hip-Hop-Club', 'techno': 'Techno-Club', 'party': 'Club', 'casino': 'Casino', 'mode': 'Mode & Boutique', 'shopping': 'Laden', 'uhren': 'Uhren & Schmuck', 'food': 'Delikatessen', 'souvenirs': 'Souvenirs', 'markt': 'Markt', 'velo': 'Velo', 'swissmade': 'Swiss Made & Design', 'mall': 'Einkaufszentrum', 'vintage': 'Vintage & Secondhand', 'kultur': 'Kulturort', 'theater': 'Theater', 'musik': 'Konzertort', 'film': 'Kino & Film', 'museum': 'Museum', 'galerie': 'Galerie'}
+def typ_name(s, ersatz):
+    s = str(s or "").strip()
+    return TYP.get(s.lower()) or (s[:1].upper() + s[1:] if s else ersatz)
+
+
 def fetch(path):
     req = urllib.request.Request(SU + path, headers={"apikey": SK, "Authorization": "Bearer " + SK})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -182,18 +190,23 @@ def _sp_label(l):
     return ''
 qde_map = {1:'Altstadt und City',2:'Enge und Wollishofen',3:'Wiedikon',4:'Langstrasse',5:'Industriequartier',6:'Unterstrass und Oberstrass',7:'Hottingen und Fluntern',8:'Seefeld',9:'Altstetten und Albisrieden',10:'Höngg und Wipkingen',11:'Oerlikon und Affoltern',12:'Schwamendingen'}
 for kat, K in KATEGORIEN.items():
+  # nur uf Kreis-Siite verlinke, wo's git (susch tote Links)
+  _zahl = {}
+  for _x in fetch(f"/rest/v1/locations?select=id,kreis&kategorie=eq.{kat}&aktiv=eq.true&limit=1000"):
+      _zahl[_x.get('kreis')] = _zahl.get(_x.get('kreis'), 0) + 1
+  _DA = {k for k in KREIS if _zahl.get(k, 0) >= MIN_LOKALE}
   for n, (qname, intro) in KREIS.items():
     locs = fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count,boost_tier,boost_until,pro_bis,quelle&kategorie=eq.{kat}&aktiv=eq.true&kreis=eq.{n}&order=rating.desc.nullslast,rating_count.desc.nullslast&limit=500")
-    locs = sorted(locs, key=_sp_key)[:10]
+    locs = sorted(locs, key=_sp_key)[:80]  # alli Lokal vom Kreis (vorher 10) — so sind sie für Google verlinkt
     if len(locs) < MIN_LOKALE:
         print(f"SKIP {kat}/kreis-{n}: nur {len(locs)} Lokal (< {MIN_LOKALE})")
         continue
     rows, items = [], []
     for i, l in enumerate(locs):
         name = esc(l.get('name') or '')
-        sub = esc(l.get('subkategorie') or 'Lokal')
+        sub = esc(typ_name(l.get('subkategorie'), 'Lokal'))
         r = l.get('rating')
-        rtxt = f"★ {r:.1f}" if r else "—"
+        rtxt = f"★ {r:.1f}" if r else ""
         href = K['profil'](l)
         rows.append(f'  <a class="loc" href="{href}"><span><b>{name}</b>{_sp_label(l)}<br><span class="sub">{sub}</span></span><span class="r">{rtxt}</span></a>')
         items.append({"@type":"ListItem","position":i+1,"name":l.get('name') or '',"url":D+href})
@@ -213,7 +226,7 @@ for kat, K in KATEGORIEN.items():
         {"@type":"ListItem","position":2,"name":K['titel'],"item":f"{D}/{K['pfad']}.html"},
         {"@type":"ListItem","position":3,"name":f"Kreis {n}","item":f"{D}/{K['pfad']}/kreis-{n}/"}]},
     ]
-    grid = '\n'.join(f'    <a href="/{K["pfad"]}/kreis-{k}/">KREIS {k}</a>' for k in KREIS if k != n)
+    grid = '\n'.join(f'    <a href="/{K["pfad"]}/kreis-{k}/">KREIS {k}</a>' for k in KREIS if k != n and k in _DA)
     out = TPL.format(N=n, QNAME=esc(qname), QNAME_DE=esc(qde), INTRO=esc(intro), D=D,
                      LD=json.dumps(ld, ensure_ascii=False), LOCS='\n'.join(rows),
                      FAQ=faq_html, GRID=grid, SLO=K['slo'], H1=K['h1'], LISTE={'gastro':'Restaurants &amp; Bars','nachtleben':'Bars &amp; Clubs','shopping':'Läden','kultur':'Kultur-Orte'}[kat])
@@ -252,7 +265,7 @@ for _kat, _K in KATEGORIEN.items():
     _items = []
     for _l in _top:
         _nm = esc(_l.get('name') or 'Lokal')
-        _sub = esc(_l.get('subkategorie') or _K['titel'])
+        _sub = esc(typ_name(_l.get('subkategorie'), _K['titel']))
         _kr = _l.get('kreis') or '?'
         _url = _K['profil'](_l)
         _items.append(

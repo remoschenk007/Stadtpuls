@@ -478,7 +478,7 @@ function isOffe(oz){
 
 function updateSEO(l,sub){
   const title=l.name+' — '+sub.n+' Kreis '+(l.kreis||'?')+' | Stadtpuls Zürich';
-  document.title=title;
+  if(!document.body.dataset.locationId)document.title=title; // statischi Siite het scho de guet Titel
   document.getElementById('page-desc').content=l.beschreibung_kurz||l.beschreibung||l.name+' in Zürich';
   // SCHEMA — alle double quotes, kein Encoding-Bug
   const schema={
@@ -486,7 +486,7 @@ function updateSEO(l,sub){
     "@type": "NightClub",
     "name": l.name||"",
     "description": l.beschreibung||"",
-    "url": "https://depuls.ch/nachtleben-profil.html?id="+l.id,
+    "url": "https://depuls.ch"+((window.SP_LOCATION_LINKS||{})[l.id]||'/nachtleben-profil.html?id='+l.id),
     "address": {
       "@type": "PostalAddress",
       "streetAddress": l.adresse||"",
@@ -712,6 +712,7 @@ async function loadProfil(){
       return;
     }
     const l=data[0];
+    if(!document.body.dataset.locationId&&window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id]){location.replace(window.SP_LOCATION_LINKS[l.id]);return;} // SP_PRETTY_LOC v2: alti ?id=-Adrässe -> schöni Adrässe
     let similar=[];
     try{
       const s1=await sbGet('locations?select=id,name,bild_url,zt_subkategorie_id,kreis,adresse,subkategorie&kategorie=eq.nachtleben&aktiv=eq.true&zt_subkategorie_id=eq.'+l.zt_subkategorie_id+'&id=neq.'+l.id+'&limit=3');
