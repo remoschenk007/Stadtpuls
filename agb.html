@@ -36,7 +36,7 @@
 </head>
 <body>
 
-<header class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></header>
+<header class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startseite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffnen" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></header>
 
 <main>
   <!-- SP_LEGAL v2 (18.12.2026) -->
@@ -143,10 +143,10 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
     <div class="fc">
       <h3>Mitmache</h3>
       <ul>
-        <li><a href="login.html">Einlogge</a></li>
-        <li><a href="login.html">Profil aalege</a></li>
-        <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
-        <li><a href="partners.html">Priise</a></li>
+        <li><a href="login.html">Anmelden</a></li>
+        <li><a href="login.html">Profil anlegen</a></li>
+        <li><a href="/tuuschi.html">Tauschbörse Tuuschi</a></li>
+        <li><a href="partners.html">Preise</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </div>
@@ -158,8 +158,8 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 </footer>
 
 
-<!-- SP_MENU v7 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+<!-- SP_MENU v8 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -181,6 +181,9 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 .spm-ov a:hover{color:#ff2d00}
 .spm-ov a.on{color:#ff2d00}
 .spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-ov a.spm-lok{margin-top:22px;padding:18px 0 4px;border-top:1px solid rgba(232,228,217,.28);border-bottom:none}
+.spm-ov a.spm-lok b{display:block;font-weight:900;font-size:26px;line-height:1.1;color:#00e0ff}
+.spm-ov a.spm-lok span{display:block;font-family:'DM Mono',monospace;font-style:normal;font-weight:500;font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;color:#bdb9ae;margin-top:5px}
 .spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
 @media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
 </style>

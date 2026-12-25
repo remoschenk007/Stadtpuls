@@ -277,7 +277,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px
 </head>
 <body data-event-id="f991178d-f6b2-4ab7-ab0e-5311b941eadb">
 
-<nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startsite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
+<nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startseite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffnen" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
 <div class="breadcrumb">
   <a class="bc-link" href="/index.html">HOME</a><span class="bc-sep">›</span>
@@ -300,8 +300,8 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px
 .sp-claim-btn:hover{background:#e8e4d9}
 </style>
 <div class="sp-claim" id="sp-claim" style="display:none">
-  <div class="sp-claim-txt">Bisch du de Veranstalter? Hol dir dini Platzierig — ganz obe i dinere Kategorie.</div>
-  <a class="sp-claim-btn" id="sp-claim-link" href="/platzierung.html">DAS ISCH MIS EVENT →</a>
+  <div class="sp-claim-txt">Bist du der Veranstalter? Hol dir deine Platzierung, ganz oben in deiner Kategorie.</div>
+  <a class="sp-claim-btn" id="sp-claim-link" href="/platzierung.html">DAS IST MEIN EVENT →</a>
 </div>
 <script>
 function spClaim(id,typ,name,kreis){try{
@@ -350,7 +350,7 @@ function isDates(ev){
 async function load(){
   const params=new URLSearchParams(window.location.search);
   const id=document.body.dataset.eventId||params.get('id')||params.get('slug');
-  if(!id){return showErr('Kei Event aagäh');}
+  if(!id){return showErr('Kein Event angegeben');}
 
   try{
     let r=await fetch(SU+'/rest/v1/eventfrog_events?ef_id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
@@ -359,7 +359,7 @@ async function load(){
       r=await fetch(SU+'/rest/v1/eventfrog_events?id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
       data=await r.json();
     }
-    if(!data.length)return showErr('Event nöd gfunde');
+    if(!data.length)return showErr('Event nicht gefunden');
     const ev=data[0];ev._k=gk(ev);
     if(!document.body.dataset.eventId && window.SP_EVENT_LINKS && window.SP_EVENT_LINKS[ev.id]){
       location.replace(window.SP_EVENT_LINKS[ev.id]); return; // SP_PRETTY v1 — alte URL -> huebsche URL
@@ -398,7 +398,7 @@ async function loadEngagement(){
   try{
     const s=await spStats('event',_bm.id); if(!s)return;
     const el=document.getElementById('eng-bar');
-    if(el) el.textContent=(s.views||0)+' Mal aagluegt die Wuche';
+    if(el) el.textContent=(s.views||0)+' Mal angesehen diese Woche';
   }catch(e){}
 }
 function downloadICS(){
@@ -422,14 +422,14 @@ function downloadICS(){
   if(window.spTrack)spTrack('calendar_add','event',_bm.id,{kategorie:'event'});
 }
 function setBmUI(btn,on){
-  btn.textContent=on?'❤️ GMERKT':'🤍 MERKE';
+  btn.textContent=on?'❤️ GEMERKT':'🤍 MERKEN';
   btn.classList.toggle('on',!!on);
 }
 async function toggleBm(){
   const btn=document.getElementById('bm-btn'); if(!btn||!_bm)return;
   if(!window.spBookmarkToggle)return;
   const r=await spBookmarkToggle('event',_bm.id,{kategorie:'event',kreis:_bm.kreis});
-  if(!r.ok){ if(r.reason==='login'){ if(confirm('Zum Merke muesch aagmäldet sii. Jetzt aamälde?')) location.href='login.html'; } return; }
+  if(!r.ok){ if(r.reason==='login'){ if(confirm('Zum Merken musst du angemeldet sein. Jetzt anmelden?')) location.href='login.html'; } return; }
   setBmUI(btn,r.bookmarked);
 }
 
@@ -457,7 +457,7 @@ function render(ev,similar,venueEvs=[]){
   const _td0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const _ev0=new Date(d.getFullYear(),d.getMonth(),d.getDate());
   const _diff=Math.round((_ev0-_td0)/864e5);
-  const _cd=_diff<0?'':(_diff===0?'HÜT':(_diff===1?'MORN':'NO '+_diff+' TÄG'));
+  const _cd=_diff<0?'':(_diff===0?'HEUTE':(_diff===1?'MORGEN':'NOCH '+_diff+' TAGE'));
 
   document.title=ev.titel+' — Event Zürich | Stadtpuls';
   document.getElementById('bc-title').textContent=ev.titel;
@@ -502,10 +502,9 @@ function render(ev,similar,venueEvs=[]){
   const kc=KC[k]?' '+KC[k]:'';
   const roadmapBox=`
     <div class="roadmap-box">
-      <div class="roadmap-lab">🔮 KUNTIG — SCHO IN ARBEIT</div>
-      <div class="roadmap-item"><span class="roadmap-ico">🎯</span><div><strong>Für dich empfohlen</strong>KI lernt dini Vorliebe automatisch</div></div>
-      <div class="roadmap-item"><span class="roadmap-ico">👥</span><div><strong>Wer geit no?</strong>Sieh wer scho gmerkt het, find Kreis-Fründe</div></div>
-      ${showDates?`<div class="roadmap-item"><span class="roadmap-ico">💘</span><div><strong>People & Dates</strong>Fürs Kennelerne <a href="/dating.html" style="color:#c084fc">→ jetzt scho da</a></div></div>`:''}
+      <div class="roadmap-lab">🔮 BALD — SCHON IN ARBEIT</div>
+      <div class="roadmap-item"><span class="roadmap-ico">🎯</span><div><strong>Für dich empfohlen</strong>Vorschläge nach deinen Vorlieben</div></div>
+      <div class="roadmap-item"><span class="roadmap-ico">👥</span><div><strong>Wer geht noch?</strong>Sieh, wie viele den Event gemerkt haben</div></div>
     </div>`;
 
   document.getElementById('page').innerHTML=`
@@ -541,23 +540,23 @@ function render(ev,similar,venueEvs=[]){
       ${ev.venue_name?`<div class="np-irow"><span class="np-k">Ort</span><span class="np-v">${ev.venue_name}</span></div>`:''}
       ${ev.adresse?`<div class="np-irow"><span class="np-k">Adrässe</span><span class="np-v">${ev.adresse}</span></div>`:''}
       ${ev.kreis?`<div class="np-irow"><span class="np-k">Kreis</span><span class="np-v">Kreis ${ev.kreis}</span></div>`:''}
-      <div class="np-irow"><span class="np-k">Iitritt</span><span class="np-v${isG?' np-open':''}">${isG?'Kostenlos':'Kostepflichtig'}</span></div>
+      <div class="np-irow"><span class="np-k">Eintritt</span><span class="np-v${isG?' np-open':''}">${isG?'Kostenlos':'Kostenpflichtig'}</span></div>
       ${ev.veranstalter?`<div class="np-irow"><span class="np-k">Veranstalter</span><span class="np-v">${_plain(ev.veranstalter)}</span></div>`:''}
     </div>
     <div class="np-mini">
-      <a href="#" data-sp-herz data-typ="event" data-id="${ev.id}" data-kat="event" data-kreis="${ev.kreis||''}"><span class="np-mic">♡</span>Merke</a>
+      <a href="#" data-sp-herz data-typ="event" data-id="${ev.id}" data-kat="event" data-kreis="${ev.kreis||''}"><span class="np-mic">♡</span>Merken</a>
       <a onclick="downloadICS()"><span class="np-mic">📅</span>Kalender</a>
-      <a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert('Link kopiert!')}"><span class="np-mic">↗</span>Teile</a>
+      <a onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert('Link kopiert!')}"><span class="np-mic">↗</span>Teilen</a>
       <a onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(ev.adresse||ev.venue_name||'Zürich')}','_blank')"><span class="np-mic">📍</span>Route</a>
     </div>
     <div class="np-claim">
-      <div class="np-claim-t">Bisch du de Veranstalter?</div>
-      <div class="np-claim-s">Push dis Event ganz nach obe — meh Sichtbarkeit i de Event-Liste.</div>
+      <div class="np-claim-t">Bist du der Veranstalter?</div>
+      <div class="np-claim-s">Push deinen Event ganz nach oben: mehr Sichtbarkeit in der Event-Liste.</div>
       <div class="np-claim-b">
         <a class="np-cb red" href="/platzierung.html?id=${encodeURIComponent(ev.id)}&typ=event&name=${encodeURIComponent(ev.titel)}&kreis=${encodeURIComponent(ev.kreis||'')}">★ Event pushe</a>
       </div>
     </div>
-    <a class="np-back" href="/events.html">← Zrugg zu de Events</a>
+    <a class="np-back" href="/events.html">← Zurück zu den Events</a>
   </aside>
   </div></div>`;
 
@@ -569,7 +568,7 @@ function showErr(msg){
     <div class="error-wrap">
       <div class="error-title">404</div>
       <div class="error-sub">${msg}</div>
-      <a class="error-back" href="/events.html">← ZRUGG ZU DE EVENTS</a>
+      <a class="error-back" href="/events.html">← ZURÜCK ZU DEN EVENTS</a>
     </div>`;
 }
 
@@ -618,12 +617,12 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
       </ul>
     </div>
     <div class="fc">
-      <h5>Mitmache</h5>
+      <h5>Mitmachen</h5>
       <ul>
-        <li><a href="/login.html">Einlogge</a></li>
-        <li><a href="/login.html">Profil aalege</a></li>
-        <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
-        <li><a href="/partners.html">Priise</a></li>
+        <li><a href="/login.html">Anmelden</a></li>
+        <li><a href="/login.html">Profil anlegen</a></li>
+        <li><a href="/tuuschi.html">Tauschbörse Tuuschi</a></li>
+        <li><a href="/partners.html">Preise</a></li>
         <li><a href="/kontakt.html">Kontakt</a></li>
       </ul>
     </div>
@@ -634,8 +633,8 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
   </div>
 </footer>
 
-<!-- SP_MENU v7 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a></div></div>
+<!-- SP_MENU v8 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -657,6 +656,9 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 .spm-ov a:hover{color:#ff2d00}
 .spm-ov a.on{color:#ff2d00}
 .spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-ov a.spm-lok{margin-top:22px;padding:18px 0 4px;border-top:1px solid rgba(232,228,217,.28);border-bottom:none}
+.spm-ov a.spm-lok b{display:block;font-weight:900;font-size:26px;line-height:1.1;color:#00e0ff}
+.spm-ov a.spm-lok span{display:block;font-family:'DM Mono',monospace;font-style:normal;font-weight:500;font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;color:#bdb9ae;margin-top:5px}
 .spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
 @media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
 </style>
