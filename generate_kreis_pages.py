@@ -2,6 +2,7 @@
 # STADTPULS · generate_kreis_pages.py — 12 statische SEO-Landingpages: /gastro/kreis-N/
 # Zieht die Top-Lokale je Kreis aus Supabase und rendert sie STATISCH (crawlbarer Content).
 # Nur Standardbibliothek. Nach dem Lauf: generate_sitemap.py erneut ausführen.
+import re
 import json, urllib.request, urllib.parse, os, datetime, html
 
 SU = "https://pnynkzrqnfoshojqfqxn.supabase.co"
@@ -10,29 +11,29 @@ D = "https://depuls.ch"
 esc = html.escape
 
 KREIS = {
- 1:('Altstadt & City','Zwüsched Limmat, Bahnhofstrass und Niederdorf — Klassiker, Gourmet und Tradition sit Generatione.'),
- 2:('Enge & Wollishofen','Am See entlang: Sommer-Terrasse, feini Quartier-Beize und Ruhe nach em Feierabig.'),
- 3:('Wiedikon','Idaplatz-Flair und multikulturell — vo de Trend-Beiz bis zum ehrliche Quartier-Lokal.'),
- 4:('Langstrass','S pulsierende Herz: rau, laut, legendär — vo de Kult-Beiz bis zum Late-Night-Spot.'),
- 5:('Industriequartier','Vom Viadukt bis zur Hardbrugg — Industrie-Chic, Streetfood und Szene-Lokale.'),
- 6:('Unterstrass & Oberstrass','Zwüsched Uni und Irchel — studentisch, gmüetlich, mit versteckte Perle.'),
- 7:('Hottingen & Fluntern','Am Zürihorn-Hang: ruhig, grün und mit Ussicht — Quartier-Gastro mit Klasse.'),
- 8:('Seefeld','Riesbach und Seefeld — Brunch-Meile, See-Nöchi und mediterrans Flair.'),
- 9:('Altstetten & Albisrieden','Im Weste am Wachse — neui Lokale, ehrlichi Priise, echts Quartierläbe.'),
- 10:('Höngg & Wipkingen','Am Limmat-Ufer: Röschtibach-Charme, Quartier-Beize und Wümmet-Tradition.'),
- 11:('Oerlikon & Affoltern','De Norde läbt — vom Markt am Marktplatz bis zur Asia-Perle bim Bahnhof.'),
- 12:('Schwamendingen','Understatement pur — wer suecht, findt hier di ehrlichste Quartier-Küche.'),
+ 1:('Altstadt & City','Zwischen Limmat, Bahnhofstrasse und Niederdorf: Klassiker, Gourmet und Tradition seit Generationen.'),
+ 2:('Enge & Wollishofen','Am See entlang: Sommerterrassen, feine Quartierbeizen und Ruhe nach dem Feierabend.'),
+ 3:('Wiedikon','Idaplatz-Flair und multikulturell: von der Trend-Beiz bis zum ehrlichen Quartierlokal.'),
+ 4:('Langstrasse','Das pulsierende Herz: rau, laut, legendär. Von der Kult-Beiz bis zum Late-Night-Spot.'),
+ 5:('Industriequartier','Vom Viadukt bis zur Hardbrücke: Industrie-Chic, Streetfood und Szene-Lokale.'),
+ 6:('Unterstrass & Oberstrass','Zwischen Uni und Irchel: studentisch, gemütlich, mit versteckten Perlen.'),
+ 7:('Hottingen & Fluntern','Am Zürichberg: ruhig, grün und mit Aussicht. Quartierlokale mit Klasse.'),
+ 8:('Seefeld','Riesbach und Seefeld: Brunch-Meile, Seenähe und mediterranes Flair.'),
+ 9:('Altstetten & Albisrieden','Der wachsende Westen: neue Lokale, ehrliche Preise, echtes Quartierleben.'),
+ 10:('Höngg & Wipkingen','Am Limmatufer: Charme am Röschibachplatz, Quartierbeizen und Rebberge.'),
+ 11:('Oerlikon & Affoltern','Der Norden lebt: vom Markt auf dem Marktplatz bis zur asiatischen Küche beim Bahnhof.'),
+ 12:('Schwamendingen','Understatement pur: Wer sucht, findet hier ehrliche Quartierküche.'),
 }
 
 KATEGORIEN = {
- 'gastro':     dict(pfad='gastro',     h1='ESSE IM',   wort='Restaurants, Cafés und Bars', titel='Restaurants', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/gastro-profil.html?id={l['id']}",
-                    faqv='isst me', faqv_de='isst man'),
- 'nachtleben': dict(pfad='nachtleben', h1='USGAH IM',  wort='Clubs, Bars und Late-Night-Spots', titel='Nachtleben', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/nachtleben-profil.html?slug={l.get('slug') or l['id']}",
-                    faqv='gaht me us', faqv_de='geht man aus'),
- 'shopping':   dict(pfad='shopping',   h1='SHOPPE IM', wort='Läden, Boutiquen und Brockis', titel='Shopping', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/shopping-profil.html?id={l['id']}",
-                    faqv='shoppt me', faqv_de='kauft man ein'),
- 'kultur':     dict(pfad='kultur',     h1='ERLÄBE IM', wort='Museen, Galerie, Theater und Konzert', titel='Kultur', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/kultur-profil.html?id={l['id']}",
-                    faqv='findt me Kultur', faqv_de='findet man Kultur'),
+ 'gastro':     dict(pfad='gastro',     h1='Restaurants, Cafés und Bars im', slo='ESSE IM',   wort='Restaurants, Cafés und Bars', titel='Restaurants', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/gastro-profil.html?id={l['id']}",
+                    faqv='isst man', faqv_de='isst man'),
+ 'nachtleben': dict(pfad='nachtleben', h1='Bars, Clubs und Nachtleben im', slo='USGAH IM',  wort='Clubs, Bars und Late-Night-Spots', titel='Nachtleben', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/nachtleben-profil.html?slug={l.get('slug') or l['id']}",
+                    faqv='geht man aus', faqv_de='geht man aus'),
+ 'shopping':   dict(pfad='shopping',   h1='Läden und Shopping im', slo='SHOPPE IM', wort='Läden, Boutiquen und Brockis', titel='Shopping', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/shopping-profil.html?id={l['id']}",
+                    faqv='kauft man ein', faqv_de='kauft man ein'),
+ 'kultur':     dict(pfad='kultur',     h1='Museen, Galerien und Kultur im', slo='ERLÄBE IM', wort='Museen, Galerien, Theater und Konzertorte', titel='Kultur', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/kultur-profil.html?id={l['id']}",
+                    faqv='findet man Kultur', faqv_de='findet man Kultur'),
 }
 MIN_LOKALE = 3  # unter 3 Lokal: kei Siite (Thin-Content-Schutz)
 
@@ -42,21 +43,33 @@ try:
 except FileNotFoundError:
     _LOC_LINKS = {}
 
+# SP_SUBDE v1 (25.12.2026): Mundart-Werte us sp_subkat für d Aazeig uf Hochdeutsch
+SUBDE = (('Schwiizerisch', 'Schweizerisch'), ('Live-Musig', 'Live-Musik'), ('Uhre & Schmuck', 'Uhren & Schmuck'), ('Optik & Brille', 'Optik & Brillen'), ('Buech & Papeterie', 'Buch & Papeterie'), ('Handwärch', 'Handwerk'), ('Dienstleistig', 'Dienstleistung'))
+def sub_de(rows):
+    for r in rows if isinstance(rows, list) else []:
+        s = r.get("subkategorie") if isinstance(r, dict) else None
+        if s:
+            for a, b in SUBDE:
+                s = re.sub(re.escape(a) + r"(?![a-zäöü])", b, s)
+            r["subkategorie"] = s
+    return rows
+
+
 def fetch(path):
     req = urllib.request.Request(SU + path, headers={"apikey": SK, "Authorization": "Bearer " + SK})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+        return sub_de(json.loads(r.read().decode()))
 
 TPL = """<!DOCTYPE html>
-<html lang="gsw">
+<html lang="de-CH">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Restaurants Kreis {N} Zürich — {QNAME} | Stadtpuls</title>
-<meta name="description" content="Die besten Restaurants, Cafés und Bars im Zürcher Kreis {N} ({QNAME_DE}): handkuratiert, mit Live-Öffnungsstatus und echten Bewertungen — ohne bezahlte Rankings.">
+<meta name="description" content="Restaurants, Cafés und Bars im Zürcher Kreis {N} ({QNAME_DE}): Adressen, Öffnungszeiten und wer jetzt offen hat. Gesponserte Einträge sind immer gekennzeichnet.">
 <link rel="canonical" href="{D}/gastro/kreis-{N}/">
 <meta property="og:title" content="Restaurants Kreis {N} Zürich — {QNAME}">
-<meta property="og:description" content="Die besten Lokale im Kreis {N}: handkuratiert auf Stadtpuls, mit Live-Status und echten Bewertungen.">
+<meta property="og:description" content="Kreis {N} in Zürich auf Stadtpuls: Adressen, Öffnungszeiten und wer jetzt offen hat.">
 <meta property="og:url" content="{D}/gastro/kreis-{N}/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_CH">
@@ -76,8 +89,9 @@ header{{padding:18px 22px;border-bottom:1px solid #14141f;display:flex;align-ite
 .brand{{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:1px}}
 main{{max-width:880px;margin:0 auto;padding:56px 22px}}
 .eye{{font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;margin-bottom:16px}}
-h1{{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(44px,9vw,84px);line-height:.92;text-transform:uppercase}}
-h1 span{{color:#ff2d00}}
+h1{{font-size:16px;font-weight:500;line-height:1.6;margin-top:14px}}
+.slo{{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(44px,9vw,84px);line-height:.92;text-transform:uppercase}}
+.slo span{{color:#ff2d00}}
 .intro{{margin-top:20px;font-size:12px;line-height:1.9;color:#8a8778;max-width:560px}}
 .cta{{display:inline-block;margin-top:26px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:15px;letter-spacing:1.5px;padding:13px 24px;background:#ff2d00;color:#04040a;text-decoration:none;text-transform:uppercase}}
 .cta:hover{{background:#e8e4d9}}
@@ -110,24 +124,25 @@ footer{{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spac
 <!-- SP_KREIS v1 -->
 <header>
   <a class="hleft" href="/index.html"><div class="ldot"></div><div class="brand">STADTPULS</div></a>
-  <a href="/gastro.html" style="font-size:9px;letter-spacing:2px;text-decoration:none;color:#8a8778">ALLI LOKAL →</a>
+  <a href="/gastro.html" style="font-size:9px;letter-spacing:2px;text-decoration:none;color:#8a8778">ALLE ANZEIGEN →</a>
 </header>
 <main>
   <div class="eye">Gastro · Kreis {N} · {QNAME}</div>
-  <h1>ESSE IM <span>KREIS {N}</span></h1>
-  <p class="intro">{INTRO} Alli Lokal handkuratiert, mit Live-Öffnigsstatus und echte Bewertige — kei bezahlti Rankings ohni Kennzeichnig.</p>
+  <p class="slo">{SLO} <span>KREIS {N}</span></p>
+  <h1>{H1} Kreis {N} in Zürich</h1>
+  <p class="intro">{INTRO} Mit Öffnungszeiten und Live-Status. Gesponserte Einträge sind immer gekennzeichnet.</p>
   <a class="cta" href="/gastro.html?kreis={N}">Live-Liste Kreis {N} →</a>
-  <a class="cta" href="/kreis-{N}/news/" style="background:#c8ff00;margin-left:8px">News us em Kreis {N} →</a>
-  <h2>Top-Lokal im Kreis {N}</h2>
+  <a class="cta" href="/kreis-{N}/news/" style="background:#c8ff00;margin-left:8px">News aus dem Kreis {N} →</a>
+  <h2>{LISTE} im Kreis {N}</h2>
 {LOCS}
-  <h2>Frage &amp; Antworte</h2>
+  <h2>Fragen &amp; Antworten</h2>
 {FAQ}
-  <h2>Anderi Kreis</h2>
+  <h2>Andere Kreise</h2>
   <div class="grid">
 {GRID}
   </div>
 </main>
-<footer>STADTPULS — De Puls vo Züri · Handgmacht, kei Algorithmus-Bullshit</footer>
+<footer>STADTPULS — Dä Puls vo dä Stadt</footer>
 </body>
 </html>
 """
@@ -161,7 +176,7 @@ def _sp_key(l):
 def _sp_label(l):
     t = _sp_tier(l)
     if t:
-        return ' <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;border:1px solid #ff2d0066;border-radius:20px;padding:2px 7px;margin-left:6px">Gsponsert</span>'
+        return ' <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#ff2d00;border:1px solid #ff2d0066;border-radius:20px;padding:2px 7px;margin-left:6px">Gesponsert</span>'
     if _sp_pro(l):
         return ' <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#f2c14e;border:1px solid #f2c14e66;border-radius:20px;padding:2px 7px;margin-left:6px">Partner</span>'
     return ''
@@ -184,9 +199,9 @@ for kat, K in KATEGORIEN.items():
         items.append({"@type":"ListItem","position":i+1,"name":l.get('name') or '',"url":D+href})
     qde = qde_map[n]
     faq_pairs = [
-      (f"Wo {K['faqv']} am beste im Kreis {n}?", f"Di Top-Adresse vom Kreis {n} stönd grad obe uf dere Siite — sortiert nach echte Bewertige. Partner und gsponserti Iiträg stönd zoberst und sind gchennzeichnet. Für alli mit Filter: d Live-Liste.",
-       f"Wo {K['faqv_de']} am besten in Zürich Kreis {n}?", f"Die Top-Adressen im Kreis {n} ({qde}) sind auf dieser Seite nach echten Bewertungen sortiert, Partner und gesponserte Einträge stehen oben und sind gekennzeichnet. Die vollständige, filterbare Liste gibt es auf depuls.ch/{K['pfad']}.html."),
-      (f"Was hät im Kreis {n} jetzt offe?", "D Live-Liste zeigt de OFFE-Status in Echtzeit — berechnet uf Züri-Zit.",
+      (f"Wo {K['faqv']} gut im Kreis {n}?", f"Eine Auswahl aus dem Kreis {n} ({qde}) steht oben auf dieser Seite. Partner und gesponserte Einträge stehen zuoberst und sind gekennzeichnet. Alle Adressen mit Filter findest du in der Live-Liste.",
+       f"Wo {K['faqv_de']} gut im Kreis {n} in Zürich?", f"Eine Auswahl aus dem Kreis {n} ({qde}) steht oben auf dieser Seite. Partner und gesponserte Einträge stehen zuoberst und sind gekennzeichnet. Die vollständige, filterbare Liste gibt es auf depuls.ch/{K['pfad']}.html."),
+      (f"Was hat im Kreis {n} jetzt offen?", "Die Live-Liste zeigt den Öffnungsstatus in Echtzeit, berechnet aus den Öffnungszeiten.",
        f"Was hat im Kreis {n} jetzt geöffnet?", "Die Live-Liste auf Stadtpuls zeigt den Öffnungsstatus in Echtzeit, berechnet auf Zürcher Zeit.")]
     faq_html = '\n'.join(f'  <details><summary>{esc(q)}</summary><div>{esc(a)}</div></details>' for q,a,_,_ in faq_pairs)
     ld = [
@@ -201,9 +216,8 @@ for kat, K in KATEGORIEN.items():
     grid = '\n'.join(f'    <a href="/{K["pfad"]}/kreis-{k}/">KREIS {k}</a>' for k in KREIS if k != n)
     out = TPL.format(N=n, QNAME=esc(qname), QNAME_DE=esc(qde), INTRO=esc(intro), D=D,
                      LD=json.dumps(ld, ensure_ascii=False), LOCS='\n'.join(rows),
-                     FAQ=faq_html, GRID=grid)
-    out = out.replace('ESSE IM <span>', K['h1'] + ' <span>')
-    out = out.replace('Restaurants Kreis', f"{K['titel']} Kreis").replace('Restaurants, Cafés und Bars', K['wort'])
+                     FAQ=faq_html, GRID=grid, SLO=K['slo'], H1=K['h1'], LISTE={'gastro':'Restaurants &amp; Bars','nachtleben':'Bars &amp; Clubs','shopping':'Läden','kultur':'Kultur-Orte'}[kat])
+    out = out.replace('Restaurants Kreis', f"{K['titel']} Kreis").replace('content="Restaurants, Cafés und Bars', f'content="{K["wort"]}')
     out = out.replace('/gastro.html?kreis=', f"/{K['pfad']}.html?kreis=").replace('href="/gastro.html"', f'href="/{K["pfad"]}.html"')
     out = out.replace('/gastro/kreis-', f"/{K['pfad']}/kreis-")
     out = out.replace('Gastro · Kreis', f"{K['titel']} · Kreis")

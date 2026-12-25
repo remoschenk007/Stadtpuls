@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""SP_MENU v7 — eis einheitlichs Menü uf ALLNE Siite.
+"""SP_MENU v8 — eis einheitlichs Menü uf ALLNE Siite.
+
+v8 (25.12.2026): Zile «Hesch es Lokal?» → Priis-Siite. Seitesprach isch jetzt Hochdeutsch (de-CH),
+Footer-Links uf Hochdeutsch. Menü-Name bliibed Züritüütsch.
 
 v7 (17.12.2026): Startsiite heisst «Dihei» (statt «Zue» = gschlosse). Footer uufgruumt:
 kei Links meh uf Siite im Bau (Dates, Jobs, GPS, Musig, Quartier, Community), kei «AGB» ohni Siite,
@@ -15,7 +18,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v7"
+VERSION = "v8"
 ITEMS = [
     ("/", "Dihei", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -31,7 +34,7 @@ SKIP_FILES = {"admin.html", "master.html", "zentrale.html", "kommandozentrale.ht
 SKIP_DIRS = {".git", ".github", "node_modules", "supabase", "css", "js", "immobilien"}
 
 LOGO_SVG = '<span class="spm-dot"></span><span class="spm-brand">STADTPULS</span>'
-BURGER = ('<button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffne" '
+BURGER = ('<button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffnen" '
           'aria-controls="spm-ov"><span></span><span></span><span></span></button>')
 
 CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
@@ -55,6 +58,9 @@ CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B
 .spm-ov a:hover{color:#ff2d00}
 .spm-ov a.on{color:#ff2d00}
 .spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
+.spm-ov a.spm-lok{margin-top:22px;padding:18px 0 4px;border-top:1px solid rgba(232,228,217,.28);border-bottom:none}
+.spm-ov a.spm-lok b{display:block;font-weight:900;font-size:26px;line-height:1.1;color:#00e0ff}
+.spm-ov a.spm-lok span{display:block;font-family:'DM Mono',monospace;font-style:normal;font-weight:500;font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;color:#bdb9ae;margin-top:5px}
 .spm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;background:none;border:1px solid rgba(232,228,217,.18);color:#e8e4d9;font-size:24px;line-height:1;cursor:pointer;font-family:'DM Mono',monospace}
 @media(max-width:380px){.spm-nav .spm-brand{font-size:20px}.spm-nav .spm-cta{padding:0 10px;letter-spacing:1px}}
 </style>"""
@@ -87,12 +93,13 @@ def overlay(rel):
         cls = ' class="on"' if on else ''
         links.append(f'<a href="{href}"{cls}>{label}</a>')
     links.append('<a href="/login.html" class="spm-octa">Mitmache →</a>')
+    links.append('<a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a>')
     return (f'<!-- SP_MENU {VERSION} -->\n<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü">'
-            '<button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliesse">×</button>'
+            '<button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button>'
             f'<div class="spm-in">{"".join(links)}</div></div>\n{CSS}\n{JS}\n<!-- /SP_MENU -->')
 
 
-HEAD_INNER = ('<a class="spm-logo" href="/" aria-label="Stadtpuls Startsite">' + LOGO_SVG + '</a>'
+HEAD_INNER = ('<a class="spm-logo" href="/" aria-label="Stadtpuls Startseite">' + LOGO_SVG + '</a>'
               '<div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a>' + BURGER + '</div>')
 
 
@@ -191,7 +198,13 @@ def clean_footer(s):
     # SP_FOOTER v10 (18.12.2026): kei Stern meh hinter raimondo
     s = s.replace('raimondo*', 'raimondo').replace('RAIMONDO*', 'RAIMONDO')
     # SP_FOOTER v11 (18.12.2026): «Partner werde» heisst jetzt «Priise» (partners.html = Priis-Siite)
-    s = s.replace('partners.html">Partner werde</a>', 'partners.html">Priise</a>')
+    s = s.replace('partners.html">Partner werde</a>', 'partners.html">Preise</a>')
+    # SP_FOOTER v14 (25.12.2026): Footer uf Hochdeutsch
+    for alt, neu in (('partners.html">Priise</a>', 'partners.html">Preise</a>'), ('>Einlogge</a>', '>Anmelden</a>'),
+                     ('>Tuuschi · tuusche</a>', '>Tauschbörse Tuuschi</a>'), ('<h5>Mitmache</h5>', '<h5>Mitmachen</h5>'),
+                     ('<h4>Mitmache</h4>', '<h4>Mitmachen</h4>')):
+        s = s.replace(alt, neu)
+    s = re.sub(r'(<li><a href="[^"]*">)Profil aalege</a></li>', r'\1Profil anlegen</a></li>', s)
     # SP_FOOTER v13 (23.12.2026): «Kooperatione» weg — zeigt uf di gliich Siite wie «Priise»
     s = re.sub(r'\s*<li><a href="/?partners\.html">Kooperatione</a></li>', '', s)
     # SP_FOOTER v12 (18.12.2026): Rechts-Links absolut (au i Unterordner) + AGB-Link
@@ -240,8 +253,10 @@ def process(path, rel):
     s = s[:a] + new_head + s[e:]
     s = strip_old_overlays(s)
     s = set_icons(s)
+    # SP_LANG v1 (25.12.2026): Texte sind Hochdeutsch
+    s = re.sub(r'<html lang="gsw[^"]*"', '<html lang="de-CH"', s, count=1)
     # Footer: alte Marktplatz-Link → Tuuschi, «Stories» → «Storys» (idempotent)
-    s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tuuschi · tuusche</a>', s)
+    s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tauschbörse Tuuschi</a>', s)
     s = s.replace('>News &amp; Stories</a>', '>News &amp; Storys</a>').replace('>News & Stories</a>', '>News & Storys</a>')
     s = clean_footer(s)
     i = s.lower().rfind("</body>")

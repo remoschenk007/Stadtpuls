@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://depuls.ch/tuuschi.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tuuschi — Tuusche statt chaufe, z Züri">
-<meta property="og:description" content="Sache, Chönne und Ziit tuusche — ohni Gäld, im eigene Kreis. Vo Zürcher für Zürcher.">
+<meta property="og:title" content="Tuuschi: Tauschbörse Zürich ohne Geld">
+<meta property="og:description" content="Sachen, Können und Zeit tauschen, ohne Geld und im eigenen Kreis.">
 <meta property="og:url" content="https://depuls.ch/tuuschi.html">
 <meta property="og:site_name" content="Stadtpuls">
 <meta property="og:locale" content="de_CH">
@@ -262,7 +262,7 @@ body.lock{overflow:hidden}
 .chk input{width:20px;height:20px;accent-color:#c8ff00;flex-shrink:0;margin-top:1px}
 .fm-msg{font-size:11.5px;line-height:1.5;padding:10px 12px;border:1px solid rgba(255,45,0,.4);color:#ff9a85}
 .fm-msg.ok{border-color:rgba(200,255,0,.45);color:#c8ff00}
-/* Mis Tuusche */
+/* Meine Tausche */
 .tabs{display:flex;border:1px solid rgba(232,228,217,.14);margin-bottom:14px}
 .tabs button{flex:1;height:42px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,228,217,.55)}
 .tabs button.on{background:rgba(200,255,0,.1);color:#c8ff00}
@@ -342,18 +342,18 @@ body.lock{overflow:hidden}
 <div class="t-grid"><div class="t-l">
   <div class="g-eye"><i></i>STADTPULS · ZÜRICH · TUUSCHI</div>
   <h1>Tuusche <span class="v">statt</span> chaufe. <span>Kei Gäld. Nur Züri.</span></h1>
-  <h2>Du gisch öppis, du überchunsch öppis — e Sach, öppis wo du chasch, oder es paar Stund vo dinere Ziit. Vo Mänsch zu Mänsch, im eigene Kreis. Kei Priis, kei Verhandle, kei Versand.</h2>
+  <h2>Du gibst etwas und bekommst etwas: eine Sache, etwas, das du kannst, oder ein paar Stunden deiner Zeit. Von Mensch zu Mensch, im eigenen Kreis. Kein Preis, kein Verhandeln, kein Versand.</h2>
   <div class="g-stats">
-    <div><b id="st-live" class="v">—</b><span>Aagebot live</span></div>
-    <div><b id="st-done">—</b><span>Tüüsch gmacht</span></div>
-    <div><b id="st-kreis" class="c">—</b><span>Kreis debii</span></div>
-    <div><b id="st-who">—</b><span>Mitmacher</span></div>
+    <div><b id="st-live" class="v">—</b><span>Angebote live</span></div>
+    <div><b id="st-done">—</b><span>Tausche gemacht</span></div>
+    <div><b id="st-kreis" class="c">—</b><span>Kreise dabei</span></div>
+    <div><b id="st-who">—</b><span>Mitglieder</span></div>
   </div>
   <div class="n-new" id="n-new" hidden></div>
   <div class="t-cta">
-    <button class="btn v" onclick="openNew()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ich biete öppis</button>
-    <button class="btn ghost" id="btn-mine" onclick="openMine()" hidden>Mis Tuusche <em id="mine-n" hidden>0</em></button>
-    <a class="btn ghost" id="btn-login" href="/login.html?next=/tuuschi.html">Iilogge</a>
+    <button class="btn v" onclick="openNew()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ich biete etwas</button>
+    <button class="btn ghost" id="btn-mine" onclick="openMine()" hidden>Meine Tausche <em id="mine-n" hidden>0</em></button>
+    <a class="btn ghost" id="btn-login" href="/login.html?next=/tuuschi.html">Anmelden</a>
   </div>
 </div>
 <div class="t-r"><div class="strip" aria-label="Neusti Tüüsch"><div class="strip-fr" id="strip-fr"></div><div class="stamp"><b id="strip-date">—</b><span>TUUSCHI · ZH</span></div></div></div></div>
@@ -362,33 +362,33 @@ body.lock{overflow:hidden}
 <div class="g-bar" id="g-bar">
   <div class="g-bar-in">
     <label class="g-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Velo, Plante, Kreis …" autocomplete="off" oninput="onSearch(this.value)"></label>
-    <button class="g-fbtn" onclick="openSheet()" aria-label="Filter öffne"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>FILTER</span><em id="f-badge" hidden>0</em></button>
+      <input id="q" type="search" placeholder="Velo, Pflanze, Kreis …" autocomplete="off" oninput="onSearch(this.value)"></label>
+    <button class="g-fbtn" onclick="openSheet()" aria-label="Filter öffnen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>FILTER</span><em id="f-badge" hidden>0</em></button>
   </div>
   <div class="g-chips">
     <button class="chip" data-art="sach" onclick="setArt('sach')">Sache</button>
-    <button class="chip" data-art="skill" onclick="setArt('skill')">Chönne</button>
-    <button class="chip" data-art="ziit" onclick="setArt('ziit')">Ziit</button>
+    <button class="chip" data-art="skill" onclick="setArt('skill')">Können</button>
+    <button class="chip" data-art="ziit" onclick="setArt('ziit')">Zeit</button>
     <span class="chip-sep"></span>
-    <button class="chip" data-t="gift" onclick="toggleQ('gift')">Gratis wegzgä</button>
-    <button class="chip" data-t="naehe" onclick="toggleQ('naehe')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>In der Nächi</button>
+    <button class="chip" data-t="gift" onclick="toggleQ('gift')">Zu verschenken</button>
+    <button class="chip" data-t="naehe" onclick="toggleQ('naehe')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>In der Nähe</button>
     <button class="chip" data-t="match" onclick="toggleQ('match')" id="chip-match" hidden>Passt zu mir</button>
   </div>
 </div>
 
 <main class="g-main">
   <section>
-    <div class="g-lbl">Drü Währige — kei Franke</div>
+    <div class="g-lbl">Drei Währungen, keine Franken</div>
     <div class="wh">
-      <button data-art="sach" onclick="setArt('sach')"><span class="ic" id="ic-sach"></span><span><b>Sache</b><span>Was du nüme bruuchsch, macht öpper anders glücklich.</span></span></button>
+      <button data-art="sach" onclick="setArt('sach')"><span class="ic" id="ic-sach"></span><span><b>Sachen</b><span>Was du nicht mehr brauchst, macht jemand anderen glücklich.</span></span></button>
       <button data-art="skill" onclick="setArt('skill')"><span class="ic" id="ic-skill"></span><span><b>Chönne</b><span>Velo flicke, Italienisch, Website, Brot bache.</span></span></button>
-      <button data-art="ziit" onclick="setArt('ziit')"><span class="ic" id="ic-ziit"></span><span><b>Ziit</b><span>Zügle hälfe, Katze hüete, Balkon gieße.</span></span></button>
+      <button data-art="ziit" onclick="setArt('ziit')"><span class="ic" id="ic-ziit"></span><span><b>Zeit</b><span>Beim Zügeln helfen, Katzen hüten, Balkon giessen.</span></span></button>
     </div>
   </section>
 
   <section class="mt" id="mt" hidden>
     <h3>Passt zu dir</h3>
-    <p class="sub" id="mt-sub">Us dine Inserat berechnet: Lüt, wo das wänd, was du hesch — und das händ, was du suechsch.</p>
+    <p class="sub" id="mt-sub">Aus deinen Inseraten berechnet: Leute, die wollen, was du hast, und haben, was du suchst.</p>
     <div class="mt-list" id="mt-list"></div>
   </section>
 
@@ -403,16 +403,16 @@ body.lock{overflow:hidden}
   </div>
 
   <div class="g-res-head">
-    <div><b id="r-count">—</b> <span id="r-label">Aagebot</span></div>
+    <div><b id="r-count">—</b> <span id="r-label">Angebote</span></div>
     <div class="g-sort">
       <button class="on" data-s="neu" onclick="setSort('neu')">Neu</button>
-      <button data-s="naeh" onclick="setSort('naeh')">Nächi</button>
+      <button data-s="naeh" onclick="setSort('naeh')">Nähe</button>
     </div>
   </div>
   <div class="g-note" id="g-note" hidden></div>
   <div class="g-active" id="g-active"></div>
   <div class="g-grid" id="g-grid"><div class="load">TUUSCHI LADT …</div></div>
-  <div class="g-more"><button id="g-more" onclick="more()" hidden>Meh zeige</button></div>
+  <div class="g-more"><button id="g-more" onclick="more()" hidden>Mehr zeigen</button></div>
 
   <a class="wohn" href="/wohnungstausch/"><div><b>Wohnig tuusche?</b><span>Für Wohnige git's en eigete, anonyme Match — kreis-genau und gratis.</span></div><em>ZUM WOHNIGSTUUSCH →</em></a>
 </main>
@@ -422,26 +422,26 @@ body.lock{overflow:hidden}
 <!-- Filter-Sheet -->
 <div class="sh-ov" id="sh-ov" onclick="closeSheet()"></div>
 <div class="sh" id="sh" role="dialog" aria-label="Filter">
-  <div class="sh-top"><div class="sh-grip"></div><div class="sh-title">Filter</div><button class="sh-x" onclick="closeSheet()" aria-label="Schliesse">×</button></div>
+  <div class="sh-top"><div class="sh-grip"></div><div class="sh-title">Filter</div><button class="sh-x" onclick="closeSheet()" aria-label="Schliessen">×</button></div>
   <div class="sh-body">
     <div class="sh-sec"><div class="g-lbl">Was</div><div class="seg" style="grid-template-columns:repeat(4,1fr)">
-      <button data-art="all" onclick="setArt('all')">Alles</button><button data-art="sach" onclick="setArt('sach')">Sache</button><button data-art="skill" onclick="setArt('skill')">Chönne</button><button data-art="ziit" onclick="setArt('ziit')">Ziit</button></div></div>
+      <button data-art="all" onclick="setArt('all')">Alles</button><button data-art="sach" onclick="setArt('sach')">Sache</button><button data-art="skill" onclick="setArt('skill')">Können</button><button data-art="ziit" onclick="setArt('ziit')">Zeit</button></div></div>
     <div class="sh-sec"><div class="g-lbl">Kategorie</div><div class="kgrid" id="sh-kat"></div></div>
     <div class="sh-sec"><div class="g-lbl">Kreis</div><div class="kreis" id="sh-kreis"></div></div>
     <div class="sh-sec"><div class="g-lbl">Wichtig</div>
       <div class="tg">
-        <button data-t="gift" onclick="toggleQ('gift')">Gratis wegzgä</button>
-        <button data-t="naehe" onclick="toggleQ('naehe')">In der Nächi (ca. 2.5 km)</button>
-        <button data-t="offe" onclick="toggleQ('offe')">Offe für Vorschläg</button>
+        <button data-t="gift" onclick="toggleQ('gift')">Zu verschenken</button>
+        <button data-t="naehe" onclick="toggleQ('naehe')">In der Nähe (ca. 2.5 km)</button>
+        <button data-t="offe" onclick="toggleQ('offe')">Offen für Vorschläge</button>
         <button data-t="foto" onclick="toggleQ('foto')">Nur mit Foto</button>
       </div></div>
   </div>
-  <div class="sh-foot"><button class="sh-reset" onclick="resetAll()">Zruggsetze</button><button class="sh-go" onclick="closeSheet()">Zeige <b id="sh-n">—</b> Aagebot</button></div>
+  <div class="sh-foot"><button class="sh-reset" onclick="resetAll()">Zurücksetzen</button><button class="sh-go" onclick="closeSheet()"><b id="sh-n">—</b> Angebote zeigen</button></div>
 </div>
 
 <!-- Modal -->
 <div class="md-ov" id="md-ov" onclick="closeMd()" hidden></div>
-<div class="md" id="md" role="dialog" aria-modal="true" hidden><button class="md-x" onclick="closeMd()" aria-label="Schliesse">×</button><div id="md-c"></div></div>
+<div class="md" id="md" role="dialog" aria-modal="true" hidden><button class="md-x" onclick="closeMd()" aria-label="Schliessen">×</button><div id="md-c"></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <!-- FOOTER — EXAKT WIE DEPULS.CH ORIGINAL -->
@@ -485,11 +485,11 @@ a,button{cursor:pointer}
 </style>
 
 <style>/* SP_FAQ v1 */ .sp-faq{max-width:1100px;margin:56px auto 40px;padding:0 22px}.sp-faq-eye{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff2d00;text-transform:uppercase;margin-bottom:16px}.sp-faq details{border:1px solid #14141f;margin-bottom:8px}.sp-faq summary{cursor:pointer;padding:14px 16px;font-family:'DM Mono',monospace;font-size:11px;color:#e8e4d9;list-style:none;display:flex;justify-content:space-between;gap:10px}.sp-faq summary::after{content:'+';color:#ff2d00}.sp-faq details[open] summary::after{content:'–'}.sp-faq details div{padding:0 16px 14px;font-family:'DM Mono',monospace;font-size:10.5px;line-height:1.8;color:#8a8778}</style>
-<section class="sp-faq"><div class="sp-faq-eye">Frage &amp; Antworte · TUUSCHI</div>
-  <details><summary>Wie funktioniert s Tuuschi?</summary><div>Du erfassisch, was du aabüütsch — e Sach, öppis wo du chasch, oder Ziit — und was du defür gern hettisch. Anderi schicked dir en Tuusch-Vorschlag, ihr schriibed eu direkt uf Stadtpuls und trefft eu im Kreis. Kei Gäld, kei Gebühr.</div></details>
-  <details><summary>Was isch en 3er-Ring?</summary><div>Mängisch passt's nöd direkt: Du wotsch es Velo, d Velo-Besitzerin wott aber kei Büecher. S Tuuschi suecht drum au Ring über drü Lüt: Du gisch A öppis, A git B öppis, B git dir öppis — und alli händ, was sie wänd.</div></details>
-  <details><summary>Isch das sicher?</summary><div>Jedi Person bruucht es Stadtpuls-Konto, d Nachrichte laufed über Stadtpuls — kei Telefonnummere oder Adrässe nötig. Trifft eu amene öffentliche Ort (mir schlönd pro Kreis eine vor). Aagebot, wo drü Mal gmeldet wärded, verschwindet automatisch.</div></details>
-  <details><summary>Was darf ich nöd tuusche?</summary><div>Gäld, Waffe, Medikament, Tier, Alkohol, Tabak, illegali Sache und Werbig. Für Wohnige git's de separate, anonyme Wohnigstuusch.</div></details>
+<section class="sp-faq"><div class="sp-faq-eye">Fragen &amp; Antworten · TUUSCHI</div>
+  <details><summary>Wie funktioniert Tuuschi?</summary><div>Du erfasst, was du anbietest (eine Sache, etwas, das du kannst, oder Zeit) und was du dafür gern hättest. Andere schicken dir einen Tauschvorschlag, ihr schreibt euch direkt auf Stadtpuls und trefft euch im Kreis. Kein Geld, keine Gebühr.</div></details>
+  <details><summary>Was ist ein 3er-Ring?</summary><div>Manchmal passt es nicht direkt: Du willst ein Velo, die Besitzerin will aber keine Bücher. Tuuschi sucht darum auch Ringe über drei Leute: Du gibst A etwas, A gibt B etwas, B gibt dir etwas, und alle haben, was sie wollen.</div></details>
+  <details><summary>Ist das sicher?</summary><div>Jede Person braucht ein Stadtpuls-Konto, die Nachrichten laufen über Stadtpuls, keine Telefonnummer oder Adresse nötig. Trefft euch an einem öffentlichen Ort (wir schlagen pro Kreis einen vor). Angebote, die drei Mal gemeldet werden, verschwinden automatisch.</div></details>
+  <details><summary>Was darf ich nicht tauschen?</summary><div>Geld, Waffen, Medikamente, Tiere, Alkohol, Tabak, illegale Sachen und Werbung. Für Wohnungen gibt es den separaten, anonymen <a href="/wohnungstausch/" style="color:inherit">Wohnungstausch</a>.</div></details>
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie funktioniert Tuuschi, die Tauschbörse Zürich auf Stadtpuls?","acceptedAnswer":{"@type":"Answer","text":"Man erfasst, was man anbietet (Sache, Fähigkeit oder Zeit) und was man dafür möchte. Andere senden einen Tauschvorschlag, man schreibt sich direkt auf Stadtpuls und trifft sich im Kreis. Ohne Geld, ohne Gebühren."}},{"@type":"Question","name":"Was ist ein 3er-Ring?","acceptedAnswer":{"@type":"Answer","text":"Ein Tausch über drei Personen: A gibt B etwas, B gibt C etwas, C gibt A etwas — so findet jeder, was er sucht, auch wenn ein direkter Tausch nicht passt."}},{"@type":"Question","name":"Ist Tauschen auf Stadtpuls sicher?","acceptedAnswer":{"@type":"Answer","text":"Jede Person braucht ein Stadtpuls-Konto, Nachrichten laufen über die Plattform, Treffpunkte an öffentlichen Orten werden pro Kreis vorgeschlagen. Dreimal gemeldete Angebote werden automatisch versteckt."}},{"@type":"Question","name":"Was darf man nicht tauschen?","acceptedAnswer":{"@type":"Answer","text":"Geld, Waffen, Medikamente, Tiere, Alkohol, Tabak, illegale Gegenstände und Werbung."}}]}</script>
 
@@ -516,10 +516,10 @@ a,button{cursor:pointer}
     <div class="fc">
       <h3>Mitmache</h3>
       <ul>
-        <li><a href="login.html">Einlogge</a></li>
-        <li><a href="login.html">Profil aalege</a></li>
+        <li><a href="login.html">Anmelden</a></li>
+        <li><a href="login.html">Profil anlegen</a></li>
         <li><a href="/tuuschi.html">Tuuschi · tuusche</a></li>
-        <li><a href="partners.html">Priise</a></li>
+        <li><a href="partners.html">Preise</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </div>
@@ -560,16 +560,16 @@ const P={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 };
 const svg=(k,s)=>'<svg viewBox="0 0 24 24" width="'+(s||18)+'" height="'+(s||18)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.anders)+'</svg>';
-const KAT={buech:['sach','Büecher & Platte'],chleider:['sach','Chleider & Schmuck'],wohne:['sach','Wohne & Möbel'],chuchi:['sach','Chuchi & Ässe'],tech:['sach','Elektro & Tech'],velo:['sach','Velo & Sport'],kids:['sach','Kids & Baby'],pflanze:['sach','Pflanze & Ableger'],kunst:['sach','Kunst & Handwärk'],anders:['sach','Anders'],
+const KAT={buech:['sach','Büecher & Platte'],chleider:['sach','Chleider & Schmuck'],wohne:['sach','Wohne & Möbel'],chuchi:['sach','Küche & Essen'],tech:['sach','Elektro & Tech'],velo:['sach','Velo & Sport'],kids:['sach','Kids & Baby'],pflanze:['sach','Pflanze & Ableger'],kunst:['sach','Kunst & Handwärk'],anders:['sach','Anders'],
  flicke:['skill','Flicke & Repariere'],lerne:['skill','Sprache & Nachhilf'],kreativ:['skill','Foto, Design & Musig'],digital:['skill','Computer & Handy'],bache:['skill','Choche & Bache'],
- zuegle:['ziit','Zügle & Träge'],tier:['ziit','Tier hüete'],garte:['ziit','Garte & Balkon'],hilf:['ziit','Begleite & Hälfe']};
-const ARTN={sach:'Sach',skill:'Chönne',ziit:'Ziit'},ARTI={sach:'anders',skill:'flicke',ziit:'clock'};
-const KN={1:'Altstadt',2:'Enge · Wollishofe',3:'Wiedike',4:'Aussersihl',5:'Industriequartier',6:'Unterstrass · Oberstrass',7:'Hottinge · Hirslande',8:'Riesbach · Seefeld',9:'Altstette · Albisriede',10:'Höngg · Wipkinge',11:'Oerlike · Affoltere',12:'Schwamendinge'};
+ zuegle:['ziit','Zügeln & Tragen'],tier:['ziit','Tiere hüten'],garte:['ziit','Garten & Balkon'],hilf:['ziit','Begleiten & Helfen']};
+const ARTN={sach:'Sache',skill:'Können',ziit:'Zeit'},ARTI={sach:'anders',skill:'flicke',ziit:'clock'};
+const KN={1:'Altstadt',2:'Enge · Wollishofen',3:'Wiedikon',4:'Aussersihl',5:'Industriequartier',6:'Unterstrass · Oberstrass',7:'Hottingen · Hirslanden',8:'Riesbach · Seefeld',9:'Altstetten · Albisrieden',10:'Höngg · Wipkingen',11:'Oerlikon · Affoltern',12:'Schwamendingen'};
 const KZ={1:[47.3717,8.5410],2:[47.3500,8.5300],3:[47.3700,8.5100],4:[47.3780,8.5240],5:[47.3870,8.5200],6:[47.3900,8.5450],7:[47.3700,8.5750],8:[47.3570,8.5560],9:[47.3830,8.4850],10:[47.3990,8.5100],11:[47.4170,8.5330],12:[47.4050,8.5780]};
-const MEET={1:'Lindenhof',2:'Bahnhof Enge',3:'Idaplatz',4:'Helvetiaplatz',5:'Josefwiese',6:'Rigiplatz',7:'Römerhof',8:'Kreuzplatz',9:'Lindenplatz Altstette',10:'Wipkingerplatz',11:'Marktplatz Oerlike',12:'Schwamendingerplatz'};
+const MEET={1:'Lindenhof',2:'Bahnhof Enge',3:'Idaplatz',4:'Helvetiaplatz',5:'Josefwiese',6:'Rigiplatz',7:'Römerhof',8:'Kreuzplatz',9:'Lindenplatz Altstetten',10:'Wipkingerplatz',11:'Marktplatz Oerlikon',12:'Schwamendingerplatz'};
 const ZUST={neu:'Neu',wieneu:'Wie neu',guet:'Guet',bruucht:'Bruucht'};
-const IDEAS=[['sach','pflanze','Ableger vo minere Monstera'],['skill','flicke','Ich flick dis Velo'],['ziit','zuegle','2 Stund Zügelhilf am Samschtig'],['sach','buech','Kiste mit Romane'],['skill','lerne','Italienisch für Aafänger'],['ziit','tier','Katze hüete i de Ferie'],['skill','bache','Sauerteig-Starter mit Aaleitig'],['sach','kids','Baby-Chleider Gr. 62–74']];
-const STN={offe:'Offe',aagnoh:'Aagnoh',abglehnt:'Abglehnt',erledigt:'Tuuscht',zrugzoge:'Zruggzoge'};
+const IDEAS=[['sach','pflanze','Ableger meiner Monstera'],['skill','flicke','Ich flicke dein Velo'],['ziit','zuegle','2 Stunden Zügelhilfe am Samstag'],['sach','buech','Kiste mit Romanen'],['skill','lerne','Italienisch für Anfänger'],['ziit','tier','Katze hüten in den Ferien'],['skill','bache','Sauerteig-Starter mit Anleitung'],['sach','kids','Babykleider Gr. 62–74']];
+const STN={offe:'Offen',aagnoh:'Angenommen',abglehnt:'Abgelehnt',erledigt:'Getauscht',zrugzoge:'Zurückgezogen'};
 const PAGE=24;
 
 let ALL=[],ME=null,MINE=[],ANF=[],UNREAD={},POS=null,shown=PAGE,STATS=null,MATCH={ids:new Set(),list:[]};
@@ -578,7 +578,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const okImg=u=>typeof u==='string'&&u.startsWith(IMG_OK);
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
-const age=ts=>{const d=Math.floor((Date.now()-new Date(ts))/864e5);return d<=0?'hüt':d===1?'geschter':'vor '+d+' Täg';};
+const age=ts=>{const d=Math.floor((Date.now()-new Date(ts))/864e5);return d<=0?'heute':d===1?'gestern':'vor '+d+' Tagen';};
 const katN=k=>(KAT[k]||['','Anders'])[1];
 function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200);}
 function dist(l){if(!POS)return null;const k=KZ[+l.kreis];if(!k)return null;const R=6371,r=x=>x*Math.PI/180;
@@ -601,7 +601,7 @@ async function load(){
   const [li,st]=await Promise.all([
     sb.from('tausch_inserate').select('id,user_id,name,titel,beschrieb,art,kat,suche_kat,suche_text,verschaenke,kreis,zustand,bild_url,status,created_at').in('status',['live','reserviert']).gte('bis',today()).order('created_at',{ascending:false}).limit(1000),
     sb.rpc('tausch_stats')]);
-  if(li.error){$('g-grid').innerHTML='<div class="empty"><b>Verbindig unterbroche</b><p>S Tuuschi het nöd chöne glade werde. Bitte d Site nomal lade.</p><button onclick="location.reload()">NEU LADE</button></div>';return;}
+  if(li.error){$('g-grid').innerHTML='<div class="empty"><b>Verbindung unterbrochen</b><p>Tuuschi konnte nicht geladen werden. Bitte lade die Seite nochmals.</p><button onclick="location.reload()">NEU LADEN</button></div>';return;}
   ALL=li.data||[];ALL.forEach(l=>l._s=(l.titel+' '+(l.beschrieb||'')+' '+katN(l.kat)+' '+(l.suche_text||'')+' '+katN(l.suche_kat)+' kreis '+l.kreis).toLowerCase());
   STATS=st.data||null;stats();fillStrip();
   if(ME)await loadMine();
@@ -651,7 +651,7 @@ function renderMatch(){
   $('mt-list').innerHTML=MATCH.list.map(x=>{
     if(x.t==='ring')return '<button class="mt-i" onclick="openItem(\''+x.o.id+'\')"><span class="tag ring">3er-Ring</span><span><b>Du</b> <span class="arr">→</span> '+esc(x.c.name)+' («'+esc(x.m.titel)+'») · <b>'+esc(x.c.name)+'</b> <span class="arr">→</span> '+esc(x.o.name)+' («'+esc(x.c.titel)+'») · <b>'+esc(x.o.name)+'</b> <span class="arr">→</span> dir: «'+esc(x.o.titel)+'»</span></button>';
     const lbl=x.t==='perfekt'?'Perfekte Match':x.t==='gift'?'Für dich gratis':'Passt';
-    return '<button class="mt-i" onclick="openItem(\''+x.o.id+'\')"><span class="tag">'+lbl+'</span><span><b>'+esc(x.o.name)+'</b> bietet «'+esc(x.o.titel)+'»'+(x.t==='gift'?' — verschänkt\'s':' und '+(x.o.suche_kat===x.m.kat?'suecht genau '+katN(x.m.kat):'isch offe für Vorschläg')+' → din «'+esc(x.m.titel)+'»')+' · Kreis '+x.o.kreis+'</span></button>';}).join('');
+    return '<button class="mt-i" onclick="openItem(\''+x.o.id+'\')"><span class="tag">'+lbl+'</span><span><b>'+esc(x.o.name)+'</b> bietet «'+esc(x.o.titel)+'»'+(x.t==='gift'?' (zu verschenken)':' und '+(x.o.suche_kat===x.m.kat?'sucht genau '+katN(x.m.kat):'ist offen für Vorschläge')+' → dein «'+esc(x.m.titel)+'»')+' · Kreis '+x.o.kreis+'</span></button>';}).join('');
 }
 
 /* ── LISTE ── */
@@ -683,8 +683,8 @@ function sorted(a){
 }
 function card(l){
   const mine=ME&&l.user_id===ME.id,d=dist(l);
-  const sucht=l.verschaenke?'<i>Verschänkt</i>Gratis — eifach abhole':l.suche_kat?'<i>Suecht</i>'+esc(katN(l.suche_kat))+(l.suche_text?': '+esc(l.suche_text):''):'<i>Suecht</i>'+(l.suche_text?esc(l.suche_text):'Offe für Vorschläg');
-  const b=(MATCH.ids.has(l.id)?'<span class="b match">Match</span>':'')+(l.verschaenke?'<span class="b gift">Gratis</span>':'')+(l.status==='reserviert'?'<span class="b res">Reserviert</span>':'')+(mine?'<span class="b v">Dis</span>':'')+'<span class="b">'+ARTN[l.art]+'</span>';
+  const sucht=l.verschaenke?'<i>Zu verschenken</i>Gratis abholen':l.suche_kat?'<i>Sucht</i>'+esc(katN(l.suche_kat))+(l.suche_text?': '+esc(l.suche_text):''):'<i>Sucht</i>'+(l.suche_text?esc(l.suche_text):'Offen für Vorschläge');
+  const b=(MATCH.ids.has(l.id)?'<span class="b match">Match</span>':'')+(l.verschaenke?'<span class="b gift">Gratis</span>':'')+(l.status==='reserviert'?'<span class="b res">Reserviert</span>':'')+(mine?'<span class="b v">Deins</span>':'')+'<span class="b">'+ARTN[l.art]+'</span>';
   return '<button class="tc" onclick="openItem(\''+l.id+'\')"><div class="tc-img">'+svg(l.kat,54)+(okImg(l.bild_url)?'<img src="'+esc(l.bild_url)+'" alt="'+esc(l.titel)+'" loading="lazy" onerror="this.remove()">':'')+'<div class="tc-badges">'+b+'</div></div>'
    +'<div class="tc-b"><div class="tc-k">'+svg(l.kat,13)+esc(katN(l.kat))+'</div><div class="tc-n">'+esc(l.titel)+'</div><div class="tc-s">'+sucht+'</div>'
    +'<div class="tc-f"><span>'+esc(l.name)+' · Kreis '+l.kreis+(d!=null?' · ca. '+d.toFixed(1)+' km':'')+'</span><span>'+age(l.created_at)+'</span></div></div></button>';
@@ -694,14 +694,14 @@ function render(keep){
   if(!keep)shown=PAGE;
   const a=sorted(list());
   $('r-count').textContent=a.length;
-  $('r-label').textContent=(a.length===1?'Aagebot':'Aagebot')+(S.kreis?' im Kreis '+S.kreis:' z Züri');
+  $('r-label').textContent=(a.length===1?'Angebot':'Angebote')+(S.kreis?' im Kreis '+S.kreis:' in Zürich');
   $('sh-n').textContent=a.length;
   let h;
-  if(!ALL.length)h='<div class="empty"><b>S Tuuschi goht uf</b><p>No niemer het öppis drin — sei du die/de Erscht. Es paar Ideä, was Zürcherinne und Zürcher tuusche chönnted:</p>'+ideasHtml()+'<p style="margin-top:18px"><button onclick="openNew()">ICH BIETE ÖPPIS</button></p></div>';
-  else if(!a.length)h='<div class="empty"><b>Nüüt gfunde</b><p>'+(S.kreis?'Im Kreis '+S.kreis+' het\'s no nüt Passends — sei die/de Erscht.':'Probier weniger Filter oder en anderi Suechi.')+'</p><button onclick="resetAll()">ALLI FILTER WEG</button>'+ideasHtml()+'</div>';
+  if(!ALL.length)h='<div class="empty"><b>Tuuschi geht auf</b><p>Noch hat niemand etwas drin, mach den Anfang. Ein paar Ideen, was Zürcherinnen und Zürcher tauschen könnten:</p>'+ideasHtml()+'<p style="margin-top:18px"><button onclick="openNew()">ICH BIETE ETWAS</button></p></div>';
+  else if(!a.length)h='<div class="empty"><b>Nichts gefunden</b><p>'+(S.kreis?'Im Kreis '+S.kreis+' gibt es noch nichts Passendes. Mach den Anfang.':'Versuche weniger Filter oder eine andere Suche.')+'</p><button onclick="resetAll()">ALLE FILTER WEG</button>'+ideasHtml()+'</div>';
   else h=a.slice(0,shown).map(card).join('');
   $('g-grid').innerHTML=h;
-  $('g-more').hidden=a.length<=shown;$('g-more').textContent='Meh zeige ('+Math.max(0,a.length-shown)+')';
+  $('g-more').hidden=a.length<=shown;$('g-more').textContent='Mehr zeigen ('+Math.max(0,a.length-shown)+')';
   renderMatch();sync();
 }
 function more(){shown+=PAGE;render(true);}
@@ -715,17 +715,17 @@ function sync(){
   // Kategorie
   const cb=list('kat'),cc={};cb.forEach(l=>cc[l.kat]=(cc[l.kat]||0)+1);
   const ks=Object.keys(KAT).filter(k=>(S.art==='all'||KAT[k][0]===S.art)&&(cc[k]||S.kat===k));
-  $('kat-row').innerHTML=ks.length?ks.map(k=>'<button class="vchip'+(S.kat===k?' on':'')+'" onclick="setKat(\''+k+'\')">'+svg(k,13)+' '+KAT[k][1]+' <em style="font-style:normal;opacity:.55">'+(cc[k]||0)+'</em></button>').join(''):'<span class="g-lbl" style="margin:0">— no kei Aagebot i dere Uswahl</span>';
+  $('kat-row').innerHTML=ks.length?ks.map(k=>'<button class="vchip'+(S.kat===k?' on':'')+'" onclick="setKat(\''+k+'\')">'+svg(k,13)+' '+KAT[k][1]+' <em style="font-style:normal;opacity:.55">'+(cc[k]||0)+'</em></button>').join(''):'<span class="g-lbl" style="margin:0">noch keine Angebote in dieser Auswahl</span>';
   $('kat-row').parentNode.hidden=!ALL.length;
   $('sh-kat').innerHTML=Object.keys(KAT).filter(k=>S.art==='all'||KAT[k][0]===S.art).map(k=>'<button class="'+(S.kat===k?'on':'')+'" onclick="setKat(\''+k+'\')"><span>'+svg(k,14)+' '+KAT[k][1]+'</span><em>'+(cc[k]||0)+'</em></button>').join('');
-  $('sh-kreis').innerHTML='<button class="all'+(S.kreis?'':' on')+'" onclick="setKreis(null)">Alli Kreis</button>'+Array.from({length:12},(_,i)=>i+1).map(k=>'<button class="'+(S.kreis===k?'on':'')+'" onclick="setKreis('+k+')">'+k+'<em>'+(kc[k]||0)+'</em></button>').join('');
+  $('sh-kreis').innerHTML='<button class="all'+(S.kreis?'':' on')+'" onclick="setKreis(null)">Alle Kreise</button>'+Array.from({length:12},(_,i)=>i+1).map(k=>'<button class="'+(S.kreis===k?'on':'')+'" onclick="setKreis('+k+')">'+k+'<em>'+(kc[k]||0)+'</em></button>').join('');
   const T=[];
-  if(S.q)T.push(['Suechi','«'+esc(S.q)+'»',"clearQ()"]);
+  if(S.q)T.push(['Suche','«'+esc(S.q)+'»',"clearQ()"]);
   if(S.art!=='all')T.push(['',ARTN[S.art],"setArt('all')"]);
   if(S.kat)T.push(['',KAT[S.kat][1],"setKat('"+S.kat+"')"]);
   if(S.kreis)T.push(['Kreis',S.kreis,'setKreis(null)']);
-  ['gift','naehe','match','offe','foto'].forEach(q=>{if(S[q])T.push(['',{gift:'Gratis',naehe:'In der Nächi',match:'Passt zu mir',offe:'Offe für Vorschläg',foto:'Mit Foto'}[q],"toggleQ('"+q+"')"]);});
-  $('g-active').innerHTML=T.map(t=>'<button class="atag" onclick="'+t[2]+'">'+(t[0]?t[0]+': ':'')+'<b>'+t[1]+'</b> ×</button>').join('')+(T.length>1?'<button class="atag clr" onclick="resetAll()">Alli weg</button>':'');
+  ['gift','naehe','match','offe','foto'].forEach(q=>{if(S[q])T.push(['',{gift:'Gratis',naehe:'In der Nähe',match:'Passt zu mir',offe:'Offen für Vorschläge',foto:'Mit Foto'}[q],"toggleQ('"+q+"')"]);});
+  $('g-active').innerHTML=T.map(t=>'<button class="atag" onclick="'+t[2]+'">'+(t[0]?t[0]+': ':'')+'<b>'+t[1]+'</b> ×</button>').join('')+(T.length>1?'<button class="atag clr" onclick="resetAll()">Alle weg</button>':'');
   const nb=(S.art!=='all')+!!S.kat+!!S.kreis+S.gift+S.naehe+S.match+S.offe+S.foto;$('f-badge').hidden=!nb;$('f-badge').textContent=nb;
   try{const u=new URL(location);['kreis','art'].forEach(x=>u.searchParams.delete(x));if(S.kreis)u.searchParams.set('kreis',S.kreis);if(S.art!=='all')u.searchParams.set('art',S.art);history.replaceState(null,'',u);}catch(e){}
 }
@@ -737,10 +737,10 @@ function clearQ(){S.q='';$('q').value='';render();}
 let stT;function onSearch(v){clearTimeout(stT);stT=setTimeout(()=>{S.q=v.trim().toLowerCase();render();},160);}
 function note(m){const n=$('g-note');n.textContent=m||'';n.hidden=!m;}
 function askPos(ok,fail){
-  if(!navigator.geolocation){note('Din Browser cha de Standort nöd teile.');fail&&fail();return;}
+  if(!navigator.geolocation){note('Dein Browser kann den Standort nicht teilen.');fail&&fail();return;}
   note('Standort wird gsuecht … bitte im Browser «Erlaube» tippe.');
   navigator.geolocation.getCurrentPosition(p=>{POS={lat:p.coords.latitude,lng:p.coords.longitude};note('');ok&&ok();},
-    e=>{POS=null;note(e&&e.code===1?'Standort blockiert. iPhone/iPad: Iistellige → Datenschutz → Ortungsdienst → Safari-Websites → «Beim Verwenden».':'Standort het nöd chöne bestimmt werde — bitte nomal probiere.');fail&&fail();},
+    e=>{POS=null;note(e&&e.code===1?'Standort blockiert. iPhone/iPad: Iistellige → Datenschutz → Ortungsdienst → Safari-Websites → «Beim Verwenden».':'Der Standort konnte nicht bestimmt werden. Bitte versuche es nochmals.');fail&&fail();},
     {enableHighAccuracy:false,timeout:12000,maximumAge:300000});
 }
 function toggleQ(q){
@@ -757,15 +757,15 @@ function md(html){$('md-c').innerHTML=html;$('md').hidden=false;$('md-ov').hidde
 function closeMd(){$('md').hidden=true;$('md-ov').hidden=true;document.body.classList.remove('lock');THREAD=null;clearInterval(poll);
   try{const u=new URL(location);if(u.searchParams.has('id')){u.searchParams.delete('id');history.replaceState(null,'',u);}}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeMd();}});
-function needLogin(why,extra){md('<div class="md-b"><div class="g-lbl">Stadtpuls-Konto</div><div class="md-n">Churz iilogge</div><p class="md-t">'+why+' S Konto isch gratis — so weiss jede, dass hinder jedem Aagebot en echte Mänsch staht. Kei Anonym-Müll.</p><div class="md-a"><a class="btn v" href="'+loginUrl(extra)+'">Iilogge oder registriere</a></div></div>');}
+function needLogin(why,extra){md('<div class="md-b"><div class="g-lbl">Stadtpuls-Konto</div><div class="md-n">Kurz anmelden</div><p class="md-t">'+why+' Das Konto ist gratis. So steht hinter jedem Angebot ein echter Mensch.</p><div class="md-a"><a class="btn v" href="'+loginUrl(extra)+'">Anmelden oder registrieren</a></div></div>');}
 
 async function openItem(id){
   let l=ALL.find(x=>x.id===id)||MINE.find(x=>x.id===id);
   if(!l){const r=await sb.from('tausch_inserate').select('*').eq('id',id).maybeSingle();l=r.data;}
-  if(!l){toast('Das Aagebot isch nüme da — vilicht scho tuuscht.');return;}
+  if(!l){toast('Dieses Angebot ist nicht mehr da, vielleicht schon getauscht.');return;}
   const mine=ME&&l.user_id===ME.id;
   try{const u=new URL(location);u.searchParams.set('id',l.id);history.replaceState(null,'',u);}catch(e){}
-  const sucht=l.verschaenke?'Nüt — gratis abzgä':l.suche_kat?esc(katN(l.suche_kat))+(l.suche_text?'<br>'+esc(l.suche_text):''):(l.suche_text?esc(l.suche_text)+'<br>':'')+'Offe für Vorschläg';
+  const sucht=l.verschaenke?'Nichts, gratis abzugeben':l.suche_kat?esc(katN(l.suche_kat))+(l.suche_text?'<br>'+esc(l.suche_text):''):(l.suche_text?esc(l.suche_text)+'<br>':'')+'Offen für Vorschläge';
   const mt=MATCH.list.find(x=>x.o.id===l.id);
   let act;
   if(mine)act='<button class="btn v" onclick="openMine(\'ins\')">Mis Inserat verwalte</button>';
@@ -774,19 +774,19 @@ async function openItem(id){
   md('<div class="md-img"'+(okImg(l.bild_url)?' style="background-image:url(\''+esc(l.bild_url)+'\')"':'')+'>'+(okImg(l.bild_url)?'':svg(l.kat,80))+'</div>'
    +'<div class="md-b"><div class="tc-k">'+svg(l.kat,13)+ARTN[l.art]+' · '+esc(katN(l.kat))+(l.zustand&&ZUST[l.zustand]?' · '+ZUST[l.zustand]:'')+'</div>'
    +'<div class="md-n">'+esc(l.titel)+'</div>'+(l.beschrieb?'<div class="md-t">'+esc(l.beschrieb)+'</div>':'')
-   +(mt?'<div class="md-meet" style="border-color:rgba(200,255,0,.4);background:rgba(200,255,0,.07)"><b style="color:#c8ff00">'+(mt.t==='ring'?'3er-Ring':'Match')+':</b> passt zu dim «'+esc(mt.m.titel)+'».</div>':'')
-   +'<div class="md-box"><div><i>'+esc(l.name)+' bietet</i>'+esc(l.titel)+'</div><div><i>Suecht defür</i>'+sucht+'</div></div>'
+   +(mt?'<div class="md-meet" style="border-color:rgba(200,255,0,.4);background:rgba(200,255,0,.07)"><b style="color:#c8ff00">'+(mt.t==='ring'?'3er-Ring':'Match')+':</b> passt zu deinem «'+esc(mt.m.titel)+'».</div>':'')
+   +'<div class="md-box"><div><i>'+esc(l.name)+' bietet</i>'+esc(l.titel)+'</div><div><i>Sucht dafür</i>'+sucht+'</div></div>'
    +'<div class="md-meet">Kreis '+l.kreis+' · '+KN[l.kreis]+' · erfasst '+age(l.created_at)+'<br><b>Sicher tuusche:</b> trifft eu amene öffentliche Ort — im Kreis '+l.kreis+' z.B. <b>'+MEET[l.kreis]+'</b>. Kei Adrässe, kei Vorkasse.</div>'
-   +'<div class="md-a">'+act+'<button class="btn ghost" onclick="share(\''+l.id+'\')">Teile</button></div>'
-   +(mine?'':'<div class="md-small"><button onclick="report(\''+l.id+'\')">Aagebot melde</button></div>')+'</div>');
+   +'<div class="md-a">'+act+'<button class="btn ghost" onclick="share(\''+l.id+'\')">Teilen</button></div>'
+   +(mine?'':'<div class="md-small"><button onclick="report(\''+l.id+'\')">Angebot melden</button></div>')+'</div>');
 }
 async function share(id){const l=ALL.find(x=>x.id===id)||MINE.find(x=>x.id===id);const url='https://depuls.ch/tuuschi.html?id='+id;
   try{if(navigator.share){await navigator.share({title:(l?l.titel:'Tuuschi')+' · Tuuschi Züri',url});return;}}catch(e){return;}
   try{await navigator.clipboard.writeText(url);toast('Link kopiert.');}catch(e){prompt('Link:',url);}}
 function report(id){
   if(!ME)return needLogin('Zum Melde bruuchsch es Konto.','?id='+id);
-  md('<div class="md-b"><div class="g-lbl">Melde</div><div class="md-n">Was stimmt nöd?</div><div class="pick" id="rp">'+['Spam oder Werbig','Verbotnigs (Waffe, Medis, Tier …)','Fake oder Betrug','Beleidigend','Anders'].map(g=>'<button onclick="doReport(\''+id+'\',this.textContent)">'+g+'</button>').join('')+'</div><p class="md-t" style="font-size:11px;color:rgba(232,228,217,.5)">Ab drü Meldige wird s Aagebot automatisch versteckt, bis mir\'s aagluegt händ.</p></div>');}
-async function doReport(id,g){const r=await sb.rpc('tausch_melde',{p_id:id,p_grund:g});closeMd();toast(r.error?'Hät nöd klappt — bitte spöter nomal.':'Merci — mir lueged\'s aa.');
+  md('<div class="md-b"><div class="g-lbl">Melden</div><div class="md-n">Was stimmt nicht?</div><div class="pick" id="rp">'+['Spam oder Werbung','Verbotenes (Waffen, Medikamente, Tiere …)','Fake oder Betrug','Beleidigend','Anders'].map(g=>'<button onclick="doReport(\''+id+'\',this.textContent)">'+g+'</button>').join('')+'</div><p class="md-t" style="font-size:11px;color:rgba(232,228,217,.5)">Ab drei Meldungen wird das Angebot automatisch versteckt, bis wir es geprüft haben.</p></div>');}
+async function doReport(id,g){const r=await sb.rpc('tausch_melde',{p_id:id,p_grund:g});closeMd();toast(r.error?'Das hat nicht geklappt. Bitte später nochmals.':'Merci, wir schauen es an.');
   if(!r.error&&r.data>=3){ALL=ALL.filter(x=>x.id!==id);render(true);}}
 
 /* ── TUUSCH VORSCHLAH ── */
@@ -795,46 +795,46 @@ function propose(id){
   const l=ALL.find(x=>x.id===id);if(!l)return;
   const opts=MINE.filter(m=>m.status==='live');
   const nm=localStorage.getItem('sp_tausch_name')||(ME.user_metadata&&ME.user_metadata.nickname)||'';
-  md('<div class="md-b fm"><div class="g-lbl">'+(l.verschaenke?'Aafrag a ':'Tuusch-Vorschlag a ')+esc(l.name)+'</div><div class="md-n">«'+esc(l.titel)+'»</div>'
-   +(l.verschaenke?'':'<div class="fl">Was bietisch du defür?<div class="pick" id="pp"><button class="on" data-g="">Frag eifach / Vorschlag im Text</button>'+opts.map(m=>'<button type="button" data-g="'+m.id+'">'+svg(m.kat,16)+esc(m.titel)+'</button>').join('')+'</div>'+(opts.length?'':'<small>Tipp: Mit emene eigete Inserat isch es eifacher — <a href="#" onclick="openNew();return false" style="color:#c8ff00">jetzt erfasse</a>.</small>')+'</div>')
-   +'<label>Dis Name (Vorname oder Spitzname)<input type="text" id="p-name" maxlength="30" value="'+esc(nm)+'"></label>'
-   +'<label>Nachricht<textarea id="p-msg" maxlength="1000" placeholder="'+(l.verschaenke?'Hoi! Ich hett gern ... Wänn chönnt ich\'s abhole?':'Hoi! Ich hett Interesse. Ich chönnt dir ... aabüte. Wänn passt\'s?')+'"></textarea></label>'
-   +'<div class="fm-msg" id="p-err" hidden></div><div class="md-a"><button class="btn v" id="p-go" onclick="sendProposal(\''+id+'\')">Abschicke</button></div></div>');
+  md('<div class="md-b fm"><div class="g-lbl">'+(l.verschaenke?'Anfrage an ':'Tauschvorschlag an ')+esc(l.name)+'</div><div class="md-n">«'+esc(l.titel)+'»</div>'
+   +(l.verschaenke?'':'<div class="fl">Was bietisch du defür?<div class="pick" id="pp"><button class="on" data-g="">Frag eifach / Vorschlag im Text</button>'+opts.map(m=>'<button type="button" data-g="'+m.id+'">'+svg(m.kat,16)+esc(m.titel)+'</button>').join('')+'</div>'+(opts.length?'':'<small>Tipp: Mit einem eigenen Inserat ist es einfacher: <a href="#" onclick="openNew();return false" style="color:#c8ff00">jetzt erfassen</a>.</small>')+'</div>')
+   +'<label>Dein Name (Vorname oder Spitzname)<input type="text" id="p-name" maxlength="30" value="'+esc(nm)+'"></label>'
+   +'<label>Nachricht<textarea id="p-msg" maxlength="1000" placeholder="'+(l.verschaenke?'Hoi! Ich hätte gern ... Wann könnte ich es abholen?':'Hoi! Ich habe Interesse. Ich könnte dir ... anbieten. Wann passt es?')+'"></textarea></label>'
+   +'<div class="fm-msg" id="p-err" hidden></div><div class="md-a"><button class="btn v" id="p-go" onclick="sendProposal(\''+id+'\')">Abschicken</button></div></div>');
   document.querySelectorAll('#pp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pp button').forEach(x=>x.classList.toggle('on',x===b));});
 }
 async function sendProposal(id){
   const name=$('p-name').value.trim(),msg=$('p-msg').value.trim(),g=(document.querySelector('#pp button.on')||{}).dataset;
   const err=m=>{$('p-err').textContent=m;$('p-err').hidden=false;};
-  if(name.length<2)return err('Bitte dis Name aagä (mind. 2 Zeiche).');
-  if(msg.length<5)return err('Schriib es paar Wort derzue.');
+  if(name.length<2)return err('Bitte gib deinen Namen an (mind. 2 Zeichen).');
+  if(msg.length<5)return err('Schreib ein paar Worte dazu.');
   $('p-go').disabled=true;localStorage.setItem('sp_tausch_name',name);
   const r=await sb.from('tausch_anfrage').insert({inserat_id:id,gegen_inserat_id:(g&&g.g)||null,von_name:name}).select().single();
-  if(r.error){$('p-go').disabled=false;return err(/duplicate|unique/i.test(r.error.message)?'Du häsch für das Aagebot scho en offne Vorschlag — lueg under «Mis Tuusche».':r.error.message);}
+  if(r.error){$('p-go').disabled=false;return err(/duplicate|unique/i.test(r.error.message)?'Du hast für dieses Angebot schon einen offenen Vorschlag. Schau unter «Meine Tausche».':r.error.message);}
   await sb.from('tausch_nachricht').insert({anfrage_id:r.data.id,text:msg});
   if(window.spTrack)try{spTrack('click','tausch',id,{meta:{via:'vorschlag'}});}catch(e){}
-  await loadMine();toast('Abgschickt! D Antwort chunnt under «Mis Tuusche».');openThread(r.data.id);
+  await loadMine();toast('Abgeschickt! Die Antwort kommt unter «Meine Tausche».');openThread(r.data.id);
 }
 
 /* ── MIS TUUSCHE ── */
 function openMine(tab){
-  if(!ME)return needLogin('Für dini Tüüsch bruuchsch es Konto.');
+  if(!ME)return needLogin('Für deine Tausche brauchst du ein Konto.');
   tab=tab||'anf';
   const nA=ANF.filter(a=>UNREAD[a.id]||(a.an_user===ME.id&&a.status==='offe')).length;
-  let h='<div class="md-b"><div class="g-lbl">Mis Tuusche</div><div class="tabs"><button class="'+(tab==='anf'?'on':'')+'" onclick="openMine(\'anf\')">Aafrage'+(nA?'<em>'+nA+'</em>':'')+'</button><button class="'+(tab==='ins'?'on':'')+'" onclick="openMine(\'ins\')">Mini Aagebot ('+MINE.length+')</button></div>';
+  let h='<div class="md-b"><div class="g-lbl">Meine Tausche</div><div class="tabs"><button class="'+(tab==='anf'?'on':'')+'" onclick="openMine(\'anf\')">Anfragen'+(nA?'<em>'+nA+'</em>':'')+'</button><button class="'+(tab==='ins'?'on':'')+'" onclick="openMine(\'ins\')">Meine Angebote ('+MINE.length+')</button></div>';
   if(tab==='anf'){
-    h+=ANF.length?ANF.map(a=>{const i=a.i||{},inn=a.an_user===ME.id;return '<button class="row" onclick="openThread(\''+a.id+'\')"><div class="th"'+(okImg(i.bild_url)?' style="background-image:url(\''+esc(i.bild_url)+'\')"':'')+'>'+(okImg(i.bild_url)?'':svg(i.kat,24))+'</div><div class="tx"><b>'+esc(i.titel||'Aagebot nüme sichtbar')+'</b><span>'+(inn?'Vo '+esc(a.von_name):'Dis Aafrag a '+esc(i.name||'—'))+' · '+age(a.updated_at)+'</span></div>'+(UNREAD[a.id]?'<span class="dot2" title="Neui Nachricht"></span>':'')+'<span class="st '+a.status+'">'+STN[a.status]+'</span></button>';}).join(''):'<p class="md-t">No kei Aafrage. Schick en Tuusch-Vorschlag oder erfass es Aagebot — d Aafrage landed da.</p>';
-    h+='<p class="md-t" style="font-size:10.5px;color:rgba(232,228,217,.45);margin-top:6px">Neui Nachrichte gsehsch da mit emene rote Punkt — lueg ab und zue ine.</p>';
+    h+=ANF.length?ANF.map(a=>{const i=a.i||{},inn=a.an_user===ME.id;return '<button class="row" onclick="openThread(\''+a.id+'\')"><div class="th"'+(okImg(i.bild_url)?' style="background-image:url(\''+esc(i.bild_url)+'\')"':'')+'>'+(okImg(i.bild_url)?'':svg(i.kat,24))+'</div><div class="tx"><b>'+esc(i.titel||'Angebot nicht mehr sichtbar')+'</b><span>'+(inn?'Von '+esc(a.von_name):'Deine Anfrage an '+esc(i.name||'—'))+' · '+age(a.updated_at)+'</span></div>'+(UNREAD[a.id]?'<span class="dot2" title="Neue Nachricht"></span>':'')+'<span class="st '+a.status+'">'+STN[a.status]+'</span></button>';}).join(''):'<p class="md-t">Noch keine Anfragen. Schick einen Tauschvorschlag oder erfasse ein Angebot, die Anfragen landen hier.</p>';
+    h+='<p class="md-t" style="font-size:10.5px;color:rgba(232,228,217,.45);margin-top:6px">Neue Nachrichte siehst du hier mit einem roten Punkt. Schau ab und zu rein.</p>';
   }else{
-    h+='<div class="md-a" style="margin-bottom:12px"><button class="btn v" onclick="openNew()">+ Neus Aagebot</button></div>';
+    h+='<div class="md-a" style="margin-bottom:12px"><button class="btn v" onclick="openNew()">+ Neues Angebot</button></div>';
     h+=MINE.length?MINE.map(m=>{const exp=m.bis<today();return '<div class="row" style="cursor:default"><div class="th"'+(okImg(m.bild_url)?' style="background-image:url(\''+esc(m.bild_url)+'\')"':'')+'>'+(okImg(m.bild_url)?'':svg(m.kat,24))+'</div><div class="tx"><b>'+esc(m.titel)+'</b><span>Kreis '+m.kreis+' · '+(exp?'abglaufe':'online bis '+m.bis.split('-').reverse().join('.'))+'</span></div><span class="st">'+({live:'Live',reserviert:'Reserviert',tuuscht:'Tuuscht',versteckt:'Versteckt'})[m.status]+'</span></div>'
-      +'<div class="mini-a">'+(m.status==='live'?'<button onclick="setStatus(\''+m.id+'\',\'reserviert\')">Reserviere</button>':'')+(m.status==='reserviert'?'<button onclick="setStatus(\''+m.id+'\',\'live\')">Wieder live</button>':'')+(m.status!=='tuuscht'&&m.status!=='versteckt'?'<button onclick="setStatus(\''+m.id+'\',\'tuuscht\')">Tuuscht ✓</button><button onclick="openNew(null,\''+m.id+'\')">Bearbeite</button>':'')+(m.status!=='versteckt'&&(exp||m.bis<=addDays(14))?'<button onclick="renew(\''+m.id+'\')">Verlängere</button>':'')+'<button class="del" onclick="delIns(\''+m.id+'\')">Lösche</button></div>';}).join(''):'<p class="md-t">Du häsch no nüt erfasst.</p>';
+      +'<div class="mini-a">'+(m.status==='live'?'<button onclick="setStatus(\''+m.id+'\',\'reserviert\')">Reserviere</button>':'')+(m.status==='reserviert'?'<button onclick="setStatus(\''+m.id+'\',\'live\')">Wieder live</button>':'')+(m.status!=='tuuscht'&&m.status!=='versteckt'?'<button onclick="setStatus(\''+m.id+'\',\'tuuscht\')">Tuuscht ✓</button><button onclick="openNew(null,\''+m.id+'\')">Bearbeite</button>':'')+(m.status!=='versteckt'&&(exp||m.bis<=addDays(14))?'<button onclick="renew(\''+m.id+'\')">Verlängern</button>':'')+'<button class="del" onclick="delIns(\''+m.id+'\')">Löschen</button></div>';}).join(''):'<p class="md-t">Du hast noch nichts erfasst.</p>';
   }
   md(h+'</div>');
 }
 const addDays=n=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
 async function setStatus(id,st){const r=await sb.from('tausch_inserate').update({status:st}).eq('id',id);if(r.error)return toast(r.error.message);await reloadAll();openMine('ins');toast('Gspeicheret.');}
-async function renew(id){const r=await sb.from('tausch_inserate').update({bis:addDays(60)}).eq('id',id);if(r.error)return toast(r.error.message);await reloadAll();openMine('ins');toast('Wieder 60 Täg online.');}
-async function delIns(id){if(!confirm('S Aagebot würkli lösche?'))return;const m=MINE.find(x=>x.id===id);const r=await sb.from('tausch_inserate').delete().eq('id',id);if(r.error)return toast(r.error.message);
+async function renew(id){const r=await sb.from('tausch_inserate').update({bis:addDays(60)}).eq('id',id);if(r.error)return toast(r.error.message);await reloadAll();openMine('ins');toast('Wieder 60 Tage online.');}
+async function delIns(id){if(!confirm('Das Angebot wirklich löschen?'))return;const m=MINE.find(x=>x.id===id);const r=await sb.from('tausch_inserate').delete().eq('id',id);if(r.error)return toast(r.error.message);
   if(m&&okImg(m.bild_url))try{await sb.storage.from('tausch').remove([m.bild_url.slice(IMG_OK.length)]);}catch(e){}
   await reloadAll();openMine('ins');toast('Glöscht.');}
 async function reloadAll(){const li=await sb.from('tausch_inserate').select('id,user_id,name,titel,beschrieb,art,kat,suche_kat,suche_text,verschaenke,kreis,zustand,bild_url,status,created_at').in('status',['live','reserviert']).gte('bis',today()).order('created_at',{ascending:false}).limit(1000);
@@ -843,21 +843,21 @@ async function reloadAll(){const li=await sb.from('tausch_inserate').select('id,
 
 /* ── UNTERHALTIG ── */
 async function openThread(id){
-  const a=ANF.find(x=>x.id===id);if(!a){toast('Aafrag nöd gfunde.');return;}
+  const a=ANF.find(x=>x.id===id);if(!a){toast('Anfrage nicht gefunden.');return;}
   THREAD=id;const r=await sb.from('tausch_nachricht').select('id,von_user,text,created_at').eq('anfrage_id',id).order('created_at',{ascending:true});
   if(THREAD!==id)return;
   const msgs=r.data||[],i=a.i||{},g=a.g,inn=a.an_user===ME.id,other=inn?a.von_name:(i.name||'—');
   if(UNREAD[id]){sb.rpc('tausch_gelese',{p_anfrage:id}).then(()=>refreshUnread());delete UNREAD[id];}
   let act='';
-  if(a.status==='offe'&&inn)act='<button class="btn v" onclick="setAnf(\''+id+'\',\'aagnoh\')">Aanäh</button><button class="btn ghost" onclick="setAnf(\''+id+'\',\'abglehnt\')">Ablehne</button>';
-  if(a.status==='aagnoh')act='<button class="btn v" onclick="setAnf(\''+id+'\',\'erledigt\')">Tuusch erledigt ✓</button>';
-  if(!inn&&['offe','aagnoh'].includes(a.status))act+='<button class="btn ghost" onclick="setAnf(\''+id+'\',\'zrugzoge\')">Zruggzieh</button>';
-  const sys={offe:inn?'Neui Aafrag — nimm aa oder lehn ab.':'Warte uf d Antwort vo '+esc(other)+'.',aagnoh:'Aagnoh! Mached en Treffpunkt ab — z.B. '+MEET[i.kreis||1]+' im Kreis '+(i.kreis||1)+'.',erledigt:'Tuuscht — merci, dass du mitmachsch!',abglehnt:'Abglehnt.',zrugzoge:'Zruggzoge.'}[a.status];
+  if(a.status==='offe'&&inn)act='<button class="btn v" onclick="setAnf(\''+id+'\',\'aagnoh\')">Annehmen</button><button class="btn ghost" onclick="setAnf(\''+id+'\',\'abglehnt\')">Ablehnen</button>';
+  if(a.status==='aagnoh')act='<button class="btn v" onclick="setAnf(\''+id+'\',\'erledigt\')">Tausch erledigt ✓</button>';
+  if(!inn&&['offe','aagnoh'].includes(a.status))act+='<button class="btn ghost" onclick="setAnf(\''+id+'\',\'zrugzoge\')">Zurückziehen</button>';
+  const sys={offe:inn?'Neue Anfrage: Nimm an oder lehne ab.':'Warte auf die Antwort von '+esc(other)+'.',aagnoh:'Angenommen! Macht einen Treffpunkt ab, z.B. '+MEET[i.kreis||1]+' im Kreis '+(i.kreis||1)+'.',erledigt:'Tuuscht — merci, dass du mitmachsch!',abglehnt:'Abgelehnt.',zrugzoge:'Zruggzoge.'}[a.status];
   const open=['offe','aagnoh','erledigt'].includes(a.status);
-  md('<div class="md-b"><div class="g-lbl"><a href="#" onclick="openMine();return false" style="color:inherit">← Mis Tuusche</a> · '+STN[a.status]+'</div><div class="md-n" style="font-size:26px">'+esc(i.titel||'Aagebot')+'</div>'
-   +'<div class="md-t" style="font-size:11.5px;color:rgba(232,228,217,.6)">'+(inn?esc(a.von_name)+' möcht dis Aagebot':'Du häsch '+esc(other)+' gfragt')+(g?' · im Tuusch gege «'+esc(g.titel)+'»':'')+'</div>'
+  md('<div class="md-b"><div class="g-lbl"><a href="#" onclick="openMine();return false" style="color:inherit">← Meine Tausche</a> · '+STN[a.status]+'</div><div class="md-n" style="font-size:26px">'+esc(i.titel||'Angebot')+'</div>'
+   +'<div class="md-t" style="font-size:11.5px;color:rgba(232,228,217,.6)">'+(inn?esc(a.von_name)+' möchte dein Angebot':'Du hast '+esc(other)+' angefragt')+(g?' · im Tausch gegen «'+esc(g.titel)+'»':'')+'</div>'
    +'<div class="thread" id="thread">'+msgs.map(m=>'<div class="msg'+(m.von_user===ME.id?' me':'')+'">'+esc(m.text)+'<small>'+(m.von_user===ME.id?'Du':esc(other))+' · '+new Date(m.created_at).toLocaleString('de-CH',{timeZone:'Europe/Zurich',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small></div>').join('')+'<div class="msg sys">'+sys+'</div></div>'
-   +(open?'<div class="send"><textarea id="t-msg" maxlength="1000" placeholder="Nachricht a '+esc(other)+' …"></textarea><button onclick="sendMsg(\''+id+'\')" aria-label="Schicke"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div>':'')
+   +(open?'<div class="send"><textarea id="t-msg" maxlength="1000" placeholder="Nachricht an '+esc(other)+' …"></textarea><button onclick="sendMsg(\''+id+'\')" aria-label="Senden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div>':'')
    +(act?'<div class="md-a">'+act+'</div>':'')+'<div class="md-meet" style="margin-top:6px">Sicher tuusche: nur amene öffentliche Ort treffe, kei Vorkasse, kei Adrässe verschicke.</div></div>');
   const t=$('thread');if(t)t.scrollTop=t.scrollHeight;
   clearInterval(poll);poll=setInterval(async()=>{if(THREAD!==id)return clearInterval(poll);const c=await sb.from('tausch_nachricht').select('id',{count:'exact',head:true}).eq('anfrage_id',id);if(c.count!=null&&c.count!==msgs.length&&!($('t-msg')&&$('t-msg').value))openThread(id);},15000);
@@ -865,36 +865,36 @@ async function openThread(id){
 async function sendMsg(id){const t=$('t-msg'),v=t.value.trim();if(!v)return;t.disabled=true;
   const r=await sb.from('tausch_nachricht').insert({anfrage_id:id,text:v});t.disabled=false;if(r.error)return toast(r.error.message);t.value='';openThread(id);}
 async function setAnf(id,st){
-  if(st==='abglehnt'&&!confirm('Aafrag würkli ablehne?'))return;
+  if(st==='abglehnt'&&!confirm('Anfrage wirklich ablehnen?'))return;
   const r=await sb.from('tausch_anfrage').update({status:st}).eq('id',id);if(r.error)return toast(r.error.message);
-  await reloadAll();openThread(id);toast({aagnoh:'Aagnoh — mached en Treffpunkt ab.',abglehnt:'Abglehnt.',erledigt:'Tuuscht! Merci fürs Mitmache.',zrugzoge:'Zruggzoge.'}[st]);}
+  await reloadAll();openThread(id);toast({aagnoh:'Angenommen. Macht einen Treffpunkt ab.',abglehnt:'Abgelehnt.',erledigt:'Getauscht! Merci fürs Mitmachen.',zrugzoge:'Zruggzoge.'}[st]);}
 
 /* ── AAGEBOT ERFASSE / BEARBEITE ── */
 let F=null;
 function openNew(idea,editId){
-  if(!ME)return needLogin('Zum es Aagebot erfasse bruuchsch es Stadtpuls-Konto.','?neu=1');
+  if(!ME)return needLogin('Um ein Angebot zu erfassen, brauchst du ein Stadtpuls-Konto.','?neu=1');
   const e=editId?MINE.find(m=>m.id===editId):null,x=(idea!=null&&IDEAS[idea])||null;
   F=e?{id:e.id,art:e.art,kat:e.kat,mode:e.verschaenke?'gift':e.suche_kat?'kat':'offe',suche_kat:e.suche_kat,kreis:e.kreis,zustand:e.zustand,bild:e.bild_url,file:null}
      :{art:x?x[0]:'sach',kat:x?x[1]:null,mode:'kat',suche_kat:null,kreis:S.kreis||null,zustand:null,bild:null,file:null};
   const nm=e?e.name:(localStorage.getItem('sp_tausch_name')||(ME.user_metadata&&ME.user_metadata.nickname)||'');
-  md('<div class="md-b fm"><div class="g-lbl">'+(e?'Aagebot bearbeite':'Neus Aagebot')+'</div><div class="md-n">Ich biete …</div>'
-   +'<div class="fl">Was für öppis?<div class="pick" id="f-art">'+['sach','skill','ziit'].map(a=>'<button type="button" data-v="'+a+'">'+svg(ARTI[a],16)+ARTN[a]+'</button>').join('')+'</div></div>'
+  md('<div class="md-b fm"><div class="g-lbl">'+(e?'Angebot bearbeiten':'Neues Angebot')+'</div><div class="md-n">Ich biete …</div>'
+   +'<div class="fl">Worum geht es?<div class="pick" id="f-art">'+['sach','skill','ziit'].map(a=>'<button type="button" data-v="'+a+'">'+svg(ARTI[a],16)+ARTN[a]+'</button>').join('')+'</div></div>'
    +'<div class="fl">Kategorie<div class="pick" id="f-kat"></div></div>'
    +'<label>Titel<input type="text" id="f-titel" maxlength="80" placeholder="z.B. Rennvelo Grösse M, Italienisch-Lektione …" value="'+esc(e?e.titel:x?x[2]:'')+'"></label>'
-   +'<label>Beschriibig <small>(optional, max. 600 Zeiche)</small><textarea id="f-text" maxlength="600" placeholder="Zuestand, Grössi, wie lang, wänn verfüegbar …">'+esc(e&&e.beschrieb||'')+'</textarea></label>'
+   +'<label>Beschriibig <small>(optional, max. 600 Zeiche)</small><textarea id="f-text" maxlength="600" placeholder="Zustand, Grösse, wie lange, wann verfügbar …">'+esc(e&&e.beschrieb||'')+'</textarea></label>'
    +'<div class="fl" id="f-zust-l">Zuestand<div class="pick" id="f-zust">'+Object.keys(ZUST).map(z=>'<button type="button" data-v="'+z+'">'+ZUST[z]+'</button>').join('')+'</div></div>'
-   +'<div class="fl">Foto <small>(optional — Aagebot mit Foto findet schneller öpper)</small><div class="photo"><div class="pv" id="f-pv">'+svg('kreativ',22)+'</div><input type="file" id="f-file" accept="image/*"><button type="button" class="btn ghost" onclick="$(\'f-file\').click()">Foto wähle</button><button type="button" class="btn ghost" id="f-rm" onclick="rmPhoto()" hidden>Weg</button></div></div>'
-   +'<div class="fl">Was suechsch defür?<div class="pick" id="f-mode"><button type="button" data-v="kat">Öppis Bestimmts</button><button type="button" data-v="offe">Offe für Vorschläg</button><button type="button" data-v="gift">Ich verschänk\'s</button></div></div>'
-   +'<label id="f-sk-l">Ich suech …<select id="f-sk"><option value="">— Kategorie wähle —</option>'+['sach','skill','ziit'].map(a=>'<optgroup label="'+ARTN[a]+'">'+Object.keys(KAT).filter(k=>KAT[k][0]===a).map(k=>'<option value="'+k+'">'+KAT[k][1]+'</option>').join('')+'</optgroup>').join('')+'</select><input type="text" id="f-st" maxlength="160" placeholder="Gnau: z.B. «Bohrmaschine für es Wuchenend»" value="'+esc(e&&e.suche_text||'')+'"></label>'
+   +'<div class="fl">Foto <small>(optional, mit Foto findest du schneller jemanden)</small><div class="photo"><div class="pv" id="f-pv">'+svg('kreativ',22)+'</div><input type="file" id="f-file" accept="image/*"><button type="button" class="btn ghost" onclick="$(\'f-file\').click()">Foto wählen</button><button type="button" class="btn ghost" id="f-rm" onclick="rmPhoto()" hidden>Weg</button></div></div>'
+   +'<div class="fl">Was suchst du dafür?<div class="pick" id="f-mode"><button type="button" data-v="kat">Etwas Bestimmtes</button><button type="button" data-v="offe">Offen für Vorschläge</button><button type="button" data-v="gift">Ich verschenke es</button></div></div>'
+   +'<label id="f-sk-l">Ich suche …<select id="f-sk"><option value="">— Kategorie wählen —</option>'+['sach','skill','ziit'].map(a=>'<optgroup label="'+ARTN[a]+'">'+Object.keys(KAT).filter(k=>KAT[k][0]===a).map(k=>'<option value="'+k+'">'+KAT[k][1]+'</option>').join('')+'</optgroup>').join('')+'</select><input type="text" id="f-st" maxlength="160" placeholder="Genau: z.B. «Bohrmaschine für ein Wochenende»" value="'+esc(e&&e.suche_text||'')+'"></label>'
    +'<div class="fl">Din Kreis<div class="pick k" id="f-kreis">'+Array.from({length:12},(_,i)=>'<button type="button" data-v="'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div></div>'
-   +'<label>Dis Name <small>(Vorname oder Spitzname — wird aazeigt)</small><input type="text" id="f-name" maxlength="30" value="'+esc(nm)+'"></label>'
-   +'<div class="rules">Fair tuusche: kei Gäld, kei Waffe, kei Medikament, kei Tier, kei Alkohol oder Tabak, nüt Illegals, kei Werbig. Treffe nur a öffentliche Ort. Aagebot bliibt 60 Täg online.</div>'
+   +'<label>Dein Name <small>(Vorname oder Spitzname, wird angezeigt)</small><input type="text" id="f-name" maxlength="30" value="'+esc(nm)+'"></label>'
+   +'<div class="rules">Fair tuusche: kein Geld, keine Waffen, keine Medikamente, keine Tiere, kein Alkohol oder Tabak, nichts Illegales, keine Werbung. Treffen nur an öffentlichen Orten. Das Angebot bleibt 60 Tage online.</div>'
    +'<label class="chk"><input type="checkbox" id="f-ok"'+(e?' checked':'')+'> Ich halt mich dra.</label>'
-   +'<div class="fm-msg" id="f-err" hidden></div><div class="md-a"><button class="btn v" id="f-go" onclick="saveNew()">'+(e?'Speichere':'Live schalte')+'</button></div></div>');
+   +'<div class="fm-msg" id="f-err" hidden></div><div class="md-a"><button class="btn v" id="f-go" onclick="saveNew()">'+(e?'Speichern':'Live schalten')+'</button></div></div>');
   const wire=(id,key,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{F[key]=key==='kreis'?+b.dataset.v:b.dataset.v;cb&&cb();paint();});
   wire('f-art','art',()=>{if(F.kat&&KAT[F.kat][0]!==F.art)F.kat=null;});wire('f-zust','zustand');wire('f-mode','mode');wire('f-kreis','kreis');
   $('f-sk').value=F.suche_kat||'';$('f-sk').onchange=ev=>F.suche_kat=ev.target.value||null;
-  $('f-file').onchange=ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(f.name))return toast('Bitte es Bild wähle.');F.file=f;paint();};
+  $('f-file').onchange=ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(f.name))return toast('Bitte ein Bild wählen.');F.file=f;paint();};
   paint();
 }
 function rmPhoto(){F.file=null;F.bild=null;$('f-file').value='';paint();}
@@ -903,7 +903,7 @@ function paint(){
   $('f-kat').innerHTML=Object.keys(KAT).filter(k=>KAT[k][0]===F.art).map(k=>'<button type="button" data-v="'+k+'" class="'+(F.kat===k?'on':'')+'">'+svg(k,16)+KAT[k][1]+'</button>').join('');
   document.querySelectorAll('#f-kat button').forEach(b=>b.onclick=()=>{F.kat=b.dataset.v;paint();});
   $('f-zust-l').hidden=F.art!=='sach';$('f-sk-l').hidden=F.mode==='gift';
-  $('f-sk').hidden=F.mode!=='kat';$('f-st').placeholder=F.mode==='offe'?'Optional: was dich bsunders freue würd':'Gnau: z.B. «Bohrmaschine für es Wuchenend»';
+  $('f-sk').hidden=F.mode!=='kat';$('f-st').placeholder=F.mode==='offe'?'Optional: was dich besonders freuen würde':'Genau: z.B. «Bohrmaschine für ein Wochenende»';
   const pv=$('f-pv');
   if(F.file){const u=URL.createObjectURL(F.file);pv.style.backgroundImage='url('+u+')';pv.innerHTML='';}
   else if(okImg(F.bild)){pv.style.backgroundImage='url('+F.bild+')';pv.innerHTML='';}
@@ -913,29 +913,29 @@ function paint(){
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const m=1400,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Bild')), 'image/jpeg',0.82);};
-  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Das Bildformat cha din Browser nöd läse — bitte es JPG oder PNG wähle.'));};im.src=u;});}
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Dieses Bildformat kann dein Browser nicht lesen. Bitte ein JPG oder PNG wählen.'));};im.src=u;});}
 async function saveNew(){
   const err=m=>{$('f-err').textContent=m;$('f-err').hidden=false;$('f-err').scrollIntoView({block:'center',behavior:'smooth'});};
   const titel=$('f-titel').value.trim(),text=$('f-text').value.trim(),name=$('f-name').value.trim(),st=$('f-st').value.trim();
-  if(!F.kat)return err('Bitte e Kategorie wähle.');
+  if(!F.kat)return err('Bitte eine Kategorie wählen.');
   if(titel.length<3)return err('Bitte en Titel (mind. 3 Zeiche).');
-  if(F.mode==='kat'&&!F.suche_kat&&!st)return err('Was suechsch? Kategorie wähle oder churz beschriibe — oder «Offe für Vorschläg».');
-  if(!F.kreis)return err('Bitte din Kreis wähle.');
-  if(name.length<2)return err('Bitte dis Name (mind. 2 Zeiche).');
+  if(F.mode==='kat'&&!F.suche_kat&&!st)return err('Was suchst du? Wähle eine Kategorie, beschreibe es kurz oder nimm «Offen für Vorschläge».');
+  if(!F.kreis)return err('Bitte deinen Kreis wählen.');
+  if(name.length<2)return err('Bitte gib deinen Namen an (mind. 2 Zeichen).');
   if(!$('f-ok').checked)return err('Bitte d Regle bestätige.');
-  if(/(\bchf\b|\bfranke[n]?\b|\beuro\b|€|\$|\bpreis\b|\bpriis\b|\bbezahl|\btwint\b|\bpaypal\b)/i.test(titel+' '+text+' '+st))return err('Bim Tuuschi git\'s kei Gäld — bitte kei Priis oder Zahligs-Aagebot.');
-  const go=$('f-go');go.disabled=true;go.textContent='Speichere …';
+  if(/(\bchf\b|\bfranke[n]?\b|\beuro\b|€|\$|\bpreis\b|\bpriis\b|\bbezahl|\btwint\b|\bpaypal\b)/i.test(titel+' '+text+' '+st))return err('Bei Tuuschi gibt es kein Geld. Bitte keine Preise oder Zahlungsangebote.');
+  const go=$('f-go');go.disabled=true;go.textContent='Speichern …';
   let bild=okImg(F.bild)?F.bild:null;
   try{if(F.file){go.textContent='Foto lade …';const blob=await shrink(F.file);const path=ME.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
     const up=await sb.storage.from('tausch').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
     bild=sb.storage.from('tausch').getPublicUrl(path).data.publicUrl;}}
-  catch(e){go.disabled=false;go.textContent=F.id?'Speichere':'Live schalte';return err('Foto: '+(e.message||'Upload het nöd klappt')+'. Du chasch s Aagebot au ohni Foto speichere.');}
+  catch(e){go.disabled=false;go.textContent=F.id?'Speichern':'Live schalten';return err('Foto: '+(e.message||'Upload hat nicht geklappt')+'. Du kannst das Angebot auch ohne Foto speichern.');}
   const row={name,titel,beschrieb:text||null,art:F.art,kat:F.kat,suche_kat:F.mode==='kat'?F.suche_kat:null,suche_text:F.mode==='gift'?null:(st||null),verschaenke:F.mode==='gift',kreis:F.kreis,zustand:F.art==='sach'?F.zustand:null,bild_url:bild};
   const r=F.id?await sb.from('tausch_inserate').update(row).eq('id',F.id).select().single():await sb.from('tausch_inserate').insert(row).select().single();
-  if(r.error){go.disabled=false;go.textContent=F.id?'Speichere':'Live schalte';return err(r.error.message);}
+  if(r.error){go.disabled=false;go.textContent=F.id?'Speichern':'Live schalten';return err(r.error.message);}
   localStorage.setItem('sp_tausch_name',name);
   if(window.spTrack)try{spTrack('click','tausch',r.data.id,{meta:{via:F.id?'bearbeite':'neu'}});}catch(e){}
-  await reloadAll();toast(F.id?'Gspeicheret.':'Live! Dis Aagebot isch jetzt uf em Tuuschi.');openItem(r.data.id);
+  await reloadAll();toast(F.id?'Gespeichert.':'Live! Dein Angebot ist jetzt auf Tuuschi.');openItem(r.data.id);
 }
 
 Object.assign(window,{$,setArt,setKat,setKreis,setSort,toggleQ,resetAll,openSheet,closeSheet,onSearch,clearQ,more,openItem,closeMd,share,report,doReport,propose,sendProposal,openMine,openThread,sendMsg,setAnf,setStatus,renew,delIns,openNew,rmPhoto,saveNew});

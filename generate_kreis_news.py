@@ -22,41 +22,41 @@ SITE = "https://depuls.ch"
 
 # ── Kreis-Date (Name, Farb, Title, Meta, Intro, FAQ) ──────────────────────
 KREISE = {
- 1:{"name":"Altstadt","c":"#ff2d00","meta":"News & Storys aus dem Kreis 1 Zürich – Altstadt, Niederdorf, Bahnhofstrasse & Lindenhof. Neueröffnungen, Quartier-Gschichte, Insider-Tipps.",
-    "intro":"De Kreis 1 isch s Herz vo Züri – zwüsche Bahnhofstrasse, Lindenhof, Niederdorf und em See. Do schlaht de Puls vo de Stadt: Boutiquen, Kaffis, Altstadtgassen und s meischte Gwusel. Es Quartier zwüsche Business am Tag und Usgang am Abig, wo Tradition und Trend uf enge Rüüm ufenandertreffed.",
-    "faq":[("Was ist neu im Kreis 1 Zürich?","Im Kreis 1 (Altstadt/City) dreiht sich viel um Gastro, Retail und Kultur rund um Bahnhofstrasse und Niederdorf. Aktuelle Neueröffnungen und Quartier-News meldet die Community laufend."),("Wo geht man im Kreis 1 aus?","Das Niederdorf und die Gassen der Altstadt sind das klassische Ausgangsgebiet – Bars, Beizen und Clubs auf engem Raum."),("Was macht den Kreis 1 besonders?","Er ist das historische und wirtschaftliche Zentrum Zürichs: Lindenhof, Grossmünster, Bahnhofstrasse und Limmatquai.")]},
+ 1:{"name":"Altstadt","c":"#ff2d00","meta":"News & Storys aus dem Kreis 1 Zürich – Altstadt, Niederdorf, Bahnhofstrasse & Lindenhof. Neueröffnungen, Quartier-Geschichten, Insider-Tipps.",
+    "intro":"Der Kreis 1 ist das Herz von Zürich, zwischen Bahnhofstrasse, Lindenhof, Niederdorf und See. Hier schlägt der Puls der Stadt: Boutiquen, Cafés, Altstadtgassen und das grösste Gewusel. Ein Quartier zwischen Business am Tag und Ausgang am Abend, wo Tradition und Trend auf engem Raum aufeinandertreffen.",
+    "faq":[("Was ist neu im Kreis 1 Zürich?","Im Kreis 1 (Altstadt/City) dreht sich viel um Gastro, Retail und Kultur rund um Bahnhofstrasse und Niederdorf. Aktuelle Neueröffnungen und Quartier-News meldet die Community laufend."),("Wo geht man im Kreis 1 aus?","Das Niederdorf und die Gassen der Altstadt sind das klassische Ausgangsgebiet – Bars, Beizen und Clubs auf engem Raum."),("Was macht den Kreis 1 besonders?","Er ist das historische und wirtschaftliche Zentrum Zürichs: Lindenhof, Grossmünster, Bahnhofstrasse und Limmatquai.")]},
  2:{"name":"Enge","c":"#00f5ff","meta":"News & Storys aus dem Kreis 2 Zürich – Enge, Wollishofen & Leimbach. Seenähe, Rieterpark, Quartierleben. Neueröffnungen und Insider-Tipps.",
-    "intro":"De Kreis 2 ligt am linke Seeufer – vo de noble Enge über Wollishofen bis Leimbach. Rieterpark und Museum Rietberg, s Seebad Enge, ruhigi Wohnstrasse und trotzdem nöch am Zentrum. Es Quartier für Lüt, wo Grüen, See und Ruhe wänd, ohni uf d Stadt z verzichte.",
+    "intro":"Der Kreis 2 liegt am linken Seeufer, von der noblen Enge über Wollishofen bis Leimbach. Rieterpark und Museum Rietberg, das Seebad Enge, ruhige Wohnstrassen und trotzdem nah am Zentrum. Ein Quartier für Leute, die Grün, See und Ruhe wollen, ohne auf die Stadt zu verzichten.",
     "faq":[("Was ist neu im Kreis 2 Zürich?","Im Kreis 2 (Enge/Wollishofen/Leimbach) geht es viel um Quartierleben, Gastro und Seenähe."),("Was kann man im Kreis 2 unternehmen?","Rieterpark und Museum Rietberg, die Seepromenade, das Seebad Enge – Kultur und Erholung am Wasser."),("Ist der Kreis 2 ein gutes Wohnquartier?","Ja – die Enge gilt als eines der begehrtesten Wohnviertel Zürichs: seenah, grün und zentral.")]},
- 3:{"name":"Wiedike","c":"#9333ea","meta":"News & Storys aus dem Kreis 3 Zürich – Wiedikon, Sihlfeld & Idaplatz. Quartierleben, Gastro, Neueröffnungen. Hyperlokal und ehrlich.",
-    "intro":"De Kreis 3 – Wiedike, am Fuess vom Üetliberg – isch s Quartier mit Charakter: multikulti, bodeständig und im Ufwind. Rund um de Idaplatz, s Sihlfeld und s Lochergut gits chlini Beizli, Kaffis und Läde, wo mer no s Quartier gspürt. Weniger Schickimicki, meh echts Läbe – bsundrig bi Studente und Junge beliebt.",
+ 3:{"name":"Wiedikon","c":"#9333ea","meta":"News & Storys aus dem Kreis 3 Zürich – Wiedikon, Sihlfeld & Idaplatz. Quartierleben, Gastro, Neueröffnungen. Hyperlokal und ehrlich.",
+    "intro":"Der Kreis 3, Wiedikon am Fuss des Üetlibergs, ist das Quartier mit Charakter: multikulturell, bodenständig und im Aufwind. Rund um den Idaplatz, das Sihlfeld und das Lochergut gibt es kleine Beizli, Cafés und Läden, in denen man das Quartier noch spürt. Weniger Schickimicki, mehr echtes Leben, besonders beliebt bei Studierenden und Jungen.",
     "faq":[("Was ist neu im Kreis 3 Zürich?","Wiedikon (Kreis 3) rund um Idaplatz und Sihlfeld ist ein Quartier im Aufwind – neue Cafés, Läden und Gastro entstehen laufend."),("Wo ist es am Idaplatz schön?","Der Idaplatz gilt als eine der gemütlichsten Ecken Zürichs – kleine Cafés, Beizli und Quartierflair."),("Was macht Wiedikon aus?","Wiedikon ist bodenständig, multikulturell und lebendig – zwischen Tradition und junger Kreativszene.")]},
- 4:{"name":"Langstrass","c":"#ec4899","meta":"News & Storys aus dem Kreis 4 Zürich – Langstrasse & Aussersihl. Nachtleben, Neueröffnungen, Quartier-Gschichte. Der Puls des Ausgangsviertels.",
-    "intro":"De Kreis 4 – Aussersihl mit em Werd, de Langstrass und em Hard – isch s pulsierendschte Quartier vo Züri. D Langstrass schloft nie: vo de Bahnhof-Unterführig bis zum Helvetiaplatz läbt d Stadt rund um d Uhr. Über hundert Nationalitäte, Bars, Beizli us aller Wält, Clubs und chlini Läde uf de bekannteschte Meile vo de Schwiiz. Rund um Helvetiaplatz, Bäckeranlage, Stauffacher und d Europaallee mischt sich rau und herzlich, alt und nöi.",
+ 4:{"name":"Langstrasse","c":"#ec4899","meta":"News & Storys aus dem Kreis 4 Zürich – Langstrasse & Aussersihl. Nachtleben, Neueröffnungen, Quartier-Geschichten. Der Puls des Ausgangsviertels.",
+    "intro":"Der Kreis 4, Aussersihl mit Werd, Langstrasse und Hard, ist eines der lebendigsten Quartiere von Zürich. Die Langstrasse schläft nie: Von der Bahnhofunterführung bis zum Helvetiaplatz lebt die Stadt rund um die Uhr. Menschen aus über hundert Nationen, Bars, Beizli aus aller Welt, Clubs und kleine Läden. Rund um Helvetiaplatz, Bäckeranlage, Stauffacher und Europaallee mischt sich rau und herzlich, alt und neu.",
     "faq":[("Was ist neu im Kreis 4 Zürich?","Im Kreis 4 (Langstrasse/Aussersihl) tut sich ständig etwas – neue Bars, Restaurants und Läden. Die Community meldet Neueröffnungen laufend."),("Wo geht man im Kreis 4 aus?","Der Kreis 4 rund um die Langstrasse ist das Nachtleben-Zentrum Zürichs: Bars, Clubs und Beizen dicht an dicht."),("Wie ist das Quartier Kreis 4?","Lebendig, multikulturell (über 100 Nationalitäten) und dicht bebaut – tagsüber Quartierleben, nachts das grosse Ausgangsviertel.")]},
- 5:{"name":"Industrie","c":"#c8ff00","meta":"News & Storys aus dem Kreis 5 Zürich – Industriequartier & Zürich-West. Prime Tower, Frau Gerolds Garten, Kultur & Gastro. Das hippste Viertel.",
-    "intro":"De Kreis 5 – s Industriequartier, au „Züri-West\" gnennt – isch vom Fabrik-Viertel zum hippste Quartier vo de Stadt worde. Rund um d Hardbrugg staht de Prime Tower, dernäbed Frau Gerolds Garte, s Löwenbräu-Kunstareal, de Schiffbau und de Freitag-Tower. Industriecharme trifft uf Design, Kunst, Foodmärt und Clubs – kreativ, urban, immer en Schritt vorus.",
+ 5:{"name":"Industriequartier","c":"#c8ff00","meta":"News & Storys aus dem Kreis 5 Zürich – Industriequartier & Zürich-West. Prime Tower, Frau Gerolds Garten, Kultur & Gastro. Das hippste Viertel.",
+    "intro":"Der Kreis 5, das Industriequartier, auch «Züri-West» genannt, ist vom Fabrikviertel zu einem der angesagtesten Quartiere der Stadt geworden. Rund um die Hardbrücke stehen der Prime Tower, Frau Gerolds Garten, das Löwenbräu-Kunstareal, der Schiffbau und der Freitag-Tower. Industriecharme trifft auf Design, Kunst, Foodmärkte und Clubs.",
     "faq":[("Was ist neu im Kreis 5 Zürich?","Zürich-West (Kreis 5) ist eines der dynamischsten Quartiere – rund um Prime Tower, Frau Gerolds Garten und das Löwenbräu-Areal entsteht laufend Neues."),("Was kann man im Kreis 5 machen?","Kunst im Löwenbräu-Areal, Ausgang an der Hardbrücke, Foodmärkte und Rooftop-Bars – Zürich-West ist Kultur und Nightlife zugleich."),("Warum ist Zürich-West so beliebt?","Das ehemalige Industriequartier wurde zum Kreativ- und Ausgangsviertel: Backstein-Charme, Design, Kunst und Gastro auf engem Raum.")]},
  6:{"name":"Unterstrass","c":"#ff2d00","meta":"News & Storys aus dem Kreis 6 Zürich – Unterstrass & Oberstrass. Uni-Nähe, Familienquartier, Rigiblick. Neueröffnungen und Quartier-Tipps.",
-    "intro":"De Kreis 6 – Unter- und Oberstrass – ligt am Hang zwüsche Zentrum und Züribärg. Nöch bi Uni und ETH, und trotzdem grüen und ruhig: es beliebts Quartier für Familie und Studente. Vom Rigiblick mit Sicht über d Stadt bis zu de Quartierstrasse mit Bäckerei, Kaffi und Buchlade.",
+    "intro":"Der Kreis 6, Unterstrass und Oberstrass, liegt am Hang zwischen Zentrum und Zürichberg. Nah bei Uni und ETH und trotzdem grün und ruhig: ein beliebtes Quartier für Familien und Studierende. Vom Rigiblick mit Aussicht über die Stadt bis zu den Quartierstrassen mit Bäckerei, Café und Buchladen.",
     "faq":[("Was ist neu im Kreis 6 Zürich?","Im Kreis 6 (Unterstrass/Oberstrass) dreht sich vieles um Quartierleben, Gastro und die Uni-Nähe."),("Ist der Kreis 6 ein gutes Wohnquartier?","Ja – Unter- und Oberstrass sind beliebt bei Familien und Studierenden: grün, ruhig, zentral, nahe an Uni und ETH."),("Was kann man im Kreis 6 unternehmen?","Aussicht vom Rigiblick, gemütliche Quartiercafés und die Nähe zu Uni/ETH prägen den Kreis 6.")]},
- 7:{"name":"Fluntere","c":"#00f5ff","meta":"News & Storys aus dem Kreis 7 Zürich – Fluntern, Hottingen, Hirslanden & Witikon. Zürichberg, Zoo, Aussicht. Quartier-News und Tipps.",
-    "intro":"De Kreis 7 ligt am Züribärg – s grüenschte und eis vo de nobelste Quartier vo Züri. Fluntere, Hottinge, Hirslande und Witike: Villenquartier, Wald, Aussicht über See und Stadt. Do sind de Zoo, de Dolder und ruhigi Wohnlage – für Lüt, wo Natur, Ruhe und Weitsicht schätzed.",
+ 7:{"name":"Fluntern","c":"#00f5ff","meta":"News & Storys aus dem Kreis 7 Zürich – Fluntern, Hottingen, Hirslanden & Witikon. Zürichberg, Zoo, Aussicht. Quartier-News und Tipps.",
+    "intro":"Der Kreis 7 liegt am Zürichberg und gehört zu den grünsten und nobelsten Quartieren von Zürich. Fluntern, Hottingen, Hirslanden und Witikon: Villenquartier, Wald, Aussicht über See und Stadt. Hier sind der Zoo, der Dolder und ruhige Wohnlagen, für Leute, die Natur, Ruhe und Weitsicht schätzen.",
     "faq":[("Was ist neu im Kreis 7 Zürich?","Im Kreis 7 (Zürichberg) geht es um Quartierleben, Gastro und die grüne, ruhige Wohnlage."),("Was kann man im Kreis 7 machen?","Der Zoo Zürich, Spaziergänge im Zürichbergwald, Aussicht vom Dolder – Natur und Panorama pur."),("Warum gilt der Kreis 7 als nobel?","Der Zürichberg ist eines der teuersten und grünsten Wohngebiete Zürichs: Villen, Wald und Weitblick.")]},
  8:{"name":"Seefeld","c":"#9333ea","meta":"News & Storys aus dem Kreis 8 Zürich – Seefeld & Riesbach. Zürichhorn, Chinagarten, Seepromenade, Boutiquen. Quartier-News und Insider-Tipps.",
-    "intro":"De Kreis 8 – s Seefeld – isch Züris chic-entspannti Seesite. Rund um d Seefeldstrass reihed sich Boutiquen, Kaffis und Restaurants, dernäbed s Zürihorn mit Chinagarte, Blatterwiese und Seebad. Do trifft Lifestyle uf Wasser: joggen am See, Kaffi mit Sicht, Apéro bi Sunneuntergang.",
+    "intro":"Der Kreis 8, das Seefeld, ist Zürichs elegante, entspannte Seeseite. An der Seefeldstrasse reihen sich Boutiquen, Cafés und Restaurants, daneben das Zürichhorn mit Chinagarten, Blatterwiese und Seebad. Joggen am See, Kaffee mit Aussicht, Apéro bei Sonnenuntergang.",
     "faq":[("Was ist neu im Kreis 8 Zürich?","Im Seefeld (Kreis 8) dreht sich vieles um Gastro, Boutiquen und das Leben am See."),("Was kann man im Kreis 8 unternehmen?","Zürichhorn mit Chinagarten, Seepromenade, Seebad Utoquai und die Boutiquen der Seefeldstrasse."),("Ist das Seefeld ein teures Quartier?","Ja – das Seefeld gilt als eines der begehrtesten und lebendigsten Seeviertel Zürichs.")]},
- 9:{"name":"Altstette","c":"#ec4899","meta":"News & Storys aus dem Kreis 9 Zürich – Altstetten & Albisrieden. Grösster Kreis, Quartier im Wandel, Neueröffnungen. Hyperlokal aus dem Westen.",
-    "intro":"De Kreis 9 – Altstette und Albisriede – isch de bevölkerungsriichscht Kreis vo Züri und im grosse Wandel. Im Weschte glägä, mischt sich do alts Dorfquartier mit nöie Überbauige, Gwerbe und Familie. Rund um de Lindeplatz und d Bahnhöf entstaht laufend Nöis: Wohne, Läden, Gastro. Es Quartier, wo Züri wachst.",
-    "faq":[("Was ist neu im Kreis 9 Zürich?","Der Kreis 9 (Altstetten/Albisrieden) ist ein Quartier im starken Wandel – neue Überbauungen, Gewerbe und Gastro entstehen laufend."),("Was macht den Kreis 9 aus?","Altstetten und Albisrieden bilden den grössten Kreis Zürichs – altes Dorfquartier und moderne Stadtentwicklung im Westen."),("Ist der Kreis 9 ein gutes Wohnquartier?","Der Kreis 9 ist bezahlbarer als die Innenstadt, gut angebunden und im Aufwind.")]},
+ 9:{"name":"Altstetten","c":"#ec4899","meta":"News & Storys aus dem Kreis 9 Zürich – Altstetten & Albisrieden. Quartier im Wandel, Neueröffnungen. Hyperlokal aus dem Westen.",
+    "intro":"Der Kreis 9, Altstetten und Albisrieden, liegt im Westen von Zürich und ist im grossen Wandel. Alte Dorfquartiere mischen sich mit neuen Überbauungen, Gewerbe und Familien. Rund um den Lindenplatz und die Bahnhöfe entsteht laufend Neues: Wohnungen, Läden, Gastronomie. Ein Quartier, in dem Zürich wächst.",
+    "faq":[("Was ist neu im Kreis 9 Zürich?","Der Kreis 9 (Altstetten/Albisrieden) ist ein Quartier im starken Wandel – neue Überbauungen, Gewerbe und Gastro entstehen laufend."),("Was macht den Kreis 9 aus?","Altstetten und Albisrieden bilden den Westen Zürichs: altes Dorfquartier und moderne Stadtentwicklung."),("Ist der Kreis 9 ein gutes Wohnquartier?","Der Kreis 9 ist bezahlbarer als die Innenstadt, gut angebunden und im Aufwind.")]},
  10:{"name":"Höngg","c":"#c8ff00","meta":"News & Storys aus dem Kreis 10 Zürich – Höngg & Wipkingen. Limmat, Röschibachplatz, Quartierleben. Neueröffnungen und Insider-Tipps.",
-    "intro":"De Kreis 10 – Höngg und Wipkinge – ligt am Hang über de Limmat, ruhig und grüen. Wipkinge mit em läbendige Röschibachplatz isch es junges, gmütlichs Quartier, Höngg meh dörflich mit Reblage und Wiitsicht. Do läbt mer nöch am Wasser und trotzdem uf em Land-Gfühl.",
+    "intro":"Der Kreis 10, Höngg und Wipkingen, liegt am Hang über der Limmat, ruhig und grün. Wipkingen mit dem lebendigen Röschibachplatz ist ein junges, gemütliches Quartier, Höngg eher dörflich mit Rebbergen und Weitsicht. Hier lebt man nah am Wasser und trotzdem fast wie auf dem Land.",
     "faq":[("Was ist neu im Kreis 10 Zürich?","Im Kreis 10 (Höngg/Wipkingen) dreht sich vieles um Quartierleben, Gastro und das Leben an der Limmat."),("Wo ist es in Wipkingen schön?","Der Röschibachplatz ist das lebendige Herz von Wipkingen – Cafés, Beizli und Quartierflair."),("Was macht Höngg aus?","Höngg ist eher dörflich, mit Rebbergen, Aussicht und ruhigem Wohncharakter – trotzdem nah an der Stadt.")]},
- 11:{"name":"Oerlike","c":"#ff2d00","meta":"News & Storys aus dem Kreis 11 Zürich – Oerlikon, Seebach & Affoltern. MFO-Park, Hallenstadion, Quartier im Boom. Neueröffnungen und Tipps.",
-    "intro":"De Kreis 11 – Affoltere, Oerlike und Seebach – isch de Norde vo Züri und eis vo de am schnellschte wachsende Gebiet. Oerlike isch es eiges chlises Zentrum: Bahnhof, MFO-Park, Hallestadion, Messe und immer meh Gastro. Rund ume entstönd nöi Quartier, Büros und Wohnige – dynamisch, jung und im Cho.",
+ 11:{"name":"Oerlikon","c":"#ff2d00","meta":"News & Storys aus dem Kreis 11 Zürich – Oerlikon, Seebach & Affoltern. MFO-Park, Hallenstadion, Quartier im Boom. Neueröffnungen und Tipps.",
+    "intro":"Der Kreis 11, Affoltern, Oerlikon und Seebach, ist der Norden von Zürich und wächst besonders schnell. Oerlikon ist ein eigenes kleines Zentrum: Bahnhof, MFO-Park, Hallenstadion, Messe und immer mehr Gastronomie. Rundherum entstehen neue Quartiere, Büros und Wohnungen.",
     "faq":[("Was ist neu im Kreis 11 Zürich?","Der Kreis 11 (Oerlikon/Seebach/Affoltern) boomt – rund um Bahnhof Oerlikon, MFO-Park und die Messe entstehen laufend neue Läden und Gastro."),("Was kann man in Oerlikon machen?","MFO-Park, Hallenstadion, Messe Zürich und ein wachsendes Gastro-Angebot machen Oerlikon zum lebendigen Zentrum von Zürich-Nord."),("Ist der Kreis 11 ein gutes Wohnquartier?","Ja – Zürich-Nord ist gut angebunden, bezahlbarer als das Zentrum und stark im Aufwind.")]},
- 12:{"name":"Schwamendinge","c":"#00f5ff","meta":"News & Storys aus dem Kreis 12 Zürich – Schwamendingen. Gartenstadt, Quartierleben, viel Grün. Neueröffnungen und hyperlokale Tipps.",
-    "intro":"De Kreis 12 – Schwamendinge – isch d „Gartestadt\" vo Züri: viel Grüen, Genossenschaftssiedlige und en starke Quartier-Zämehalt. Im Nordoschte glägä, günstiger als s Zentrum und mit em Tram schnell aagbunde. Es Quartier im Wandel, wo grad viel Nöis entstaht und trotzdem sini bodeständigi, familiäri Seele bhaltet.",
+ 12:{"name":"Schwamendingen","c":"#00f5ff","meta":"News & Storys aus dem Kreis 12 Zürich – Schwamendingen. Gartenstadt, Quartierleben, viel Grün. Neueröffnungen und hyperlokale Tipps.",
+    "intro":"Der Kreis 12, Schwamendingen, ist die «Gartenstadt» von Zürich: viel Grün, Genossenschaftssiedlungen und ein starker Zusammenhalt im Quartier. Im Nordosten gelegen, günstiger als das Zentrum und mit dem Tram schnell angebunden. Ein Quartier im Wandel, in dem gerade viel Neues entsteht.",
     "faq":[("Was ist neu im Kreis 12 Zürich?","In Schwamendingen (Kreis 12) tut sich einiges – neue Überbauungen, Gastro und Quartierprojekte."),("Was macht Schwamendingen aus?","Schwamendingen ist als „Gartenstadt\" bekannt: viel Grün, Genossenschaftssiedlungen und ein starkes Quartierleben im Nordosten."),("Ist der Kreis 12 ein gutes Wohnquartier?","Ja – Schwamendingen ist bezahlbar, grün, familienfreundlich und mit dem Tram gut angebunden.")]},
 }
 
@@ -89,7 +89,7 @@ def entdeck_block(k):
     links=[f'<a class="ktag" href="/{p}/kreis-{k}/">{lbl} im Kreis {k} \u2192</a>'
            for p,lbl in cats if os.path.exists(f"{p}/kreis-{k}/index.html")]
     if not links: return ""
-    return ('<h2 class="sec">ENTDECK <span class="g">DE KREIS '+str(k)+'</span></h2>'
+    return ('<h2 class="sec">ENTDECKE <span class="g">DEN KREIS '+str(k)+'</span></h2>'
             '<div class="others">'+"".join(links)+'</div>')
 
 # Links im (scho escapte!) Fliesstext automatisch klickbar mache.
@@ -159,13 +159,13 @@ def faq_block_html(k):
         f'<details class="faq-item"><summary>{esc(q)}</summary>'
         f'<div class="faq-a">{esc(a)}</div></details>'
         for q, a in KREISE[k]["faq"])
-    return (f'<section class="art-faq"><h2>Häufigi Frooge · Kreis {k} {esc(name)}</h2>'
+    return (f'<section class="art-faq"><h2>Häufige Fragen · Kreis {k} {esc(name)}</h2>'
             f'{items}</section>') if items else ""
 
 def story_card(k, o):
-    titel=o.get("titel") or o.get("title") or "Ohni Titel"
+    titel=o.get("titel") or o.get("title") or "Ohne Titel"
     teaser=o.get("teaser") or o.get("inhalt") or ""
-    kat=o.get("kategorie") or "Quartier"
+    kat=o.get("kategorie") or "Quartier"; kat={"Nachtlebe":"Nachtleben","Eröffnig":"Eröffnung"}.get(kat,kat)
     autor=o.get("autor") or "@stadtpuls"
     slug=o.get("slug") or slugify(titel)
     surl=f"/kreis-{k}/news/{slug}"
@@ -175,7 +175,7 @@ def story_card(k, o):
     return f'''<a class="card" href="{esc(surl)}" style="text-decoration:none;color:inherit">{imgtag}
       <div class="toprow"><span class="ktag">Kreis {k}</span><span class="cat">{esc(kat)}</span></div>
       <h3>{esc(titel)}</h3><p>{esc(teaser)}</p>
-      <div class="foot"><span>{esc(autor)}</span><span class="readmore">Läse →</span></div></a>'''
+      <div class="foot"><span>{esc(autor)}</span><span class="readmore">Lesen →</span></div></a>'''
 
 def faq_schema(faq):
     return json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}, ensure_ascii=False)
@@ -190,7 +190,7 @@ def collection_schema(k, stories):
     # CollectionPage + ItemList: sait Google/KI "das isch e Lischte vo dene Artikel".
     items=[]
     for i,o in enumerate(stories):
-        titel=o.get("titel") or o.get("title") or "Ohni Titel"
+        titel=o.get("titel") or o.get("title") or "Ohne Titel"
         slug=o.get("slug") or slugify(titel)
         items.append({"@type":"ListItem","position":i+1,"name":titel,"url":f"{SITE}/kreis-{k}/news/{slug}"})
     return json.dumps({"@context":"https://schema.org","@type":"CollectionPage",
@@ -204,7 +204,7 @@ TEMPLATE = open(os.path.join(os.path.dirname(__file__),"_kreis_news_template.htm
 def page(k, stories):
     d=KREISE[k]; name=d["name"]; col=d["c"]
     cards="\n".join(story_card(k,o) for o in stories) if stories else \
-        f'<div class="empty"><div class="disp">SEI DE ERSCHT</div><p>No kei Story im Kreis {k} ({esc(name)}). Schrib du die erschti — sie chunnt sofort dur d KI-Prüfig live.</p><a class="wb" href="/login.html">Story schriebe →</a></div>'
+        f'<div class="empty"><div class="disp">SEI DE ERSCHT</div><p>Noch keine Story im Kreis {k} ({esc(name)}). Schreib du die erste. Sie wird vor der Veröffentlichung geprüft.</p><a class="wb" href="/login.html">Story schreiben →</a></div>'
     faq_html="\n".join(f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-a">{esc(a)}</div></details>' for q,a in d["faq"])
     # Nachbar-Kreis-Links (interni Link-Pyramide)
     others="".join(f'<a class="kchip" href="/kreis-{n}/news/">Kreis {n} · {esc(KREISE[n]["name"])}</a>' for n in KREISE if n!=k)
@@ -230,10 +230,10 @@ def page(k, stories):
     else:
         wtlink=(f'<div style="margin:26px 0 6px;border:1px solid rgba(200,255,0,.25);border-left:3px solid #c8ff00;'
                 f'border-radius:0 10px 10px 0;padding:14px 18px;background:rgba(200,255,0,.04)">'
-                f'<p style="font-size:13px;line-height:1.7;color:#c9c6bd;margin:0">🏠 Suechsch e grösseri oder anderi '
-                f'Wohnig im <b>Kreis {k} {esc(name)}</b>? Tuusch statt sueche: '
+                f'<p style="font-size:13px;line-height:1.7;color:#c9c6bd;margin:0">🏠 Suchst du eine grössere oder andere '
+                f'Wohnung im <b>Kreis {k} {esc(name)}</b>? Tauschen statt suchen: '
                 f'<a href="/wohnungstausch/" style="color:#c8ff00;text-decoration:none;border-bottom:1px solid rgba(200,255,0,.4)">'
-                f'anonyme Wohnungstausch Zürich</a> — kreis-genau, gratis, mit automatischem Match.</p></div>')
+                f'anonymer Wohnungstausch Zürich</a>, kreisgenau, gratis und mit automatischem Match.</p></div>')
     title=f"News Kreis {k} Zürich – {name} | Stadtpuls"
     tokens={
       "__K__":str(k),"__NAME__":esc(name),"__COL__":col,"__TITLE__":esc(title),
@@ -358,16 +358,16 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
   <h1 class="title">NEWS KREIS __K__ <span class="g">ZÜRICH</span></h1>
   <div class="intro">__INTRO__</div>
 
-  <h2 class="sec">AKTUELLI <span class="g">STORYS</span> · KREIS __K__</h2>
+  <h2 class="sec">AKTUELLE <span class="g">STORYS</span> · KREIS __K__</h2>
   <div class="feed">__CARDS__</div>
   __WTLINK__
 
   __ENTDECK__
 
-  <h2 class="sec">HÜFIGI <span class="g">FRÅGE</span> · KREIS __K__ __NAME__</h2>
+  <h2 class="sec">HÄUFIGE <span class="g">FRAGEN</span> · KREIS __K__ __NAME__</h2>
   __FAQ__
 
-  <h2 class="sec">ANDERI <span class="g">KREIS</span></h2>
+  <h2 class="sec">ANDERE <span class="g">KREISE</span></h2>
   <div class="others">__OTHERS__</div>
 </div>
 <footer>
@@ -382,8 +382,8 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
     <div class="fc"><h5>Community</h5><ul>
       <li><a href="community.html">Feed & Posts</a></li><li><a href="dating.html">People & Dates</a></li><li><a href="jobs.html">Jobs Züri</a></li><li><a href="news.html">News & Stories</a></li><li><a href="gps.html">GPS — Wo bisch du?</a></li><li><a href="partners.html">Kooperatione</a></li>
     </ul></div>
-    <div class="fc"><h5>Mitmache</h5><ul>
-      <li><a href="login.html">Einlogge</a></li><li><a href="login.html">Profil aalege</a></li><li><a href="community.html">Blogger werde</a></li><li><a href="/marktplatz.html">Inserat schalte</a></li><li><a href="partners.html">Partner werde</a></li><li><a href="kontakt.html">Kontakt</a></li>
+    <div class="fc"><h5>Mitmachen</h5><ul>
+      <li><a href="login.html">Anmelden</a></li><li><a href="login.html">Profil anlegen</a></li><li><a href="community.html">Blogger werde</a></li><li><a href="/marktplatz.html">Inserat schalte</a></li><li><a href="partners.html">Partner werde</a></li><li><a href="kontakt.html">Kontakt</a></li>
     </ul></div>
   </div>
   <div class="fbot">
@@ -408,7 +408,7 @@ def disp_date(o):
         return str(v)
 
 STORY_HTML = r"""<!DOCTYPE html>
-<html lang="gsw-CH">
+<html lang="de-CH">
 <head>
 <base href="/">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -502,12 +502,12 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1);margin-top:40p
     <div class="art-body">__BODY__</div>
     __FAQ_BLOCK__
     <div class="rx" data-sid="__SID__">
-      <button class="rx-btn rx-like" type="button" title="Like — nur iglogged"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C1 9 2.5 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.5 0 5 3.5 3.5 6.5C19 16.5 12 21 12 21z"/></svg><span class="rx-likecount">0</span> Likes</button>
+      <button class="rx-btn rx-like" type="button" title="Like (nur mit Konto)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C1 9 2.5 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.5 0 5 3.5 3.5 6.5C19 16.5 12 21 12 21z"/></svg><span class="rx-likecount">0</span> Likes</button>
       <span class="rx-btn rx-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="rx-viewcount">–</span> Views</span>
-      <button class="rx-btn rx-share" type="button" title="Teile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Teile</button>
+      <button class="rx-btn rx-share" type="button" title="Teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Teilen</button>
     </div>
     __LINK__
-    <div><a class="back-link" href="/kreis-__K__/news/">← Zrugg zu de News vom Kreis __K__</a></div>
+    <div><a class="back-link" href="/kreis-__K__/news/">← Zurück zu den News vom Kreis __K__</a></div>
   </article>
 </div>
 <footer><div class="fbot"><span>© 2026 depuls.ch — by raimondo* — Zürich</span><span><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></span></div></footer>
@@ -544,10 +544,10 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1);margin-top:40p
 
 def story_page(k, o):
     d=KREISE[k]; name=d["name"]
-    titel=o.get("titel") or o.get("title") or "Ohni Titel"
+    titel=o.get("titel") or o.get("title") or "Ohne Titel"
     teaser=o.get("teaser") or ""
     inhalt=o.get("inhalt") or teaser or ""
-    kat=o.get("kategorie") or "Quartier"
+    kat=o.get("kategorie") or "Quartier"; kat={"Nachtlebe":"Nachtleben","Eröffnig":"Eröffnung"}.get(kat,kat)
     autor=o.get("autor") or "@stadtpuls"
     slug=o.get("slug") or slugify(titel)
     img=o.get("bild_url") or ""

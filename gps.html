@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>STADTPULS — GPS RADAR Zürich · Um Dich Ume</title>
+<title>In deiner Nähe: Live-Radar für Zürich | Stadtpuls</title>
 <meta name="description" content="Der Live-Radar für Zürich: was läuft gerade in deiner Nähe? Standort aktivieren und Gastro, Kultur, Shopping, Nachtleben und mehr im Umkreis entdecken.">
 <link rel="canonical" href="https://depuls.ch/gps.html">
 <meta property="og:title" content="STADTPULS — GPS RADAR Zürich">
@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://depuls.ch/gps.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stadtpuls">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://depuls.ch/gps.html", "url": "https://depuls.ch/gps.html", "name": "Stadtpuls — GPS RADAR Zürich", "description": "Der Live-Radar für Zürich: was läuft gerade in deiner Nähe?", "inLanguage": "gsw", "isPartOf": {"@type": "WebSite", "name": "Stadtpuls", "url": "https://depuls.ch", "description": "Der unabhängige City Guide für Zürich: Gastronomie, Kultur, Nachtleben, Events und Shopping — kuratiert, kreisgenau, ohne Algorithmus-Müll."}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bruucht de GPS-Radar min Standort?", "acceptedAnswer": {"@type": "Answer", "text": "Ja — aber nur wenn du en aktiv teilsch, und nur für d Empfehlige. Kei Tracking im Hintergrund, kei Verkauf vo Date. Dis Standort wird nie gspeichert."}}, {"@type": "Question", "name": "Was gaht scho hüt?", "acceptedAnswer": {"@type": "Answer", "text": "De Live-Radar zeigt dir Gastro, Kultur, Shopping, Nachtlebe, Sport, Wellness und Sightseeing im Umkreis vo 200m bis 2km, sortiert nach Distanz und mit Live-Öffnigsstatus."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://depuls.ch/gps.html", "url": "https://depuls.ch/gps.html", "name": "Stadtpuls — GPS RADAR Zürich", "description": "Der Live-Radar für Zürich: was läuft gerade in deiner Nähe?", "inLanguage": "de-CH", "isPartOf": {"@type": "WebSite", "name": "Stadtpuls", "url": "https://depuls.ch", "description": "Der unabhängige City Guide für Zürich: Gastronomie, Kultur, Nachtleben, Events und Shopping, nach Kreisen sortiert."}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Braucht der GPS-Radar meinen Standort?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, aber nur wenn du ihn aktiv teilst. Dein Standort wird nicht gespeichert. Er wird nur für die Suche nach Orten in deiner Nähe und für die ÖV-Route (transport.opendata.ch) verwendet, wenn du ihn aktivierst."}}, {"@type": "Question", "name": "Was geht schon heute?", "acceptedAnswer": {"@type": "Answer", "text": "Der Live-Radar zeigt dir Gastro, Kultur, Shopping und Nachtleben im Umkreis von 200 m bis 2 km, sortiert nach Distanz und mit Öffnungsstatus."}}]}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -145,14 +145,14 @@ footer{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spaci
 <main>
   <div class="eye">Live · Standortbasiert</div>
   <h1><span class="a">GPS RADAR</span><span class="b">UM DICH UME</span></h1>
-  <p class="teaser">Aktivier dis Standort und gseh live, was grad i dinere Nöchi lauft — Gastro, Kultur, Shopping, Nachtlebe, Sport, Wellness und Sightseeing, sortiert nach Distanz.</p>
+  <p class="teaser">Aktiviere deinen Standort und sieh live, was in deiner Nähe ist: Gastro, Kultur, Shopping und Nachtleben, sortiert nach Distanz.</p>
 
   <div class="gps-cta">
-    <button class="btn-gps" id="btnGps" onclick="spStartGps()">📍 STANDORT AKTIVIERE</button>
-    <div class="gps-status" id="gpsStatus">SUECHE DINI POSITION...</div>
+    <button class="btn-gps" id="btnGps" onclick="spStartGps()">📍 STANDORT AKTIVIEREN</button>
+    <div class="gps-status" id="gpsStatus">SUCHE DEINE POSITION...</div>
   </div>
   <div class="gps-err" id="gpsErr"></div>
-  <div class="privacy-note">Dis Standort wird nume im Browser bruucht für die Berechnung und nie a öis gschickt oder gspeicheret. Kei Tracking im Hintergrund.</div>
+  <div class="privacy-note">Dein Standort wird nicht gespeichert. Er wird nur für die Suche nach Orten in deiner Nähe und für die ÖV-Route (transport.opendata.ch) verwendet, wenn du ihn aktivierst.</div>
 
   <div class="radius-row" id="radiusRow">
     <button class="rchip on" data-r="200" onclick="spSetRadius(200)">200 M</button>
@@ -162,13 +162,13 @@ footer{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spaci
   </div>
 
   <div class="radar-head" id="radarHead">
-    <div class="radar-count"><span class="n" id="radarN">0</span> ORT<span id="radarPl">E</span> GFUNDE</div>
+    <div class="radar-count"><span class="n" id="radarN">0</span> ORT<span id="radarPl">E</span> GEFUNDEN</div>
     <div class="radar-sub" id="radarSub"></div>
   </div>
-  <div class="radar-empty" id="radarEmpty">Nüüt gfunde i dere Nöchi. Probier en grösseren Radius.</div>
+  <div class="radar-empty" id="radarEmpty">Nichts gefunden in dieser Nähe. Versuche einen grösseren Radius.</div>
   <div class="radar-list" id="radarList"></div>
 
-  <h2>Bispil — <span class="v">«Wie chum ich hi?»</span></h2>
+  <h2>Beispiel: <span class="v">«Wie komme ich hin?»</span></h2>
   <div class="jny-demo">
     <div class="jny-demo-tag">Beispiel</div>
     <div class="jny-demo-phone">
@@ -183,29 +183,29 @@ footer{padding:18px 22px;border-top:1px solid #14141f;font-size:8px;letter-spaci
         <div class="jny-demo-sep"></div>
         <div class="jny-demo-leg"><div class="jny-demo-ico">🚶</div><div class="jny-demo-lbl">80 M</div></div>
       </div>
-      <div class="jny-demo-meta">Vo dim Standort direkt zum Lokal</div>
+      <div class="jny-demo-meta">Von deinem Standort direkt zum Lokal</div>
     </div>
-    <p class="jny-demo-txt">So gseht's us, wenn du bim Radar obe (oder uf jedere Gastro-, Shopping- und Kultur-Siite) bi "WIE CHUM ICH HIN?" druckisch — echte Fussweg + ÖV-Verbindig, live vo transport.opendata.ch. Das da isch nid dini echti Route, nume e Bispil zum Zeige, wie's usgseht.</p>
-    <a href="/gastro.html" class="cta-jny">Sölber uf-mene-Lokal teste →</a>
+    <p class="jny-demo-txt">So sieht es aus, wenn du oben im Radar auf «WIE CHUM ICH HIN?» tippst: Fussweg und ÖV-Verbindung, live von transport.opendata.ch. Das hier ist nur ein Beispiel.</p>
+    <a href="/gastro.html" class="cta-jny">Bei einem Lokal testen →</a>
   </div>
 
-  <h2>Was <span class="r">chunnt</span></h2>
+  <h2>Was <span class="r">kommt</span></h2>
   <div class="cards">
-    <div class="card"><h3>Push, wos zellt</h3><p>Bevors jede weiss: Benachrichtigung wenn öppis Nöis i dim Kreis passiert. Phase 6.</p></div>
-    <div class="card"><h3>Live-Abfahrtstafle</h3><p>Nid nur d nächscht Verbindig, sondern alli Abfahrte a dr Haltestell live. Phase 5.</p></div>
-    <div class="card"><h3>Events im Radar</h3><p>Sobald Eventfrog-Standortdate vollständig sind, chömed Events mit i Radar. Grad in Abklärung.</p></div>
+    <div class="card"><h3>Push, der zählt</h3><p>Eine Nachricht, wenn in deinem Kreis etwas Neues passiert.</p></div>
+    <div class="card"><h3>Live-Abfahrtstafel</h3><p>Alle Abfahrten an der Haltestelle, live.</p></div>
+    <div class="card"><h3>Events im Radar</h3><p>Sobald die Standortdaten vollständig sind, kommen Events in den Radar.</p></div>
   </div>
 
-  <h2>Frage &amp; <span class="v">Antworte</span></h2>
+  <h2>Fragen &amp; <span class="v">Antworten</span></h2>
   <div class="cards faq" style="grid-template-columns:1fr">
-    <div class="card"><h3>Bruucht de GPS-Radar min Standort?</h3><p>Ja — aber nur wenn du en aktiv teilsch, und nur für d Empfehlige. Kei Tracking im Hintergrund, kei Verkauf vo Date. Dis Standort wird nie gspeicheret.</p></div>
-    <div class="card"><h3>Was gaht scho hüt?</h3><p>De Live-Radar zeigt dir Gastro, Kultur, Shopping, Nachtlebe, Sport, Wellness und Sightseeing im Umkreis vo 200m bis 2km, sortiert nach Distanz und mit Live-Öffnigsstatus. Pro Ort chasch dir mit "WIE CHUM ICH HIN?" die nächscht ÖV-Verbindig (oder de Fussweg) live azeige lah.</p></div>
-    <div class="card"><h3>Firum gseh ich Events nid im Radar?</h3><p>Öisi Event-Date hei momentan no kei Standort-Koordinate hinterlegt. Sobald das globöst isch, chömed Events automatisch dazue.</p></div>
+    <div class="card"><h3>Braucht der GPS-Radar meinen Standort?</h3><p>Ja, aber nur wenn du ihn aktiv teilst. Dein Standort wird nicht gespeichert. Er wird nur für die Suche nach Orten in deiner Nähe und für die ÖV-Route (transport.opendata.ch) verwendet, wenn du ihn aktivierst.</p></div>
+    <div class="card"><h3>Was geht schon heute?</h3><p>Der Live-Radar zeigt dir Gastro, Kultur, Shopping und Nachtleben im Umkreis von 200 m bis 2 km, sortiert nach Distanz und mit Öffnungsstatus. Mit «WIE CHUM ICH HIN?» siehst du pro Ort die nächste ÖV-Verbindung oder den Fussweg.</p></div>
+    <div class="card"><h3>Warum sehe ich keine Events im Radar?</h3><p>Unsere Event-Daten haben im Moment noch keine Koordinaten. Sobald das gelöst ist, kommen Events dazu.</p></div>
   </div>
 
   <div class="ctas">
-    <a class="cta solid" href="/index.html">Zrugg zum Puls</a>
-    <a class="cta ghost" href="/feedback.html">Säg öis dini Idee</a>
+    <a class="cta solid" href="/index.html">Zurück zur Startseite</a>
+    <a class="cta ghost" href="/feedback.html">Sag uns deine Idee</a>
   </div>
 
 </main>
@@ -319,24 +319,24 @@ async function spShowRoute(ev,idx){
   const distToTarget=haversine(CUR_LAT,CUR_LNG,l.lat,l.lng);
   if(distToTarget<400){
     const minWalk=Math.max(1,Math.round(distToTarget/75));
-    panel.innerHTML='<div class="rc-route-line">🚶 '+minWalk+' MIN Z FUESS</div><div class="rc-route-meta">so nach, do lohnt sich kei ÖV</div>';
+    panel.innerHTML='<div class="rc-route-line">🚶 '+minWalk+' MIN ZU FUSS</div><div class="rc-route-meta">so nah, da lohnt sich kein ÖV</div>';
     return;
   }
 
-  panel.innerHTML='<div class="rc-route-meta">SUECHE VERBINDIG...</div>';
+  panel.innerHTML='<div class="rc-route-meta">SUCHE VERBINDUNG...</div>';
   try{
     const [vonHst,zuHst]=await Promise.all([
       naechschtiHaltestell(CUR_LAT,CUR_LNG),
       naechschtiHaltestell(l.lat,l.lng)
     ]);
     if(!vonHst||!zuHst){
-      panel.innerHTML='<div class="rc-route-meta">Kei Haltestell i dr Nöchi gfunde.</div>';
+      panel.innerHTML='<div class="rc-route-meta">Keine Haltestelle in der Nähe gefunden.</div>';
       return;
     }
     const conn=await trGet('/connections?from='+encodeURIComponent(vonHst.id)+'&to='+encodeURIComponent(zuHst.id)+'&limit=1');
     const c=conn.connections&&conn.connections[0];
     if(!c){
-      panel.innerHTML='<div class="rc-route-meta">Kei Verbindig gfunde zwüsched '+vonHst.name+' und '+zuHst.name+'.</div>';
+      panel.innerHTML='<div class="rc-route-meta">Keine Verbindung gefunden zwischen '+vonHst.name+' und '+zuHst.name+'.</div>';
       return;
     }
     const firstLeg=(c.sections||[]).find(function(s){return s.journey;});
@@ -344,9 +344,9 @@ async function spShowRoute(ev,idx){
     const dur=fmtDauer(c.duration);
     panel.innerHTML=
       '<div class="rc-route-line">'+kat+' → '+(c.to.station.name||'')+'</div>'
-      +'<div class="rc-route-meta">Ab '+vonHst.name+' '+fmtZeit(c.from.departure)+' Uhr · aa '+fmtZeit(c.to.arrival)+' Uhr · '+dur+' · '+(c.transfers===0?'ohni Umstiege':c.transfers+' Umstieg'+(c.transfers>1?'e':''))+'</div>';
+      +'<div class="rc-route-meta">Ab '+vonHst.name+' '+fmtZeit(c.from.departure)+' Uhr · an '+fmtZeit(c.to.arrival)+' Uhr · '+dur+' · '+(c.transfers===0?'ohne Umsteigen':c.transfers+' Umstieg'+(c.transfers>1?'e':''))+'</div>';
   }catch(e){
-    panel.innerHTML='<div class="rc-route-meta">Verbindig grad nid abrufbar. Später nomal probiere.</div>';
+    panel.innerHTML='<div class="rc-route-meta">Die Verbindung ist gerade nicht abrufbar. Bitte später nochmals versuchen.</div>';
   }
 }
 
@@ -388,7 +388,7 @@ function renderRadar(list){
   document.getElementById('radarHead').classList.add('show');
   document.getElementById('radarN').textContent=list.length;
   document.getElementById('radarPl').textContent=list.length===1?'':'E';
-  document.getElementById('radarSub').textContent='IM UMKREIS VO '+(CUR_RADIUS<1000?CUR_RADIUS+' M':(CUR_RADIUS/1000)+' KM');
+  document.getElementById('radarSub').textContent='IM UMKREIS VON '+(CUR_RADIUS<1000?CUR_RADIUS+' M':(CUR_RADIUS/1000)+' KM');
 
   const emptyEl=document.getElementById('radarEmpty'),listEl=document.getElementById('radarList');
   if(!list.length){
@@ -404,7 +404,7 @@ function renderRadar(list){
     const kd=katDef(l.kategorie);
     const link=spRadarLink(l);
     const offe=isOffe(l.oeffnungszeiten);
-    const offeHtml=offe===true?'<span class="rc-offe">● JETZT OFFE</span>':offe===false?'<span class="rc-zu">● GESCHLOSSEN</span>':'';
+    const offeHtml=offe===true?'<span class="rc-offe">● JETZT OFFEN</span>':offe===false?'<span class="rc-zu">● GESCHLOSSEN</span>':'';
     return '<div class="rcard-wrap">'
       +'<a class="rcard" href="'+link.href+'"'+(link.ext?' target="_blank" rel="noopener"':'')+'>'
         +'<div class="rc-ico">'+kd.e+'</div>'
@@ -412,7 +412,7 @@ function renderRadar(list){
           +'<div class="rc-name">'+(l.name||'')+'</div>'
           +'<div class="rc-meta"><span>'+kd.n+'</span><span>KREIS '+(l.kreis||'?')+'</span>'+offeHtml+(l.featured?'<span class="rc-badge">TOP</span>':'')+'</div>'
         +'</div>'
-        +'<div class="rc-dist">'+fmtDist(l.dist)+'<span>ENTFERNIG</span></div>'
+        +'<div class="rc-dist">'+fmtDist(l.dist)+'<span>ENTFERNT</span></div>'
       +'</a>'
       +'<button class="rc-route-btn" onclick="spShowRoute(event,'+i+')">🚋 WIE CHUM ICH HIN?</button>'
       +'<div class="rc-route-panel" id="route-'+i+'"></div>'
@@ -430,7 +430,7 @@ function spStartGps(){
   const btn=document.getElementById('btnGps'),status=document.getElementById('gpsStatus'),err=document.getElementById('gpsErr');
   err.classList.remove('show');
   if(!('geolocation' in navigator)){
-    err.textContent='Dis Gerät oder Browser unterstützt kei Standort-Abfrag.';
+    err.textContent='Dein Gerät oder Browser unterstützt keine Standortabfrage.';
     err.classList.add('show');
     return;
   }
@@ -446,9 +446,9 @@ function spStartGps(){
   },function(geoErr){
     status.classList.remove('show');
     btn.disabled=false;
-    let msg='Standort-Abfrag hät nid funktioniert. Probiers nomal.';
-    if(geoErr.code===1)msg='Standort-Zugriff isch verweigeret worde. Los en i dine Browser-Iistellige zue, falls du das möchtisch.';
-    if(geoErr.code===3)msg='Standort-Abfrag hät z lang dauert. Probiers nomal.';
+    let msg='Die Standortabfrage hat nicht funktioniert. Versuche es nochmals.';
+    if(geoErr.code===1)msg='Der Standortzugriff wurde verweigert. Du kannst ihn in den Browser-Einstellungen erlauben.';
+    if(geoErr.code===3)msg='Die Standortabfrage hat zu lange gedauert. Versuche es nochmals.';
     err.textContent=msg;
     err.classList.add('show');
   },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});

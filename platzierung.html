@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>STADTPULS — Meh Sichtbarkeit</title>
+<title>Mehr Sichtbarkeit für dein Lokal in Zürich | Stadtpuls</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -89,20 +89,20 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
 <!-- SP_PLATZ v2 (16.12.2026): Monets-/Jahrespriise us sp_preise, Sponsor 1 pro Kreis, Event-Push pro Tag -->
 <div class="wrap">
   <div id="formwrap">
-    <h1 class="hero bc" style="margin:0 0 8px">MEH SICHTBARKEIT</h1>
-    <h2 class="sub" style="font-weight:400;text-transform:none;margin:0 0 24px" id="sub-txt">Du bisch Inhaber, Gschäftsführer oder schaffsch im Lokal, Club, Lade oder i de Galerie? Hol dis Profil uf Stadtpuls wiiter noche obe — sichtbar für meh Lüt.</h2>
+    <p class="hero bc" style="margin:0 0 8px">MEH SICHTBARKEIT</p>
+    <h1 class="sub" style="font-weight:400;text-transform:none;margin:0 0 24px" id="sub-txt">Du bist Inhaber, Geschäftsführer oder arbeitest im Lokal, im Club, im Laden oder in der Galerie? Bring dein Profil auf Stadtpuls weiter nach oben, sichtbar für mehr Leute.</h1>
 
     <div class="target">
-      <div class="lbl" id="t-lbl">Dis Profil</div>
+      <div class="lbl" id="t-lbl">Dein Profil</div>
       <div class="nm" id="t-name">…</div>
       <div class="meta" id="t-meta"></div>
     </div>
 
     <div class="card">
-      <h3 id="h-tier">Platzierig wähle</h3>
+      <h3 id="h-tier">Platzierung wählen</h3>
       <div class="seg" id="seg-tier"></div>
       <div class="tierdesc" id="tierdesc"></div>
-      <div class="fld" style="margin-top:18px;margin-bottom:0"><label id="l-dur">Wie lang?</label>
+      <div class="fld" style="margin-top:18px;margin-bottom:0"><label id="l-dur">Wie lange?</label>
         <div class="seg" id="seg-dur"></div>
         <div class="tierdesc" id="durdesc"></div>
       </div>
@@ -114,21 +114,21 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
     </div>
 
     <div class="card">
-      <h3>Wer bisch du?</h3>
-      <div class="fld"><label>Dini Rolle</label>
-        <select id="f-rolle"><option value="inhaber">Inhaber / Besitzer</option><option value="gf">Gschäftsführer</option><option value="mitarbeiter">Mitarbeiter</option><option value="auftrag">Im Uftrag (Agentur etc.)</option></select></div>
+      <h3>Wer bist du?</h3>
+      <div class="fld"><label>Deine Rolle</label>
+        <select id="f-rolle"><option value="inhaber">Inhaber / Besitzer</option><option value="gf">Geschäftsführer</option><option value="mitarbeiter">Mitarbeiter</option><option value="auftrag">Im Auftrag (Agentur etc.)</option></select></div>
       <div class="fld"><label>Name</label><input id="f-name" placeholder="Vor- und Nachname" autocomplete="name"></div>
       <div class="fld"><label>E-Mail</label><input id="f-email" type="email" placeholder="du@lokal.ch" autocomplete="email"></div>
       <div class="fld"><label>Telefon</label><input id="f-tel" type="tel" placeholder="079 …" autocomplete="tel"></div>
-      <div class="fld" style="margin-bottom:0"><label>Nachricht (optional)</label><textarea id="f-msg" rows="3" placeholder="Öppis, wo mir wüsse söttet?"></textarea></div>
+      <div class="fld" style="margin-bottom:0"><label>Nachricht (optional)</label><textarea id="f-msg" rows="3" placeholder="Etwas, das wir wissen sollten?"></textarea></div>
     </div>
 
-    <label class="consent"><input type="checkbox" id="f-consent"> I bestätige, dass i berechtigt bi, das Profil z vertrete, und mit de <a href="/datenschutz.html" style="color:#c8ff00">Datenschutz</a>- und Platzierigs-Regle iiverstande bi.</label>
+    <label class="consent"><input type="checkbox" id="f-consent"> Ich bestätige, dass ich dieses Profil vertreten darf und mit den <a href="/datenschutz.html" style="color:#c8ff00">Datenschutz</a>- und Platzierungsregeln einverstanden bin.</label>
 
-    <button class="cta" id="cta" onclick="submitReq()">Aafrog abschicke →</button>
+    <button class="cta" id="cta" onclick="submitReq()">Anfrage abschicken →</button>
     <div class="err" id="err"></div>
-    <div class="note" id="paynote">Mir prüefed dini Aafrog und schicked dir d Rechnig (TWINT oder Überwiisig). Erscht denn wirsch freigschalte. Alli Platzierige sind als «Gsponsert» gchennzeichnet.</div>
-    <div class="note" style="margin-top:6px">Mit de Bstellig akzeptiersch du d <a href="/agb.html" target="_blank" rel="noopener">AGB</a> und d <a href="/datenschutz.html" target="_blank" rel="noopener">Dateschutzerklärig</a>.</div><!-- SP_LEGAL v2 -->
+    <div class="note" id="paynote">Wir prüfen deine Anfrage und schicken dir die Rechnung (TWINT oder Überweisung). Nach der Zahlung schalten wir dich frei. Alle Platzierungen sind gekennzeichnet.</div>
+    <div class="note" style="margin-top:6px">Mit der Bestellung akzeptierst du die <a href="/agb.html" target="_blank" rel="noopener">AGB</a> und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</div><!-- SP_LEGAL v2 -->
   </div>
 
   <div class="done" id="done">
@@ -137,10 +137,10 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
   </div>
 
   <div class="done" id="gatewrap" style="display:none">
-    <div class="big bc" style="color:#c8ff00">ZERSCHT PFLEGE</div>
-    <p id="gate-txt">Dis Profil isch no vo üs importiert und no nöd vom Inhaber übernoh. Pfleg es churz (Name, Ziite, Beschriibig) — d Sichtbarkeit chasch im gliiche Formular grad mitbstelle.</p>
-    <a class="cta" id="gate-btn" href="#" style="display:inline-block;text-decoration:none;margin-top:6px">Jetzt mis Profil pflege →</a>
-    <div class="note" style="margin-top:14px">So isch sichergstellt, dass nur echti Inhaber ihres Profil booste.</div>
+    <div class="big bc" style="color:#c8ff00">ZUERST PFLEGEN</div>
+    <p id="gate-txt">Dein Profil haben wir importiert, der Inhaber hat es noch nicht übernommen. Pflege es kurz (Name, Zeiten, Beschreibung). Die Sichtbarkeit bestellst du gleich im selben Formular mit.</p>
+    <a class="cta" id="gate-btn" href="#" style="display:inline-block;text-decoration:none;margin-top:6px">Jetzt mein Profil pflegen →</a>
+    <div class="note" style="margin-top:14px">So stellen wir sicher, dass nur echte Inhaber ihr Profil boosten.</div>
   </div>
 </div>
 
@@ -151,18 +151,18 @@ const H={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/js
 
 /* Priis-Standard — wird bim Lade us sp_preise / sp_einstellungen übersschribe */
 const LOKAL={
-  featured:{label:'Featured',mt:35,jahr:29,desc:'Dis Profil obe i dinere Kategorie, markiert als «Gsponsert», vor de normale Iiträg.'},
-  boost:{label:'Boost',mt:90,jahr:75,desc:'No wiiter obe, mit Boost-Highlight — und uf de Kreis-Site sichtbar.'},
-  premium:{label:'Sponsor',mt:240,jahr:199,desc:'Königsklasse: uf de Startsiite, zoberst i dinere Kategorie und uf de Kreis-Siite, rots Sponsor-Profil und 4 Top-Event-Push-Täg pro Monet. Nur 1 Platz pro Kreis.'}
+  featured:{label:'Featured',mt:35,jahr:29,desc:'Dein Profil oben in deiner Kategorie, markiert als «Gesponsert», vor den normalen Einträgen.'},
+  boost:{label:'Boost',mt:90,jahr:75,desc:'Noch weiter oben, mit Boost-Highlight, und auf der Kreis-Seite sichtbar.'},
+  premium:{label:'Sponsor',mt:240,jahr:199,desc:'Königsklasse: auf der Startseite, zuoberst in deiner Kategorie und auf der Kreis-Seite, rotes Sponsor-Profil und 4 Top-Event-Push-Tage pro Monat. Nur 1 Platz pro Kreis.'}
 };
 const EVENT={
-  featured:{key:'hervor',label:'Hervorghobe',liste:10,g:5,desc:'Obe i de Liste uf /events/ mit Badge.'},
-  boost:{key:'top',label:'Top-Event',liste:25,g:12,desc:'Zuesätzlich uf de Startsite bi «Hüt Abig» und im Kreis.'},
-  premium:{key:'mega',label:'Mega-Event',liste:79,g:39,desc:'Gross uf de Startsite. Nur 2 Plätz glichziitig.'}
+  featured:{key:'hervor',label:'Hervorgehoben',liste:10,g:5,desc:'Oben in der Event-Liste, mit Badge.'},
+  boost:{key:'top',label:'Top-Event',liste:25,g:12,desc:'Zusätzlich auf der Startseite bei «Hüt Abig» und im Kreis.'},
+  premium:{key:'mega',label:'Mega-Event',liste:79,g:39,desc:'Gross auf der Startseite. Nur 2 Plätze gleichzeitig.'}
 };
 let R={gruender:true,rabatt7:0.20,min:10,megaMax:2};
-const DUR_LOKAL=[[90,'3 Mönet Start'],[365,'1 Jahr']]; /* SP_BINDIG v1 (24.12.2026): 3 Mönet, denn monetlich kündbar */
-const DUR_EVENT=[[0,'Am Event-Tag'],[3,'3 Täg vorher'],[7,'1 Wuche vorher'],[14,'2 Wuche vorher']];
+const DUR_LOKAL=[[90,'3 Monate Start'],[365,'1 Jahr']]; /* SP_BINDIG v1 (24.12.2026): 3 Mönet, denn monetlich kündbar */
+const DUR_EVENT=[[0,'Am Event-Tag'],[3,'3 Tage vorher'],[7,'1 Woche vorher'],[14,'2 Wochen vorher']];
 
 const p=new URLSearchParams(location.search);
 const LISTING={id:p.get('id')||'',typ:p.get('typ')==='event'?'event':'location',name:p.get('name')||'',kreis:p.get('kreis')||''};
@@ -212,19 +212,19 @@ function upd(){
   const det=document.getElementById('s-det'),pe=document.getElementById('s-price'),dd=document.getElementById('durdesc'),cta=document.getElementById('cta');
   cta.disabled=false;
   if(IS_EV){
-    if(EV.vorbii){pe.textContent='—';det.textContent='De Event isch scho verbii.';dd.textContent='';cta.disabled=true;return;}
+    if(EV.vorbii){pe.textContent='—';det.textContent='Der Event ist schon vorbei.';dd.textContent='';cta.disabled=true;return;}
     const r=evRange();
-    if(!r){pe.textContent='CHF …';det.textContent=EV.start?'':'Event-Datum wird glade …';dd.textContent='';return;}
+    if(!r){pe.textContent='CHF …';det.textContent=EV.start?'':'Event-Datum wird geladen …';dd.textContent='';return;}
     const pr=evPreis(sel.tier,r.tage,R.gruender),li=evPreis(sel.tier,r.tage,false);
     pe.innerHTML=(R.gruender&&li!==pr?'<s style="color:#555;font-size:26px;margin-right:10px">'+chf(li)+'</s>':'')+chf(pr);
-    det.textContent=x.label+' · '+chD(r.von)+' bis '+chD(r.bis)+' · '+(r.tage===1?'1 Tag':r.tage+' Täg')+(r.tage>=7?' · −20 %':'')+(R.gruender?' · Gründerpriis':'');
-    dd.textContent='De Push lauft bis am Schluss vom Event'+(sel.dur>0&&r.von.getTime()===heute().getTime()?' — Start frühstens hüt':'')+'.';
-    if(sel.tier==='premium'&&MEGA_VOLL.length){dd.innerHTML='<span style="color:#ff2d00">Mega-Platz scho voll am '+MEGA_VOLL.join(', ')+' — wähl «Top-Event» oder en spötere Start.</span>';cta.disabled=true;}
+    det.textContent=x.label+' · '+chD(r.von)+' bis '+chD(r.bis)+' · '+(r.tage===1?'1 Tag':r.tage+' Tage')+(r.tage>=7?' · −20 %':'')+(R.gruender?' · Gründerpreis':'');
+    dd.textContent='Der Push läuft bis zum Schluss des Events'+(sel.dur>0&&r.von.getTime()===heute().getTime()?', Start frühestens heute':'')+'.';
+    if(sel.tier==='premium'&&MEGA_VOLL.length){dd.innerHTML='<span style="color:#ff2d00">Mega-Platz schon voll am '+MEGA_VOLL.join(', ')+'. Wähle «Top-Event» oder einen späteren Start.</span>';cta.disabled=true;}
   }else{
-    if(sel.tier==='premium'&&SPONSOR_VERGAE){pe.textContent='—';det.textContent='De Sponsor-Platz i dim Kreis isch scho vergäh.';dd.textContent='Wähl Boost oder Featured — oder schriib üs, mir setzed di uf d Warteliste.';cta.disabled=true;return;}
+    if(sel.tier==='premium'&&SPONSOR_VERGAE){pe.textContent='—';det.textContent='Der Sponsor-Platz in deinem Kreis ist schon vergeben.';dd.textContent='Wähle Boost oder Featured. Oder schreib uns, wir setzen dich auf die Warteliste.';cta.disabled=true;return;}
     pe.textContent=chf(preis());
-    if(sel.dur>=365){det.textContent=x.label+' · 1 Jahr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: du sparsch '+chf((x.mt-x.jahr)*12)+' im Jahr. Verlängeret sich um 1 Jahr, mir erinnered dich 30 Täg vorher.';}
-    else{det.textContent=x.label+' · '+'3 Mönet im Voruus · CHF '+x.mt+' / Mt';dd.textContent='Nach de 3 Mönet lauft s jede Monet wiiter für CHF '+x.mt+' und isch jede Monet kündbar.';}
+    if(sel.dur>=365){det.textContent=x.label+' · 1 Jahr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: Du sparst '+chf((x.mt-x.jahr)*12)+' im Jahr. Verlängert sich um 1 Jahr, wir erinnern dich 30 Tage vorher.';}
+    else{det.textContent=x.label+' · '+'3 Monate im Voraus · CHF '+x.mt+' / Mt';dd.textContent='Nach den 3 Monaten läuft es monatlich weiter für CHF '+x.mt+' und ist jeden Monat kündbar.';}
   }
 }
 function pickTier(t){sel.tier=t;upd();if(IS_EV&&t==='premium')checkMega();}
@@ -280,14 +280,14 @@ async function checkGate(){
 }
 
 async function init(){
-  document.getElementById('t-name').textContent=LISTING.name||(IS_EV?'Dis Event':'Dis Lokal');
+  document.getElementById('t-name').textContent=LISTING.name||(IS_EV?'Dein Event':'Dein Lokal');
   if(IS_EV){
-    document.getElementById('t-lbl').textContent='Dis Event';
-    document.getElementById('h-tier').textContent='Push wähle';
-    document.getElementById('l-dur').textContent='Ab wänn?';
-    document.getElementById('sub-txt').textContent='Du organisiersch dä Event? Push en uf Stadtpuls — er lauft genau bis zum Schluss vom Event.';
+    document.getElementById('t-lbl').textContent='Dein Event';
+    document.getElementById('h-tier').textContent='Push wählen';
+    document.getElementById('l-dur').textContent='Ab wann?';
+    document.getElementById('sub-txt').textContent='Du organisierst diesen Event? Push ihn auf Stadtpuls. Der Push läuft genau bis zum Schluss des Events.';
   }
-  if(!LISTING.id)document.getElementById('t-meta').textContent='Kei ID — bitte über s Profil öffne.';
+  if(!LISTING.id)document.getElementById('t-meta').textContent='Keine ID. Bitte über das Profil öffnen.';
   upd();
   await loadPreise();
   if(IS_EV)await loadEvent();
@@ -303,10 +303,10 @@ async function submitReq(){
   const consent=document.getElementById('f-consent').checked;
   const err=document.getElementById('err');
   const fail=m=>{err.textContent=m;err.style.display='block';};
-  if(!LISTING.id)return fail('Kei Profil-ID — bitte d Site über s Profil öffne.');
-  if(!name||!email)return fail('Bitte Name und E-Mail aagäh.');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('D E-Mail-Adrässe stimmt nöd.');
-  if(!consent)return fail('Bitte d Bestätigung aachrüüze.');
+  if(!LISTING.id)return fail('Keine Profil-ID. Bitte die Seite über das Profil öffnen.');
+  if(!name||!email)return fail('Bitte Name und E-Mail angeben.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('Die E-Mail-Adresse stimmt nicht.');
+  if(!consent)return fail('Bitte die Bestätigung ankreuzen.');
   err.style.display='none';
   const row={
     listing_id:LISTING.id,listing_typ:LISTING.typ,listing_name:document.getElementById('t-name').textContent,kreis:LISTING.kreis?parseInt(LISTING.kreis):null,
@@ -314,7 +314,7 @@ async function submitReq(){
     tier:sel.tier,preis_chf:preis(),nachricht:document.getElementById('f-msg').value.trim(),
     status:'neu',bezahlt:false,zahlart:'manual'
   };
-  if(IS_EV){const r=evRange();if(!r)return fail('Event-Datum fehlt — bitte später nomal probiere.');row.tage=r.tage;row.push_von=iso(r.von);row.push_bis=iso(r.bis);}
+  if(IS_EV){const r=evRange();if(!r)return fail('Das Event-Datum fehlt. Bitte versuche es später nochmals.');row.tage=r.tage;row.push_von=iso(r.von);row.push_bis=iso(r.bis);}
   else row.tage=sel.dur;
   const btn=document.getElementById('cta');btn.disabled=true;btn.textContent='…';
   try{
@@ -322,10 +322,10 @@ async function submitReq(){
     if(!r.ok)throw new Error('http '+r.status);
     document.getElementById('formwrap').classList.add('hide');
     document.getElementById('done').classList.add('on');
-    document.getElementById('done-txt').innerHTML='Dini Aafrog für «'+row.listing_name.replace(/</g,'&lt;')+'» isch da ('+chf(row.preis_chf)+'). Mir prüefed und schicked dir d Rechnig — nach de Zahlig schalte mir frei.<br><br><a href="/" style="color:#c8ff00">Zrugg zur Startsite</a>';
+    document.getElementById('done-txt').innerHTML='Deine Anfrage für «'+row.listing_name.replace(/</g,'&lt;')+'» ist da ('+chf(row.preis_chf)+'). Wir prüfen sie und schicken dir die Rechnung. Nach der Zahlung schalten wir dich frei.<br><br><a href="/" style="color:#c8ff00">Zurück zur Startseite</a>';
   }catch(e){
-    btn.disabled=false;btn.textContent='Aafrog abschicke →';
-    fail('Hoppla — öppis isch schiefgloffe. Probier nomal oder schriib üs übers Kontaktformular.');
+    btn.disabled=false;btn.textContent='Anfrage abschicken →';
+    fail('Da ist etwas schiefgelaufen. Versuche es nochmals oder schreib uns über das Kontaktformular.');
   }
 }
 </script>

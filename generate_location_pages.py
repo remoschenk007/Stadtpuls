@@ -87,7 +87,7 @@ def _hours_lines(raw):
             if idx == list(range(idx[0], idx[0] + len(idx))):
                 days = [f"{days[0]}\u2013{days[-1]}"]
         if re.search(r'geschlossen|closed|ruhetag', parts[1], re.I):
-            out.append(f"{', '.join(days)}: zue")
+            out.append(f"{', '.join(days)}: geschlossen")
             continue
         times = re.findall(r'(\d{1,2}:\d{2})(?::\d{2})?\s*[-\u2013]\s*(\d{1,2}:\d{2})(?::\d{2})?', parts[1])
         if not times:
@@ -105,7 +105,7 @@ def _plain_paras(txt, limit=2500):
     paras = [re.sub(r'[ \t]+', ' ', x).strip() for x in re.split(r'\n\s*\n|\n', t)]
     return [_html.escape(x) for x in paras if len(x) > 2]
 
-_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Nachtlebe', 'shopping': 'Läde', 'kultur': 'Kultur'}
+_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Bars und Clubs', 'shopping': 'Läden', 'kultur': 'Kultur'}
 NEARBY = {}   # (cat_key, kreis) -> [(id, name, url_path, sub)]
 
 
@@ -116,14 +116,14 @@ CATEGORIES = {
     'gastro': dict(
         template_file='gastro-profil.html', out_dir='gastro', schema_type='Restaurant',
         og_title='Lokal-Profil — Gastro Zürich | Stadtpuls',
-        og_desc='Restaurant-, Café- und Bar-Profile aus Zürich: Öffnungszeiten, Kreis, Bewertungen — handkuratiert auf Stadtpuls.',
+        og_desc='Restaurant-, Café- und Bar-Profile aus Zürich: Öffnungszeiten, Kreis und Kontakt auf Stadtpuls.',
         og_url_old='https://depuls.ch/gastro-profil.html',
         title_suffix=' | Stadtpuls Zürich',
     ),
     'shopping': dict(
         template_file='shopping-profil.html', out_dir='shopping', schema_type='Store',
         og_title='Laden-Profil — Shopping Zürich | Stadtpuls',
-        og_desc='Laden-Profile aus Zürich: Öffnungszeiten, Kreis und Charakter — handkuratiert auf Stadtpuls.',
+        og_desc='Laden-Profile aus Zürich: Öffnungszeiten, Kreis und Kontakt auf Stadtpuls.',
         og_url_old='https://depuls.ch/shopping-profil.html',
         title_suffix=' | Stadtpuls Zürich',
     ),
@@ -137,7 +137,7 @@ CATEGORIES = {
     'kultur': dict(
         template_file='kultur-profil.html', out_dir='kultur', schema_type='TouristAttraction',
         og_title='Kultur-Ort Profil — Kultur Zürich | Stadtpuls',
-        og_desc='Museen, Galerien, Theater, Oper, Film und Musik in Zürich: handkuratiert auf Stadtpuls.',
+        og_desc='Museen, Galerien, Theater, Oper, Film und Musik in Zürich auf Stadtpuls.',
         og_url_old='https://depuls.ch/kultur-profil.html',
         title_suffix=' | Stadtpuls Zürich',
     ),
@@ -173,10 +173,22 @@ def kultur_schema_type(loc):
     return 'TouristAttraction'
 
 
+# SP_SUBDE v1 (25.12.2026): Mundart-Werte us sp_subkat für d Aazeig uf Hochdeutsch
+SUBDE = (('Schwiizerisch', 'Schweizerisch'), ('Live-Musig', 'Live-Musik'), ('Uhre & Schmuck', 'Uhren & Schmuck'), ('Optik & Brille', 'Optik & Brillen'), ('Buech & Papeterie', 'Buch & Papeterie'), ('Handwärch', 'Handwerk'), ('Dienstleistig', 'Dienstleistung'))
+def sub_de(rows):
+    for r in rows if isinstance(rows, list) else []:
+        s = r.get("subkategorie") if isinstance(r, dict) else None
+        if s:
+            for a, b in SUBDE:
+                s = re.sub(re.escape(a) + r"(?![a-zäöü])", b, s)
+            r["subkategorie"] = s
+    return rows
+
+
 def fetch(path):
     req = urllib.request.Request(SU + path, headers={"apikey": SK, "Authorization": "Bearer " + SK})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+        return sub_de(json.loads(r.read().decode()))
 
 
 def slugify(text):
@@ -410,18 +422,18 @@ def render_page(template, loc, cat_key, cfg):
             _ps = [desc_esc]
         rich_html = ''.join(f'<p style="font-size:13px;line-height:1.6;margin:0 0 10px">{p_}</p>' for p_ in _ps)
         if loc.get('quelle') != 'self-serve' and loc.get('beschreibung'):
-            rich_html += '<p style="font-size:11px;opacity:.6;margin:0 0 14px">Beschriibig: Zürich Tourismus</p>'
+            rich_html += '<p style="font-size:11px;opacity:.6;margin:0 0 14px">Beschreibung: Zürich Tourismus</p>'
         if _spo:
             rich_html += _sponsor_html(_spo, name_esc)
         if _psp:
-            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">{name_esc} isch bekannt für</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
+            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">{name_esc} ist bekannt für</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
                           + ''.join(f'<li>{_html.escape(x)}</li>' for x in _psp) + '</ul>')
         if _pk:
-            _kl = {'gastro': 'Spiischarte', 'nachtleben': 'Charte', 'shopping': 'Sortiment & Priis', 'kultur': 'Programm'}.get(cat_key, 'Charte')
-            rich_html += f'<p style="font-size:13px;margin:0 0 14px"><a href="{_html.escape(_pk)}">{_kl} vo {name_esc}</a></p>'
+            _kl = {'gastro': 'Speisekarte', 'nachtleben': 'Karte', 'shopping': 'Sortiment & Preise', 'kultur': 'Programm'}.get(cat_key, 'Karte')
+            rich_html += f'<p style="font-size:13px;margin:0 0 14px"><a href="{_html.escape(_pk)}">{_kl} von {name_esc}</a></p>'
         _hl = _hours_lines(loc.get('oeffnungszeiten'))
         if _hl:
-            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Öffnigsziite {name_esc}</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
+            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Öffnungszeiten {name_esc}</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
                           + ''.join(f'<li>{_html.escape(x)}</li>' for x in _hl) + '</ul>')
         if loc.get('website'):
             _w = str(loc.get('website')).strip()
@@ -437,7 +449,7 @@ def render_page(template, loc, cat_key, cfg):
             for x in _pick:
                 if x[0] not in _seen:
                     _seen.add(x[0]); _uniq.append(x)
-            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Meh {_NB_LABEL.get(cat_key, "Lokal")} im Kreis {kreis}</h3><ul style="font-size:13px;line-height:1.6;margin:0;padding-left:18px">'
+            rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">Mehr {_NB_LABEL.get(cat_key, "Lokal")} im Kreis {kreis}</h3><ul style="font-size:13px;line-height:1.6;margin:0;padding-left:18px">'
                           + ''.join(f'<li><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> · {_html.escape(x[3])}</li>' for x in _uniq) + '</ul>')
         fallback = (
             f'<div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;'

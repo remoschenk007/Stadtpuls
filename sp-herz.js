@@ -60,10 +60,10 @@
   function paint(el, on, n) {
     el.classList.toggle('on', !!on);
     el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    el.setAttribute('aria-label', on ? 'Gmerkt, nomal tippe zum Entferne' : 'Merke');
+    el.setAttribute('aria-label', on ? 'Gemerkt, nochmals tippen zum Entfernen' : 'Merken');
     if (isMini(el)) { el.innerHTML = svg(on, 18); return; }
     var count = (typeof n === 'number' && n > 0) ? '<span class="sph-n">' + n + '</span>' : '';
-    el.innerHTML = '<span class="np-mic">' + svg(on, 18) + '</span>' + (on ? 'Gmerkt' : 'Merke') + count;
+    el.innerHTML = '<span class="np-mic">' + svg(on, 18) + '</span>' + (on ? 'Gemerkt' : 'Merken') + count;
   }
 
   async function count(typ, id) {

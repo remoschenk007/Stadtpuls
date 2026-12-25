@@ -23,9 +23,10 @@ def urlset(urls):
     return out + "</urlset>\n"
 
 # 1) Statische Seiten  (news.html + immobilien.html sind noindex-Weiterleitungen -> NICHT in die Sitemap!)
-PAGES = ['','gastro.html','nachtleben.html','events.html','shopping.html','kultur.html','dating.html',
- 'feedback.html','kontakt.html','platzierung.html','impressum.html','datenschutz.html','agb.html',
- 'quartiere.html','musik.html','jobs.html','wohnungstausch/','mobilitaet.html','community.html','gps.html','partners.html','tuuschi.html']
+PAGES = ['','gastro.html','nachtleben.html','events.html','shopping.html','kultur.html',
+ 'kontakt.html','platzierung.html','impressum.html','datenschutz.html','agb.html',
+ 'wohnungstausch/','mobilitaet.html','gps.html','partners.html','tuuschi.html','mitmache/','events/iigeh/']
+# SP_SITEMAP v2 (25.12.2026): Seiten im Bau (dating, quartiere, musik, jobs, community) gehören nicht hinein
 import glob as _g
 PAGES += sorted(p.replace('index.html','') for b in ('gastro','nachtleben','kultur','shopping') for p in _g.glob(b+'/kreis-*/index.html'))  # nur real existierende Kreis-Seiten (nöd Events, wo zfällig mit kreis- afanged)
 open('sitemap-pages.xml','w',encoding='utf-8').write(urlset([(BASE+p, TODAY) for p in PAGES]))

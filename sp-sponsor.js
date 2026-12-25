@@ -67,7 +67,7 @@ var st=document.createElement('style');st.id='sps-css';st.textContent=CSS;docume
 function sec(t,h){return '<section class="np-sec"><div class="np-sh"><span class="np-bar"></span><h2>'+t+'</h2></div>'+h+'</section>';}
 function heute(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});}
 var MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-var T={gastro:'Jetzt uf de Charte',nachtleben:'Als Nöchschts',shopping:'Neu im Lade',kultur:'Jetzt z gseh'};
+var T={gastro:'Jetzt auf der Karte',nachtleben:'Als Nächstes',shopping:'Neu im Laden',kultur:'Jetzt zu sehen'};
 
 window.spS={
   isSpo:spo,
@@ -79,14 +79,14 @@ window.spS={
         +(A(a.zeilen).length?'<ul>'+A(a.zeilen).slice(0,8).map(function(z){return '<li>'+E(z)+'</li>';}).join('')+'</ul>':'')
         +(p.length===3?'<span class="sps-e">Bis '+(+p[2])+'. '+MO[p[1]-1]+'</span>':'')+'</div></div>');}
     var o=A(d.angebote).filter(function(x){return x&&x.t;}).slice(0,3),m=mail(l);
-    if(o.length)h+=sec('Das chasch da mache','<div class="sps-g">'+o.map(function(x){var i='<div class="sps-h">'+E(x.t)+'</div><p>'+E(x.s)+'</p>';
+    if(o.length)h+=sec('Das kannst du hier machen','<div class="sps-g">'+o.map(function(x){var i='<div class="sps-h">'+E(x.t)+'</div><p>'+E(x.s)+'</p>';
       return m?'<a class="sps-o" href="'+E(href(l,x.typ))+'">'+i+'<span>'+E(x.cta||'Aafröge')+' →</span></a>':'<div class="sps-o">'+i+'</div>';}).join('')+'</div>');
     return h;},
   bottom:function(l,kat){if(!spo(l))return '';var d=D(l),h='',z=A(d.zeitleiste).filter(function(x){return x&&x.jahr;}).slice(0,4);
     if(d.satz)h+='<figure class="sps-q"><blockquote>«'+E(d.satz)+'»</blockquote>'+(d.satz_name?'<figcaption><span class="sps-h">'+E(d.satz_name)+'</span>'+E(d.satz_rolle||'')+'</figcaption>':'')+'</figure>';
     if(z.length)h+='<div class="sps-t">'+z.map(function(x){return '<div><span class="sps-h">'+E(x.jahr)+'</span>'+E(x.t)+'</div>';}).join('')+'</div>';
     var b=buttons(l,kat),bar='';if(b.length){document.body.classList.add('sps-hasbar');bar='<div class="sps-bar">'+(b.length>2?[b[0],b[b.length-1]]:b).join('')+'</div>';}
-    return (h?sec(d.satz?'Eusi Haltig':'Eusi Gschicht',h):'')+bar;},
+    return (h?sec(d.satz?'Unsere Haltung':'Unsere Geschichte',h):'')+bar;},
   info:function(l){if(!pro(l))return '';var m=mail(l),i=String(D(l).instagram||'').replace(/^@/,'');
     return (m?'<div class="np-irow"><span class="np-k">E-Mail</span><span class="np-v"><a class="sps-l" href="mailto:'+E(m)+'">'+E(m)+'</a></span></div>':'')
       +(/^[\w.]{2,40}$/.test(i)?'<div class="np-irow"><span class="np-k">Instagram</span><span class="np-v"><a class="sps-l" href="https://www.instagram.com/'+E(i)+'/" target="_blank" rel="noopener">@'+E(i)+'</a></span></div>':'');}

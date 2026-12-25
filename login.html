@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stadtpuls — Einlogge & Registriere</title>
+<title>Anmelden oder registrieren | Stadtpuls</title>
   <meta name="robots" content="noindex,follow">
-<meta name="description" content="Mitmache bi Stadtpuls — dä puls vo dä Stadt">
+<meta name="description" content="Bei Stadtpuls anmelden oder gratis registrieren.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,900;1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -145,74 +145,74 @@ html,body{height:100%;background:#04040a;color:#e8e4d9;font-family:'DM Mono',mon
   <div class="wrap">
     <div class="card">
       <div class="tabs">
-        <button class="tab red-on" id="t0" onclick="swTab(0)">EINLOGGE</button>
-        <button class="tab" id="t1" onclick="swTab(1)">REGISTRIERE</button>
+        <button class="tab red-on" id="t0" onclick="swTab(0)">ANMELDEN</button>
+        <button class="tab" id="t1" onclick="swTab(1)">REGISTRIEREN</button>
       </div>
 
       <!-- LOGIN FORM -->
       <div class="form on" id="lf">
         <div class="eye">ZÜRI-ACCOUNT</div>
         <div class="BH">WILLKUMME<br><span class="r">ZURÜCK.</span></div>
-        <div class="stxt">dä puls vo dä stadt — din account</div>
+        <div class="stxt">Dein Stadtpuls-Konto</div>
         <div id="l-msg" class="msg"></div>
         <div class="inp-wrap"><input class="inp" id="l-email" placeholder="E-Mail" type="email" autocomplete="email"/></div>
         <div class="pw-toggle">
           <input class="inp" id="l-pw" placeholder="Passwort" type="password" autocomplete="current-password"/>
           <button class="pw-eye" onclick="togglePw('l-pw',this)" type="button">👁</button>
         </div>
-        <button class="BTN red" id="l-btn" onclick="doLogin()">EINLOGGE →</button>
-        <span class="forgot" onclick="showForgot()">PASSWORT VERGESSE?</span>
+        <button class="BTN red" id="l-btn" onclick="doLogin()">ANMELDEN →</button>
+        <span class="forgot" onclick="showForgot()">PASSWORT VERGESSEN?</span>
       </div>
 
       <!-- PASSWORT-VERGESSE VIEW (nur E-Mail!) -->
       <div class="form" id="ff">
         <div class="eye">KEI STRESS</div>
-        <div class="BH">PASSWORT<br><span class="r">VERGESSE?</span></div>
-        <div class="stxt">gib dini E-Mail aa — mir schicked dir en Reset-Link</div>
+        <div class="BH">PASSWORT<br><span class="r">VERGESSEN?</span></div>
+        <div class="stxt">Gib deine E-Mail an, wir schicken dir einen Link zum Zurücksetzen.</div>
         <div id="f-msg" class="msg"></div>
         <div class="inp-wrap"><input class="inp" id="f-email" placeholder="E-Mail" type="email" autocomplete="email"/></div>
-        <button class="BTN red" id="f-btn" onclick="doForgot()">RESET-LINK SCHICKE →</button>
-        <span class="forgot" onclick="backToLogin()">← ZRUGG ZUM LOGIN</span>
+        <button class="BTN red" id="f-btn" onclick="doForgot()">LINK SCHICKEN →</button>
+        <span class="forgot" onclick="backToLogin()">← ZURÜCK ZUR ANMELDUNG</span>
       </div>
 
       <!-- NÖIS-PASSWORT VIEW (nach Mail-Klick, automatisch) -->
       <div class="form" id="nf">
         <div class="eye">FASCHT GSCHAFFT</div>
-        <div class="BH">NÖIS<br><span class="r">PASSWORT.</span></div>
-        <div class="stxt">wähl es nöis Passwort für din Account</div>
+        <div class="BH">NEUES<br><span class="r">PASSWORT.</span></div>
+        <div class="stxt">Wähle ein neues Passwort für dein Konto.</div>
         <div id="n-msg" class="msg"></div>
         <div class="pw-toggle">
-          <input class="inp" id="n-pw" placeholder="Nöis Passwort (min. 6 Zeiche)" type="password" autocomplete="new-password"/>
+          <input class="inp" id="n-pw" placeholder="Neues Passwort (mind. 6 Zeichen)" type="password" autocomplete="new-password"/>
           <button class="pw-eye" onclick="togglePw('n-pw',this)" type="button">👁</button>
         </div>
-        <button class="BTN red" id="n-btn" onclick="doNewPw()">PASSWORT SPEICHERE →</button>
+        <button class="BTN red" id="n-btn" onclick="doNewPw()">PASSWORT SPEICHERN →</button>
       </div>
 
       <!-- REGISTER FORM -->
       <div class="form" id="rf">
         <div class="eye">NEU IN ZÜRI?</div>
         <div class="BH">MITMACHE<br><span class="v">IN ZÜRI.</span></div>
-        <div class="stxt">Gratis. 2 Minute. Absolut kei Bullshit.</div>
+        <div class="stxt">Gratis und in 2 Minuten erledigt.</div>
         <div id="r-msg" class="msg"></div>
         <div class="inp-row">
           <div class="inp-wrap"><input class="inp" id="r-nick" placeholder="@deinname" autocomplete="username" oninput="checkNick(this)"/></div>
           <div class="inp-wrap"><input class="inp" id="r-email" placeholder="E-Mail" type="email" autocomplete="email"/></div>
         </div>
         <div class="pw-toggle">
-          <input class="inp" id="r-pw" placeholder="Passwort — min. 8 Zeiche" type="password" autocomplete="new-password" oninput="checkStrength(this)"/>
+          <input class="inp" id="r-pw" placeholder="Passwort — mind. 8 Zeichen" type="password" autocomplete="new-password" oninput="checkStrength(this)"/>
           <button class="pw-eye" onclick="togglePw('r-pw',this)" type="button">👁</button>
         </div>
         <div class="strength">
           <div class="s-seg" id="ss0"></div><div class="s-seg" id="ss1"></div>
           <div class="s-seg" id="ss2"></div><div class="s-seg" id="ss3"></div>
         </div>
-        <button class="BTN volt" id="r-btn" onclick="doRegister()">ACCOUNT ERSTELLE →</button>
-        <div class="micro">Mit Registrierig akzeptiersch du d <a href="/agb.html">AGB</a> und d <a href="/datenschutz.html">Dateschutzerklärig</a></div>
+        <button class="BTN volt" id="r-btn" onclick="doRegister()">KONTO ERSTELLEN →</button>
+        <div class="micro">Mit der Registrierung akzeptierst du die <a href="/agb.html">AGB</a> und die <a href="/datenschutz.html">Datenschutzerklärung</a></div>
       </div>
 
       <div class="trust">
         <div class="trust-item"><span>●</span> GRATIS FÜR IMMER</div>
-        <div class="trust-item"><span>●</span> KEI SPAM</div>
+        <div class="trust-item"><span>●</span> KEIN SPAM</div>
       </div>
     </div>
   </div>
@@ -274,13 +274,13 @@ window.doLogin = async function(){
   if(!email||!pw){showMsg('l-msg','err','E-MAIL UND PASSWORT PFLICHTIG');return;}
   const btn=document.getElementById('l-btn');
   btn.disabled=true;
-  btn.innerHTML='<span class="spin"></span>EINLOGGE...';
+  btn.innerHTML='<span class="spin"></span>ANMELDEN...';
   const {error}=await sb.auth.signInWithPassword({email,password:pw});
   if(error){
-    showMsg('l-msg','err',error.message.includes('Invalid')?'FALSCHIS PASSWORT ODER E-MAIL':error.message);
-    btn.disabled=false;btn.textContent='EINLOGGE →';
+    showMsg('l-msg','err',error.message.includes('Invalid')?'FALSCHES PASSWORT ODER E-MAIL':error.message);
+    btn.disabled=false;btn.textContent='ANMELDEN →';
   }else{
-    showMsg('l-msg','ok','WILLKUMME ZURÜCK! WIRD WEITERGELEITET...');
+    showMsg('l-msg','ok','WILLKOMMEN ZURÜCK! DU WIRST WEITERGELEITET...');
     setTimeout(goNext,1100);
   }
 };
@@ -290,9 +290,9 @@ window.doRegister = async function(){
   const nickname=document.getElementById('r-nick').value.trim().replace('@','');
   const email=document.getElementById('r-email').value.trim();
   const pw=document.getElementById('r-pw').value;
-  if(!nickname||!email||!pw){showMsg('r-msg','err','ALLI FELDER PFLICHTIG');return;}
-  if(pw.length<8){showMsg('r-msg','err','PASSWORT MIN. 8 ZEICHE');return;}
-  if(nickname.length<3){showMsg('r-msg','err','NICKNAME MIN. 3 ZEICHE');return;}
+  if(!nickname||!email||!pw){showMsg('r-msg','err','ALLE FELDER SIND PFLICHT');return;}
+  if(pw.length<8){showMsg('r-msg','err','PASSWORT MIND. 8 ZEICHEN');return;}
+  if(nickname.length<3){showMsg('r-msg','err','NICKNAME MIND. 3 ZEICHEN');return;}
 
   const btn=document.getElementById('r-btn');
   btn.disabled=true;
@@ -308,14 +308,14 @@ window.doRegister = async function(){
 
   if(error){
     showMsg('r-msg','err',error.message.includes('already')?'E-MAIL BEREITS REGISTRIERT':error.message);
-    btn.disabled=false;btn.textContent='ACCOUNT ERSTELLE →';
+    btn.disabled=false;btn.textContent='KONTO ERSTELLEN →';
     return;
   }
 
   // Supabase verschleiert Doppel-Registrierige: user kommt zurück, aber ohni identities
   if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
-    showMsg('r-msg','err','E-MAIL BEREITS REGISTRIERT — bitte aamälde');
-    btn.disabled=false;btn.textContent='ACCOUNT ERSTELLE →';
+    showMsg('r-msg','err','E-MAIL BEREITS REGISTRIERT, bitte anmelden');
+    btn.disabled=false;btn.textContent='KONTO ERSTELLEN →';
     return;
   }
 
@@ -327,8 +327,8 @@ window.doRegister = async function(){
     setTimeout(()=>window.location.href='onboarding.html',1100);
   }else{
     // E-Mail-Bestätigung isch aa -> zerscht Mail bestätige (Link füehrt is Onboarding)
-    btn.textContent='✉ MAIL VERSCHICKT';
-    showMsg('r-msg','ok','FAST GSCHAFFT! ÖFFNE DIS POSTFACH UND BESTÄTIG DINI E-MAIL — de Link bringt di direkt is Onboarding.');
+    btn.textContent='✉ E-MAIL VERSCHICKT';
+    showMsg('r-msg','ok','FAST GESCHAFFT! ÖFFNE DEIN POSTFACH UND BESTÄTIGE DEINE E-MAIL.');
   }
 };
 
@@ -344,21 +344,21 @@ window.backToLogin = function(){ allForms('lf'); swTab(0); };
 
 window.doForgot = async function(){
   const email=document.getElementById('f-email').value.trim();
-  if(!email){showMsg('f-msg','err','GIB DINI E-MAIL AA');return;}
-  const btn=document.getElementById('f-btn');btn.disabled=true;btn.textContent='SCHICKE...';
+  if(!email){showMsg('f-msg','err','GIB DEINE E-MAIL AN');return;}
+  const btn=document.getElementById('f-btn');btn.disabled=true;btn.textContent='WIRD GESCHICKT...';
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/login.html'});
   btn.disabled=false;
-  if(error){btn.textContent='RESET-LINK SCHICKE →';showMsg('f-msg','err',error.message);}
-  else{btn.textContent='✉ MAIL VERSCHICKT';showMsg('f-msg','ok','RESET-MAIL ISCH UNDERWEGS — öffne dis Postfach und klick de rot Knopf.');}
+  if(error){btn.textContent='LINK SCHICKEN →';showMsg('f-msg','err',error.message);}
+  else{btn.textContent='✉ E-MAIL VERSCHICKT';showMsg('f-msg','ok','DIE E-MAIL IST UNTERWEGS. Öffne dein Postfach und klicke auf den roten Knopf.');}
 };
 
 // Nach em Mail-Klick: Supabase setzt d Session (type=recovery) -> nöis Passwort abfrage
 window.doNewPw = async function(){
   const pw=document.getElementById('n-pw').value;
   if(!pw||pw.length<6){showMsg('n-msg','err','MIN. 6 ZEICHE');return;}
-  const btn=document.getElementById('n-btn');btn.disabled=true;btn.textContent='SPEICHERE...';
+  const btn=document.getElementById('n-btn');btn.disabled=true;btn.textContent='SPEICHERN...';
   const {error}=await sb.auth.updateUser({password:pw});
-  if(error){btn.disabled=false;btn.textContent='PASSWORT SPEICHERE →';showMsg('n-msg','err',error.message);return;}
+  if(error){btn.disabled=false;btn.textContent='PASSWORT SPEICHERN →';showMsg('n-msg','err',error.message);return;}
   showMsg('n-msg','ok','PASSWORT GSETZT! AB IS DASHBOARD...');
   setTimeout(goNext,1000);
 };

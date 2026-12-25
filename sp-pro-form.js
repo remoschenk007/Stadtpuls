@@ -6,18 +6,18 @@
 (function(){
 var MAXG=6, MAXSP=5;
 var CHIPS={
-  'Gastro':['Pizza','Pasta','Burger','Cordon bleu','Schnitzel','Fondue','Raclette','Rösti','Zürcher Gschnätzlets','Wurst-Käsesalat','Älplermagronen','Steak','Fisch','Sushi','Ramen','Thai','Dim Sum','Curry','Kebab','Tacos','Tapas','Poke Bowl','Vegi','Vegan','Brunch','Kafi','Kuchen','Zmittag','Terrasse','Hund willkomme'],
-  'Nachtleben':['Cocktails','Wein','Bier','Apéro','Afterwork','Live-Musig','DJ','Party','Terrasse','Spat offe','Gruppe'],
-  'Shopping':['Mode','Vintage','Design','Schmuck','Deli','Wein','Bücher','Gschänk','Bio','Lokal gmacht'],
-  'Kultur':['Usstellig','Zeitgenössischi Kunst','Fotografie','Konzert','Theater','Kino','Lesig','Kurs'],
+  'Gastro':['Pizza','Pasta','Burger','Cordon bleu','Schnitzel','Fondue','Raclette','Rösti','Zürcher Geschnetzeltes','Wurst-Käsesalat','Älplermagronen','Steak','Fisch','Sushi','Ramen','Thai','Dim Sum','Curry','Kebab','Tacos','Tapas','Poke Bowl','Vegi','Vegan','Brunch','Kaffee','Kuchen','Mittagessen','Terrasse','Hunde willkommen'],
+  'Nachtleben':['Cocktails','Wein','Bier','Apéro','Afterwork','Live-Musig','DJ','Party','Terrasse','Spät offen','Gruppen'],
+  'Shopping':['Mode','Vintage','Design','Schmuck','Deli','Wein','Bücher','Geschenke','Bio','Lokal gemacht'],
+  'Kultur':['Ausstellung','Zeitgenössische Kunst','Fotografie','Konzert','Theater','Kino','Lesung','Kurs'],
   'Gwärb & Service':[]
 };
 var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) */
-  'Restaurant':['Zmittag','Znacht','Mittagsmenü','Saisonal','Terrasse','Gruppe'],
-  'Café':['Kafi','Brunch','Zmorge','Kuchen','Gipfeli','Hafermilch','Laptop-freundlich'],
+  'Restaurant':['Mittagessen','Abendessen','Mittagsmenü','Saisonal','Terrasse','Gruppen'],
+  'Café':['Kaffee','Brunch','Frühstück','Kuchen','Gipfeli','Hafermilch','Laptop-freundlich'],
   'Bar':['Cocktails','Wein','Bier','Apéro','Afterwork','Terrasse'],
-  'Bistro':['Zmittag','Apéro','Wein','Tagesmenü','Terrasse'],
-  'Schwiizerisch':['Fondue','Raclette','Rösti','Zürcher Gschnätzlets','Cordon bleu','Älplermagronen','Wurst-Käsesalat','Schnitzel'],
+  'Bistro':['Mittagessen','Apéro','Wein','Tagesmenü','Terrasse'],
+  'Schwiizerisch':['Fondue','Raclette','Rösti','Zürcher Geschnetzeltes','Cordon bleu','Älplermagronen','Wurst-Käsesalat','Schnitzel'],
   'Italienisch':['Pizza','Pasta','Risotto','Antipasti','Tiramisu','Wein'],
   'Asiatisch':['Sushi','Ramen','Thai','Dim Sum','Curry','Poke Bowl','Bao'],
   'Orientalisch':['Kebab','Mezze','Falafel','Hummus','Shawarma'],
@@ -27,53 +27,53 @@ var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) 
   'Spanisch':['Tapas','Paella','Jamón','Sangria','Wein'],
   'Burger & American':['Burger','Fries','Wings','Ribs','Milkshake'],
   'Gourmet':['Degustationsmenü','Weinbegleitung','Saisonal','Regional'],
-  'Grill':['Steak','Spare Ribs','Grilliertes Gmües','Dry Aged'],
-  'Fisch':['Fisch','Meeresfrücht','Sushi','Austere'],
+  'Grill':['Steak','Spare Ribs','Grilliertes Gemüse','Dry Aged'],
+  'Fisch':['Fisch','Meeresfrüchte','Sushi','Austern'],
   'Vegetarisch':['Vegi','Vegan','Bowls','Saisonal'],
   'Vegan':['Vegan','Glutenfrei','Bowls','Kuchen'],
-  'International':['Brunch','Bowls','Burger','Curry','Zmittag'],
-  'Club':['Techno','House','DJ','Party','Spat offe'],
+  'International':['Brunch','Bowls','Burger','Curry','Mittagessen'],
+  'Club':['Techno','House','DJ','Party','Spät offen'],
   'Cocktailbar':['Signature-Cocktails','Gin','Rum','Whisky','Mocktails'],
-  'Techno':['Techno','House','DJ','Spat offe'],
+  'Techno':['Techno','House','DJ','Spät offen'],
   'Jazz':['Live-Jazz','Wein','Cocktails','Jam Session'],
   'Hip-Hop':['Hip-Hop','R&B','DJ','Party'],
   'Rock':['Live-Musig','Rock','Bier','Konzert'],
   'Afterhour':['Afterhour','Techno','House','DJ'],
   'Live-Musig':['Konzert','Live-Musig','Jam Session','Open Mic'],
   'Latin':['Salsa','Reggaeton','Tanzkurs','Party'],
-  'Party':['Party','DJ','Gruppe','Geburi'],
-  'Mode':['Damemode','Herremode','Streetwear','Schue','Accessoires','Nachhaltig','Lokal gmacht'],
-  'Vintage & Secondhand':['Vintage','Secondhand','Designer-Vintage','Möbel','Platte'],
-  'Concept Store':['Design','Gschänk','Wohnaccessoires','Lokal gmacht','Mode'],
-  'Swiss Made & Design':['Swiss Made','Möbel','Wohndesign','Handgmacht','Gschänk'],
-  'Uhre & Schmuck':['Uhre','Schmuck','Handgmacht','Silber','Gold','Reparatur'],
-  'Optik & Brille':['Designbrille','Sonnebrille','Handgmacht','Gleitsicht','Kontaktlinse','Sehtest'],
-  'Food & Deli':['Chäs','Schoggi','Wein','Kafi','Delikatesse','Bio','Gschänk'],
-  'Souvenirs':['Souvenirs','Swiss Made','Schoggi','Gschänk'],
-  'Buech & Papeterie':['Büecher','Comics','Papeterie','Platte','Gschänk'],
-  'Velo':['Velo','E-Bike','Reparatur','Zuebehör','Miete'],
-  'Galerie':['Zeitgenössischi Kunst','Fotografie','Malerei','Skulptur','Vernissage'],
-  'Museum':['Usstellig','Füehrig','Familie','Kafi im Museum'],
+  'Party':['Party','DJ','Gruppen','Geburtstag'],
+  'Mode':['Damenmode','Herrenmode','Streetwear','Schuhe','Accessoires','Nachhaltig','Lokal gemacht'],
+  'Vintage & Secondhand':['Vintage','Secondhand','Designer-Vintage','Möbel','Schallplatten'],
+  'Concept Store':['Design','Geschenke','Wohnaccessoires','Lokal gemacht','Mode'],
+  'Swiss Made & Design':['Swiss Made','Möbel','Wohndesign','Handgemacht','Geschenke'],
+  'Uhre & Schmuck':['Uhren','Schmuck','Handgemacht','Silber','Gold','Reparatur'],
+  'Optik & Brille':['Designbrille','Sonnenbrille','Handgemacht','Gleitsicht','Kontaktlinsen','Sehtest'],
+  'Food & Deli':['Käse','Schokolade','Wein','Kaffee','Delikatesse','Bio','Geschenke'],
+  'Souvenirs':['Souvenirs','Swiss Made','Schokolade','Geschenke'],
+  'Buech & Papeterie':['Bücher','Comics','Papeterie','Schallplatten','Geschenke'],
+  'Velo':['Velo','E-Bike','Reparatur','Zubehör','Miete'],
+  'Galerie':['Zeitgenössische Kunst','Fotografie','Malerei','Skulptur','Vernissage'],
+  'Museum':['Ausstellung','Führung','Familie','Café im Museum'],
   'Theater':['Theater','Komödie','Premiere','Kindertheater'],
   'Oper & Tanz':['Oper','Ballett','Tanz','Konzert'],
   'Kino':['Arthouse','Originalversion','Premiere','Open Air'],
   'Konzertlokal':['Konzert','Klassik','Jazz','Pop'],
-  'Atelier':['Kurs','Workshop','Handgmacht','Usstellig'],
-  'Coiffeur':['Herreschnitt','Dameschnitt','Farb','Barber','Bart'],
-  'Beauty & Kosmetik':['Gsichtsbehandlig','Manicure','Massage','Wimpere','Naturkosmetik'],
+  'Atelier':['Kurs','Workshop','Handgemacht','Ausstellung'],
+  'Coiffeur':['Herrenschnitt','Damenschnitt','Farbe','Barber','Bart'],
+  'Beauty & Kosmetik':['Gesichtsbehandlung','Manicure','Massage','Wimpern','Naturkosmetik'],
   'Studio & Fitness':['Yoga','Pilates','Personal Training','Probelektion'],
-  'Handwärch':['Reparatur','Massarbeit','Handgmacht','Restaurierig'],
-  'Dienstleistig':['Beratig','Termin online','Schnell']
+  'Handwärch':['Reparatur','Massarbeit','Handgemacht','Restaurierung'],
+  'Dienstleistig':['Beratung','Termin online','Schnell']
 };
-var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgmachti Lederjagge','Kultur':'z.B. Fotografie','Gwärb & Service':'z.B. Herreschnitt'};
-var PHSUB={'Optik & Brille':'z.B. Handgmachti Titan-Brille','Uhre & Schmuck':'z.B. Silberring nach Mass','Mode':'z.B. Lederjagge nach Mass','Food & Deli':'z.B. Alpchäs','Café':'z.B. Flat White','Italienisch':'z.B. Pizza Napoletana','Coiffeur':'z.B. Fade-Cut','Galerie':'z.B. Schwarz-wiissi Fotografie','Velo':'z.B. Gravel-Bikes'};
+var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgemachte Lederjacke','Kultur':'z.B. Fotografie','Gwärb & Service':'z.B. Herrenschnitt'};
+var PHSUB={'Optik & Brille':'z.B. Handgemachte Titanbrille','Uhre & Schmuck':'z.B. Silberring nach Mass','Mode':'z.B. Lederjacke nach Mass','Food & Deli':'z.B. Alpkäse','Café':'z.B. Flat White','Italienisch':'z.B. Pizza Napoletana','Coiffeur':'z.B. Fade-Cut','Galerie':'z.B. Schwarz-Weiss-Fotografie','Velo':'z.B. Gravel-Bikes'};
 function subs(){var e=$('f-sub');return String((e&&e.value)||'').split(/[,·\/]+/).map(function(x){return x.trim();}).filter(Boolean);}
 function chipList(){var sp=sparte(),out=[];subs().forEach(function(u){(SUBCHIPS[u]||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});});
   if(!out.length)out=(CHIPS[sp]||[]).slice();
   S.sel.forEach(function(c){if(out.indexOf(c)<0)out.unshift(c);}); /* scho gwählti bliibe sichtbar */
   return out.slice(0,18);}
-function placeholder(){var u=subs();for(var i=0;i<u.length;i++)if(PHSUB[u[i]])return PHSUB[u[i]];return PH[sparte()]||'z.B. eui Spezialität';}
-var KARTE={'Gastro':'Spiischarte','Nachtleben':'Charte','Shopping':'Priisliste','Kultur':'Programm','Gwärb & Service':'Priisliste'};
+function placeholder(){var u=subs();for(var i=0;i<u.length;i++)if(PHSUB[u[i]])return PHSUB[u[i]];return PH[sparte()]||'z.B. eure Spezialität';}
+var KARTE={'Gastro':'Speisekarte','Nachtleben':'Karte','Shopping':'Preisliste','Kultur':'Programm','Gwärb & Service':'Preisliste'};
 var S={mode:'full',sb:null,pro:false,aktivBis:null,sel:[],huus:'',gal:[],karte:null};
 // gal: [{url}|{file,prev}] · karte: {url,pdf}|{file,pdf,prev}
 
@@ -105,49 +105,49 @@ var CSS='.spp{margin-top:26px}.spp-l{font-size:9px;letter-spacing:2px;text-trans
 +'.spp-sum{margin-top:14px;font-size:11px;color:#cdcabf;border-top:1px solid #f2c14e33;padding-top:12px}.spp-sum b{color:#f2c14e;font-weight:500}';
 
 function card(pro){
-  if(!pro)return '<button type="button" class="spp-o'+(S.pro||S.paket?'':' on')+'" onclick="spPro.pick(false)"><span class="spp-r"></span><div class="spp-n">Gratis</div><div class="spp-p"><b>CHF 0</b> · für immer</div><ul><li>'+OK.replace('#f2c14e','#8a877f')+'Profil mit 1 Titelbild</li><li>'+OK.replace('#f2c14e','#8a877f')+'Events gratis iitrage</li></ul></button>';
-  return '<button type="button" class="spp-o pro'+(S.pro&&!S.paket?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Jahr · ca. CHF <span class="spp-pm">21</span> im Monet</div>'
-   +'<ul><li>'+OK+'Goldigs Pro-Design</li><li>'+OK+'Galerie mit 6 Bilder</li><li>'+OK+'<span class="spp-kl">Spiischarte</span> zum Aaluege</li><li>'+OK+'«Bekannt für»: bi de Suechi zoberst</li><li>'+OK+'1 Event-Tag «Hervorghobe» pro Monet</li></ul></button>';
+  if(!pro)return '<button type="button" class="spp-o'+(S.pro||S.paket?'':' on')+'" onclick="spPro.pick(false)"><span class="spp-r"></span><div class="spp-n">Gratis</div><div class="spp-p"><b>CHF 0</b> · für immer</div><ul><li>'+OK.replace('#f2c14e','#8a877f')+'Profil mit 1 Titelbild</li><li>'+OK.replace('#f2c14e','#8a877f')+'Events gratis eintragen</li></ul></button>';
+  return '<button type="button" class="spp-o pro'+(S.pro&&!S.paket?' on':'')+'" onclick="spPro.pick(true)"><span class="spp-r"></span><div class="spp-n">Pro</div><div class="spp-p"><b>CHF <span class="spp-pr">249</span></b> pro Jahr · ca. CHF <span class="spp-pm">21</span> im Monat</div>'
+   +'<ul><li>'+OK+'Goldenes Pro-Design</li><li>'+OK+'Galerie mit 6 Bildern</li><li>'+OK+'<span class="spp-kl">Speisekarte</span> zum Ansehen</li><li>'+OK+'«Bekannt für»: in der Suche zuoberst</li><li>'+OK+'1 Event-Tag «Hervorgehoben» pro Monat</li></ul></button>';
 }
 /* SP_PAKET v1 (24.12.2026): 3. Charte «Meh Sichtbarkeit» — Pro isch drin inklusiv, Bstellig gaht grad mit */
-var VIS={featured:{n:'Featured',c:'#c8ff00',mt:35,jahr:29,s:'Obe i dinere Kategorie'},boost:{n:'Boost',c:'#00e0ff',mt:90,jahr:75,s:'Au uf dinere Kreis-Siite'},premium:{n:'Sponsor',c:'#ff2d00',mt:240,jahr:199,s:'Uf de Startsiite, 1 pro Kreis'}};
+var VIS={featured:{n:'Featured',c:'#c8ff00',mt:35,jahr:29,s:'Oben in deiner Kategorie'},boost:{n:'Boost',c:'#00e0ff',mt:90,jahr:75,s:'Auch auf deiner Kreis-Seite'},premium:{n:'Sponsor',c:'#ff2d00',mt:240,jahr:199,s:'Auf der Startseite, 1 pro Kreis'}};
 var VERGEH=[];
 function visPreis(k,d){var v=VIS[k];return d==='jahr'?v.jahr*12:v.mt*3;} /* SP_BINDIG v1: Start 3 Mönet im Voruus */
-function visText(){var v=VIS[S.paket];return 'CHF '+visPreis(S.paket,S.dauer).toLocaleString('de-CH')+(S.dauer==='jahr'?' für 1 Jahr (CHF '+v.jahr+' im Monet)':' für 3 Mönet (CHF '+v.mt+' im Monet)');}
+function visText(){var v=VIS[S.paket];return 'CHF '+visPreis(S.paket,S.dauer).toLocaleString('de-CH')+(S.dauer==='jahr'?' für 1 Jahr (CHF '+v.jahr+' im Monat)':' für 3 Monate (CHF '+v.mt+' im Monat)');}
 function kreisJetzt(){var m={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12},p=$('f-plz');return m[p?p.value.trim():'']||S.kreis||'';}
-function visCard(){return '<button type="button" class="spp-o vis'+(S.paket?' on':'')+'" onclick="spPro.vis(\'\')"><span class="spp-r"></span><div class="spp-n">Meh Sichtbarkeit</div><div class="spp-p"><b>ab CHF '+VIS.featured.mt+'</b> im Monet</div><ul><li>'+OK+'Pro isch inklusiv</li><li>'+OK+'Obe i dinere Kategorie</li><li>'+OK+'Uf Wunsch Kreis- und Startsiite</li></ul></button>';}
+function visCard(){return '<button type="button" class="spp-o vis'+(S.paket?' on':'')+'" onclick="spPro.vis(\'\')"><span class="spp-r"></span><div class="spp-n">Mehr Sichtbarkeit</div><div class="spp-p"><b>ab CHF '+VIS.featured.mt+'</b> im Monat</div><ul><li>'+OK+'Pro ist inklusive</li><li>'+OK+'Oben in deiner Kategorie</li><li>'+OK+'Auf Wunsch Kreis- und Startseite</li></ul></button>';}
 function visBox(){if(!S.paket)return '';
-  return '<div class="spp-v on"><div class="spp-l">Wo wotsch gseh wärde?</div><div class="spp-vg">'+Object.keys(VIS).map(function(k){var v=VIS[k];return '<button type="button" class="spp-vo'+(S.paket===k?' on':'')+'" aria-pressed="'+(S.paket===k)+'" style="--vc:'+v.c+'" onclick="spPro.vis(\''+k+'\')"><b>'+v.n+'</b>CHF '+(S.dauer==='jahr'?v.jahr:v.mt)+' im Monet<br>'+v.s+'</button>';}).join('')+'</div>'
-   +'<div class="spp-vp">'+[['mt','3 Mönet Start'],['jahr','1 Jahr, 2 Mönet günschtiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
-   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusiv. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Online gaht s nach de Zahlig. '+(S.dauer==='jahr'?'Verlängeret sich um 1 Jahr, mir erinnered dich 30 Täg vorher.':'Nach de 3 Mönet lauft s monetlich wiiter und isch jede Monet kündbar.')+'</div></div>';}
+  return '<div class="spp-v on"><div class="spp-l">Wo willst du gesehen werden?</div><div class="spp-vg">'+Object.keys(VIS).map(function(k){var v=VIS[k];return '<button type="button" class="spp-vo'+(S.paket===k?' on':'')+'" aria-pressed="'+(S.paket===k)+'" style="--vc:'+v.c+'" onclick="spPro.vis(\''+k+'\')"><b>'+v.n+'</b>CHF '+(S.dauer==='jahr'?v.jahr:v.mt)+' im Monat<br>'+v.s+'</button>';}).join('')+'</div>'
+   +'<div class="spp-vp">'+[['mt','3 Monate Start'],['jahr','1 Jahr, 2 Monate günstiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
+   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusive. Die Rechnung kommt nach der Freigabe, per TWINT oder Überweisung. Online geht es nach der Zahlung. '+(S.dauer==='jahr'?'Verlängert sich um 1 Jahr, wir erinnern dich 30 Tage vorher.':'Nach den 3 Monaten läuft es monatlich weiter und ist jeden Monat kündbar.')+'</div></div>';}
 function render(){
   var w=$('spp');if(!w)return;
-  var sp=sparte(),kl=KARTE[sp]||'Charte';
-  var h='<div class="spp-l">Dis Profil</div>'+(S.inkl?'<div class="spp-fest" style="--vc:'+VIS[S.inkl.tier].c+'"><b>Dis '+VIS[S.inkl.tier].n+'-Paket isch aktiv</b>Bis '+esc(S.inkl.bis)+'. Pro isch inklusiv, du zahlsch nüt extra. Unte chasch dini Inhält aapasse.</div>'
+  var sp=sparte(),kl=KARTE[sp]||'Karte';
+  var h='<div class="spp-l">Dein Profil</div>'+(S.inkl?'<div class="spp-fest" style="--vc:'+VIS[S.inkl.tier].c+'"><b>Dein '+VIS[S.inkl.tier].n+'-Paket ist aktiv</b>Bis '+esc(S.inkl.bis)+'. Pro ist inklusive, du zahlst nichts extra. Unten kannst du deine Inhalte anpassen.</div>'
     :'<div class="spp-ch d">'+card(false)+card(true)+visCard()+'</div>'
-   +'<a class="spp-lnk" href="/partners.html#lokal" target="_blank" rel="noopener">Alli Priise aaluege ↗</a>'+visBox())
+   +'<a class="spp-lnk" href="/partners.html#lokal" target="_blank" rel="noopener">Alle Preise ansehen ↗</a>'+visBox())
    +'<div class="spp-box'+(S.pro?' on':'')+'" id="spp-box">';
-  if(S.aktivBis)h+='<div class="spp-akt">Dis Pro-Profil isch aktiv bis '+esc(S.aktivBis)+'. Du chasch d Inhält da aapasse, kosts nüt extra.</div>';
+  if(S.aktivBis)h+='<div class="spp-akt">Dein Pro-Profil ist aktiv bis '+esc(S.aktivBis)+'. Du kannst die Inhalte hier anpassen, ohne Zusatzkosten.</div>';
   if(S.mode==='wish'&&S.paket){
-    h+='<div class="spp-ks">Pro isch bi dir scho drin. Galerie, '+esc(kl)+' und Spezialitäte chasch nach de Freigab über «Mis Lokal» ergänze.</div>';
+    h+='<div class="spp-ks">Pro ist bei dir schon drin. Galerie, '+esc(kl)+' und Spezialitäten kannst du nach der Freigabe über «Mein Lokal» ergänzen.</div>';
   }else if(S.mode==='wish'){
-    h+='<div class="spp-ks">Super! Nach de Freigab vo dim Profil schicked mir dir d Rechnig. Galerie, '+esc(kl)+' und Spezialitäte chasch denn über «Mis Lokal» uf dim Profil ergänze.</div>';
+    h+='<div class="spp-ks">Super! Nach der Freigabe deines Profils schicken wir dir die Rechnung. Galerie, '+esc(kl)+' und Spezialitäten kannst du dann über «Mein Lokal» auf deinem Profil ergänzen.</div>';
   }else{
     var chips=chipList();
     h+='<div class="spp-l">Bekannt für <span style="color:#f2c14e">· bis '+MAXSP+'</span></div>'
-     +'<label class="f" for="spp-huus" style="margin-top:0">Huus-Spezialität (optional)</label><input class="inp" id="spp-huus" maxlength="40" placeholder="'+esc(placeholder())+'" value="'+esc(S.huus)+'" oninput="spPro.huus(this.value)">'
-     +'<div class="spp-h">Ein Begriff, kei Satz. «Die bescht…» bitte nöd, das chömmer nöd bewiise.</div>'
+     +'<label class="f" for="spp-huus" style="margin-top:0">Hausspezialität (optional)</label><input class="inp" id="spp-huus" maxlength="40" placeholder="'+esc(placeholder())+'" value="'+esc(S.huus)+'" oninput="spPro.huus(this.value)">'
+     +'<div class="spp-h">Ein Begriff, kein Satz. «Die beste …» bitte nicht, das können wir nicht belegen.</div>'
      +(chips.length?'<div class="spp-chips" style="margin-top:12px">'+chips.map(function(c){return '<button type="button" class="spp-c'+(S.sel.indexOf(c)>-1?' on':'')+'" onclick="spPro.chip(this)" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>':'')
      +'<div class="spp-l" style="margin-top:20px">Galerie <span style="color:#f2c14e">· bis '+MAXG+' Bilder</span></div><div class="spp-g">';
     for(var i=0;i<MAXG;i++){var g=S.gal[i];var u=g?(g.prev||g.url):'';
-      h+='<div class="spp-s'+(g?' has':'')+'" style="'+(u?'background-image:url(\''+esc(u)+'\')':'')+'" onclick="spPro.addImg()">'+(g?'<button type="button" class="spp-x" aria-label="Bild entferne" onclick="event.stopPropagation();spPro.delImg('+i+')">×</button>':'+')+'</div>';}
-    h+='</div><div class="spp-h">Querformat isch am schönschte. JPG, PNG oder WebP, max. 5 MB pro Bild.</div>'
+      h+='<div class="spp-s'+(g?' has':'')+'" style="'+(u?'background-image:url(\''+esc(u)+'\')':'')+'" onclick="spPro.addImg()">'+(g?'<button type="button" class="spp-x" aria-label="Bild entfernen" onclick="event.stopPropagation();spPro.delImg('+i+')">×</button>':'+')+'</div>';}
+    h+='</div><div class="spp-h">Querformat ist am schönsten. JPG, PNG oder WebP, max. 5 MB pro Bild.</div>'
      +'<div class="spp-l" style="margin-top:20px">'+esc(kl)+'</div>'
      +'<div class="spp-k'+(S.karte?' has':'')+'" onclick="spPro.addKarte()"><div class="spp-kt" style="'+(S.karte&&!S.karte.pdf?'background-image:url(\''+esc(S.karte.prev||S.karte.url)+'\')':'')+'">'+(S.karte?(S.karte.pdf?'PDF':''):'+')+'</div>'
-     +'<div class="spp-ks">'+(S.karte?esc(kl)+' isch drin':esc(kl)+' ufelade')+'<small>'+(S.karte?'Tipp zum Ersetze.':'Foto oder PDF, max. 5 MB. Eifach abfotografiere goht au.')+'</small></div>'
-     +(S.karte?'<button type="button" class="spp-x" style="position:static;margin-left:auto" aria-label="Entferne" onclick="event.stopPropagation();spPro.delKarte()">×</button>':'')+'</div>';
+     +'<div class="spp-ks">'+(S.karte?esc(kl)+' ist drin':esc(kl)+' hochladen')+'<small>'+(S.karte?'Tippen zum Ersetzen.':'Foto oder PDF, max. 5 MB. Abfotografieren geht auch.')+'</small></div>'
+     +(S.karte?'<button type="button" class="spp-x" style="position:static;margin-left:auto" aria-label="Entfernen" onclick="event.stopPropagation();spPro.delKarte()">×</button>':'')+'</div>';
   }
-  h+=(S.inkl||S.paket)?'</div>':'<div class="spp-sum">'+(S.aktivBis?'Pro lauft wiiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Jahr</b>. D Rechnig chunnt nach de Freigab, per TWINT oder Überwiisig. Pro gaht erscht nach de Zahlig online.')+'</div></div>';
+  h+=(S.inkl||S.paket)?'</div>':'<div class="spp-sum">'+(S.aktivBis?'Pro läuft weiter.':'Pro: <b>CHF <span class="spp-pr">249</span> pro Jahr</b>. Die Rechnung kommt nach der Freigabe, per TWINT oder Überweisung. Pro geht erst nach der Zahlung online.')+'</div></div>';
   w.innerHTML=h;
   w.querySelectorAll('.spp-kl').forEach(function(e){e.textContent=kl;});
   price();
@@ -157,7 +157,7 @@ function preise(){if(!S.sb)return;S.sb.from('sp_preise').select('produkt,liste,v
   S.sb.from('locations').select('id,kreis').eq('aktiv',true).eq('boost_tier','premium').gt('boost_until',new Date().toISOString()).then(function(r){VERGEH=(r&&r.data)||[];});}
 function price(){document.querySelectorAll('.spp-pr').forEach(function(e){e.textContent=PRO_PREIS;});document.querySelectorAll('.spp-pm').forEach(function(e){e.textContent=Math.round(PRO_PREIS/12);});}
 function pickFile(accept,cb){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){if(i.files&&i.files[0])cb(i.files[0]);};i.click();}
-function tooBig(f){if(f.size>5*1024*1024){alert('Die Datei isch z gross (max. 5 MB).');return true;}return false;}
+function tooBig(f){if(f.size>5*1024*1024){alert('Die Datei ist zu gross (max. 5 MB).');return true;}return false;}
 
 window.spPro={
   init:function(o){S.mode=o.mode||'full';S.sb=o.sb||null;
@@ -187,7 +187,7 @@ window.spPro={
   dauer:function(d){S.dauer=d==='jahr'?'jahr':'mt';render();},
   huus:function(v){S.huus=v;},
   chip:function(b){var c=b.getAttribute('data-c'),i=S.sel.indexOf(c);
-    if(i>-1)S.sel.splice(i,1);else{if(S.sel.length+(S.huus.trim()?1:0)>=MAXSP){alert('Maximal '+MAXSP+' Begriff.');return;}S.sel.push(c);}
+    if(i>-1)S.sel.splice(i,1);else{if(S.sel.length+(S.huus.trim()?1:0)>=MAXSP){alert('Maximal '+MAXSP+' Begriffe.');return;}S.sel.push(c);}
     b.classList.toggle('on',S.sel.indexOf(c)>-1);},
   addImg:function(){if(S.gal.length>=MAXG)return;pickFile('image/jpeg,image/png,image/webp',function(f){if(tooBig(f))return;S.gal.push({file:f,prev:URL.createObjectURL(f)});render();});},
   delImg:function(i){S.gal.splice(i,1);render();},
@@ -195,8 +195,8 @@ window.spPro={
   delKarte:function(){S.karte=null;render();},
   /* Für s Iireiche */
   check:function(){
-    if(S.paket==='premium'){var k=kreisJetzt();if(!k)return 'Für Sponsor bruuched mir e Zürcher PLZ, wil s nur 1 Platz pro Kreis git.';
-      if(VERGEH.some(function(x){return String(x.kreis)===String(k)&&String(x.id)!==String(S.locId);}))return 'De Sponsor-Platz im Kreis '+k+' isch scho vergeh. Wähl bitte Boost oder Featured.';}
+    if(S.paket==='premium'){var k=kreisJetzt();if(!k)return 'Für Sponsor brauchen wir eine Zürcher PLZ, weil es nur 1 Platz pro Kreis gibt.';
+      if(VERGEH.some(function(x){return String(x.kreis)===String(k)&&String(x.id)!==String(S.locId);}))return 'Der Sponsor-Platz im Kreis '+k+' ist schon vergeben. Wähle bitte Boost oder Featured.';}
     return '';},
   /* Sichtbarkeits-Bstellig (boost_requests) grad mit em Profil abschicke. o={id,name,kreis,rolle,person,email,tel} → '' (nüt bstellt) | {ok,text} */
   order:async function(o){

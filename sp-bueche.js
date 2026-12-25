@@ -2,7 +2,7 @@
    Chnöpf: <a data-paket="pro|featured|boost|premium">. Bruucht SU, SK und PER ('mt'|'jahr') vo partners.html */
 (function(){
 var N={pro:'Pro-Profil',featured:'Featured',boost:'Boost',premium:'Sponsor'},C={pro:'#f2c14e',featured:'#c8ff00',boost:'#00e0ff',premium:'#ff2d00'};
-var K={gastro:'Ässe & Trinke',nachtleben:'Nachtlebe',shopping:'Shopping',kultur:'Kultur'};
+var K={gastro:'Essen & Trinken',nachtleben:'Nachtleben',shopping:'Shopping',kultur:'Kultur'};
 var paket='',t=null,seq=0,rows=[],vergeh=null,zrugg=null;
 function E(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function per(){return typeof PER!=='undefined'&&PER==='jahr'?'jahr':'mt';}
@@ -22,14 +22,14 @@ var css='.bu{position:fixed;inset:0;z-index:100001;background:#04040af2;display:
 +'.bu-m{font-size:13px;line-height:1.65;color:#bdb9ae;padding:14px 4px}.bu-n{display:block;margin-top:16px;border:1.5px solid var(--bc);border-radius:12px;padding:16px;text-decoration:none;color:#e8e4d9;font-size:13px;line-height:1.5}.bu-n b{display:block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;color:var(--bc)}'
 +'.bu button:focus-visible,.bu a:focus-visible,.bu input:focus-visible{outline:2px solid #00e0ff;outline-offset:2px}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var o=document.createElement('div');o.className='bu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Lokal sueche');document.body.appendChild(o);
+var o=document.createElement('div');o.className='bu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Lokal suchen');document.body.appendChild(o);
 function $(s){return o.querySelector(s);}
-function preis(){try{if(paket==='pro')return 'CHF '+P.pro+' pro Jahr';var x=P[paket];return per()==='jahr'?'CHF '+x.jahr+' pro Monet, jährlich zahlt':'CHF '+x.mt+' pro Monet, Start 3 Mönet';}catch(e){return '';}}
+function preis(){try{if(paket==='pro')return 'CHF '+P.pro+' pro Jahr';var x=P[paket];return per()==='jahr'?'CHF '+x.jahr+' pro Monat, jährlich bezahlt':'CHF '+x.mt+' pro Monat, Start 3 Monate';}catch(e){return '';}}
 function open(p){
   paket=p;rows=[];zrugg=document.activeElement;o.style.setProperty('--bc',C[p]);
-  o.innerHTML='<div class="bu-b"><div class="bu-h"><div><div class="bu-p">'+N[p]+' · '+E(preis())+(p==='pro'?'':' · Pro inklusiv')+'</div><h2>Wie heisst dis Lokal?</h2></div><button type="button" class="bu-x" aria-label="Schliesse">×</button></div>'
-   +'<input type="search" autocomplete="off" placeholder="Name iigäh …" aria-label="Name vo dim Lokal"><div class="bu-r" aria-live="polite"><div class="bu-m">Viili Lokal sind scho uf Stadtpuls. Suech dis, denn muesch nöd alles neu iitippe.</div></div>'
-   +'<a class="bu-n" href="'+ziel(null)+'"><b>Mis Lokal isch no nöd debii →</b>Leg s Profil neu aa, '+N[p]+' isch scho usgwählt.</a></div>';
+  o.innerHTML='<div class="bu-b"><div class="bu-h"><div><div class="bu-p">'+N[p]+' · '+E(preis())+(p==='pro'?'':' · Pro inklusiv')+'</div><h2>Wie heisst dein Lokal?</h2></div><button type="button" class="bu-x" aria-label="Schliessen">×</button></div>'
+   +'<input type="search" autocomplete="off" placeholder="Name eingeben …" aria-label="Name deines Lokals"><div class="bu-r" aria-live="polite"><div class="bu-m">Viele Lokale sind schon auf Stadtpuls. Suche deins, dann musst du nicht alles neu eintippen.</div></div>'
+   +'<a class="bu-n" href="'+ziel(null)+'"><b>Mein Lokal ist noch nicht dabei →</b>Leg das Profil neu an, '+N[p]+' ist schon ausgewählt.</a></div>';
   o.classList.add('on');document.documentElement.style.overflow='hidden';$('input').focus();
   if(p==='premium'&&!vergeh)get('locations?select=id,kreis&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString())).then(function(d){vergeh=d;}).catch(function(){});
 }
@@ -39,8 +39,8 @@ function suech(v){
   if(s.length<2){r.innerHTML='';return;}
   get('locations?select=id,name,adresse,kreis,kategorie,quelle&aktiv=eq.true&name=ilike.*'+encodeURIComponent(s)+'*&order=name&limit=8').then(function(d){
     if(me!==seq)return;rows=d;
-    r.innerHTML=d.length?d.map(function(l,i){return '<button type="button" class="bu-i" data-i="'+i+'"><b>'+E(l.name)+'</b>'+E([l.adresse,l.kreis?'Kreis '+l.kreis:'',K[l.kategorie]||''].filter(Boolean).join(' · '))+'</button>';}).join(''):'<div class="bu-m">Nüt gfunde. Probier en Teil vom Name, oder leg s Profil neu aa.</div>';
-  }).catch(function(){if(me===seq)r.innerHTML='<div class="bu-m">D Suechi gaht grad nöd. Probier s nomal.</div>';});
+    r.innerHTML=d.length?d.map(function(l,i){return '<button type="button" class="bu-i" data-i="'+i+'"><b>'+E(l.name)+'</b>'+E([l.adresse,l.kreis?'Kreis '+l.kreis:'',K[l.kategorie]||''].filter(Boolean).join(' · '))+'</button>';}).join(''):'<div class="bu-m">Nichts gefunden. Versuche einen Teil des Namens oder leg das Profil neu an.</div>';
+  }).catch(function(){if(me===seq)r.innerHTML='<div class="bu-m">Die Suche geht gerade nicht. Versuche es nochmals.</div>';});
 }
 o.addEventListener('input',function(e){clearTimeout(t);var v=e.target.value;t=setTimeout(function(){suech(v);},220);});
 o.addEventListener('click',function(e){
@@ -48,7 +48,7 @@ o.addEventListener('click',function(e){
   if(e.target.closest('[data-boost]')){var v=$('input').value;open('boost');$('input').value=v;return suech(v);}
   var b=e.target.closest('.bu-i');if(!b)return;var l=rows[+b.dataset.i];
   if(paket==='premium'&&l.kreis&&(vergeh||[]).some(function(x){return String(x.kreis)===String(l.kreis)&&x.id!==l.id;})){
-    $('.bu-r').innerHTML='<div class="bu-m">De Sponsor-Platz im <b>Kreis '+E(l.kreis)+'</b> isch im Momänt vergeh. Es git nur ein pro Kreis.</div><button type="button" class="bu-i" data-boost="1"><b>Boost aaluege →</b>D Nummer 2: obe i dinere Kategorie und uf de Kreis-Siite.</button>';return;}
+    $('.bu-r').innerHTML='<div class="bu-m">Der Sponsor-Platz im <b>Kreis '+E(l.kreis)+'</b> ist im Moment vergeben. Es gibt nur einen pro Kreis.</div><button type="button" class="bu-i" data-boost="1"><b>Boost ansehen →</b>Die Nummer 2: oben in deiner Kategorie und auf der Kreis-Seite.</button>';return;}
   location.href=ziel(l);
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.classList.contains('on'))close();});

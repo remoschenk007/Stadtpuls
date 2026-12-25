@@ -177,9 +177,9 @@ def render_page(template, ev, termine):
     _termine_html = ''
     if len(termine) > 1:
         _li = ''.join(f'<li>{_html.escape(fmt_term(x))}</li>' for x in termine[:30])
-        _mehr = f'<li>… und {len(termine) - 30} wiitere Termin</li>' if len(termine) > 30 else ''
+        _mehr = f'<li>… und {len(termine) - 30} weitere Termine</li>' if len(termine) > 30 else ''
         _termine_html = (f'<p style="color:#c8ff00;font-size:11px;letter-spacing:2px;margin:10px 0 6px">'
-                         f'{len(termine)} TERMIN</p><ul style="font-size:12px;color:#ccc;line-height:1.8;'
+                         f'{len(termine)} TERMINE</p><ul style="font-size:12px;color:#ccc;line-height:1.8;'
                          f'margin:0 0 16px;padding-left:18px">{_li}{_mehr}</ul>')
     _credit = f'<p style="color:#666;font-size:10px;margin-top:10px">Bild © {_html.escape(ev.get("bild_credit"))}</p>' if (ev.get("bild_credit") and ev.get("bild_url")) else ''
     fallback = (
