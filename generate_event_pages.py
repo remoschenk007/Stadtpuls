@@ -284,6 +284,55 @@ def write_fast_list(links):
           f"{len(items)} Events als HTML in events.html.")
 
 
+# SP_ALLE v1 (25.12.2026): events-alle.json = alli Termin bis Ende vom 6. Monet fuer Timeline, Kalender + Suechi in events.html.
+#  Kompakt: s = Serie [titel, ort, kreis, eintritt, bild, kategorie, url], t = Termin [serie, id, datum, zeit, push?]
+def write_all_list(links):
+    n = datetime.date.fromisoformat(TODAY)
+    m = n.year * 12 + n.month - 1 + 7
+    end = (datetime.date(m // 12, m % 12 + 1, 1) - datetime.timedelta(days=1)).isoformat()
+    q = (f"/rest/v1/eventfrog_events?select={FAST_FIELDS}&aktiv=eq.true&sp_kat=not.is.null"
+         f"&datum_start=gte.{TODAY}&datum_start=lte.{end}&order=datum_start.asc,uhrzeit_start.asc,id.asc")
+    try:
+        rows = fetch_all(q)
+    except Exception as e:
+        print(f"generate_event_pages.py: events-alle.json NICHT erneuert ({e}).")
+        return
+    if not rows:
+        print("generate_event_pages.py: events-alle.json NICHT erneuert (keine Events).")
+        return
+    bilder = [r['bild_url'] for r in rows if r.get('bild_url')]
+    pre = ''
+    if bilder:
+        c = {}
+        for b in bilder:
+            p = b.rsplit('/', 1)[0] + '/'
+            c[p] = c.get(p, 0) + 1
+        pre = max(c, key=c.get)
+    s, idx, t, seen = [], {}, [], set()
+    for r in rows:
+        if r['id'] in seen:
+            continue
+        seen.add(r['id'])
+        b = r.get('bild_url') or ''
+        if pre and b.startswith(pre):
+            b = '~' + b[len(pre):]
+        serie = [r.get('titel') or 'Event', r.get('venue_name') or '', r.get('kreis') or 0, r.get('eintritt_typ') or '',
+                 b, r['sp_kat'], links.get(r['id']) or '']
+        k = json.dumps(serie, ensure_ascii=False)
+        if k not in idx:
+            idx[k] = len(s)
+            s.append(serie)
+        z = (r.get('uhrzeit_start') or '')[:5]
+        x = [idx[k], r['id'], r['datum_start'], '' if z == '00:00' else z]
+        push = {f: r[f] for f in ('featured', 'boost_tier', 'boost_until', 'push_von', 'push_bis') if r.get(f)}
+        if push:
+            x.append(push)
+        t.append(x)
+    with open('events-alle.json', 'w', encoding='utf-8') as f:
+        json.dump({'v': 1, 'datum': TODAY, 'bis': end, 'b': pre, 's': s, 't': t}, f, ensure_ascii=False, separators=(',', ':'))
+    print(f"generate_event_pages.py: events-alle.json ({len(t)} Termine, {len(s)} Serien, {TODAY}–{end}).")
+
+
 # SP_KATSEITEN v1 (25.12.2026): 12 festi Übersichtssiite, wo uf ALLI Events verlinked (susch findt Google sie nur i de Sitemap)
 KATSEITEN = {
     'konzert': ('konzerte', 'Konzerte', 'Konzerte und Live-Musik'), 'party': ('party', 'Partys', 'Partys und Clubnächte'),
@@ -489,6 +538,7 @@ def main():
     open('event-links.js', 'w', encoding='utf-8').write('window.SP_EVENT_LINKS=' + json.dumps(links, ensure_ascii=False) + ';')
     open('event-links.json', 'w', encoding='utf-8').write(json.dumps(links, ensure_ascii=False))
     write_fast_list(links)
+    write_all_list(links)
     n_kat = write_kat_pages(nach_kat)
     print(f"generate_event_pages.py: {n_kat} Kategorie-Seiten, {behalten} alte Adressen laufender Serien behalten.")
 

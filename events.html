@@ -304,6 +304,36 @@ body.lock{overflow:hidden}
 }
 </style>
 
+<style>
+/* SP_PULS v1 — Timeline + Kalender */
+.chip.kal{border-color:rgba(200,255,0,.55);color:#c8ff00}.chip.kal.on{background:#c8ff00;border-color:#c8ff00;color:#04040a}
+.pu{margin-bottom:26px}
+.pu-ex{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;margin-top:16px}.pu-ex::-webkit-scrollbar{display:none}
+.pu-ex span{flex:none;font-size:11px;color:rgba(232,228,217,.6)}.pu-ex button{flex:none;height:36px;padding:0 13px;border:1px dashed rgba(255,45,0,.45);font-size:11px;border-radius:2px;color:rgba(232,228,217,.85)}.pu-ex button:hover{border-style:solid;border-color:#ff2d00}
+.pu-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}.pu-h>div{min-width:0}
+.pu-d{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,5vw,52px);line-height:1;text-transform:uppercase}
+.pu-r{font-size:12px;color:#c8ff00;margin-top:5px;min-height:18px}
+.pu-n{flex:none;text-align:right}.pu-n b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(38px,5.6vw,58px);line-height:.9;color:#ff2d00;font-variant-numeric:tabular-nums}.pu-n span{font-size:11px;color:rgba(232,228,217,.65)}
+.pu-s{position:relative;height:216px;background:radial-gradient(56% 90% at 50% 74%,rgba(255,45,0,.13),transparent 70%)}
+.pu-s canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+#pu-sc{position:absolute;inset:0;overflow-x:scroll;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;outline-offset:-2px}#pu-sc::-webkit-scrollbar{display:none}#pu-sc.g{cursor:grabbing}
+#pu-sc:focus-visible{outline:1px solid #00e0ff}#pu-sp{height:1px}
+.pu-f{display:flex;justify-content:center;align-items:center;gap:14px;font-size:11px;color:rgba(232,228,217,.6)}.pu-f button{width:46px;height:44px;border:1px solid rgba(232,228,217,.16);font-size:16px;color:#e8e4d9}.pu-f button:hover{border-color:#ff2d00}
+.nv{margin-top:26px}.nv[hidden]{display:none}.nv .tn-row{align-items:stretch}.nv .ec{flex:0 0 272px}.nv-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.nv-h b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase}.nv-h span{font-size:11px;color:rgba(232,228,217,.6)}
+.cal-q{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none;border-bottom:1px solid rgba(232,228,217,.07);flex:none}.cal-q::-webkit-scrollbar{display:none}
+.cal-m{position:sticky;top:-4px;z-index:2;background:#0a0a14;display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px}.cal-m b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase}.cal-m span{font-size:11px;color:rgba(232,228,217,.6)}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-w{font-size:11px;text-align:center;color:rgba(232,228,217,.5);padding-bottom:5px}
+.cal-g button{height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:15px;border-radius:2px;background:rgba(255,45,0,var(--h));color:#e8e4d9}.cal-g button small{font-size:11px;opacity:.85}.cal-g button.hot{color:#04040a}.cal-g button:disabled{opacity:.28;cursor:default}
+.cal-g button.mid{box-shadow:inset 0 0 0 1.5px #c8ff00}.cal-g button.sel{background:#c8ff00;color:#04040a}
+@media(max-width:600px){.pu-s{height:190px}}
+.kgrid button em,.kreis button em{color:rgba(232,228,217,.68)!important}.kgrid button.leer,.kreis button.leer{opacity:.42}.sh .g-lbl{color:rgba(232,228,217,.7)}
+#sh-kal{grid-column:1/-1;flex:1 0 100%;border-top:1px solid rgba(232,228,217,.16);color:#c8ff00}#sh-kal.on{background:#c8ff00;color:#04040a}
+/* SP_ENG v1: weniger Luft oben, damit die Timeline früher kommt */
+.e-hero .g-head{padding-top:22px;padding-bottom:12px}.e-hero .g-eye{margin-bottom:10px}.e-hero .sub{margin-top:10px;line-height:1.55}.e-hero #e-clock{margin-top:12px}.e-hero .g-stats{margin-top:14px}.g-main{padding-top:16px}
+@media(max-width:600px){.e-hero .g-head{padding:14px 16px 10px}.e-hero .g-eye{margin-bottom:8px}.e-hero .sub{margin-top:8px;font-size:12px;line-height:1.5}.e-hero #e-clock{margin-top:10px;padding-top:6px;padding-bottom:6px}
+.e-hero .g-stats{margin-top:12px;display:grid;grid-template-columns:1.25fr 1fr .8fr 1.1fr;gap:8px}.e-hero .g-stats b{font-size:26px}.e-hero .g-stats span{letter-spacing:.6px;margin-top:2px}
+.g-main{padding-top:12px}.pu-d{font-size:28px}.pu-n b{font-size:34px}.pu-r{margin-top:2px}.pu-s{height:176px}}
+</style>
 <script>
 /* SP_BOOST v1: aktivi Boosts (boost_until >= jetzt) — Ablauf-Check direkt im Client */
 function spTier(l){if(!l||!l.boost_tier||!l.boost_until)return 0;if(new Date(l.boost_until)<new Date())return 0;if(l.push_von&&String(l.push_von)>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}))return 0;/* SP_PUSH v2: Start-Datum */return({premium:3,boost:2,featured:1})[l.boost_tier]||0;}
@@ -345,13 +375,14 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <div class="g-bar" id="g-bar">
   <div class="g-bar-in">
     <label class="g-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Event, Ort, Kreis …" autocomplete="off" oninput="onSearch(this.value)"></label>
+      <input id="q" type="search" placeholder="Event, Ort, Kreis …" autocomplete="off" oninput="onSearch(this.value)" onkeydown="if(event.key==='Enter'){this.blur();zuResultat();}" enterkeyhint="search" autocapitalize="off" spellcheck="false"></label>
     <button class="g-fbtn" onclick="openSheet()" aria-label="Filter öffnen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>FILTER</span><em id="f-badge" hidden>0</em></button>
   </div>
   <div class="g-chips" id="g-chips">
     <button class="chip" data-w="hut" onclick="setWhen('hut')"><i class="dot"></i>Heute</button>
     <button class="chip" data-w="morn" onclick="setWhen('morn')">Morgen</button>
     <button class="chip" data-w="we" onclick="setWhen('we')">Wochenende</button>
+    <button class="chip kal" id="kal-b" onclick="openCal()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
     <span class="chip-sep"></span>
     <button class="chip" data-t="gratis" onclick="toggleQ('gratis')">Gratis</button>
     <button class="chip" data-tz="abig" onclick="setTz('abig')">Am Abend</button>
@@ -362,6 +393,15 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 </div>
 
 <main class="g-main">
+  <!-- SP_PULS v1 · Timeline -->
+  <section class="pu" id="pu" aria-label="Puls-Timeline">
+    <div class="pu-h"><div><div class="pu-d" id="pu-d">&nbsp;</div><div class="pu-r" id="pu-r" aria-live="polite"></div></div><button class="pu-n" onclick="zuResultat()" aria-label="Zu den Events"><b id="pu-n">—</b><span id="pu-l">Termine ↓</span></button></div>
+    <div class="pu-s" id="pu-s"><canvas id="pu-c" aria-hidden="true"></canvas><div id="pu-sc" tabindex="0" role="slider" aria-label="Tag wählen" aria-valuemin="0"><div id="pu-sp"></div></div></div>
+    <div class="pu-f"><button onclick="pulsSchritt(-1)" aria-label="Ein Tag zurück">←</button><span>Zieh den Puls durch die Zeit</span><button onclick="pulsSchritt(1)" aria-label="Ein Tag weiter">→</button></div>
+    <div class="pu-ex" id="pu-ex"><span>Probier mal:</span></div>
+    <div class="nv" id="nv" hidden><div class="nv-h"><b>Nöd verpasse</b><span id="nv-t">Anzeige · von den Veranstaltern hervorgehoben</span></div><div class="tn-row" id="nv-row"></div></div>
+  </section>
+
   <!-- JETZT-RADAR -->
   <section class="jr" id="jr" hidden>
     <div class="g-res-head jr-head"><div class="g-lbl" style="margin:0"><i class="live"></i>Startet bald · die nächsten 3 Stunden</div></div>
@@ -376,12 +416,6 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
       <span class="g-dice-go">WÜRFLE →</span>
     </button>
     <div class="dz-res" id="dz-res" hidden></div>
-  </section>
-
-  <!-- WUCHE-PULS -->
-  <section class="wp">
-    <div class="g-lbl">Wuche-Puls · tipp en Tag</div>
-    <div class="wp-row" id="wp-row"></div>
   </section>
 
   <!-- VIBE -->
@@ -405,19 +439,24 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 <section class="kats" aria-label="Alle Events nach Kategorie"><style>.kats{margin:46px 0 10px}.kats h2{font-size:20px;margin:0 0 14px}.kats a{display:inline-block;border:1px solid #ffffff2e;border-radius:30px;padding:10px 14px;margin:0 8px 8px 0;font-size:13px;color:#e8e4d9;text-decoration:none}.kats a:hover{border-color:#c8ff00;color:#c8ff00}</style><h2>Alle kommenden Events nach Kategorie</h2><a href="/events/konzerte/">Konzerte</a><a href="/events/party/">Partys</a><a href="/events/klassik-oper/">Klassik &amp; Oper</a><a href="/events/comedy/">Comedy</a><a href="/events/theater-show/">Theater &amp; Show</a><a href="/events/kunst-ausstellungen/">Kunst &amp; Ausstellungen</a><a href="/events/fuehrungen-vortraege/">Führungen &amp; Vorträge</a><a href="/events/kurse-workshops/">Kurse &amp; Workshops</a><a href="/events/essen-trinken/">Essen &amp; Trinken</a><a href="/events/sport-gesundheit/">Sport &amp; Gesundheit</a><a href="/events/familie-kids/">Familie &amp; Kids</a><a href="/events/freizeit/">Freizeit</a></section>
 </main>
 
-<div class="sh-ov" id="sh-ov" onclick="closeSheet()"></div>
+<div class="sh-ov" id="sh-ov" onclick="closeSheet();closeCal()"></div>
+<div class="sh" id="cal" role="dialog" aria-modal="true" aria-label="Kalender">
+  <div class="sh-top"><div class="sh-grip"></div><div class="sh-title">Wänn hesch Ziit?</div><button class="sh-x" onclick="closeCal()" aria-label="Schliessen">×</button></div>
+  <div class="cal-q" id="cal-q"></div><div class="sh-body" id="cal-b"></div>
+  <div class="sh-foot"><button class="sh-reset" onclick="calReset()">Zurücksetzen</button><button class="sh-go" id="cal-go" onclick="calGo()">Tag wählen</button></div>
+</div>
 <div class="sh" id="sh" role="dialog" aria-label="Filter">
   <div class="sh-top"><div class="sh-grip"></div><div class="sh-title">Filter</div><button class="sh-x" onclick="closeSheet()" aria-label="Schliessen">×</button></div>
   <div class="sh-body">
     <div class="sh-sec"><div class="g-lbl">Wann</div><div class="seg" id="sh-when">
-      <button data-w="all" onclick="setWhen('all')">7 Tage</button><button data-w="hut" onclick="setWhen('hut')">Heute</button><button data-w="morn" onclick="setWhen('morn')">Morgen</button><button data-w="we" onclick="setWhen('we')">Wochenende</button></div></div>
-    <div class="sh-sec"><div class="g-lbl">Tagesziit</div><div class="seg" id="sh-tz">
+      <button data-w="all" onclick="setWhen('all')">7 Tage</button><button data-w="hut" onclick="setWhen('hut')">Heute</button><button data-w="morn" onclick="setWhen('morn')">Morgen</button><button data-w="we" onclick="setWhen('we')">Wochenende</button><button id="sh-kal" onclick="closeSheet();openCal()">Kalender</button></div></div>
+    <div class="sh-sec"><div class="g-lbl">Tageszeit</div><div class="seg" id="sh-tz">
       <button data-tz="morge" onclick="setTz('morge')">Vormittag</button><button data-tz="nami" onclick="setTz('nami')">Nachmittag</button><button data-tz="abig" onclick="setTz('abig')">Abend</button><button data-tz="nacht" onclick="setTz('nacht')">Nacht</button></div></div>
-    <div class="sh-sec"><div class="g-lbl">Kategorie · mehreri mögli</div><div class="kgrid" id="sh-kat"></div></div>
+    <div class="sh-sec"><div class="g-lbl">Kategorie · mehrere möglich</div><div class="kgrid" id="sh-kat"></div></div>
     <div class="sh-sec"><div class="g-lbl">Kreis</div><div class="kreis" id="sh-kreis"></div></div>
     <div class="sh-sec"><div class="g-lbl">Wichtig</div>
       <div class="tg">
-        <button data-t="gratis" onclick="toggleQ('gratis')">Gratis-Iitritt</button>
+        <button data-t="gratis" onclick="toggleQ('gratis')">Gratis-Eintritt</button>
         <button data-t="naehe" onclick="toggleQ('naehe')">In der Nähe (ca. 2.5 km)</button>
         <button data-t="saved" onclick="toggleQ('saved')">Nur meine gemerkten Events</button>
       </div></div>
@@ -510,8 +549,9 @@ a,button{cursor:pointer}
 </footer>
 
 
+<script src="/sp-suche.js?v=1"></script>
 <script>
-/* SP_EVENTS v2 — alles us echte Date (events-data.json, Notfall: DB) */
+/* SP_EVENTS v3 — alles us echte Date (events-alle.json, Notfall: events-data.json, denn DB) */
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
 const I=n=>'<i class="spi-'+n+'"></i>';
@@ -521,10 +561,10 @@ const KN={1:'Altstadt',2:'Enge · Wollishofen',3:'Wiedikon',4:'Aussersihl',5:'In
 const KZ={1:[47.3717,8.5410],2:[47.3500,8.5300],3:[47.3700,8.5100],4:[47.3780,8.5240],5:[47.3870,8.5200],6:[47.3900,8.5450],7:[47.3700,8.5750],8:[47.3570,8.5560],9:[47.3830,8.4850],10:[47.3990,8.5100],11:[47.4170,8.5330],12:[47.4050,8.5780]};
 const TD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],TS=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const TZ={morge:['Vormittag',0,720],nami:['Nachmittag',720,1020],abig:['Abend',1020,1320],nacht:['Nacht',1320,1440]};
+const TZ={morge:['Vormittag',300,720],nami:['Nachmittag',720,1020],abig:['Abend',1020,1740],nacht:['Nacht',1320,1740]};
 const PAGE=24,HEART='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const CAL='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
-let ALL=[],POS=null,shown=PAGE,SAVED={},TODAY='',DAYS7=[];
+let ALL=[],POS=null,shown=PAGE,SAVED={},TODAY='',DAYS7=[],WORTE=[],ORTE=[],HZ=188,P=null;
 let S={when:'all',tz:null,kats:[],kreis:null,q:'',gratis:false,naehe:false,saved:false,vibe:null,sort:'zeit'};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
@@ -551,9 +591,14 @@ function storeSaved(){try{localStorage.setItem('sp_ev_saved',JSON.stringify(SAVE
 async function load(){
   TODAY=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
   DAYS7=Array.from({length:7},(_,i)=>addD(TODAY,i));
-  const end=DAYS7[6];let raw=null;
-  try{const r=await fetch('/events-data.json?d='+TODAY,{cache:'no-cache'});
-    if(r.ok){const j=await r.json();if(j&&j.datum===TODAY&&Array.isArray(j.events))raw=j.events;}}catch(e){}
+  HZ=pulsTage();let raw=null,end=DAYS7[6];
+  /* 1. Alle Events für 6 Monate (nächtlich erzeugt, darf 1 Tag alt sein) */
+  try{const r=await fetch('/events-alle.json?d='+TODAY,{cache:'no-cache'});
+    if(r.ok){const j=await r.json();if(j&&j.v===1&&j.datum<=TODAY&&j.datum>=addD(TODAY,-1)&&j.t.length)
+      raw=j.t.map(x=>{const s=j.s[x[0]];return{titel:s[0],venue_name:s[1]||null,kreis:s[2]||null,eintritt_typ:s[3]||'',bild_url:s[4]?(s[4][0]==='~'?j.b+s[4].slice(1):s[4]):null,sp_kat:s[5],u:s[6]||undefined,id:x[1],datum_start:x[2],uhrzeit_start:x[3]||null,...(x[4]||{})};});}}catch(e){}
+  /* 2. Notfall: nur die nächsten 7 Tage */
+  if(!raw){HZ=7;try{const r=await fetch('/events-data.json?d='+TODAY,{cache:'no-cache'});
+    if(r.ok){const j=await r.json();if(j&&j.datum===TODAY&&Array.isArray(j.events))raw=j.events;}}catch(e){}}
   if(!raw){
     try{const q='/rest/v1/eventfrog_events?select=id,titel,datum_start,uhrzeit_start,kreis,venue_name,eintritt_typ,ticket_url,bild_url,featured,boost_tier,boost_until,push_von,push_bis,sp_kat&aktiv=eq.true&sp_kat=not.is.null&datum_start=gte.'+TODAY+'&datum_start=lte.'+end+'&order=datum_start.asc,uhrzeit_start.asc&limit=1000';
       const r=await fetch(SU+q,{headers:{apikey:SK,Authorization:'Bearer '+SK}});if(!r.ok)throw new Error(r.status);raw=await r.json();
@@ -563,19 +608,24 @@ async function load(){
   /* SP_PUSH v2: frischi Pushes live us de DB */
   try{const r=await fetch(SU+'/rest/v1/eventfrog_events?select=id,boost_tier,boost_until,push_von,push_bis,featured&aktiv=eq.true&boost_until=gt.'+encodeURIComponent(new Date().toISOString())+'&limit=200',{headers:{apikey:SK,Authorization:'Bearer '+SK}});
     if(r.ok){const m=Object.fromEntries((await r.json()).map(x=>[x.id,x]));raw=raw.map(e=>m[e.id]?{...e,...m[e.id]}:e);}}catch(e){}
+  end=addD(TODAY,HZ-1);
   ALL=raw.filter(e=>e.sp_kat&&KAT[e.sp_kat]&&e.datum_start>=TODAY&&e.datum_start<=end);
-  ALL.forEach(e=>{e._m=mins(e);e._s=((e.titel||'')+' '+(e.venue_name||'')+' '+KAT[e.sp_kat][0]+' kreis '+(e.kreis||'')).toLowerCase();e._key=(e.titel||'').trim().toLowerCase()+'|'+(e.venue_name||'').trim().toLowerCase();});
+  ALL.forEach(e=>{e._m=mins(e);e._key=(e.titel||'').trim().toLowerCase()+'|'+(e.venue_name||'').trim().toLowerCase();
+    e._i=tagNr(e.datum_start);e._t=e._m==null?null:e._m<300?e._m+1440:e._m;e._f={k:e.sp_kat,kr:+e.kreis||0,m:e._t,gratis:e.eintritt_typ==='kostenlos',wt:wd(e.datum_start),tit:spSuche.norm(e.titel),txt:spSuche.norm((e.titel||'')+' '+(e.venue_name||''))};});
+  WORTE=[...new Set(ALL.flatMap(e=>e._f.txt.trim().split(' ')))].filter(w=>w.length>1);
+  ORTE=[...new Set(ALL.map(e=>spSuche.norm(e.venue_name).trim()))].filter(v=>v.includes(' ')&&v.length>6&&!/^(zurich|kreis)/.test(v)).sort((a,b)=>b.length-a.length);
+  P=suche('');
   loadSaved();
   const p=new URLSearchParams(location.search);
   const k=parseInt(p.get('kreis'),10);if(k>=1&&k<=12)S.kreis=k;
   if(KAT[p.get('kat')])S.kats=[p.get('kat')];
   const t=p.get('tag');if({hut:1,heute:1}[t])S.when='hut';else if(t==='morn')S.when='morn';else if({we:1,wochenende:1,wucheend:1}[t])S.when='we';
-  stats();render();clock();setInterval(()=>{clock();render(true);},60000);
+  stats();pulsStart();render();clock();setInterval(()=>{clock();render(true);},60000);
   acctSync();
 }
 function alive(e){const s=state(e);return!(s&&s.k==='past');}
 function stats(){
-  const live=ALL.filter(alive),hut=live.filter(e=>e.datum_start===TODAY);
+  const live=ALL.filter(e=>e._i<7&&alive(e)),hut=live.filter(e=>e.datum_start===TODAY);
   $('st-all').textContent=live.length;$('st-hut').textContent=hut.length;
   $('st-gra').textContent=live.filter(e=>e.eintritt_typ==='kostenlos').length;
   $('st-we').textContent=live.filter(e=>isWE(e.datum_start)).length;
@@ -597,21 +647,19 @@ function spQ(o,q){var t=String(q).toLowerCase().replace(/\b(?:kreis|kr\.?|k)\s*(
     if(s.indexOf(w)<0&&(SPQ_KN[k]||'').indexOf(w)<0)return false;}
   return true;}
 function list(skip){
+  const R=zeitraum();
   return ALL.filter(e=>{
     if(!alive(e))return false;
     if(skip!=='when'){
-      if(S.when==='hut'&&e.datum_start!==TODAY)return false;
-      if(S.when==='morn'&&e.datum_start!==addD(TODAY,1))return false;
-      if(S.when==='we'&&!isWE(e.datum_start))return false;
-      if(/^\d{4}-/.test(S.when)&&e.datum_start!==S.when)return false;
+      if(e._i<R[0]||e._i>R[1])return false;
     }
-    if(S.tz){if(e._m==null)return false;const z=TZ[S.tz];if(e._m<z[1]||e._m>=z[2])return false;}
-    if(S.kats.length&&!S.kats.includes(e.sp_kat))return false;
+    if(S.tz){if(e._t==null)return false;const z=TZ[S.tz];if(e._t<z[1]||e._t>=z[2])return false;}
+    if(skip!=='kat'&&S.kats.length&&!S.kats.includes(e.sp_kat))return false;
     if(S.vibe&&skip!=='vibe'&&!VIBE[S.vibe][1].includes(e.sp_kat))return false;
-    if(S.kreis&&+e.kreis!==S.kreis)return false;
+    if(skip!=='kreis'&&S.kreis&&+e.kreis!==S.kreis)return false;
     if(S.gratis&&e.eintritt_typ!=='kostenlos')return false;
     if(S.saved&&!SAVED[e.id])return false;
-    if(S.q&&!spQ(e,S.q))return false;
+    if(P&&P.filter&&!spSuche.passt(e._f,P))return false;
     if(S.naehe&&POS){const d=dist(e);if(d==null||d>2.5)return false;}
     return true;
   });
@@ -625,7 +673,7 @@ function sorted(a){
   return a.sort((x,y)=>String(x.datum_start).localeCompare(String(y.datum_start))||spTier(y)-spTier(x)||((x._m??-1)-(y._m??-1)));
 }
 /* Serie (gliiche Titel + Ort) nur 1x, wenn mehreri Täg — mit Zahl vo de wiitere Termin */
-function dedupe(a){if(S.when==='hut'||S.when==='morn'||/^\d{4}-/.test(S.when))return a;
+function dedupe(a){const R=zeitraum();if(R[0]===R[1])return a;
   const seen={},out=[];a.forEach(e=>{if(seen[e._key]){seen[e._key]._more++;return;}e._more=0;seen[e._key]=e;out.push(e);});return out;}
 
 function card(e){
@@ -645,51 +693,157 @@ function render(keep){
   if(!ALL.length&&!TODAY)return;
   const a=dedupe(sorted(list()));
   $('r-count').textContent=a.length;
-  $('r-label').textContent=(a.length===1?'Event':'Events')+(S.when==='hut'?' heute':S.when==='morn'?' morgen':S.when==='we'?' am Wochenende':/^\d/.test(S.when)?' am '+dayName(S.when)+' '+dLabel(S.when):' in den nächsten 7 Tagen')+(S.kreis?' · Kreis '+S.kreis:'');
+  $('r-label').textContent=(a.length===1?'Event':'Events')+zeitText()+(S.kreis?' · Kreis '+S.kreis:'');
   $('sh-n').textContent=a.length;
   $('dice-sub').textContent=a.length?'Der Zufall wählt einen von '+a.length+' Events aus deiner Auswahl.':'Keine Events in deiner Auswahl. Lockere die Filter.';
   let h='';
-  if(!a.length){h='<div class="empty"><b>Nichts gefunden</b><p>'+(S.saved?'Du hast noch keinen Event gemerkt. Tippe beim Event auf das Herz.':'Probiere weniger Filter oder eine andere Suche.')+'</p><button onclick="resetAll()">ALLE FILTER WEG</button></div>';}
+  if(!a.length&&!S.saved){h=leer();}
+  else if(!a.length){h='<div class="empty"><b>Nichts gefunden</b><p>'+(S.saved?'Du hast noch keinen Event gemerkt. Tippe beim Event auf das Herz.':'Probiere weniger Filter oder eine andere Suche.')+'</p><button onclick="resetAll()">ALLE FILTER WEG</button></div>';}
   else{let last='';a.slice(0,shown).forEach(e=>{
     if(S.sort==='zeit'&&e.datum_start!==last){last=e.datum_start;const n=a.filter(x=>x.datum_start===last).length;
       h+='<div class="dh"><b class="'+(last===TODAY?'t':'')+'">'+dayName(last)+'</b><span>'+(last===TODAY||last===addD(TODAY,1)?TD[wd(last)]+', ':'')+dLabel(last)+' · '+n+' Event'+(n===1?'':'s')+'</span></div>';}
     h+=card(e);});}
   $('g-grid').innerHTML=h;
   $('g-more').hidden=a.length<=shown;$('g-more').textContent='Mehr zeigen ('+Math.max(0,a.length-shown)+')';
-  radar();pulse();sync();
+  radar();pulse();sync();push();
 }
 function more(){shown+=PAGE;render(true);}
 
 /* Jetzt-Radar: was hüt i de nächschte 3 Stund startet (oder grad lauft) */
 function radar(){
-  const show=['all','hut'].includes(S.when)||S.when===TODAY;
+  const R=zeitraum(),show=R[0]===0&&(S.when==='all'||R[1]===0);
   const a=show?list('when').filter(e=>e.datum_start===TODAY&&state(e)&&['now','soon'].includes(state(e).k)).sort((x,y)=>x._m-y._m).slice(0,14):[];
   $('jr').hidden=!a.length;
   $('jr-row').innerHTML=a.map(e=>{const s=state(e);return '<a class="ev" href="'+esc(href(e))+'"><div class="ev-img"'+(e.bild_url?' style="background-image:url(\''+esc(e.bild_url)+'\')"':'')+'></div><div class="ev-b"><div class="ev-t'+(s.k==='now'?' now':'')+'">'+s.t+' · '+hhmm(e._m)+'</div><div class="ev-n">'+esc(e.titel)+'</div><div class="ev-v">'+esc(e.venue_name||'Zürich')+(e.kreis?' · Kreis '+e.kreis:'')+'</div></div></a>';}).join('');
 }
-/* Wuche-Puls: Events pro Tag (mit allne andere Filter) */
+/* ═══ SP_PULS v1 — Zeitraum, Timeline, Kalender ═══ */
+const ML=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const tagNr=iso=>Math.round((Date.parse(iso+'T00:00:00Z')-Date.parse(TODAY+'T00:00:00Z'))/864e5),tagIso=i=>addD(TODAY,i),tD=i=>new Date(tagIso(i)+'T12:00:00Z'),tW=i=>tD(i).getUTCDay(),tT=i=>tD(i).getUTCDate(),tM=i=>tD(i).getUTCMonth(),tY=i=>tD(i).getUTCFullYear();
+/* bis Ende vom 6. Monat */
+function pulsTage(){const n=tD(0);return tagNr(new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+7,0)).toISOString().slice(0,10))+1;}
+const suche=v=>spSuche(v,{heute:TODAY,tage:HZ,plz:SPQ_PLZ,quartier:SPQ_KN,worte:WORTE,orte:ORTE});
+/* gewählter Zeitraum als [erster Tag, letzter Tag], 0 = heute */
+function zeitraum(){
+  if(P&&P.weit)return[HZ+1,HZ];if(P&&P.von)return[tagNr(P.von),tagNr(P.bis)];
+  if(S.when==='hut')return[0,0];if(S.when==='morn')return[1,1];
+  if(S.when==='we'){const w=tW(0),a=w===0?-2:w===6?-1:5-w;return[Math.max(0,a),a+2];}
+  if(/^\d{4}-/.test(S.when)){const p=S.when.split('/');return[Math.max(0,tagNr(p[0])),Math.max(0,tagNr(p[1]||p[0]))];}
+  return P&&P.filter||S.saved?[0,HZ-1]:[0,6];}
+const spanne=(a,b)=>a===0&&b===HZ-1&&HZ>7?'Ganzer Zeitraum':a===b?TS[tW(a)]+' '+tT(a)+'. '+ML[tM(a)]:tM(a)===tM(b)?tT(a)+'.–'+tT(b)+'. '+ML[tM(a)]:tT(a)+'. '+MO[tM(a)]+' – '+tT(b)+'. '+MO[tM(b)];
+const fern=i=>i===0?'heute':i===1?'morgen':i===2?'übermorgen':i<14?'in '+i+' Tagen':i<60?'in '+Math.round(i/7)+' Wochen':'in '+Math.round(i/30.4)+' Monaten';
+function zeitText(){if(P&&P.weit)return '';const R=zeitraum();return R[0]===0&&R[1]===HZ-1&&HZ>7?' in den nächsten 6 Monaten':R[0]===0&&R[1]===6&&S.when==='all'&&!(P&&P.von)?' in den nächsten 7 Tagen':R[0]===R[1]?(R[0]<2?' '+fern(R[0]):' am '+spanne(...R)):' · '+spanne(...R);}
+/* Zeitangabe aus dem Suchtext nehmen, wenn man den Tag anders wählt */
+function zeitWeg(){if(!P||!P.von&&!P.weit)return;const t=P.tok.find(x=>x.k==='d');$('q').value=spSuche.weg($('q').value,t.src);S.q=$('q').value.trim();P=suche($('q').value);}
+function tokWeg(i){$('q').value=spSuche.weg($('q').value,P.tok[i].src);sucheJetzt($('q').value);}
+function sucheJetzt(v){S.q=v.trim();P=suche(v);if(P.von||P.weit)S.when='all';note(P.naehe&&!S.naehe?'Tippe oben auf «In der Nähe», dann sortieren wir nach deinem Standort.':'');render();hin();zeigPuls();}
+/* Linie ins Bild holen, wenn sie noch unterhalb liegt */
+function zeigPuls(){const r=$('pu').getBoundingClientRect(),b=$('g-bar').offsetHeight+64;if($('pu-s').getBoundingClientRect().bottom>innerHeight-10&&r.top>b+30)scrollTo({top:r.top+scrollY-b-14,behavior:STILL?'auto':'smooth'});}
+function zuResultat(){const b=$('g-bar').getBoundingClientRect(),y=document.querySelector('.g-main>.g-res-head').getBoundingClientRect().top+scrollY-b.height-76;scrollTo({top:y,behavior:STILL?'auto':'smooth'});}
+/* Nichts gefunden → sagen warum und den nächsten Treffer anbieten */
+function leer(){
+  const go=(t,f)=>'<button onclick="'+f+'">'+t+'</button>',R=zeitraum();
+  if(P.weit)return '<div class="empty"><b>'+(P.weit==='vorbei'?'Das ist schon vorbei':'So weit sehen wir noch nicht')+'</b><p>Der Kalender geht von heute bis '+tT(HZ-1)+'. '+ML[tM(HZ-1)]+' '+tY(HZ-1)+'.</p>'+go('ZEIT WEGLASSEN','zeitWeg();render();hin()')+'</div>';
+  if(P.fehlt.length)return '<div class="empty"><b>«'+esc(P.fehlt[0])+'» kennen wir nicht</b><p>Kein Event und kein Ort heisst so. Ohne dieses Wort suchen wir weiter.</p>'+go('WORT WEGLASSEN','tokWeg('+P.tok.findIndex(t=>t.src[0]===P.fehlt[0])+')')+'</div>';
+  const a=list('when').sort(byTime),n=a.find(e=>e._i>R[1])||a[a.length-1];
+  if(n)return '<div class="empty"><b>Da ist noch nichts</b><p>Der nächste Treffer ist am '+TD[tW(n._i)]+', '+tT(n._i)+'. '+ML[tM(n._i)]+': '+esc(n.titel)+'</p>'+go('DORTHIN SPRINGEN','setDay(\''+n.datum_start+'\')')+'</div>';
+  return '<div class="empty"><b>Nichts gefunden</b><p>Probiere weniger Filter oder eine andere Suche.</p>'+go('ALLE FILTER WEG','resetAll()')+'</div>';}
+/* Gepushte Events: ab dem ersten bezahlten Tag sichtbar, egal wie weit weg */
+let PUSH=[],pushKey='';
+function push(){const seen={};PUSH=ALL.filter(e=>spTier(e)&&alive(e)&&!seen[e._key]&&(seen[e._key]=1)).sort((a,b)=>spTier(b)-spTier(a)||byTime(a,b));$('nv').hidden=!PUSH.length;
+  const k=PUSH.map(e=>e.id+(SAVED[e.id]?1:0)).join();if(k!==pushKey){pushKey=k;$('nv-row').innerHTML=PUSH.slice(0,8).map(e=>{e._more=0;return card(e);}).join('');}}
+
+const STILL=matchMedia('(prefers-reduced-motion:reduce)').matches,EKG=[[.2,0],[.28,-.09],[.36,0],[.42,.1],[.5,-1],[.57,.26],[.63,0],[.74,-.15],[.85,0]];
+let pz=null,pg=null,pst=null,pm=1,psm=1,pW=0,pH=0,pB=46,pFlug=null,pSoll=0,pFing=false,pSicht=true,pRaf=0,pIdle=0,pFilt=false,pR=[0,6];
+/* Zahlen pro Tag (mit allen anderen Filtern) + Kopfzeile */
 function pulse(){
-  const base=list('when'),c=DAYS7.map(d=>base.filter(e=>e.datum_start===d).length),mx=Math.max(1,...c);
-  $('wp-row').innerHTML=DAYS7.map((d,i)=>'<button class="wp-d'+(isWE(d)?' we':'')+(S.when===d||(S.when==='hut'&&i===0)||(S.when==='morn'&&i===1)?' on':'')+'" onclick="setDay(\''+d+'\')"><div class="wp-bar"><i style="height:'+Math.round(c[i]/mx*100)+'%"></i></div><div class="wp-n">'+c[i]+'</div><div class="wp-l">'+(i===0?'Heute':i===1?'Morgen':TS[wd(d)]+' '+new Date(d+'T12:00:00Z').getUTCDate()+'.')+'</div></button>').join('');
-}
+  if(!pz)return;pz.fill(0);list('when').forEach(e=>{pz[e._i]++;});pm=Math.max(1,...pz);
+  const R=pR=P.weit?[0,-1]:zeitraum();let n=0;for(let i=R[0];i<=R[1];i++)n+=pz[i];
+  pFilt=!!(P.filter||S.tz||S.kats.length||S.vibe||S.kreis||S.gratis||S.saved||S.naehe);
+  $('pu-d').textContent=P.weit?'Ausserhalb':S.when==='all'&&!P.von&&R[1]===6?'Nächste 7 Tage':spanne(...R);
+  $('pu-r').textContent=P.weit?'':R[0]===R[1]?fern(R[0]):R[0]===0?(R[1]===HZ-1?'bis Ende '+ML[tM(HZ-1)]:'ab heute'):'Start '+fern(R[0]);
+  $('pu-n').textContent=n;$('pu-l').textContent=(n===1?'Termin':'Termine')+' ↓';
+  const s=$('pu-sc');s.setAttribute('aria-valuemax',HZ-1);s.setAttribute('aria-valuenow',Math.max(0,R[0]));s.setAttribute('aria-valuetext',$('pu-d').textContent+', '+n+' Termine');
+  $('kal-b').classList.toggle('on',/^\d{4}-/.test(S.when)&&!P.von);wach();}
+/* Linie zum gewählten Zeitraum fliegen lassen */
+function hin(){if(!pz||P.weit)return;const R=zeitraum();let z;if(R[0]===0&&R[1]>=6&&!P.von){const f=pz.findIndex(x=>x>0);z=R[1]===6?0:Math.max(0,f);}else z=Math.round((R[0]+Math.min(R[1],R[0]+30))/2);flug(z);}
+function setze(x){const s=$('pu-sc');s.scrollLeft=x;pSoll=s.scrollLeft;}
+function flug(i){const s=$('pu-sc'),a=s.scrollLeft,b=Math.max(0,Math.min(HZ-1,i))*pB;if(STILL||Math.abs(a-b)<1){setze(b);pFlug=null;wach();return;}pFlug={a,b,t:performance.now(),d:Math.min(1400,420+Math.abs(b-a)*.28)};wach();}
+function pulsSchritt(n){const R=pR[1]<0?[0,0]:pR,all=R[0]!==R[1]&&S.when==='all'&&!P.von,i=Math.max(0,Math.min(HZ-1,all?Math.round($('pu-sc').scrollLeft/pB)+(n>0?1:0):(n>0?R[1]:R[0])+n));zeitWeg();S.when=tagIso(i);render();hin();}
+const wach=()=>{if(!pRaf&&pW)pRaf=requestAnimationFrame(male);};
+function male(now){
+  pRaf=0;const c=$('pu-c'),x=c.getContext('2d'),s=$('pu-sc');
+  if(pFlug){const p=Math.max(0,Math.min(1,(now-pFlug.t)/pFlug.d)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;setze(pFlug.a+(pFlug.b-pFlug.a)*e);if(p>=1)pFlug=null;}
+  let mv=0;psm+=(pm-psm)*.14;for(let i=0;i<HZ;i++){const d=pz[i]-pst[i];pst[i]+=d*.14;mv+=Math.abs(d);}
+  const W=pW,H=pH,B=pB,o=s.scrollLeft,by=H*.72,A=H*.55,gm=Math.max(1,...pg),f=Math.max(0,Math.floor((o-W/2)/B)-1),l=Math.min(HZ-1,Math.ceil((o+W/2)/B)+1),X=i=>W/2+(i-.5)*B-o,R=pR,drin=i=>i>=R[0]&&i<=R[1],ganz=R[0]===0&&R[1]===HZ-1;
+  x.clearRect(0,0,W,H);x.lineJoin='round';
+  const st=(w,k)=>{x.lineWidth=w;x.strokeStyle=k;x.stroke();},linie=(a,b)=>{x.beginPath();x.moveTo(a,by);x.lineTo(b,by);st(1.6,'rgba(255,70,30,.28)');};
+  if(!ganz&&R[1]>R[0]){const a=X(R[0]),b=X(R[1]+1),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(200,255,0,0)');g.addColorStop(1,'rgba(200,255,0,.15)');x.fillStyle=g;x.fillRect(a,0,b-a,by+8);x.fillStyle='#c8ff00';x.fillRect(a,by+8,b-a,2);}
+  const weg=(z,m,t)=>{x.beginPath();for(let i=f;i<=l;i++){if(!t(i))continue;const a=X(i),n=z[i],q=(a+B/2-W/2)/W,h=n<.05?1.5:A*(.1+.9*Math.sqrt(n/m))*(1+.12*Math.exp(-q*q*60));x.moveTo(a,by);for(const p of EKG)x.lineTo(a+p[0]*B,by+p[1]*h*(p[1]<0?.94:.5));x.lineTo(a+B,by);}};
+  if(X(0)>0)linie(0,X(0));if(X(HZ)<W)linie(X(HZ),W);
+  if(pFilt){weg(pg,gm,()=>1);st(1,'rgba(232,228,217,.17)');}
+  weg(pst,psm,i=>!drin(i));st(6,'rgba(255,45,0,.08)');st(1.6,'rgba(255,70,30,.6)');
+  weg(pst,psm,drin);st(14,'rgba(255,45,0,.12)');st(7,'rgba(255,45,0,.24)');st(2.8,'#ff4a22');
+  if(!STILL){const q=(now%2800)/2800*(W+260)-130,g=x.createLinearGradient(q-130,0,q+16,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.92,'rgba(255,240,230,.95)');g.addColorStop(1,'rgba(255,255,255,0)');weg(pst,psm,()=>1);st(2.6,g);}
+  PUSH.forEach(e=>{const a=X(e._i)+B/2;if(a<-20||a>W+20)return;const r=4.5+(STILL?0:Math.sin(now/260+e._i)*1.3);x.fillStyle=['','#c8ff00','#00e0ff','#ff2d00'][spTier(e)];x.globalAlpha=.22;x.beginPath();x.arc(a,12,r*2.2,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(a,12,r,0,7);x.fill();});
+  x.textAlign='center';for(let i=f;i<=l;i++){const a=X(i)+B/2,on=drin(i)&&R[1]-R[0]<40,w=tW(i);x.fillStyle=on?'#e8e4d9':w===0||w>4?'#ff8a70':'#a5a196';x.font=(on?'500 ':'')+'12px "DM Mono",monospace';x.fillText(tT(i),a,by+28);if(B>40||w===6||on)x.fillText(TS[w],a,by+44);
+    if(tT(i)===1||i===0){x.fillStyle='rgba(232,228,217,.25)';x.fillRect(a-B/2,10,1,by-10);x.fillStyle='#e8e4d9';x.font='italic 900 18px "Barlow Condensed",sans-serif';x.textAlign='left';x.fillText(ML[tM(i)].toUpperCase(),a-B/2+5,24);x.textAlign='center';}}
+  x.fillStyle='#e8e4d9';x.fillRect(W/2-.75,32,1.5,by-24);x.beginPath();x.moveTo(W/2-7,28);x.lineTo(W/2+7,28);x.lineTo(W/2,38);x.fill();
+  if(pSicht&&!document.hidden&&(!STILL||pFlug||mv>.5))pRaf=requestAnimationFrame(male);}
+function pulsGroesse(){const r=$('pu-s').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),s=$('pu-sc'),i=pW?s.scrollLeft/pB:0;if(!r.width)return;pW=r.width;pH=r.height;pB=pW<600?34:46;const c=$('pu-c');c.width=pW*d;c.height=pH*d;c.getContext('2d').setTransform(d,0,0,d,0,0);$('pu-sp').style.width=(HZ-1)*pB+pW+'px';setze(i*pB);wach();}
+let pTimer=0;
+function pulsStart(){
+  pz=new Float32Array(HZ);pg=new Float32Array(HZ);pst=new Float32Array(HZ);ALL.forEach(e=>pg[e._i]++);
+  const s=$('pu-sc'),griff=()=>{pFlug=null;};let zug=null,bew=false;
+  s.addEventListener('scroll',()=>{wach();if(pFlug||Math.abs(s.scrollLeft-pSoll)<2)return;pSoll=-9;const i=Math.max(0,Math.min(HZ-1,Math.round(s.scrollLeft/pB)));
+    if(pR[0]!==i||pR[1]!==i){zeitWeg();S.when=tagIso(i);pulse();if(!pTimer)pTimer=setTimeout(()=>{pTimer=0;render();},110);}
+    clearTimeout(pIdle);const ruhe=()=>{if(pFing){pIdle=setTimeout(ruhe,150);return;}flug(Math.max(0,pR[0]));};pIdle=setTimeout(ruhe,170);},{passive:true});
+  s.addEventListener('touchstart',()=>{pFing=true;griff();},{passive:true});['touchend','touchcancel'].forEach(t=>s.addEventListener(t,()=>{pFing=false;},{passive:true}));s.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))griff();},{passive:true});
+  s.addEventListener('pointerdown',e=>{bew=false;if(e.pointerType==='touch')return;griff();zug={x:e.clientX,s:s.scrollLeft};pFing=true;s.setPointerCapture(e.pointerId);s.classList.add('g');});
+  s.addEventListener('pointermove',e=>{if(!zug)return;if(Math.abs(e.clientX-zug.x)>5)bew=true;if(bew)s.scrollLeft=zug.s-(e.clientX-zug.x)*1.25;});
+  ['pointerup','pointercancel'].forEach(t=>s.addEventListener(t,()=>{zug=null;pFing=false;s.classList.remove('g');}));
+  s.addEventListener('click',e=>{if(bew)return;const i=Math.max(0,Math.min(HZ-1,Math.round((s.scrollLeft+e.clientX-s.getBoundingClientRect().left-pW/2)/pB)));zeitWeg();S.when=tagIso(i);render();hin();});
+  s.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pulsSchritt(k);}});
+  $('pu-ex').insertAdjacentHTML('beforeend',['Jazz im Januar','Comedy in 3 Wochen','Party an Silvester','Samstagabend im Februar, Kreis 5','Gratis nächste Woche','Theater in 3 Monaten'].map(t=>'<button onclick="tippe(this.textContent)">'+t+'</button>').join(''));
+  $('cal-q').innerHTML=['Nächstes Wochenende','In 2 Wochen','In 3 Wochen','In 1 Monat','In 3 Monaten'].map(t=>'<button class="chip" onclick="calKurz(this.textContent)">'+t+'</button>').join('');
+  $('cal-b').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(cA!=null&&cA===cB&&i>cA)cB=i;else cA=cB=i;calMal();};
+  new ResizeObserver(pulsGroesse).observe($('pu-s'));new IntersectionObserver(a=>{pSicht=a[0].isIntersecting;if(pSicht){wach();if(a[0].intersectionRatio>.55)pulsGruss();}},{threshold:[0,.6]}).observe($('pu-s'));document.addEventListener('visibilitychange',wach);}
+/* Beispiel tippt sich selbst ins Suchfeld */
+let tippT=0;function tippe(t){clearTimeout(tippT);const so=S.sort;S={when:'all',tz:null,kats:[],kreis:null,q:'',gratis:false,naehe:false,saved:false,vibe:null,sort:so};if(STILL){$('q').value=t;sucheJetzt(t);return;}let i=0;const f=()=>{$('q').value=t.slice(0,++i);if(i<t.length)tippT=setTimeout(f,34);else sucheJetzt(t);};f();}
+/* Kalender */
+let cA=null,cB=null,calVon=null;
+function calMal(){const m=pm;let h='';for(let a=1-tT(0);a<HZ;){const L=new Date(Date.UTC(tY(a),tM(a)+1,0)).getUTCDate();let n=0;for(let j=0;j<L;j++)if(a+j>=0&&a+j<HZ)n+=pz[a+j];
+  h+='<div class="cal-m"><b>'+ML[tM(a)]+' '+tY(a)+'</b><span>'+n+(n===1?' Termin':' Termine')+'</span></div><div class="cal-w">'+[1,2,3,4,5,6,0].map(w=>'<span>'+TS[w]+'</span>').join('')+'</div><div class="cal-g">'+'<i></i>'.repeat((tW(a)+6)%7);
+  for(let j=0;j<L;j++){const i=a+j,ok=i>=0&&i<HZ,z=ok?pz[i]:0,q=z?.12+.88*Math.sqrt(z/m):.03;h+='<button data-i="'+i+'" style="--h:'+q.toFixed(2)+'" class="'+(q>.85?'hot ':'')+(cA==null||i<cA||i>cB?'':i===cA||i===cB?'sel':'mid')+'"'+(ok?'':' disabled')+' aria-label="'+(j+1)+'. '+ML[tM(a)]+', '+z+' Termine">'+(j+1)+(z?'<small>'+z+'</small>':'')+'</button>';}h+='</div>';a+=L;}
+  const t=$('cal-b').scrollTop;$('cal-b').innerHTML=h;$('cal-b').scrollTop=t;let n=0;if(cA!=null)for(let i=cA;i<=cB;i++)n+=pz[i];$('cal-go').textContent=cA==null?'Tag wählen':n+(n===1?' Termin':' Termine')+' zeigen';}
+const calHin=()=>{const b=$('cal-b').querySelector('.sel');if(b)$('cal-b').scrollTop=Math.max(0,b.offsetTop-$('cal-b').offsetTop-140);};
+function openCal(){if(!pz)return;calVon=document.activeElement;if(S.when==='all'&&!P.von)cA=cB=null;else[cA,cB]=zeitraum();if(P.weit)cA=cB=null;calMal();$('cal').classList.add('on');$('sh-ov').classList.add('on');document.body.classList.add('lock');cA==null?$('cal-b').scrollTop=0:calHin();}
+function closeCal(){if(!$('cal').classList.contains('on'))return;$('cal').classList.remove('on');$('sh-ov').classList.remove('on');document.body.classList.remove('lock');if(calVon)calVon.focus({preventScroll:true});}
+function calKurz(t){const o=suche(t);cA=tagNr(o.von);cB=tagNr(o.bis);calMal();calHin();}
+function calReset(){zeitWeg();S.when='all';closeCal();render();hin();}
+function calGo(){if(cA!=null){zeitWeg();S.when=cA===cB?tagIso(cA):tagIso(cA)+'/'+tagIso(cB);render();hin();}closeCal();zeigPuls();}
+/* Beim ersten Besuch schwingt die Linie einmal kurz vor und zurück: man sieht, dass man ziehen kann. Die Auswahl bleibt. */
+let pGruss=false;function pulsGruss(){if(pGruss||STILL)return;pGruss=true;try{if(localStorage.getItem('sp_puls_gruss'))return;localStorage.setItem('sp_puls_gruss','1');}catch(e){}
+  const ruhig=()=>!pFing&&!pFlug&&S.when==='all'&&P&&!P.tok.length&&$('pu-sc').scrollLeft<pB*6;
+  setTimeout(()=>{if(!ruhig())return;flug(4);setTimeout(()=>{if(ruhig())flug(0);},1150);},700);}
 function vibes(){
   const base=list('vibe');
   $('vibe-row').innerHTML=Object.keys(VIBE).map(v=>{const n=base.filter(e=>VIBE[v][1].includes(e.sp_kat)).length;return n||S.vibe===v?'<button class="vchip'+(S.vibe===v?' on':'')+'" data-v="'+v+'" onclick="setVibe(\''+v+'\')">'+VIBE[v][0]+' <em style="font-style:normal;opacity:.55">'+n+'</em></button>':'';}).join('');
 }
 function sync(){
   vibes();
-  document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',S.when===b.dataset.w||(b.dataset.w==='hut'&&S.when===TODAY)));
+  document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',!(P&&P.von)&&S.when===b.dataset.w));
+  {const RR=zeitraum(),w7=RR[0]===0&&RR[1]===6,b=document.querySelector('#sh-when [data-w=all]');b.textContent=S.when==='all'&&!w7&&!(P&&P.von)?'6 Monate':'7 Tage';$('sh-kal').classList.toggle('on',S.when.length>4||!!(P&&P.von));}
   document.querySelectorAll('[data-tz]').forEach(b=>b.classList.toggle('on',S.tz===b.dataset.tz));
   document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',!!S[b.dataset.t]));
   document.querySelectorAll('.g-sort button').forEach(b=>b.classList.toggle('on',S.sort===b.dataset.s));
   const nSv=Object.keys(SAVED).length;$('sv-n').textContent=nSv;
   $('sv-bar').hidden=!(S.saved&&nSv);$('sv-txt').textContent=nSv+(nSv===1?' gemerkter Event':' gemerkte Events')+', alle zusammen in deinen Kalender:';
-  const pool=list('kat'),cnt={};ALL.filter(alive).forEach(e=>{cnt[e.sp_kat]=(cnt[e.sp_kat]||0)+1;});
-  $('sh-kat').innerHTML=Object.keys(KAT).filter(k=>cnt[k]).sort((a,b)=>cnt[b]-cnt[a]).map(k=>'<button class="'+(S.kats.includes(k)?'on':'')+'" onclick="setKat(\''+k+'\')"><span>'+I(KAT[k][1])+' '+KAT[k][0]+'</span><em>'+cnt[k]+'</em></button>').join('');
-  $('sh-kreis').innerHTML='<button class="all'+(S.kreis?'':' on')+'" onclick="setKreis(null)">Alle Kreise</button>'+Array.from({length:12},(_,i)=>i+1).map(k=>'<button class="'+(S.kreis===k?'on':'')+'" onclick="setKreis('+k+')">'+k+'<em>'+ALL.filter(e=>alive(e)&&+e.kreis===k).length+'</em></button>').join('');
+  const pool=list('kat'),cnt={},kz={};list('kreis').forEach(e=>{kz[+e.kreis]=(kz[+e.kreis]||0)+1;});pool.forEach(e=>{cnt[e.sp_kat]=(cnt[e.sp_kat]||0)+1;});
+  $('sh-kat').innerHTML=Object.keys(KAT).map(k=>'<button class="'+(S.kats.includes(k)?'on':cnt[k]?'':'leer')+'" onclick="setKat(\''+k+'\')"><span>'+I(KAT[k][1])+' '+KAT[k][0]+'</span><em>'+(cnt[k]||0)+'</em></button>').join('');
+  $('sh-kreis').innerHTML='<button class="all'+(S.kreis?'':' on')+'" onclick="setKreis(null)">Alle Kreise</button>'+Array.from({length:12},(_,i)=>i+1).map(k=>'<button class="'+(S.kreis===k?'on':kz[k]?'':'leer')+'" onclick="setKreis('+k+')">'+k+'<em>'+(kz[k]||0)+'</em></button>').join('');
   const T=[];
-  if(S.q)T.push(['Suche','«'+esc(S.q)+'»',"S.q='';$('q').value='';render()"]);
-  if(S.when!=='all')T.push(['Wann',S.when==='hut'?'Heute':S.when==='morn'?'Morgen':S.when==='we'?'Wochenende':dayName(S.when)+' '+dLabel(S.when),"setWhen('all')"]);
+  if(P)P.tok.forEach((x,i)=>T.push(['',esc(x.k==='d'?(P.weit?'Zeitraum':spanne(...zeitraum())):x.l),'tokWeg('+i+')']));
+  if(S.when!=='all')T.push(['Wann',S.when==='hut'?'Heute':S.when==='morn'?'Morgen':S.when==='we'?'Wochenende':spanne(...zeitraum()),"setWhen('all')"]);
   if(S.tz)T.push(['Zeit',TZ[S.tz][0],"setTz('"+S.tz+"')"]);
   S.kats.forEach(k=>T.push(['',KAT[k][0],"setKat('"+k+"')"]));
   if(S.vibe)T.push(['Lust auf',VIBE[S.vibe][0],"setVibe('"+S.vibe+"')"]);
@@ -701,14 +855,14 @@ function sync(){
   try{const u=new URL(location);['kreis','kat','tag'].forEach(x=>u.searchParams.delete(x));if(S.kreis)u.searchParams.set('kreis',S.kreis);if(S.kats.length===1)u.searchParams.set('kat',S.kats[0]);
     if(['hut','morn','we'].includes(S.when))u.searchParams.set('tag',S.when);history.replaceState(null,'',u);}catch(e){}
 }
-function setWhen(w){S.when=(S.when===w&&w!=='all')?'all':w;render();}
-function setDay(d){if(d===TODAY)return setWhen('hut');if(d===addD(TODAY,1))return setWhen('morn');S.when=S.when===d?'all':d;render();}
+function setWhen(w){zeitWeg();S.when=(S.when===w&&w!=='all')?'all':w;render();hin();}
+function setDay(d){zeitWeg();S.when=S.when===d?'all':d;render();hin();}
 function setTz(z){S.tz=S.tz===z?null:z;render();}
 function setKat(k){S.kats=S.kats.includes(k)?S.kats.filter(x=>x!==k):[...S.kats,k];render();}
 function setKreis(k){S.kreis=S.kreis===k?null:k;render();}
 function setVibe(v){S.vibe=S.vibe===v?null:v;render();}
 function setSort(s){S.sort=s;render();}
-let stT;function onSearch(v){clearTimeout(stT);stT=setTimeout(()=>{S.q=v.trim().toLowerCase();render();},160);}
+let stT;function onSearch(v){clearTimeout(tippT);clearTimeout(stT);stT=setTimeout(()=>sucheJetzt(v),200);}
 function note(m){const n=$('g-note');n.textContent=m||'';n.hidden=!m;}
 function toggleQ(q){
   if(q==='naehe'&&!S.naehe){
@@ -722,10 +876,10 @@ function toggleQ(q){
   if(q==='naehe'){S.naehe=false;note('');render();return;}
   S[q]=!S[q];render();
 }
-function resetAll(){S={when:'all',tz:null,kats:[],kreis:null,q:'',gratis:false,naehe:false,saved:false,vibe:null,sort:S.sort};$('q').value='';note('');render();}
+function resetAll(){S={when:'all',tz:null,kats:[],kreis:null,q:'',gratis:false,naehe:false,saved:false,vibe:null,sort:S.sort};$('q').value='';P=suche('');note('');render();hin();}
 function openSheet(){sync();$('sh').classList.add('on');$('sh-ov').classList.add('on');document.body.classList.add('lock');}
 function closeSheet(){$('sh').classList.remove('on');$('sh-ov').classList.remove('on');document.body.classList.remove('lock');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeCal();}});
 
 /* Merke — SP_HERZ v2: ohni Login uf em Grät, mit Login im Konto (uf jedem Grät gliich) */
 function savedOf(e){return{id:e.id,titel:e.titel,datum_start:e.datum_start,uhrzeit_start:e.uhrzeit_start,venue_name:e.venue_name,kreis:e.kreis,u:href(e)};}
