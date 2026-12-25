@@ -673,7 +673,8 @@ async function load(){
   const an=p.get('anfrage'),me=p.get('meine');
   if(an||me){try{const u=new URL(location);u.searchParams.delete('anfrage');u.searchParams.delete('meine');history.replaceState(null,'',u);}catch(e){}
     if(!ME)needLogin('Hier siehst du deine Zettel und Nachrichten.',an?'?anfrage='+encodeURIComponent(an):'?meine='+(me==='ins'?'ins':'anf'));else if(an)openThread(an);else openMine(me==='ins'?'ins':'anf');if(ME)setInterval(refreshUnread,60000);return;}
-  const ew=entwurf();if(p.get('neu')==='1'||(ME&&ew&&!ew.gezeigt)){openNew();if(ME&&ew)merke({...ew,gezeigt:1});}
+  let sz='';try{sz=sessionStorage.getItem('sp_satz')||'';sessionStorage.removeItem('sp_satz');}catch(e){}
+  const ew=entwurf();if(sz){openNew({satz:sz.slice(0,160)});}else if(p.get('neu')==='1'||(ME&&ew&&!ew.gezeigt)){openNew();if(ME&&ew)merke({...ew,gezeigt:1});}
   if(ME)setInterval(refreshUnread,60000);
 }
 /* Angemeldet mit eigenem Zettel: oben gleich den eigenen Tausch suchen */
@@ -965,7 +966,7 @@ function openNew(vor,editId){
   Z={id:null,satz:'',h:'',w:'',m:'kat',kr:S.kreis||0,kat:null,bild:null,foto:null,text:'',zustand:null,hand:{}};
   if(e){const n=zettelVon(e,0);Z={...Z,id:e.id,h:e.titel,w:e.suche_text||(e.suche_kat?katN(e.suche_kat):''),m:e.verschaenke?'gift':(e.suche_kat||e.suche_text)?'kat':'offe',kr:+e.kreis,kat:e.kat,foto:n.h.f,text:e.beschrieb||'',zustand:e.zustand,url:okImg(e.bild_url)?e.bild_url:null,wAlt:e.suche_text||(e.suche_kat?katN(e.suche_kat):''),skAlt:e.suche_kat,bild:e.bild_url&&!n.h.f?n.h.b:null,hand:{h:1,w:1}};}
   else if(alt)Z={...Z,...alt};
-  else if(vor)Z.satz='Ich tausche '+vor.h+' gegen '+vor.w;
+  else if(vor)Z.satz=vor.satz||'Ich tausche '+vor.h+' gegen '+vor.w;
   md('<div class="md-b"><div class="md-n">'+(e?'Zettel ändern':'Din Zettel')+'</div><div class="tz-nz"><div class="tz-vor" id="vor"></div><div>'
    +(e?'':'<label for="zs">Schreib einfach, was du hast und was du suchst:</label><textarea id="zs" maxlength="160" placeholder="Ich tausche ein Fahrrad gegen einen Grill, Kreis 4">'+esc(Z.satz)+'</textarea><div class="tz-bsp" id="bsp">'+BSP.map(x=>'<button type="button">'+x+'</button>').join('')+'</div>')
    +'<div class="tz-zf"><label>Ich han<input type="text" id="zh" maxlength="60" value="'+esc(Z.h)+'"></label><label>Ich wett<input type="text" id="zi" maxlength="80" value="'+esc(Z.w)+'"></label></div>'
