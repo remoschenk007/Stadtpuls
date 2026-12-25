@@ -519,28 +519,58 @@ def main():
                 valid.add(old)
                 stubs += 1
 
-    removed = behalten = 0
+    removed = behalten = umzogen = 0
+    # SP_UMZUG v1 (25.12.2026): Het e Serie en neue Ort (oder zum erste Mal eine), änderet d Adrässe.
+    # Di alt Adrässe zeigt denn uf di neu, statt dass Google es 404 überchunnt.
+    haupt = {}
+    for termine in series.values():
+        haupt.setdefault(slugify(termine[0].get('titel') or 'event') or 'event', []).append(series_slug(termine[0]))
+
+    def umzug(alt_name, alt_html):
+        m = re.fullmatch(r'(.+)-[0-9a-f]{8}', alt_name)
+        ziel = haupt.get(m.group(1)) if m else None
+        if not ziel:
+            return None
+        ohne_ort = bool(re.search(r' · Zürich</p>', alt_html))
+        return ziel[0] if len(ziel) == 1 or ohne_ort else None
+
+    alt_seiten = {}
     if os.path.isdir(OUT_DIR):
         for name in os.listdir(OUT_DIR):
             full = os.path.join(OUT_DIR, name)
             if os.path.isdir(full) and name not in valid and name != 'iigeh' and name not in KAT_DIRS:
                 # SP_ALTLINK v1: Tag isch verbii, aber d Serie lauft wiiter -> Wiiterleitig behalte (kei 404 bi Google)
                 try:
-                    _z = re.search(r'http-equiv="refresh" content="0; url=/events/([^/"]+)/"', open(os.path.join(full, 'index.html'), encoding='utf-8').read(3000))
+                    alt_seiten[name] = open(os.path.join(full, 'index.html'), encoding='utf-8').read()
                 except OSError:
-                    _z = None
-                if _z and _z.group(1) in valid:
-                    behalten += 1
-                    continue
-                shutil.rmtree(full)
-                removed += 1
+                    alt_seiten[name] = ''
+        ziele = {}
+        for name, h in alt_seiten.items():
+            _z = re.search(r'http-equiv="refresh" content="0; url=/events/([^/"]+)/"', h[:3000])
+            if not _z:
+                ziele[name] = umzug(name, h)
+        for name, h in alt_seiten.items():
+            full = os.path.join(OUT_DIR, name)
+            _z = re.search(r'http-equiv="refresh" content="0; url=/events/([^/"]+)/"', h[:3000])
+            if _z and _z.group(1) in valid:
+                behalten += 1
+                continue
+            neu = ziele.get(_z.group(1)) if _z else ziele.get(name)
+            if neu:
+                _t = re.search(r'<title[^>]*>(.*?)(?: \| Stadtpuls)?</title>', h)
+                open(os.path.join(full, 'index.html'), 'w', encoding='utf-8').write(
+                    redirect_stub(f'/{OUT_DIR}/{neu}/', _html.unescape(_t.group(1)) if _t else 'Event'))
+                umzogen += 1
+                continue
+            shutil.rmtree(full, ignore_errors=True)
+            removed += 1
 
     open('event-links.js', 'w', encoding='utf-8').write('window.SP_EVENT_LINKS=' + json.dumps(links, ensure_ascii=False) + ';')
     open('event-links.json', 'w', encoding='utf-8').write(json.dumps(links, ensure_ascii=False))
     write_fast_list(links)
     write_all_list(links)
     n_kat = write_kat_pages(nach_kat)
-    print(f"generate_event_pages.py: {n_kat} Kategorie-Seiten, {behalten} alte Adressen laufender Serien behalten.")
+    print(f"generate_event_pages.py: {n_kat} Kategorie-Seiten, {behalten} alte Adressen laufender Serien behalten, {umzogen} auf die neue Adresse umgeleitet.")
 
     print(f"generate_event_pages.py: {len(series)} Event-Seiten (Serien) aus {len(evs)} Terminen, "
           f"{stubs} Weiterleitungen, {removed} veraltete entfernt, Kategorie-Filter {'aktiv' if has_kat else 'AUS (sp_kat fehlt)'}.")

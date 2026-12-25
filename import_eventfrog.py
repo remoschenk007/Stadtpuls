@@ -40,11 +40,12 @@ EF_KEY = '11D282C1-D0CF-4A4E-9060-DF6B5FC4FE4C'
 EF_URL = 'https://api.eventfrog.net/public/v1/events'
 EF_LOC_URL = 'https://api.eventfrog.net/public/v1/locations'
 EF_TABLE = 'eventfrog_events'
-PER_PAGE = 100
+PER_PAGE = 500        # SP_ORT_FIX v1: weniger Abfragen (API erlaubt bis 1000)
 MAX_PAGES = 40
-LOC_CHUNK = 50
+LOC_CHUNK = 100       # so viele IDs erlaubt die API pro Abfrage
+PAUSE = 2.2           # Sekunden zwischen zwei Abfragen: die API bremst zu schnelle Abrufe
 
-PLZ_KREIS = {'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12}
+PLZ_KREIS = {'8001':1,'8002':2,'8038':2,'8041':2,'8003':3,'8036':3,'8045':3,'8055':3,'8004':4,'8005':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8064':9,'8037':10,'8049':10,'8046':11,'8050':11,'8052':11,'8051':12}
 HEUTE = datetime.now().strftime('%Y-%m-%d')
 
 
@@ -62,13 +63,24 @@ def ef_get(url, tries=5):
     wait = 3
     for attempt in range(1, tries + 1):
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < tries:
-                print(f'  ⏳ 429 Too Many Requests — warte {wait}s und versuche nochmal ({attempt}/{tries}) …')
+            if (e.code == 429 or e.code >= 500) and attempt < tries:
+                try:
+                    wait = max(wait, min(int(e.headers.get('Retry-After') or 0), 90))
+                except (TypeError, ValueError, AttributeError):
+                    pass
+                print(f'  ⏳ HTTP {e.code} — warte {wait}s und versuche nochmal ({attempt}/{tries}) …')
                 time.sleep(wait)
-                wait = min(wait * 2, 30)
+                wait = min(wait * 2, 60)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+            if attempt < tries:
+                print(f'  ⏳ Verbindung unterbrochen ({e}) — warte {wait}s ({attempt}/{tries}) …')
+                time.sleep(wait)
+                wait = min(wait * 2, 60)
                 continue
             raise
 
@@ -84,21 +96,29 @@ def ef_fetch_locations(ids):
     """Holt echte Location-Details (Adresse, PLZ, Stadt, Name) fuer eine Liste von locationIds.
        SP_LOC_FIX v1: locationAlias im Event ist NUR ein Textname, keine Adresse.
        SP_RATE_FIX v1: kleine Pause zwischen Batches, damit wir nicht 429 kriegen."""
-    ids = sorted({str(i) for i in ids if i})
+    offen = sorted({str(i) for i in ids if i})
     out = {}
-    for i in range(0, len(ids), LOC_CHUNK):
-        chunk = ids[i:i + LOC_CHUNK]
-        params = '&'.join('id=' + urllib.parse.quote(x) for x in chunk)
-        url = f'{EF_LOC_URL}?{params}'
-        try:
-            d = ef_get(url)
-            for loc in d.get('locations', []):
-                lid = str(loc.get('id') or '')
-                if lid:
-                    out[lid] = loc
-        except Exception as e:
-            print(f'  ⚠ Location-Batch {i}-{i+LOC_CHUNK} fehlgeschlagen: {e}')
-        time.sleep(0.6)
+    # SP_ORT_FIX v1 (25.12.2026): bis zu 3 Runden — was in einer Runde fehlt, wird nochmals geholt
+    for runde in range(1, 4):
+        if not offen:
+            break
+        for i in range(0, len(offen), LOC_CHUNK):
+            chunk = offen[i:i + LOC_CHUNK]
+            params = '&'.join('id=' + urllib.parse.quote(x) for x in chunk) + f'&perPage={LOC_CHUNK}'
+            try:
+                d = ef_get(f'{EF_LOC_URL}?{params}')
+                for loc in (d or {}).get('locations', []):
+                    lid = str(loc.get('id') or '')
+                    if lid:
+                        out[lid] = loc
+            except Exception as e:
+                print(f'  ⚠ Orte Runde {runde}, Paket {i // LOC_CHUNK + 1} fehlgeschlagen: {e}')
+            time.sleep(PAUSE)
+        offen = [x for x in offen if x not in out]
+        if offen:
+            print(f'  Orte Runde {runde}: noch {len(offen)} offen')
+    if offen:
+        print(f'  ⚠ Orte ohne Antwort: {len(offen)} — z. B. {offen[:5]}')
     return out
 
 
@@ -156,6 +176,26 @@ def classify(title, desc=''):
 SP_SPERRLISTE = ['kaufleuten']
 
 
+# SP_GRATIS v1 (25.12.2026): Eventfrog meldet Gratis-Events meist selbst (freeOfCharge).
+# Zusätzlich gilt ein Event als gratis, wenn es der Text klar sagt — ohne Bedingung («bis 23 Uhr», «für Kinder») und ohne Preis.
+_FREI = re.compile(r'(eintritt|zutritt|teilnahme|entrance|entry|admission)\s*(ist|:|=|–|-|is)?\s*(frei|gratis|kostenlos|free)\b|\b(freier|gratis|kostenloser)[\s-]*(eintritt|zutritt|entry)\b|\bfree\s*(entry|entrance|admission)\b|\b(kostenlose|gratis)[\s-]*teilnahme\b|\b(das angebot|der anlass|der event|die veranstaltung|der workshop|die führung|die degustation|der besuch)\s+ist\s+(kostenlos|kostenfrei|gratis)\b', re.I)
+_BED = re.compile(r'\b(bis|bevor|vor|before|until|till|für|fuer|for|mit|with|ab|only|nur|kinder|kids|unter|under|mitglied\w*|members?|legi|kulturlegi|student\w*|inhaber\w*|ladies|ausser|wer|geburtstag\w*|birthday)\b', re.I)
+_PREIS = re.compile(r'(chf|fr\.|sfr|€|eur)\s*\d|\d+(\.\d\d)?\s*(chf|franken|fr\.|sfr|€|eur\b)|\d+\s*\.?\s*[–-]{1,2}(?=\s|$)', re.I)
+
+
+def ist_gratis(titel, text):
+    t = re.sub(r'<[^>]+>', ' ', (titel or '') + ' . ' + (text or '')).replace('&nbsp;', ' ')
+    t = re.sub(r'\s+', ' ', t)
+    if re.match(r'\s*(gratis\b|free\s*[:!]|kostenlos\b)', titel or '', re.I) and not _PREIS.search(t):
+        return True
+    if _PREIS.search(t):
+        return False
+    for m in _FREI.finditer(t):
+        if not _BED.search(t[max(0, m.start() - 25):m.start()] + ' | ' + t[m.end():m.end() + 30]):
+            return True
+    return False
+
+
 def map_item(item, loc_lookup):
     title = item.get('title') or {}
     name = title.get('de') or title.get('en') or title.get('fr') or ''
@@ -165,9 +205,10 @@ def map_item(item, loc_lookup):
         return None
 
     # SP_LOC_FIX v1: echte Location ueber locationIds nachschlagen statt aus locationAlias raten
-    loc_ids = item.get('locationIds') or []
-    loc = loc_lookup.get(str(loc_ids[0])) if loc_ids else None
-    loc = loc or {}
+    loc_ids = [str(x) for x in (item.get('locationIds') or []) if x]
+    treffer = [loc_lookup[x] for x in loc_ids if x in loc_lookup]
+    # mehrere Orte: den nehmen, der in der Stadt Zürich liegt
+    loc = next((l for l in treffer if str(l.get('zip') or '').strip() in PLZ_KREIS), treffer[0] if treffer else {})
     loc_title = loc.get('title') or {}
 
     alias = item.get('locationAlias') or {}  # Fallback: nur Textname, falls Location-Lookup nichts liefert
@@ -177,6 +218,10 @@ def map_item(item, loc_lookup):
     venue_name = (loc_title.get('de') or loc_title.get('en') or loc_title.get('fr')
                   or alias.get('de') or alias.get('en') or alias.get('fr') or '')
     adresse = loc.get('addressLine') or ''
+    if not kreis and not plz:            # SP_ORT_FIX v1: PLZ steht manchmal im Ortsnamen («Hohlstrasse 236, 8004 Zürich»)
+        m = re.search(r'\b(80\d\d)\b', venue_name)
+        if m and m.group(1) in PLZ_KREIS:
+            plz, kreis = m.group(1), PLZ_KREIS[m.group(1)]
     if any(b in venue_name.lower() for b in SP_SPERRLISTE):
         return None
     plz_stadt = loc.get('city') or ''
@@ -224,7 +269,7 @@ def map_item(item, loc_lookup):
         'bild_credit': (item.get('emblemCredits') or '').strip(),
         'bild_url': bild,               # nur die URL (für <img>), nicht das ganze Objekt
         'ticket_url': item.get('url'),
-        'eintritt_typ': 'kostenlos' if item.get('freeOfCharge') else 'kostenpflichtig',
+        'eintritt_typ': 'kostenlos' if (item.get('freeOfCharge') or ist_gratis(name, beschreibung)) else 'kostenpflichtig',
         'popup': is_popup,
         'aktiv': True, 'featured': False,
         'seo_title': name + ' — Event Zürich | Stadtpuls'
@@ -299,7 +344,7 @@ def main():
         print(f'\r  geladen: {len(raw)}' + (f' / {total}' if total else ''), end='')
         if total and len(raw) >= total:
             break
-        time.sleep(0.4)
+        time.sleep(PAUSE)
     print()
 
     # SP_LOC_FIX v1: alle eindeutigen locationIds sammeln und einmalig batch-weise aufloesen
@@ -327,9 +372,16 @@ def main():
     if neu:
         print(f'  Beispiel neu: {neu[0]["titel"][:50]} ({neu[0]["datum_start"]}) — Adresse: {neu[0]["adresse"] or "(keine)"}')
 
+    # SP_ORT_FIX v1: Events, deren Ort heute nicht geladen werden konnte, schreiben wir OHNE Ortsfelder.
+    # So bleibt ein früher gespeicherter Ort erhalten und wird nicht mit «leer» überschrieben.
+    ORT = ('venue_name', 'adresse', 'plz', 'kreis')
+    mit_ort = [r for r in neu if r['venue_name'] or r['adresse'] or r['kreis']]
+    ohne_ort = [{k: v for k, v in r.items() if k not in ORT} for r in neu if not (r['venue_name'] or r['adresse'] or r['kreis'])]
+    print(f'  mit Ort: {len(mit_ort)} · ohne Ort: {len(ohne_ort)} · ohne Kreis: {sum(1 for r in neu if not r["kreis"])} · gratis: {sum(1 for r in neu if r["eintritt_typ"] == "kostenlos")}')
     written = 0
-    for i in range(0, len(neu), 200):
-        written += insert_batch(neu[i:i + 200])
+    for gruppe in (mit_ort, ohne_ort):
+        for i in range(0, len(gruppe), 200):
+            written += insert_batch(gruppe[i:i + 200])
 
     cleanup_old()
     print(f'\nFERTIG — NEU geschrieben: {written if not DRY else str(len(neu)) + " (DRY, nichts geschrieben)"}')
