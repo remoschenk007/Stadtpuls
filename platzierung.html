@@ -50,6 +50,7 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
 .done p{font-size:12px;color:#888;line-height:1.9;}
 #formwrap.hide{display:none;}
 .err{color:#ff2d00;font-size:10px;margin-top:8px;display:none;}
+.seg .opt{color:#a5a196}.seg .opt .p{color:#8f8b80!important;line-height:1.5}.seg .opt.active{color:#c8ff00}.seg .opt.active .p{color:#a9d400!important}
 .seg .opt.off{opacity:.45;cursor:not-allowed;border-style:dashed}
 .seg .opt .p{font-size:10px!important}
 .tierdesc{font-size:11px!important;color:#888!important}
@@ -181,6 +182,16 @@ function parseD(s){if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})-(
 function heute(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 
 /* ── Rechner ── */
+/* SP_START v1 (25.12.2026): nur Start-Zitpünkt zeige, wo no möglich sind — jede mit sim eigete Priis */
+function startListe(){
+  if(!EV.start)return DUR_EVENT;
+  const D=Math.round((EV.start-heute())/864e5);
+  if(D<=0)return [[0,'Ab heute']];
+  const l=DUR_EVENT.filter(d=>d[0]<=D);
+  if(D<14&&!l.some(d=>d[0]===D))l.push([D,'Ab heute']);
+  return l.map(d=>d[0]===D?[D,'Ab heute']:d);
+}
+function startOk(){const l=startListe();if(!l.some(d=>d[0]===sel.dur))sel.dur=l.filter(d=>d[0]<=7).pop()[0];}
 function evRange(){
   if(!EV.start)return null;
   const bis=EV.ende&&EV.ende>=EV.start?EV.ende:EV.start;
@@ -200,10 +211,12 @@ function renderTiers(){
   document.getElementById('seg-tier').innerHTML=Object.keys(T).map(k=>{
     const x=T[k];const off=(!IS_EV&&k==='premium'&&SPONSOR_VERGAE);
     const pr=IS_EV?((R.gruender?'CHF '+x.g:'CHF '+x.liste)+' / Tag'):('CHF '+(sel.dur>=365?x.jahr:x.mt)+' / Mt');
-    return '<div class="opt'+(sel.tier===k?' active':'')+(off?' off':'')+'" onclick="pickTier(\''+k+'\')"><span class="t">'+x.label+'</span><span class="p">'+(off?'Kreis vergäh':pr)+'</span></div>';
+    return '<div class="opt'+(sel.tier===k?' active':'')+(off?' off':'')+'" onclick="pickTier(\''+k+'\')"><span class="t">'+x.label+'</span><span class="p">'+(off?'Kreis vergeben':pr)+'</span></div>';
   }).join('');
-  const D=IS_EV?DUR_EVENT:DUR_LOKAL;
-  document.getElementById('seg-dur').innerHTML=D.map(d=>'<div class="opt'+(sel.dur===d[0]?' active':'')+'" onclick="pickDur('+d[0]+')"><span class="t">'+d[1]+'</span>'+(!IS_EV&&d[0]===365?'<span class="p">Jahres-Partner</span>':'')+'</div>').join('');
+  if(IS_EV)startOk();
+  const D=IS_EV?startListe():DUR_LOKAL;
+  const optP=d=>{if(!IS_EV)return d===365?'Jahres-Partner':'';if(!EV.start||EV.vorbii)return '';const m=sel.dur;sel.dur=d;const r=evRange();sel.dur=m;return r?chf(evPreis(sel.tier,r.tage,R.gruender))+' · '+(r.tage===1?'1 Tag':r.tage+' Tage'):'';};
+  document.getElementById('seg-dur').innerHTML=D.map(d=>'<div class="opt'+(sel.dur===d[0]?' active':'')+'" onclick="pickDur('+d[0]+')"><span class="t">'+d[1]+'</span>'+(optP(d[0])?'<span class="p">'+optP(d[0])+'</span>':'')+'</div>').join('');
 }
 function upd(){
   renderTiers();
@@ -218,7 +231,7 @@ function upd(){
     const pr=evPreis(sel.tier,r.tage,R.gruender),li=evPreis(sel.tier,r.tage,false);
     pe.innerHTML=(R.gruender&&li!==pr?'<s style="color:#555;font-size:26px;margin-right:10px">'+chf(li)+'</s>':'')+chf(pr);
     det.textContent=x.label+' · '+chD(r.von)+' bis '+chD(r.bis)+' · '+(r.tage===1?'1 Tag':r.tage+' Tage')+(r.tage>=7?' · −20 %':'')+(R.gruender?' · Gründerpreis':'');
-    dd.textContent='Der Push läuft bis zum Schluss des Events'+(sel.dur>0&&r.von.getTime()===heute().getTime()?', Start frühestens heute':'')+'.';
+    dd.textContent=startListe().length===1?'Dein Event '+(EV.start<heute()?'läuft schon':'ist heute')+', darum startet der Push sofort und läuft bis zum Schluss.':'Je früher der Start, desto mehr Tage ist dein Event oben. Ab 7 Tagen 20 % Rabatt. Der Push läuft bis zum Schluss des Events.';
     if(sel.tier==='premium'&&MEGA_VOLL.length){dd.innerHTML='<span style="color:#ff2d00">Mega-Platz schon voll am '+MEGA_VOLL.join(', ')+'. Wähle «Top-Event» oder einen späteren Start.</span>';cta.disabled=true;}
   }else{
     if(sel.tier==='premium'&&SPONSOR_VERGAE){pe.textContent='—';det.textContent='Der Sponsor-Platz in deinem Kreis ist schon vergeben.';dd.textContent='Wähle Boost oder Featured. Oder schreib uns, wir setzen dich auf die Warteliste.';cta.disabled=true;return;}
