@@ -461,13 +461,14 @@ function renderProfile(){
   document.getElementById('h-badges').innerHTML=badges.join('');
 
   // GESPERRT Banner
-  if(p.gesperrt){
+  sb.rpc('sp_meine_sperre').then(({data:d})=>{
+    if(!d)return;
     document.getElementById('banned-wrap').innerHTML=`
       <div class="banned-banner">
         <span class="banned-icon">⚠</span>
-        <div class="banned-txt">Dis Konto isch gsperrt — kontaktier de Support für meh Infos</div>
+        <div class="banned-txt" style="font-size:14px"><b>Dein Konto ist gesperrt${d.bis?' bis '+new Date(d.bis).toLocaleDateString('de-CH',{timeZone:'Europe/Zurich'}):''}.</b><br>Grund: ${esc2(d.grund||'Verstoss gegen die Regeln')}. Du kannst zurzeit nichts aufhängen und niemandem schreiben.<br>Fragen? <a href="mailto:r@byraimondo.com" style="color:#c8ff00">r@byraimondo.com</a></div>
       </div>`;
-  }
+  });
 
   // PROFIL FELDER
   document.getElementById('bio-field').value=p.bio||'';
@@ -595,6 +596,8 @@ async function loadNotifications(){
     return;
   }
   const unread=data.filter(n=>!n.gelesen).length;
+  const vw=data.find(n=>n.typ==='verwarnung'&&(new Date()-new Date(n.created_at))/864e5<14),bw=document.getElementById('banned-wrap');
+  if(vw&&!document.getElementById('warn-b'))bw.insertAdjacentHTML('beforebegin','<div class="banned-banner" id="warn-b" style="border-color:rgba(255,204,0,.4);background:rgba(255,204,0,.07)"><span class="banned-icon">⚠</span><div class="banned-txt" style="font-size:14px;color:#ffe08a"><b>'+esc2(vw.titel||'Verwarnung')+'</b><br>'+esc2(vw.inhalt||'')+'</div></div>');
   if(unread>0) document.getElementById('bell-dot').classList.add('show');
   c.innerHTML=data.map(n=>`
     <div class="np-item">

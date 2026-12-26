@@ -669,7 +669,7 @@ let FR=[],FC=true;const farbe=o=>o.c!=null?o.c:o.i%PC.length;
 function farben(){FR=[];N.slice().sort((a,b)=>String(a.l.created_at).localeCompare(String(b.l.created_at))).forEach((o,i)=>{const f=o.l.farbe;o.c=Number.isInteger(f)&&f>=0&&f<PC.length?f:i%PC.length;FR.push(o.c);});}
 const naechsteFarbe=()=>{let c=FR.length?(FR[FR.length-1]+1)%PC.length:0;while(FR.slice(-3).includes(c))c=(c+1)%PC.length;return c;};
 /* Meldungen aus der Datenbank in klarem Deutsch */
-const klar=e=>{const m=String(e&&e.message||'');for(const [a,b] of [[/iilogge/i,'Bitte melde dich zuerst an.'],[/maximal 12/i,'Du hast schon 12 Zettel am Brett. Nimm zuerst einen ab.'],[/scho 6 inserat/i,'Heute hast du schon 6 Zettel aufgehängt. Morgen geht es weiter.'],[/nüme verfüegbar/i,'Dieser Zettel ist nicht mehr zu haben.'],[/dis eigets/i,'Das ist dein eigener Zettel.'],[/scho 20 vorschläg/i,'Heute hast du schon 20 Vorschläge gemacht. Morgen geht es weiter.'],[/aafrag isch zue/i,'Dieses Gespräch ist abgeschlossen.'],[/z vill nachrichte/i,'Das waren viele Nachrichten. Mach bitte eine kurze Pause.'],[/failed to fetch|load failed|network/i,'Keine Verbindung. Versuch es bitte nochmals.']])if(a.test(m))return b;return m||'Das hat nicht geklappt. Versuch es bitte nochmals.';};
+const klar=e=>{const m=String(e&&e.message||'');for(const [a,b] of [[/konto ist gesperrt/i,'Dein Konto ist gesperrt. Fragen? r@byraimondo.com'],[/iilogge/i,'Bitte melde dich zuerst an.'],[/maximal 12/i,'Du hast schon 12 Zettel am Brett. Nimm zuerst einen ab.'],[/scho 6 inserat/i,'Heute hast du schon 6 Zettel aufgehängt. Morgen geht es weiter.'],[/nüme verfüegbar/i,'Dieser Zettel ist nicht mehr zu haben.'],[/dis eigets/i,'Das ist dein eigener Zettel.'],[/scho 20 vorschläg/i,'Heute hast du schon 20 Vorschläge gemacht. Morgen geht es weiter.'],[/aafrag isch zue/i,'Dieses Gespräch ist abgeschlossen.'],[/z vill nachrichte/i,'Das waren viele Nachrichten. Mach bitte eine kurze Pause.'],[/failed to fetch|load failed|network/i,'Keine Verbindung. Versuch es bitte nochmals.']])if(a.test(m))return b;return m||'Das hat nicht geklappt. Versuch es bitte nochmals.';};
 function bauN(){let s=0;for(const c of 'tuuschi')s+=c.charCodeAt(0);N=ALL.map(l=>{let q=0;for(const c of String(l.id))q=(q*31+c.charCodeAt(0))%9973;return zettelVon(l,q);});farben();}
 const demos=()=>N.length>=BRETT_VOLL?[]:DEMO.filter(d=>!N.some(o=>o.h.c===d.h.c)).slice(0,Math.min(4,BRETT_VOLL-N.length)); /* gleiche Sache echt am Brett → Demo weg */
 
@@ -691,7 +691,7 @@ async function load(){
   if(li.error){FEHLER=true;render();return;}
   setAlle(li.data);STATS=(st&&st.data)||null;
   if(ME)await loadMine();
-  bauN();meinStart();neu();
+  bauN();meinStart();neu();if(ME)sperrHinweis();
   const id=p.get('id');if(id)openItem(id);
   /* Sprung aus dem Dashboard: ?anfrage=… öffnet das Gespräch, ?meine=ins|anf die eigene Liste */
   const an=p.get('anfrage'),me=p.get('meine');
@@ -951,6 +951,12 @@ async function delIns(id){if(!confirm('Das Angebot wirklich löschen?'))return;c
 async function reloadAll(){const li=await holAlle();if(!li.error)setAlle(li.data);if(ME)await loadMine();bauN();const st=await sb.rpc('tausch_stats');if(!st.error)STATS=st.data;render(true);}
 
 /* ── UNTERHALTIG ── */
+/* SP_CHATMELDEN v1: Gespräch melden, Hinweis bei gesperrtem Konto */
+async function sperrHinweis(){const r=await sb.rpc('sp_meine_sperre');if(r.error||!r.data)return;const d=r.data;
+  md('<div class="md-b"><div class="g-lbl">Dein Konto</div><div class="md-n">Gesperrt</div><p class="md-t">Du kannst zurzeit nichts aufhängen und niemandem schreiben. Deine Zettel sind nicht sichtbar.</p><p class="md-t"><b>Grund:</b> '+esc(d.grund||'Verstoss gegen die Regeln')+'<br><b>Dauer:</b> '+(d.bis?'bis '+new Date(d.bis).toLocaleDateString('de-CH',{timeZone:'Europe/Zurich'}):'ohne Ende')+'</p><p class="md-t">Ist das ein Irrtum? Schreib an <a href="mailto:r@byraimondo.com" style="color:#c8ff00">r@byraimondo.com</a>.</p></div>');}
+function chatMelden(id){
+  md('<div class="md-b"><div class="g-lbl"><a href="#" onclick="openThread(\''+id+'\');return false" style="color:inherit">← Zurück zum Gespräch</a></div><div class="md-n">Was ist passiert?</div><div class="pick">'+['Will Geld','Beleidigt mich','Bedroht mich','Sexuelle Nachrichten','Spam oder Werbung','Etwas anderes'].map(g=>'<button onclick="doChatMelden(\''+id+'\',this.textContent)">'+g+'</button>').join('')+'</div><p class="md-t">Wir lesen dann dieses Gespräch und entscheiden, was wir tun. Die andere Person erfährt nicht, dass du sie gemeldet hast.</p><p class="md-t">Bist du in Gefahr? Ruf die Polizei: <a href="tel:117" style="color:#c8ff00">117</a>.</p></div>');}
+async function doChatMelden(id,g){const r=await sb.rpc('tausch_chat_melden',{p_anfrage:id,p_grund:g});if(r.error)return toast(klar(r.error));await openThread(id);toast('Danke. Wir schauen es an.');}
 async function openThread(id){
   const a=ANF.find(x=>x.id===id);if(!a){toast('Anfrage nicht gefunden.');return;}
   THREAD=id;const r=await sb.from('tausch_nachricht').select('id,von_user,text,created_at').eq('anfrage_id',id).order('created_at',{ascending:true});
@@ -967,7 +973,7 @@ async function openThread(id){
    +'<div class="md-t" style="font-size:11.5px;color:rgba(232,228,217,.6)">'+(inn?esc(a.von_name)+' möchte dein Angebot':'Du hast '+esc(other)+' angefragt')+(g?' · im Tausch gegen «'+esc(g.titel)+'»':'')+'</div>'
    +'<div class="thread" id="thread">'+msgs.map(m=>'<div class="msg'+(m.von_user===ME.id?' me':'')+'">'+esc(m.text)+'<small>'+(m.von_user===ME.id?'Du':esc(other))+' · '+new Date(m.created_at).toLocaleString('de-CH',{timeZone:'Europe/Zurich',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small></div>').join('')+'<div class="msg sys">'+sys+'</div></div>'
    +(open?'<div class="send"><textarea id="t-msg" maxlength="1000" placeholder="Nachricht an '+esc(other)+' …"></textarea><button onclick="sendMsg(\''+id+'\')" aria-label="Senden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div>':'')
-   +(act?'<div class="md-a">'+act+'</div>':'')+'<div class="md-meet" style="margin-top:6px">Sicher tauschen: nur an einem öffentlichen Ort treffen, keine Adresse verschicken. Geld gibt es hier keins: Verlangt jemand welches, melde den Zettel.</div></div>');
+   +(act?'<div class="md-a">'+act+'</div>':'')+'<div class="md-meet" style="margin-top:6px">Sicher tauschen: nur an einem öffentlichen Ort treffen, keine Adresse verschicken. Geld gibt es hier keins: Verlangt jemand welches, melde das Gespräch.</div><button type="button" style="display:block;margin:8px auto 0;min-height:44px;padding:0 14px;background:none;border:0;color:#ffb3a3;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer" onclick="chatMelden(\''+id+'\')">Gespräch melden</button></div>');
   const t=$('thread');if(t)t.scrollTop=t.scrollHeight;
   clearInterval(poll);poll=setInterval(async()=>{if(THREAD!==id)return clearInterval(poll);const c=await sb.from('tausch_nachricht').select('id',{count:'exact',head:true}).eq('anfrage_id',id);if(c.count!=null&&c.count!==msgs.length&&!($('t-msg')&&$('t-msg').value))openThread(id);},15000);
 }
@@ -1061,7 +1067,7 @@ async function saveNew(){
   setTimeout(()=>{render();NEU=null;tada();},still?0:620);
 }
 
-Object.assign(window,{$,setArt,setKreis,toggleQ,resetAll,onSearch,more,openItem,closeMd,share,report,doReport,propose,ringAus,openMine,openThread,sendMsg,setAnf,setStatus,renew,delIns,openNew,slotWahl,slotTausch,naechste,ringVorschlag,zumBrett});
+Object.assign(window,{$,chatMelden,doChatMelden,setArt,setKreis,toggleQ,resetAll,onSearch,more,openItem,closeMd,share,report,doReport,propose,ringAus,openMine,openThread,sendMsg,setAnf,setStatus,renew,delIns,openNew,slotWahl,slotTausch,naechste,ringVorschlag,zumBrett});
 load();
 </script>
 

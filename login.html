@@ -307,7 +307,7 @@ window.doRegister = async function(){
   });
 
   if(error){
-    showMsg('r-msg','err',error.message.includes('already')?'E-MAIL BEREITS REGISTRIERT':error.message);
+    showMsg('r-msg','err',error.message.includes('already')?'E-MAIL BEREITS REGISTRIERT':/database error|sp_email_gesperrt/i.test(error.message)?'MIT DIESER E-MAIL GEHT ES NICHT. FRAGEN? R@BYRAIMONDO.COM':error.message);
     btn.disabled=false;btn.textContent='KONTO ERSTELLEN →';
     return;
   }

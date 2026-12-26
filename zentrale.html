@@ -253,6 +253,27 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.ok{background:#c8ff00;color:#04040a}#toast.cyan{background:#00e0ff;color:#04040a}
 
+/* SP_KONTROLLE v1 */
+.gsuche{position:relative;margin-bottom:18px}.gsuche svg{position:absolute;left:16px;top:16px}
+.gsuche input,.suche{width:100%;height:50px;border-radius:12px;border:1px solid #2a2a38;background:#0d0d16;color:#f2efe8;font:inherit;font-size:16px;padding:0 16px;outline-color:#c8ff00}.gsuche input{padding-left:44px}.suche{margin:14px 0;background:#07070e}
+#gs-res{position:absolute;left:0;right:0;top:56px;z-index:150;background:#0d0d16;border:1px solid #3a3946;border-radius:12px;max-height:60vh;overflow:auto;box-shadow:0 20px 60px #000}
+.gr-h{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#a19e96;padding:12px 16px 4px}.gr{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1e1e2a;color:#f2efe8;padding:12px 16px;font-size:15px;cursor:pointer}.gr small{color:#a19e96;font-size:13px;margin-left:8px}.gr:hover{background:#12121c}
+button.urow{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1e1e2a;color:inherit;cursor:pointer;padding:13px 6px;border-radius:8px}button.urow:hover{background:#12121c}
+.uname{font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.umeta{font-size:13px;line-height:1.45;overflow-wrap:anywhere}.urow .pf{color:#55535e;font-size:20px}
+.b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.5px;padding:3px 8px;border-radius:20px;background:#1e1e2a;color:#c9c6be;font-weight:500;text-transform:uppercase;white-space:nowrap}.b.rot{background:#ff2d00;color:#04040a}.b.gelb{background:#2a2406;color:#ffb020}.b.gruen{background:#1f2606;color:#c8ff00}.b.blau{background:#06222a;color:#00e0ff}
+.blatt{position:fixed;inset:0;z-index:600;background:rgba(4,4,10,.75);display:flex;justify-content:flex-end}.blatt[hidden],.frage[hidden]{display:none}
+.blatt-in{width:560px;max-width:100%;height:100%;overflow-y:auto;background:#0d0d16;border-left:1px solid #2a2a38;padding:22px 24px 60px;position:relative}
+.blatt-x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:10px;border:1px solid #2a2a38;background:#07070e;color:#f2efe8;font-size:20px;cursor:pointer;z-index:2}
+.ak-n{font-size:40px;line-height:1;overflow-wrap:anywhere}.ak-h{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:#a19e96;margin:26px 0 8px}
+.ak-z{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.ak-z div{border:1px solid #1e1e2a;border-radius:12px;background:#07070e;padding:12px;font-size:12px;color:#a19e96}.ak-z b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#f2efe8;line-height:1.1}
+.ak-k{display:grid;gap:8px;margin-top:10px}.ak-k .btn{height:auto;min-height:54px;padding:10px 16px;justify-content:flex-start;white-space:normal;text-align:left;gap:12px}.ak-k .btn small{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:2px}
+.ak-l{border-bottom:1px solid #1e1e2a;padding:10px 0;font-size:14px;line-height:1.45;display:flex;gap:10px;align-items:center}.ak-l>span:first-child{flex:1;min-width:0}.ak-l .btn{height:38px;padding:0 12px;font-size:13px}
+.hinweis{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.5;background:#2a0d06;color:#ffb3a1}
+.frage{position:fixed;inset:0;z-index:700;background:rgba(4,4,10,.85);display:flex;align-items:center;justify-content:center;padding:20px}.frage p{color:#c9c6be;font-size:15px;line-height:1.55}
+.frage input[type=text],.frage textarea{width:100%;border-radius:10px;border:1px solid #2a2a38;background:#07070e;color:#f2efe8;padding:12px 14px;font:inherit;font-size:16px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl .chip{height:42px}
+.cht{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:380px;overflow:auto;padding:12px;border-radius:12px;background:#04040a}.cht div{max-width:82%;border-radius:12px;padding:9px 12px;background:#1e1e2a;font-size:15px;line-height:1.45;align-self:flex-start;overflow-wrap:anywhere}.cht div.g{align-self:flex-end;background:#2a2a38}.cht div.t{outline:2px solid #ff2d00}.cht small{display:block;color:#a19e96;font-size:12px;margin-top:4px}
+.kd-z{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px;border-top:1px solid #1e1e2a;padding-top:14px;font-size:15px}.kd-z small{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#a19e96;margin-bottom:4px}
 /* RESPONSIVE */
 @media (max-width:1100px){.kgrid,.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
@@ -268,7 +289,7 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
   .calc{grid-template-columns:1fr}
   .aakt{flex-basis:140px}
 }
-@media (max-width:520px){.kgrid,.kpi-grid,.mods{grid-template-columns:1fr 1fr}.k .v{font-size:34px}.mods{grid-template-columns:1fr}}
+@media (max-width:520px){.blatt-in{padding:18px 16px 60px}.umeta .weg{display:none}.kgrid,.kpi-grid,.mods{grid-template-columns:1fr 1fr}.k .v{font-size:34px}.mods{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -277,9 +298,9 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
     <div class="login-logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ff2d00"/><path d="M5 18h7l2.5-6 4 12 3-9 1.5 3H29" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="t bc">STADTPULS</div><div class="s">ZENTRALE</div></div></div>
     <input type="email" class="login-input" id="email-input" placeholder="E-Mail" autocomplete="username" aria-label="E-Mail" onkeydown="if(event.key==='Enter')doLogin()">
     <input type="password" class="login-input" id="pw-input" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort" onkeydown="if(event.key==='Enter')doLogin()">
-    <button class="login-btn" onclick="doLogin()">IINE</button>
-    <div class="login-error" id="login-error">Login fehlgschlage</div>
-    <div class="login-hint">NUR FÜR OPERATORE</div>
+    <button class="login-btn" onclick="doLogin()">ANMELDEN</button>
+    <div class="login-error" id="login-error">Login fehlgeschlagen</div>
+    <div class="login-hint">NUR FÜR DEN BETREIBER</div>
   </div>
 </div>
 
@@ -287,115 +308,105 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 <div class="app">
 <aside aria-label="Navigation">
   <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ff2d00"/><path d="M5 18h7l2.5-6 4 12 3-9 1.5 3H29" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="t bc">STADTPULS</div><div class="s">ZENTRALE</div></div></div>
-  <div class="grp">
-<div class="tab" data-s="ov" role="button" tabindex="0" onclick="go('ov')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg><span class="lbl">Hüt</span><span class="cnt zero" id="t-hut"></span></div>
+<div class="grp">
+<div class="tab" data-s="ov" role="button" tabindex="0" onclick="go('ov')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg><span class="lbl">Heute</span><span class="cnt zero" id="t-hut"></span></div>
+</div>
+<div class="grp"><div class="grp-h">LEUTE</div>
+<div class="tab" data-s="usr" role="button" tabindex="0" onclick="go('usr')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span class="lbl">User</span><span class="cnt zero" id="t-usr"></span></div>
+<div class="tab" data-s="meld" role="button" tabindex="0" onclick="go('meld')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19zM12 10v4M12 17h.01"/></svg><span class="lbl">Meldungen</span><span class="cnt zero" id="t-meld"></span></div>
+<div class="tab" data-s="tuuschi" role="button" tabindex="0" onclick="go('tuuschi')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span class="lbl">Tuuschi</span><span class="cnt zero" id="t-tuuschi"></span></div>
+<div class="tab" data-s="tuusche" role="button" tabindex="0" onclick="go('tuusche')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg><span class="lbl">Wohnungstausch</span><span class="cnt zero" id="t-tuusche"></span></div>
+<div class="tab" data-s="inbox" role="button" tabindex="0" onclick="go('inbox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span class="lbl">Nachrichten</span><span class="cnt zero" id="t-inbox"></span></div>
 </div>
 <div class="grp"><div class="grp-h">GELD</div>
-<div class="tab" data-s="boost" role="button" tabindex="0" onclick="go('boost')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12zM14 9.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0"/></svg><span class="lbl">Pushes & Boosts</span><span class="cnt zero" id="t-boost"></span></div>
-<div class="tab" data-s="verk" role="button" tabindex="0" onclick="go('verk')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0"/></svg><span class="lbl">Verkauf</span><span class="cnt zero" id="t-verk"></span></div>
-<div class="tab" data-s="fin" role="button" tabindex="0" onclick="go('fin')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a6 3 0 1 0 12 0 6 3 0 1 0-12 0M9 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 12a6 3 0 1 0 12 0M3 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3"/></svg><span class="lbl">Finanze</span></div>
-<div class="tab" data-s="preis" role="button" tabindex="0" onclick="go('preis')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lbl">Priislischt</span></div>
+<div class="tab" data-s="boost" role="button" tabindex="0" onclick="go('boost')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12zM14 9.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0"/></svg><span class="lbl">Kunden</span><span class="cnt zero" id="t-boost"></span></div>
+<div class="tab" data-s="verk" role="button" tabindex="0" onclick="go('verk')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0"/></svg><span class="lbl">Bestellungen</span><span class="cnt zero" id="t-verk"></span></div>
+<div class="tab" data-s="anf" role="button" tabindex="0" onclick="go('anf')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4c0 4-3 8-7 8s-6-2-8-6l-1-2c-.6-1.2 1-2.2 2-1.2L7 14"/></svg><span class="lbl">Partner-Anfragen</span><span class="cnt zero" id="t-anf"></span></div>
+<div class="tab" data-s="fin" role="button" tabindex="0" onclick="go('fin')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a6 3 0 1 0 12 0 6 3 0 1 0-12 0M9 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 12a6 3 0 1 0 12 0M3 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3"/></svg><span class="lbl">Finanzen</span></div>
+<div class="tab" data-s="preis" role="button" tabindex="0" onclick="go('preis')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lbl">Preisliste</span></div>
 </div>
 <div class="grp"><div class="grp-h">INHALT</div>
-<div class="tab" data-s="free" role="button" tabindex="0" onclick="go('free')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="lbl">Freischalte</span><span class="cnt zero" id="t-free"></span></div>
-<div class="tab" data-s="mod" role="button" tabindex="0" onclick="go('mod')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="lbl">Moderation</span><span class="cnt zero" id="t-mod"></span></div>
-<div class="tab" data-s="news" role="button" tabindex="0" onclick="go('news')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span class="lbl">News & Story</span><span class="cnt zero" id="t-news"></span></div>
-<div class="tab" data-s="inh" role="button" tabindex="0" onclick="go('inh')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="lbl">Lokal & Events</span></div>
-</div>
-<div class="grp"><div class="grp-h">LÜT</div>
-<div class="tab" data-s="inbox" role="button" tabindex="0" onclick="go('inbox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span class="lbl">Inbox</span><span class="cnt zero" id="t-inbox"></span></div>
-<div class="tab" data-s="anf" role="button" tabindex="0" onclick="go('anf')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4c0 4-3 8-7 8s-6-2-8-6l-1-2c-.6-1.2 1-2.2 2-1.2L7 14"/></svg><span class="lbl">Aafrage</span><span class="cnt zero" id="t-anf"></span></div>
-<div class="tab" data-s="usr" role="button" tabindex="0" onclick="go('usr')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span class="lbl">Users</span></div>
-<div class="tab" data-s="tuusche" role="button" tabindex="0" onclick="go('tuusche')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg><span class="lbl">Wohnigstuusch</span><span class="cnt zero" id="t-tuusche"></span></div>
-<div class="tab" data-s="tuuschi" role="button" tabindex="0" onclick="go('tuuschi')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span class="lbl">Tuuschi</span><span class="cnt zero" id="t-tuuschi"></span></div>
+<div class="tab" data-s="free" role="button" tabindex="0" onclick="go('free')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="lbl">Freischalten</span><span class="cnt zero" id="t-free"></span></div>
+<div class="tab" data-s="mod" role="button" tabindex="0" onclick="go('mod')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="lbl">Beiträge prüfen</span><span class="cnt zero" id="t-mod"></span></div>
+<div class="tab" data-s="news" role="button" tabindex="0" onclick="go('news')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span class="lbl">News &amp; Storys</span><span class="cnt zero" id="t-news"></span></div>
+<div class="tab" data-s="inh" role="button" tabindex="0" onclick="go('inh')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="lbl">Lokale &amp; Events</span></div>
 </div>
 <div class="grp"><div class="grp-h">SYSTEM</div>
-<div class="tab" data-s="sys" role="button" tabindex="0" onclick="go('sys')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lbl">Maschineraum</span></div>
+<div class="tab" data-s="sys" role="button" tabindex="0" onclick="go('sys')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lbl">Maschinenraum</span></div>
 <div class="tab" data-s="ki" role="button" tabindex="0" onclick="go('ki')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/></svg><span class="lbl">KI-Cockpit</span></div>
-<div class="tab" data-s="aud" role="button" tabindex="0" onclick="go('aud')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><span class="lbl">Audit-Log</span></div>
+<div class="tab" data-s="aud" role="button" tabindex="0" onclick="go('aud')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><span class="lbl">Protokoll</span></div>
 </div>
   <div class="side-foot">
     <div class="statusbox"><div class="h" id="sys-mini-h"><i id="sys-mini-dot"></i><span id="sys-mini-t">LADE …</span></div><div class="b" id="sys-mini">–</div><div id="clock" style="margin-top:6px">–</div></div>
-    <div class="me"><div class="av bc">R</div><div><div class="n">Remo</div><div class="r">OPERATOR</div></div><button onclick="doLogout()">Logout</button></div>
+    <div class="me"><div class="av bc">R</div><div><div class="n">Remo</div><div class="r">BETREIBER</div></div><button onclick="doLogout()">Logout</button></div>
   </div>
 </aside>
 
 <main>
-<div class="topbar"><button aria-label="Menü öffne" onclick="document.body.classList.add('nav-open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2efe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ff2d00"/><path d="M5 18h7l2.5-6 4 12 3-9 1.5 3H29" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t bc">ZENTRALE</span></div>
+<div class="topbar"><button aria-label="Menü öffnen" onclick="document.body.classList.add('nav-open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2efe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ff2d00"/><path d="M5 18h7l2.5-6 4 12 3-9 1.5 3H29" fill="none" stroke="#04040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t bc">ZENTRALE</span></div>
 <div class="wrap">
+<div class="gsuche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a19e96" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.5 16.5L21 21"/></svg><input id="gs" type="search" placeholder="Alles suchen: User, E-Mail, Lokal, Zettel" aria-label="Alles suchen" autocomplete="off" oninput="gSuche()"><div id="gs-res" hidden></div></div>
 <div class="subnav" id="subnav"></div>
 
 <!-- ═════ HÜT ═════ -->
 <section class="section active" id="s-ov">
-  <div class="sh"><div class="eb" id="ov-date">–</div><h1 id="ov-hello">GUETE MORGE, <em>REMO.</em></h1><p id="ov-sub">Lade Live-Date …</p></div>
+  <div class="sh"><div class="eb" id="ov-date">–</div><h1 id="ov-hello">GUETE MORGE, <em>REMO.</em></h1><p id="ov-sub">Lade …</p></div>
+  <div class="card"><h2>BRAUCHT DICH <span class="mini">WICHTIGES ZUERST</span></h2><div id="ov-attention"><div class="loading">Lade …</div></div></div>
   <div class="kgrid">
-    <div class="k click" onclick="go('fin')"><div class="l">UMSATZ DE MONET</div><div class="v" id="hs-month">–</div><div class="bar"><i id="kp-goal" style="width:0"></i></div><div class="s">Ziel CHF 3'000 · <span id="kp-goal-t">–</span></div></div>
-    <div class="k click" onclick="go('inh')"><div class="l">EVENTS · 7 TÄG</div><div class="v" id="kp-events">–</div><div class="s"><span style="color:#00e0ff" id="kp-gratis">–</span> gratis · <span id="hs-boost">–</span> pusht</div></div>
-    <div class="k click" onclick="go('boost')"><div class="l">SPONSOR-PLÄTZ</div><div class="v"><span id="kp-sponsor">–</span><small> / 12</small></div><div class="s" id="kp-sponsor-s">–</div></div>
-    <div class="k"><div class="l">MEGA-PLÄTZ · 14 TÄG</div><div class="v" style="color:#c8ff00" id="kp-mega">28 frei</div><div class="s">Max. 2 pro Tag</div></div>
+    <div class="k click" onclick="go('usr')"><div class="l">USER</div><div class="v" id="kp-user">–</div><div class="s" id="kp-user-s">–</div></div>
+    <div class="k click" onclick="go('tuuschi')"><div class="l">TUUSCHI-ZETTEL</div><div class="v" id="kp-tq">–</div><div class="s" id="kp-tq-s">–</div></div>
+    <div class="k click" onclick="go('boost')"><div class="l">KUNDEN</div><div class="v" id="kp-kunden">–</div><div class="s"><span id="kp-sponsor">–</span> von 12 Sponsor-Plätzen belegt</div></div>
+    <div class="k click" onclick="go('fin')"><div class="l">UMSATZ DIESEN MONAT</div><div class="v" id="hs-month">–</div><div class="bar"><i id="kp-goal" style="width:0"></i></div><div class="s">Ziel CHF 3'000 · <span id="kp-goal-t">–</span></div></div>
   </div>
   <div class="row">
-    <div class="card wide"><h2>BRUUCHT DICH <span class="mini">WICHTIGSCHT ZUERSCHT</span></h2><div id="ov-attention"><div class="loading">Lade …</div></div></div>
-    <div class="card narrow"><h2>STARTSITE · KREIS</h2><div class="note">1 Sponsor pro Kreis · CHF 240/Mt, Jahres-Partner 199</div><div class="kr" id="ov-kreise"></div>
-      <div class="legend"><span><i style="width:10px;height:10px;border-radius:3px;background:#c8ff00;display:inline-block"></i>belegt</span><span><i style="width:10px;height:10px;border-radius:3px;border:1px dashed #8a877f;display:inline-block"></i>frei · verchaufe</span></div></div>
+    <div class="card narrow"><h2>SPONSOR PRO KREIS</h2><div class="note" id="kp-sponsor-s">–</div><div class="kr" id="ov-kreise"></div>
+      <div class="legend"><span><i style="width:10px;height:10px;border-radius:3px;background:#c8ff00;display:inline-block"></i>belegt</span><span><i style="width:10px;height:10px;border-radius:3px;border:1px dashed #8a877f;display:inline-block"></i>frei</span></div></div>
+    <div class="card wide"><h2>LETZTE AKTIONEN</h2><div id="ov-activity" style="margin-top:8px"><div class="loading">…</div></div>
+      <div class="note" style="margin-top:14px"><b id="kp-events" style="color:#f2efe8">–</b> Events in 7 Tagen, davon <b id="kp-gratis" style="color:#00e0ff">–</b> gratis · <span id="hs-boost">–</span> Platzierungen aktiv · Mega-Plätze: <span id="kp-mega">–</span></div></div>
   </div>
-  <div class="card"><h2>MEGA-KALENDER · <span style="color:#c8ff00">NÄCHSCHTI 14 TÄG</span><span class="mini">VOLLI TÄG SIND GSPERRT</span></h2><div class="scroll" style="margin-top:16px"><div class="cal" id="ov-mega"></div></div><div class="note">Live us Supabase · rot = belegt, gstrichlet = frei.</div></div>
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <h2 class="bc" style="font-size:26px">ALLI MODUL</h2>
-    <div class="mods">
-      <div class="card"><div class="gh"><i style="background:#ff2d00"></i>GELD</div><div style="margin-top:6px"><div class="ml" role="button" tabindex="0" onclick="go('boost')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12zM14 9.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0"/></svg><span class="lbl">Pushes & Boosts</span><span class="cnt zero" data-cnt="t-boost"></span></div><div class="ml" role="button" tabindex="0" onclick="go('verk')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0"/></svg><span class="lbl">Verkauf</span><span class="cnt zero" data-cnt="t-verk"></span></div><div class="ml" role="button" tabindex="0" onclick="go('fin')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a6 3 0 1 0 12 0 6 3 0 1 0-12 0M9 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 12a6 3 0 1 0 12 0M3 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3"/></svg><span class="lbl">Finanze</span></div><div class="ml" role="button" tabindex="0" onclick="go('preis')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lbl">Priislischt</span></div></div></div>
-      <div class="card"><div class="gh"><i style="background:#c8ff00"></i>INHALT</div><div style="margin-top:6px"><div class="ml" role="button" tabindex="0" onclick="go('free')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="lbl">Freischalte</span><span class="cnt zero" data-cnt="t-free"></span></div><div class="ml" role="button" tabindex="0" onclick="go('mod')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="lbl">Moderation</span><span class="cnt zero" data-cnt="t-mod"></span></div><div class="ml" role="button" tabindex="0" onclick="go('news')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span class="lbl">News & Story</span><span class="cnt zero" data-cnt="t-news"></span></div><div class="ml" role="button" tabindex="0" onclick="go('inh')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="lbl">Lokal & Events</span></div></div></div>
-      <div class="card"><div class="gh"><i style="background:#00e0ff"></i>LÜT</div><div style="margin-top:6px"><div class="ml" role="button" tabindex="0" onclick="go('inbox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span class="lbl">Inbox</span><span class="cnt zero" data-cnt="t-inbox"></span></div><div class="ml" role="button" tabindex="0" onclick="go('anf')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4c0 4-3 8-7 8s-6-2-8-6l-1-2c-.6-1.2 1-2.2 2-1.2L7 14"/></svg><span class="lbl">Aafrage</span><span class="cnt zero" data-cnt="t-anf"></span></div><div class="ml" role="button" tabindex="0" onclick="go('usr')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span class="lbl">Users</span></div><div class="ml" role="button" tabindex="0" onclick="go('tuusche')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg><span class="lbl">Tuusche</span><span class="cnt zero" data-cnt="t-tuusche"></span></div></div></div>
-      <div class="card"><div class="gh"><i style="background:#c9c6be"></i>SYSTEM</div><div style="margin-top:6px"><div class="ml" role="button" tabindex="0" onclick="go('sys')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lbl">Maschineraum</span></div><div class="ml" role="button" tabindex="0" onclick="go('ki')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/></svg><span class="lbl">KI-Cockpit</span></div><div class="ml" role="button" tabindex="0" onclick="go('aud')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><span class="lbl">Audit-Log</span></div></div></div>
-    </div>
-  </div>
-  <div class="card"><h2>LETSCHTI AKTIVITÄT</h2><div id="ov-activity" style="margin-top:8px"><div class="loading">…</div></div></div>
+  <div class="card"><h2>MEGA-KALENDER <span class="mini">NÄCHSTE 14 TAGE</span></h2><div class="scroll" style="margin-top:16px"><div class="cal" id="ov-mega"></div></div><div class="note">Rot ist belegt, gestrichelt ist frei.</div></div>
 </section>
 
 <!-- ═════ GELD ═════ -->
 <section class="section" id="s-boost">
-  <div class="sh"><div class="eb">GELD</div><h1>PUSHES &amp; <em>BOOSTS.</em></h1><p>Lokal und Events obe — uf Ziit. Lauft d Ziit ab, fallt de Iitrag vo sälber zrugg.</p></div>
-  <div class="kgrid">
-    <div class="k"><div class="l">AKTIV</div><div class="v" id="g-aktiv">–</div><div class="s">Pushes und Boosts</div></div>
-    <div class="k"><div class="l">LAUFT BALD AB</div><div class="v" id="hs-exp">–</div><div class="s">in ≤ 3 Täg</div></div>
-    <div class="k"><div class="l">MODERATION</div><div class="v" id="hs-mod">–</div><div class="s">offeni Biiträg</div></div>
-    <div class="k"><div class="l">GRÜNDERRABATT</div><div class="v" style="color:#ff2d00">−50 %</div><div class="s">uf Event-Pushes</div></div>
-  </div>
+  <div class="sh"><div class="eb">GELD</div><h1><em>KUNDEN.</em></h1><p>Jedes Lokal steht hier einmal, mit Paket, Pro-Profil, Zahlung und Laufzeit. Läuft ein Paket ab, fällt das Lokal von selbst zurück.</p></div>
   <div class="card">
-    <div class="filterbar"><button class="btn btn-red" onclick="openBoost()">+ Nöie Boost</button><div class="spacer"></div><div class="chip active" data-f="aktiv" onclick="boostFilter('aktiv',this)">Aktiv</div><div class="chip" data-f="geplant" onclick="boostFilter('geplant',this)">Plant</div><div class="chip" data-f="abgelaufen" onclick="boostFilter('abgelaufen',this)">Abgloffe</div><div class="chip" data-f="all" onclick="boostFilter('all',this)">Alli</div></div>
+    <div class="filterbar"><button class="btn btn-red" onclick="openBoost()">+ Paket buchen</button><div class="spacer"></div><div class="chip active" data-f="aktiv" onclick="boostFilter('aktiv',this)">Aktiv</div><div class="chip" data-f="offen" onclick="boostFilter('offen',this)">Nicht bezahlt</div><div class="chip" data-f="bald" onclick="boostFilter('bald',this)">Läuft bald ab</div><div class="chip" data-f="alt" onclick="boostFilter('alt',this)">Abgelaufen</div><div class="chip" data-f="all" onclick="boostFilter('all',this)">Alle</div></div>
     <div id="boost-list" style="margin-top:16px"><div class="loading">Lade …</div></div>
   </div>
+  <div class="card"><h3>EVENT-PUSHES</h3><div id="push-list" style="margin-top:12px"><div class="loading">Lade …</div></div></div>
+  <div hidden><span id="g-aktiv"></span><span id="hs-exp"></span><span id="hs-mod"></span></div>
 </section>
 
 <section class="section" id="s-verk">
-  <div class="sh"><div class="eb">GELD</div><h1><em>VERKAUF.</em></h1><p>Inhaber, wo übers Lokal-Profil («Sichtbarkeit») meh wänd. Prüefe → «Verifiziert &amp; Freischalte» erstellt de Boost und setzt s Lokal nach obe.</p></div>
-  <div class="card"><div class="filterbar" id="verk-filter"><div class="chip active" data-f="offen" onclick="verkFilter('offen',this)">Offe</div><div class="chip" data-f="bezahlt" onclick="verkFilter('bezahlt',this)">Zahlt</div><div class="chip" data-f="freigeschaltet" onclick="verkFilter('freigeschaltet',this)">Freigschalte</div><div class="chip" data-f="all" onclick="verkFilter('all',this)">Alli</div></div><div id="verk-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
+  <div class="sh"><div class="eb">GELD</div><h1><em>BESTELLUNGEN.</em></h1><p>Lokale, die ein Paket bestellt haben. Prüfen, Zahlung markieren, freischalten: Danach steht das Lokal oben und erscheint unter «Kunden».</p></div>
+  <div class="card"><div class="filterbar" id="verk-filter"><div class="chip active" data-f="offen" onclick="verkFilter('offen',this)">Offen</div><div class="chip" data-f="bezahlt" onclick="verkFilter('bezahlt',this)">Bezahlt</div><div class="chip" data-f="freigeschaltet" onclick="verkFilter('freigeschaltet',this)">Freigeschaltet</div><div class="chip" data-f="all" onclick="verkFilter('all',this)">Alle</div></div><div id="verk-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
 </section>
 
 <section class="section" id="s-fin">
-  <div class="sh"><div class="eb">GELD</div><h1><em>FINANZE.</em></h1><p>Was Stadtpuls iibringt. Zahlige markiersch da (offe → zahlt), bis Stripe lauft.</p></div>
+  <div class="sh"><div class="eb">GELD</div><h1><em>FINANZEN.</em></h1><p>Was Stadtpuls einbringt. Zahlungen markierst du hier selbst, bis Stripe läuft.</p></div>
   <div class="kpi-grid" id="fin-kpis"><div class="loading">…</div></div>
   <div class="row">
-    <div class="card"><h3>ZIEL-PFAD <span class="mini">PLAN AB MONET 6 · ANNAHME</span></h3><div id="fin-plan" style="margin-top:8px"></div></div>
-    <div class="card"><h3>GELD DE MONET</h3><div id="ov-money" style="margin-top:8px"><div class="loading">…</div></div></div>
+    <div class="card"><h3>ZIEL <span class="mini">PLAN AB MONAT 6 · ANNAHME</span></h3><div id="fin-plan" style="margin-top:8px"></div></div>
+    <div class="card"><h3>DIESEN MONAT</h3><div id="ov-money" style="margin-top:8px"><div class="loading">…</div></div></div>
   </div>
   <div class="row">
     <div class="card"><h3>UMSATZ NACH STUFE <span class="mini">AKTIV</span></h3><div id="fin-tier" style="margin-top:8px"><div class="loading">…</div></div></div>
-    <div class="card"><h3>OFFE / NÖD ZAHLT</h3><div id="fin-open" style="margin-top:8px"><div class="loading">…</div></div></div>
+    <div class="card"><h3>NOCH NICHT BEZAHLT</h3><div id="fin-open" style="margin-top:8px"><div class="loading">…</div></div></div>
   </div>
-  <div class="card"><h3>ALLI BUECHIGE</h3><div id="fin-list" style="margin-top:8px"><div class="loading">…</div></div></div>
+  <div class="card"><h3>ALLE BUCHUNGEN</h3><div id="fin-list" style="margin-top:8px"><div class="loading">…</div></div></div>
 </section>
 
 <section class="section" id="s-preis">
-  <div class="sh"><div class="eb">GELD</div><h1><em>PRIISLISCHT.</em></h1><p>Ei Stell für alli Priis. Was da stoht, rechnet d Zentrale.</p></div>
+  <div class="sh"><div class="eb">GELD</div><h1><em>PREISLISTE.</em></h1><p>Eine Stelle für alle Preise. Was hier steht, gilt überall.</p></div>
   <div class="row">
-    <div class="card wide"><h3>PRODUKT <span class="mini">EI SCHALTER · ÜBERALL GLIICH</span></h3><div class="scroll" style="margin-top:10px"><table class="t" id="preis-table"></table></div>
-      <div class="note">Events: −20 % ab 7 Täg · mind. CHF 10 pro Buechig · Pro-Profil in Featured, Boost und Sponsor inklusiv</div></div>
-    <div class="card narrow"><h3>PUSH-RECHNER <span class="mini">SO GSEHTS DE KUND</span></h3>
+    <div class="card wide"><h3>PRODUKTE <span class="mini">ÜBERALL GLEICH</span></h3><div class="scroll" style="margin-top:10px"><table class="t" id="preis-table"></table></div>
+      <div class="note">Events: −20 % ab 7 Tagen · mindestens CHF 10 pro Buchung · Pro-Profil in Featured, Boost und Sponsor inklusive</div></div>
+    <div class="card narrow"><h3>PUSH-RECHNER <span class="mini">SO SIEHT ES DER KUNDE</span></h3>
       <div class="calc">
-        <label>STUFE<select id="pc-stufe" onchange="calcPush()"><option value="hervor">Hervorghobe</option><option value="top" selected>Top-Event</option><option value="mega">Mega-Event</option></select></label>
-        <label>START<select id="pc-start" onchange="calcPush()"><option value="0">Am Event-Tag</option><option value="3">3 Täg vorher</option><option value="7" selected>1 Wuche vorher</option><option value="14">2 Wuche vorher</option><option value="30">1 Monet vorher</option></select></label>
-        <label>EVENT-TÄG<input id="pc-tage" type="number" min="1" max="30" value="1" oninput="calcPush()"></label>
+        <label>STUFE<select id="pc-stufe" onchange="calcPush()"><option value="hervor">Hervorgehoben</option><option value="top" selected>Top-Event</option><option value="mega">Mega-Event</option></select></label>
+        <label>START<select id="pc-start" onchange="calcPush()"><option value="0">Am Event-Tag</option><option value="3">3 Tage vorher</option><option value="7" selected>1 Woche vorher</option><option value="14">2 Wochen vorher</option><option value="30">1 Monat vorher</option></select></label>
+        <label>EVENT-TAGE<input id="pc-tage" type="number" min="1" max="30" value="1" oninput="calcPush()"></label>
       </div>
       <div class="calc-out"><span id="pc-text" style="font-size:14px;color:#c9c6be">–</span><span><s id="pc-list"></s><span class="big" id="pc-preis">–</span></span></div>
     </div>
@@ -404,56 +415,61 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 
 <!-- ═════ INHALT ═════ -->
 <section class="section" id="s-free">
-  <div class="sh"><div class="eb">INHALT</div><h1><em>FREISCHALTE.</em></h1><p>Nöii Profil, Events und Änderige vo /mitmache/, /events/iigeh/ und /mein-lokal/. Freischalte macht s live. De interni Kontakt gsehsch nur du.</p></div>
-  <div class="card"><div class="filterbar" id="free-filter"><div class="chip active" data-f="profil" onclick="freeFilter('profil',this)">Profil</div><div class="chip" data-f="event" onclick="freeFilter('event',this)">Events</div><div class="chip" data-f="edit" onclick="freeFilter('edit',this)">Änderige</div><div class="chip" data-f="pro" onclick="freeFilter('pro',this)" style="color:#f2c14e">★ Pro</div></div><div id="free-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
+  <div class="sh"><div class="eb">INHALT</div><h1><em>FREISCHALTEN.</em></h1><p>Neue Profile, Events und Änderungen von Lokalen. Freischalten macht sie live. Die internen Kontaktdaten siehst nur du.</p></div>
+  <div class="card"><div class="filterbar" id="free-filter"><div class="chip active" data-f="profil" onclick="freeFilter('profil',this)">Profile</div><div class="chip" data-f="event" onclick="freeFilter('event',this)">Events</div><div class="chip" data-f="edit" onclick="freeFilter('edit',this)">Änderungen</div></div><div id="free-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
 </section>
 
 <section class="section" id="s-mod">
-  <div class="sh"><div class="eb">INHALT</div><h1><em>MODERATION.</em> <span class="tag" id="mod-mode-badge" style="font-size:12px;vertical-align:middle">manuell</span></h1><p>Kommentar, Inserat und Züri-Momänt. D KI schlaht vor — du entscheidisch. Bi klare Übergriff sperrt d KI sälber.</p></div>
-  <div class="card"><div class="filterbar" id="mod-filter"><div class="chip active" data-f="all" onclick="modFilter('all',this)">Alli</div><div class="chip" data-f="bad" onclick="modFilter('bad',this)">Schwer</div><div class="chip" data-f="warn" onclick="modFilter('warn',this)">Prüefe</div><div class="chip" data-f="wait" onclick="modFilter('wait',this)">Wartet</div></div><div id="mod-list" style="margin-top:16px"><div class="loading">Lade …</div></div><div id="momaent-live" style="margin-top:22px"></div></div>
+  <div class="sh"><div class="eb">INHALT</div><h1><em>BEITRÄGE PRÜFEN.</em> <span class="tag" id="mod-mode-badge" style="font-size:12px;vertical-align:middle">manuell</span></h1><p>Kommentare, Inserate und Züri-Momente. Du entscheidest, was live geht.</p></div>
+  <div class="card"><div class="filterbar" id="mod-filter"><div class="chip active" data-f="all" onclick="modFilter('all',this)">Alle</div><div class="chip" data-f="bad" onclick="modFilter('bad',this)">Schwer</div><div class="chip" data-f="warn" onclick="modFilter('warn',this)">Prüfen</div><div class="chip" data-f="wait" onclick="modFilter('wait',this)">Wartet</div></div><div id="mod-list" style="margin-top:16px"><div class="loading">Lade …</div></div><div id="momaent-live" style="margin-top:22px"></div></div>
 </section>
 
 <section class="section" id="s-news">
-  <div class="sh"><div class="eb">INHALT</div><h1>NEWS &amp; <em>STORY.</em></h1><p>Biiträg vo Users und Storys für nöii Lokal. Freischalte → live uf de Kreis-Siite.</p></div>
-  <div class="card"><div class="filterbar" id="news-filter"><div class="chip active" data-f="pruefig" onclick="newsFilter('pruefig',this)">Wartend</div><div class="chip" data-f="live" onclick="newsFilter('live',this)">Live</div><div class="chip" data-f="gsperrt" onclick="newsFilter('gsperrt',this)">Gsperrt</div></div><div id="news-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
+  <div class="sh"><div class="eb">INHALT</div><h1>NEWS &amp; <em>STORYS.</em></h1><p>Beiträge von Usern und Storys über neue Lokale. Freigeschaltet erscheinen sie auf der Kreis-Seite.</p></div>
+  <div class="card"><div class="filterbar" id="news-filter"><div class="chip active" data-f="pruefig" onclick="newsFilter('pruefig',this)">Wartend</div><div class="chip" data-f="live" onclick="newsFilter('live',this)">Live</div><div class="chip" data-f="gsperrt" onclick="newsFilter('gsperrt',this)">Abgelehnt</div></div><div id="news-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
 </section>
 
 <section class="section" id="s-inh">
-  <div class="sh"><div class="eb">INHALT</div><h1>LOKAL &amp; <em>EVENTS.</em></h1><p>Was drinsteckt — und was du nach vorne stellsch.</p></div>
+  <div class="sh"><div class="eb">INHALT</div><h1>LOKALE &amp; <em>EVENTS.</em></h1><p>Was auf Stadtpuls steht und was vorne ist.</p></div>
   <div class="kgrid">
-    <div class="k"><div class="l">AKTIVI LOKAL</div><div class="v" id="i-loc">–</div><div class="s">alli Kategorie</div></div>
-    <div class="k"><div class="l">EVENTS · 7 TÄG</div><div class="v" id="i-ev">–</div><div class="s">nur mit Kategorie</div></div>
-    <div class="k"><div class="l">GRATIS · 7 TÄG</div><div class="v" style="color:#00e0ff" id="i-gr">–</div><div class="s">Iitritt frei</div></div>
-    <div class="k"><div class="l">VORNE GSTELLT</div><div class="v" id="i-feat">–</div><div class="s">Featured / Boost</div></div>
+    <div class="k"><div class="l">AKTIVE LOKALE</div><div class="v" id="i-loc">–</div><div class="s">alle Kategorien</div></div>
+    <div class="k"><div class="l">EVENTS · 7 TAGE</div><div class="v" id="i-ev">–</div><div class="s">mit Kategorie</div></div>
+    <div class="k"><div class="l">GRATIS · 7 TAGE</div><div class="v" style="color:#00e0ff" id="i-gr">–</div><div class="s">Eintritt frei</div></div>
+    <div class="k"><div class="l">VORNE PLATZIERT</div><div class="v" id="i-feat">–</div><div class="s">Featured / Boost</div></div>
   </div>
   <div class="row">
-    <div class="card"><h3>LOKAL PRO KATEGORIE</h3><div id="inh-cats" style="margin-top:8px"><div class="loading">…</div></div></div>
-    <div class="card"><h3>LOKAL PRO KREIS</h3><div id="inh-kreis" style="margin-top:8px"><div class="loading">…</div></div></div>
+    <div class="card"><h3>LOKALE PRO KATEGORIE</h3><div id="inh-cats" style="margin-top:8px"><div class="loading">…</div></div></div>
+    <div class="card"><h3>LOKALE PRO KREIS</h3><div id="inh-kreis" style="margin-top:8px"><div class="loading">…</div></div></div>
   </div>
-  <div class="card"><h3>VORNE GSTELLT <span class="mini">FEATURED / BOOST / SPONSOR</span></h3><div id="inh-featured" style="margin-top:8px"><div class="loading">…</div></div></div>
+  <div class="card"><h3>VORNE PLATZIERT <span class="mini">FEATURED / BOOST / SPONSOR</span></h3><div id="inh-featured" style="margin-top:8px"><div class="loading">…</div></div></div>
 </section>
 
 <!-- ═════ LÜT ═════ -->
 <section class="section" id="s-inbox">
-  <div class="sh"><div class="eb">LÜT</div><h1><em>INBOX.</em></h1><p>Kontaktformular und Feedback-Blase (Idee, Design, Bug, Dampf, Lob). «Gelese» = erledigt.</p></div>
+  <div class="sh"><div class="eb">LEUTE</div><h1><em>NACHRICHTEN.</em></h1><p>Kontaktformular und Feedback. Mit «Gelesen» ist eine Nachricht erledigt.</p></div>
   <div class="card"><div id="inbox-list"><div class="loading">Lade …</div></div></div>
 </section>
 
 <section class="section" id="s-anf">
-  <div class="sh"><div class="eb">LÜT</div><h1><em>AAFRAGE.</em></h1><p>Lokal, Pop-ups, Events und Partner, wo ine wänd. Aanäh → direkt en Boost erstelle.</p></div>
-  <div class="card"><div class="filterbar" id="anf-filter"><div class="chip active" data-f="offen" onclick="anfFilter('offen',this)">Offe</div><div class="chip" data-f="all" onclick="anfFilter('all',this)">Alli</div><div class="chip" data-f="platzierung" onclick="anfFilter('platzierung',this)">Platzierig</div><div class="chip" data-f="popup" onclick="anfFilter('popup',this)">Pop-up</div><div class="chip" data-f="event" onclick="anfFilter('event',this)">Event</div><div class="chip" data-f="partnerschaft" onclick="anfFilter('partnerschaft',this)">Partner</div></div><div id="anf-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
+  <div class="sh"><div class="eb">GELD</div><h1><em>PARTNER-ANFRAGEN.</em></h1><p>Lokale, Pop-ups, Events und Partner, die mitmachen möchten.</p></div>
+  <div class="card"><div class="filterbar" id="anf-filter"><div class="chip active" data-f="offen" onclick="anfFilter('offen',this)">Offen</div><div class="chip" data-f="all" onclick="anfFilter('all',this)">Alle</div><div class="chip" data-f="platzierung" onclick="anfFilter('platzierung',this)">Platzierung</div><div class="chip" data-f="popup" onclick="anfFilter('popup',this)">Pop-up</div><div class="chip" data-f="event" onclick="anfFilter('event',this)">Event</div><div class="chip" data-f="partnerschaft" onclick="anfFilter('partnerschaft',this)">Partner</div></div><div id="anf-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
 </section>
 
 <section class="section" id="s-usr">
-  <div class="sh"><div class="eb">LÜT</div><h1><em>USERS.</em></h1><p>Wer dabi isch — und wer gsperrt worde isch.</p></div>
-  <div class="row">
-    <div class="card"><h3>NEUSTI USERS</h3><div id="usr-list" style="margin-top:8px"><div class="loading">…</div></div></div>
-    <div class="card"><h3>GSPERRT / GWARNT</h3><div id="usr-blocked" style="margin-top:8px"><div class="loading">…</div></div></div>
-  </div>
+  <div class="sh"><div class="eb">LEUTE</div><h1><em>USER.</em></h1><p>Alle Konten. Tippe auf eine Person, dann siehst du alles und kannst verwarnen, sperren, löschen oder rauswerfen.</p></div>
+  <div class="card"><div class="filterbar" id="usr-filter"></div>
+    <input class="suche" id="usr-q" type="search" placeholder="Suche: Name, E-Mail, Kreis" aria-label="User suchen" oninput="renderUsers()">
+    <div id="usr-list"><div class="loading">Lade …</div></div></div>
+</section>
+
+<!-- ═════ MELDUNGEN (SP_KONTROLLE v1) ═════ -->
+<section class="section" id="s-meld">
+  <div class="sh"><div class="eb">LEUTE</div><h1><em>MELDUNGEN.</em></h1><p>Gemeldete Chats und Zettel. Drohungen, Hass, Sexuelles und Geldforderungen meldet das System selbst. Andere Gespräche bleiben privat.</p></div>
+  <div class="card"><div class="filterbar" id="meld-filter"><div class="chip active" onclick="meldFilter('offen',this)">Offen</div><div class="chip" onclick="meldFilter('erledigt',this)">Erledigt</div></div><div id="meld-list" style="margin-top:16px"><div class="loading">Lade …</div></div></div>
 </section>
 
 <section class="section" id="s-tuusche">
-  <div class="sh"><div class="eb">LÜT</div><h1><em>TUUSCHE.</em> <span class="tag" style="font-size:12px;background:#06222a;color:#00e0ff;vertical-align:middle">PILOT</span></h1><p>Wohnig-Wartelischte: anonymi Iiträg (Mail maskiert, Miete grob grundet). Volli Date nur in Supabase. Match-Motor ab ~200 Iiträg.</p></div>
+  <div class="sh"><div class="eb">LEUTE</div><h1><em>WOHNUNGSTAUSCH.</em> <span class="tag" style="font-size:12px;background:#06222a;color:#00e0ff;vertical-align:middle">PILOT</span></h1><p>Die Warteliste mit allen Angaben. «Passt» heisst: Beide suchen genau das, was der andere hat. Nur du siehst diese Liste.</p></div>
   <div class="card">
     <div id="tuusche-goal"></div>
     <div id="tuusche-stats" class="mono" style="display:flex;gap:22px;flex-wrap:wrap;margin:16px 0;font-size:11px;letter-spacing:1px;color:#a19e96"></div>
@@ -463,48 +479,47 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 
 <!-- ═════ TUUSCHI (SP_TUUSCHI_ZENTRALE v1) ═════ -->
 <section class="section" id="s-tuuschi">
-  <div class="sh"><div class="eb">LÜT</div><h1><em>TUUSCHI.</em> <span class="tag" style="font-size:12px;background:#1f2606;color:#c8ff00;vertical-align:middle">LIVE</span></h1><p>Tauschbörse ohni Gäld. Da gsehsch alli Aagebot, Meldige und Zahle. Privati Nachrichte zwüsche de Lüt bliibed privat und wärded nöd aazeigt. <a href="/tuuschi.html" target="_blank" rel="noopener" style="color:#c8ff00">Zur Siite →</a></p></div>
+  <div class="sh"><div class="eb">LEUTE</div><h1><em>TUUSCHI.</em> <span class="tag" style="font-size:12px;background:#1f2606;color:#c8ff00;vertical-align:middle">LIVE</span></h1><p>Alle Zettel am Brett. Gespräche siehst du nur, wenn sie gemeldet sind, unter «Meldungen». <a href="/tuuschi.html" target="_blank" rel="noopener" style="color:#c8ff00">Zur Seite →</a></p></div>
   <div class="card"><div id="tq-admin" class="note" style="margin:0 0 14px"></div><div id="tq-stats" class="mono" style="display:flex;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:1px;color:#a19e96"><div class="loading">Lade …</div></div></div>
-  <div class="card"><div class="filterbar" id="tq-filter"><div class="chip active" onclick="tqFilter('gmeldet',this)">Gmeldet</div><div class="chip" onclick="tqFilter('versteckt',this)">Versteckt</div><div class="chip" onclick="tqFilter('live',this)">Live</div><div class="chip" onclick="tqFilter('tuuscht',this)">Tuuscht</div><div class="chip" onclick="tqFilter('alli',this)">Alli</div></div>
-    <input id="tq-q" type="search" placeholder="Sueche: Titel, Name, Kreis …" oninput="renderTQ()" style="width:100%;margin:12px 0 14px;padding:11px 12px;background:#04040a;border:1px solid #1e1e2a;border-radius:10px;color:#e8e4d9;font:inherit;font-size:16px">
+  <div class="card"><div class="filterbar" id="tq-filter"><div class="chip active" onclick="tqFilter('live',this)">Live</div><div class="chip" onclick="tqFilter('gmeldet',this)">Gemeldet</div><div class="chip" onclick="tqFilter('versteckt',this)">Versteckt</div><div class="chip" onclick="tqFilter('tuuscht',this)">Getauscht</div><div class="chip" onclick="tqFilter('alli',this)">Alle</div></div>
+    <input id="tq-q" type="search" placeholder="Suche: Titel, Name, Kreis" oninput="renderTQ()" style="width:100%;margin:12px 0 14px;padding:11px 12px;background:#04040a;border:1px solid #1e1e2a;border-radius:10px;color:#e8e4d9;font:inherit;font-size:16px">
     <div id="tq-list"><div class="loading">Lade …</div></div></div>
 </section>
 
 <!-- ═════ SYSTEM ═════ -->
 <section class="section" id="s-sys">
-  <div class="sh"><div class="eb">SYSTEM</div><h1><em>MASCHINERAUM.</em></h1><p>Was jede Nacht um 04:00 lauft — live us GitHub.</p></div>
+  <div class="sh"><div class="eb">SYSTEM</div><h1><em>MASCHINENRAUM.</em></h1><p>Was jede Nacht um 04:00 Uhr läuft, live von GitHub.</p></div>
   <div class="card"><h3>PIPELINE <span class="mini" id="gh-when">–</span></h3>
     <div class="pipe" id="gh-pipe"></div>
     <div class="mrow-actions">
-      <a class="btn btn-red" href="https://github.com/remoschenk007/Stadtpuls/actions" target="_blank" rel="noopener">Sync starte (GitHub)</a>
+      <a class="btn btn-red" href="https://github.com/remoschenk007/Stadtpuls/actions" target="_blank" rel="noopener">Sync starten (GitHub)</a>
       <a class="btn" href="https://supabase.com/dashboard/project/pnynkzrqnfoshojqfqxn" target="_blank" rel="noopener">Supabase</a>
-      <a class="btn" href="https://depuls.ch" target="_blank" rel="noopener">Live-Siite</a>
-      <a class="btn" href="/kommandozentrale.html">Alti Zentrale</a>
+      <a class="btn" href="https://depuls.ch" target="_blank" rel="noopener">Live-Seite</a>
     </div>
   </div>
   <div class="row">
     <div class="card narrow"><h3>AMPEL</h3><div id="gh-runs" style="margin-top:8px"><div class="loading">Lade …</div></div>
-      <div style="margin-top:16px;border-radius:12px;background:#00e0ff;color:#04040a;padding:14px"><div class="mono" style="font-size:10px;letter-spacing:1.5px">ENGPASS</div><div style="font-weight:600;font-size:14px;margin-top:4px;line-height:1.4">Reichwiiti, nöd Priis: Google bringt ~500 Klicks pro Quartal.</div></div></div>
-    <div class="card wide"><h3>SUPABASE-TABELLE <span class="mini">LIVE</span></h3><div class="supa-grid" id="sys-tables"><div class="loading">…</div></div></div>
+      <div style="margin-top:16px;border-radius:12px;background:#00e0ff;color:#04040a;padding:14px"><div class="mono" style="font-size:10px;letter-spacing:1.5px">ENGPASS</div><div style="font-weight:600;font-size:14px;margin-top:4px;line-height:1.4">Reichweite, nicht der Preis. Je mehr Besucher über Google kommen, desto mehr Kunden.</div></div></div>
+    <div class="card wide"><h3>SUPABASE-TABELLEN <span class="mini">LIVE</span></h3><div class="supa-grid" id="sys-tables"><div class="loading">…</div></div></div>
   </div>
 </section>
 
 <section class="section" id="s-ki">
-  <div class="sh"><div class="eb">SYSTEM</div><h1><em>KI-COCKPIT.</em></h1><p>Wie d automatischi Moderation entscheidet — und ob si scharf isch.</p></div>
+  <div class="sh"><div class="eb">SYSTEM</div><h1><em>KI-COCKPIT.</em></h1><p>Wie die automatische Prüfung entscheidet und ob sie läuft.</p></div>
   <div class="row">
     <div class="card"><h3>STATUS</h3><div id="ki-status" style="margin-top:8px"><div class="loading">…</div></div><div id="ki-setup"></div></div>
-    <div class="card"><h3>ENTSCHEIDIGS-LOGIK</h3>
+    <div class="card"><h3>SO ENTSCHEIDET DIE KI</h3>
       <div class="ki-rule"><div class="dot" style="background:#c8ff00"></div><div><b>Sicher &amp; harmlos</b> → KI schaltet automatisch frei (Konfidenz ≥ 80 %).</div></div>
-      <div class="ki-rule"><div class="dot" style="background:#00e0ff"></div><div><b>Unsicher</b> → bliibt ligge, du prüefsch.</div></div>
-      <div class="ki-rule"><div class="dot" style="background:#ff2d00"></div><div><b>Sexuell / Mobbing / Hass</b> → abglehnt, User gsperrt und informiert.</div></div>
-      <div class="ki-rule"><div class="dot" style="background:#ffb020"></div><div><b>Spam</b> → abglehnt, User gwarnt.</div></div>
+      <div class="ki-rule"><div class="dot" style="background:#00e0ff"></div><div><b>Unsicher</b> → bleibt liegen, du prüfst.</div></div>
+      <div class="ki-rule"><div class="dot" style="background:#ff2d00"></div><div><b>Sexuell / Mobbing / Hass</b> → abgelehnt, du entscheidest über die Sperre.</div></div>
+      <div class="ki-rule"><div class="dot" style="background:#ffb020"></div><div><b>Spam</b> → abgelehnt.</div></div>
     </div>
   </div>
-  <div class="card"><h3>LETSCHTI KI-URTEIL</h3><div id="ki-log" style="margin-top:8px"><div class="loading">…</div></div></div>
+  <div class="card"><h3>LETZTE KI-URTEILE</h3><div id="ki-log" style="margin-top:8px"><div class="loading">…</div></div></div>
 </section>
 
 <section class="section" id="s-aud">
-  <div class="sh"><div class="eb">SYSTEM</div><h1><em>AUDIT-LOG.</em></h1><p>Jedi Aktion protokolliert — wer, was, wänn.</p></div>
+  <div class="sh"><div class="eb">SYSTEM</div><h1><em>PROTOKOLL.</em></h1><p>Alles, was du in der Zentrale machst, steht hier.</p></div>
   <div class="card"><div id="aud-list"><div class="loading">…</div></div></div>
 </section>
 
@@ -515,28 +530,31 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 <!-- BOOST-MODAL -->
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-box">
-    <h2 class="bc" id="modal-title">NÖIE BOOST</h2>
-    <div class="fld"><label for="b-search">Lokal sueche</label><input id="b-search" placeholder="z. B. Galerie Reitz" oninput="boostSearch()" autocomplete="off"><div class="search-res" id="b-results"></div></div>
-    <div class="fld"><label for="b-target">Gwählt</label><input id="b-target" placeholder="no nüt gwählt" readonly></div>
+    <h2 class="bc" id="modal-title">PAKET BUCHEN</h2>
+    <div class="fld"><label for="b-search">Lokal suchen</label><input id="b-search" placeholder="z. B. Galerie Reitz" oninput="boostSearch()" autocomplete="off"><div class="search-res" id="b-results"></div></div>
+    <div class="fld"><label for="b-target">Gewählt</label><input id="b-target" placeholder="noch nichts gewählt" readonly></div>
     <div class="fld"><label>Stufe</label><div class="seg" id="b-tier">
       <div class="opt active" data-t="featured" onclick="pickTier('featured',this)">Featured<br><span id="lb-featured"></span></div>
       <div class="opt" data-t="boost" onclick="pickTier('boost',this)">Boost<br><span id="lb-boost"></span></div>
       <div class="opt" data-t="premium" onclick="pickTier('premium',this)">Sponsor<br><span id="lb-premium"></span></div></div></div>
-    <div class="fld"><label>Duur</label><div class="seg" id="b-dur">
-      <div class="opt active" data-d="30" onclick="pickDur(30,this)">1 Monet</div>
-      <div class="opt" data-d="90" onclick="pickDur(90,this)">3 Monet</div>
+    <div class="fld"><label>Dauer</label><div class="seg" id="b-dur">
+      <div class="opt active" data-d="30" onclick="pickDur(30,this)">1 Monat</div>
+      <div class="opt" data-d="90" onclick="pickDur(90,this)">3 Monate</div>
       <div class="opt" data-d="365" onclick="pickDur(365,this)">1 Jahr<br><span>Jahres-Partner</span></div></div></div>
-    <div class="fld"><label>Zahlt?</label><div class="seg" id="b-paid">
-      <div class="opt" data-p="0" onclick="pickPaid(0,this)">Offe</div>
-      <div class="opt active" data-p="1" onclick="pickPaid(1,this)">Zahlt</div>
+    <div class="fld"><label>Bezahlt?</label><div class="seg" id="b-paid">
+      <div class="opt" data-p="0" onclick="pickPaid(0,this)">Offen</div>
+      <div class="opt active" data-p="1" onclick="pickPaid(1,this)">Bezahlt</div>
       <div class="opt" data-p="2" onclick="pickPaid(2,this)">Gratis</div></div></div>
     <div class="modal-summary" id="b-summary">…</div>
-    <div class="modal-actions"><button class="btn btn-ok" style="flex:1" onclick="saveBoost()">Boost starte</button><button class="btn" onclick="closeModal()">Abbreche</button></div>
+    <div class="modal-actions"><button class="btn btn-ok" style="flex:1" onclick="saveBoost()">Paket starten</button><button class="btn" onclick="closeModal()">Abbrechen</button></div>
   </div>
 </div>
+<!-- AKTE + DIALOG (SP_KONTROLLE v1) -->
+<div class="blatt" id="akte" role="dialog" aria-modal="true" aria-label="User-Akte" hidden><div class="blatt-in" id="akte-in"></div></div>
+<div class="frage" id="frage" role="dialog" aria-modal="true" aria-labelledby="fr-t" hidden><div class="modal-box" id="frage-in"></div></div>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.onerror=function(m,u,l){var e=document.getElementById('login-error');if(e){e.textContent='Script-Fehler: '+m+' (Ziile '+l+')';e.style.display='block';}};if(typeof supabase==='undefined'){document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('login-error');e.textContent='Supabase-Bibliothek nöd glade (Inhaltsblocker?)';e.style.display='block';});}</script>
+<script>window.onerror=function(m,u,l){var e=document.getElementById('login-error');if(e){e.textContent='Script-Fehler: '+m+' (Zeile '+l+')';e.style.display='block';}};if(typeof supabase==='undefined'){document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('login-error');e.textContent='Supabase-Bibliothek nicht geladen (Inhaltsblocker?)';e.style.display='block';});}</script>
 <script src="/sp-pro-admin.js"></script><!-- SP_PRO_ADMIN v1 -->
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
@@ -547,7 +565,7 @@ const sb=supabase.createClient(SU,SK);
 const PREISE={
   lokal:{featured:{label:'Featured',mt:35,jahr:29},boost:{label:'Boost',mt:90,jahr:75},premium:{label:'Sponsor',mt:240,jahr:199}},
   pro:{label:'Pro-Profil',jahr:249,liste:249},
-  event:{hervor:{label:'Hervorghobe',liste:10,gruender:5},top:{label:'Top-Event',liste:25,gruender:12},mega:{label:'Mega-Event',liste:79,gruender:39,max:2}},
+  event:{hervor:{label:'Hervorgehoben',liste:10,gruender:5},top:{label:'Top-Event',liste:25,gruender:12},mega:{label:'Mega-Event',liste:79,gruender:39,max:2}},
   regel:{rabatt7:0.20,minimum:10,gruenderAktiv:true},
   ziel:3000
 };
@@ -562,7 +580,7 @@ async function doLogin(){
   if(!email||!pw)return;
   const err=document.getElementById('login-error');err.style.display='none';
   let data=null,error=null;try{const r=await sb.auth.signInWithPassword({email,password:pw});data=r.data;error=r.error;}catch(ex){error=ex;}
-  if(error||!data||!data.session){err.textContent='Login fehlgschlage: '+((error&&(error.message||String(error)))||'kei Session zrugg');err.style.display='block';document.getElementById('pw-input').value='';return;}
+  if(error||!data||!data.session){err.textContent='Login fehlgeschlagen: '+((error&&(error.message||String(error)))||'keine Sitzung');err.style.display='block';document.getElementById('pw-input').value='';return;}
   H.Authorization='Bearer '+data.session.access_token;
   enter();
 }
@@ -605,8 +623,8 @@ function tickClock(){const d=new Date();const D=d.toLocaleDateString('de-CH',{we
 
 /* TABS */
 function tab(s){go(s);}
-const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),tuuschi:()=>loadTuuschi(),preis:async()=>{await loadPreiseDB();renderPreise();calcPush();}};
-const GROUPS={ov:['ov'],boost:['boost','verk','fin','preis'],verk:['boost','verk','fin','preis'],fin:['boost','verk','fin','preis'],preis:['boost','verk','fin','preis'],free:['free','mod','news','inh'],mod:['free','mod','news','inh'],news:['free','mod','news','inh'],inh:['free','mod','news','inh'],inbox:['inbox','anf','usr','tuusche','tuuschi'],anf:['inbox','anf','usr','tuusche','tuuschi'],usr:['inbox','anf','usr','tuusche','tuuschi'],tuusche:['inbox','anf','usr','tuusche','tuuschi'],tuuschi:['inbox','anf','usr','tuusche','tuuschi'],sys:['sys','ki','aud'],ki:['sys','ki','aud'],aud:['sys','ki','aud']};
+const LOADERS={inbox:()=>loadInbox(),fin:()=>{loadFinanzen();renderMoney();renderPlan();},usr:()=>loadUsers(),meld:()=>loadMeld(),inh:()=>{loadInhalte();},sys:()=>{loadSystem();loadGitHub();},ki:()=>loadKI(),aud:()=>loadAudit(),boost:()=>renderBoost(),verk:()=>loadVerkauf(),free:()=>loadFree(),news:()=>loadNewsMod(),tuusche:()=>spTuuscheLoad(),tuuschi:()=>loadTuuschi(),preis:async()=>{await loadPreiseDB();renderPreise();calcPush();}};
+const GROUPS={ov:['ov'],usr:['usr','meld','tuuschi','tuusche','inbox'],meld:['usr','meld','tuuschi','tuusche','inbox'],tuuschi:['usr','meld','tuuschi','tuusche','inbox'],tuusche:['usr','meld','tuuschi','tuusche','inbox'],inbox:['usr','meld','tuuschi','tuusche','inbox'],boost:['boost','verk','anf','fin','preis'],verk:['boost','verk','anf','fin','preis'],anf:['boost','verk','anf','fin','preis'],fin:['boost','verk','anf','fin','preis'],preis:['boost','verk','anf','fin','preis'],free:['free','mod','news','inh'],mod:['free','mod','news','inh'],news:['free','mod','news','inh'],inh:['free','mod','news','inh'],sys:['sys','ki','aud'],ki:['sys','ki','aud'],aud:['sys','ki','aud']};
 let CUR_S='ov';
 function renderSub(){const s=CUR_S;const sn=document.getElementById('subnav');if(!sn)return;const g=GROUPS[s]||[];
   sn.innerHTML=g.length>1?g.map(k=>{const t=document.querySelector('aside .tab[data-s="'+k+'"]');return t?t.outerHTML.replace(' active','').replace('class="tab','class="tab'+(k===s?' active':'')).replace(/ id="[^"]*"/g,''):'';}).join(''):'';}
@@ -627,7 +645,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){renderHut();await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();loadNewsMod();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();tqCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
+async function boot(){renderHut();await loadBoosts();loadOverview();loadModeration();loadAnfragen();loadVerkauf();loadMomaentLive();loadInbox();loadFree();loadNewsMod();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();tqCount();loadMega();loadUsers();loadMeld();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -647,35 +665,37 @@ function renderAttentionNow(){
   const items=[];
   const add=(prio,col,icon,kind,tag,title,sub,go_,btn)=>items.push({prio,col,icon,kind,tag,title,sub,go_,btn});
   const bad=MOD.filter(m=>m.verdict==='bad').length,warn=MOD.filter(m=>m.verdict==='warn').length,wait=MOD.filter(m=>m.verdict==='wait').length;
-  if(bad)add(0,R,'shield','MODERATION','SCHWER',bad+' schwerwiegendi Meldig'+(bad>1?'e':''),'KI hät User gsperrt — bitte kontrolliere','mod','Aaluege');
+  if(bad)add(0,R,'shield','BEITRÄGE','SCHWER',bad+(bad>1?' schwere Meldungen':' schwere Meldung'),'Bitte anschauen und entscheiden','mod','Ansehen');
   const paidWait=(VERKAUF||[]).filter(x=>x.status==='bezahlt').length;
-  if(paidWait)add(1,V,'coins','VERKAUF','ZAHLT',paidWait+' zahlti Platzierig wartet','Gäld isch da — jetzt freischalte','verk','Freischalte');
+  if(paidWait)add(1,V,'coins','BESTELLUNG','BEZAHLT',paidWait+(paidWait>1?' bezahlte Pakete warten':' bezahltes Paket wartet'),'Das Geld ist da, jetzt freischalten','verk','Freischalten');
   const fp=(SSP||[]).length,fe=(SSE||[]).length,fx=(SSEDIT||[]).length;
-  if(fp)add(1,V,'check','FREISCHALTE','PROFIL',fp+' nöis Profil'+(fp>1?'':'')+' wartet',(SSP[0]&&SSP[0].name?SSP[0].name:'')+(fp>1?' und '+(fp-1)+' wiiteri':''),'free','Prüefe');
-  if(fe)add(1,V,'cal','FREISCHALTE','EVENT',fe+' nöie Event'+(fe>1?'s':'')+' wartet',(SSE[0]&&SSE[0].titel?SSE[0].titel:'')+(fe>1?' und '+(fe-1)+' wiiteri':''),'free','Prüefe');
-  if(fx)add(1,V,'check','FREISCHALTE','ÄNDERIG',fx+' Profil-Änderig'+(fx>1?'e':'')+' wartet',(SSEDIT[0]&&SSEDIT[0].name?SSEDIT[0].name:''),'free','Prüefe');
+  if(fp)add(1,V,'check','FREISCHALTEN','PROFIL',fp+(fp>1?' neue Profile warten':' neues Profil wartet'),(SSP[0]&&SSP[0].name?SSP[0].name:'')+(fp>1?' und '+(fp-1)+' weitere':''),'free','Prüfen');
+  if(fe)add(1,V,'cal','FREISCHALTEN','EVENT',fe+(fe>1?' neue Events warten':' neuer Event wartet'),(SSE[0]&&SSE[0].titel?SSE[0].titel:'')+(fe>1?' und '+(fe-1)+' weitere':''),'free','Prüfen');
+  if(fx)add(1,V,'check','FREISCHALTEN','ÄNDERUNG',fx+(fx>1?' Profil-Änderungen warten':' Profil-Änderung wartet'),(SSEDIT[0]&&SSEDIT[0].name?SSEDIT[0].name:''),'free','Prüfen');
   const nw=(typeof NEWS!=='undefined'?NEWS:[]).filter(n=>n.status==='pruefig');
-  if(nw.length)add(2,C,'news','NEWS & STORY','WARTEND',nw.length+' Biitrag wartet',nw[0].titel||'','news','Aaluege');
+  if(nw.length)add(2,C,'news','NEWS & STORYS','WARTEND',nw.length+(nw.length>1?' Beiträge warten':' Beitrag wartet'),nw[0].titel||'','news','Ansehen');
   (INBOX||[]).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).slice(0,3).forEach(m=>{const d=Math.floor((Date.now()-new Date(m.created_at))/864e5);
-    add(d>7?0:2,d>7?R:C,'mail','INBOX',d>0?(d+' TÄG ALT'):'NÖI',(m.head||'Nachricht').slice(0,80),(m.text||'').slice(0,110),'inbox','Antworte');});
-  if(INBOX&&INBOX.length>3)add(3,C,'mail','INBOX','',(INBOX.length-3)+' wiiteri Nachrichte','','inbox','Aaluege');
+    add(d>7?0:2,d>7?R:C,'mail','NACHRICHT',d>0?(d+(d>1?' TAGE ALT':' TAG ALT')):'NEU',(m.head||'Nachricht').slice(0,80),(m.text||'').slice(0,110),'inbox','Antworten');});
+  if(INBOX&&INBOX.length>3)add(3,C,'mail','NACHRICHTEN','',(INBOX.length-3)+' weitere Nachrichten','','inbox','Ansehen');
   const exp=BOOSTS.filter(b=>b.status==='aktiv'&&daysLeft(b.ende)<=3);
-  if(exp.length)add(2,G,'clock','BOOSTS','LAUFT AB',exp.length+' Boost'+(exp.length>1?'s':'')+' lauft bald ab',exp.map(b=>b.ziel_name).slice(0,3).join(', ')+' — verlängere?','boost','Aaluege');
-  const unpaid=BOOSTS.filter(b=>!b.bezahlt&&b.status!=='abgelaufen'&&+b.preis_chf>0).length;
-  if(unpaid)add(2,G,'coins','FINANZE','OFFE',unpaid+' Buechig'+(unpaid>1?'e':'')+' nonig zahlt','','fin','Aaluege');
-  if(warn)add(2,G,'shield','MODERATION','PRÜEFE',warn+' Biitrag zum Prüefe','','mod','Aaluege');
+  if(exp.length)add(2,G,'clock','KUNDEN','LÄUFT AB',exp.length+(exp.length>1?' Platzierungen laufen':' Platzierung läuft')+' bald ab',exp.map(b=>b.ziel_name).slice(0,3).join(', ')+'. Verlängern?','boost','Ansehen');
+  const unpaid=BOOSTS.filter(b=>!b.bezahlt&&b.status!=='abgelaufen'&&+b.preis_chf>0&&b.status!=='gestoppt').length;
+  if(unpaid)add(2,G,'coins','KUNDEN','OFFEN',unpaid+(unpaid>1?' Buchungen sind':' Buchung ist')+' noch nicht bezahlt','','boost','Ansehen');
+  if(warn)add(2,G,'shield','BEITRÄGE','PRÜFEN',warn+(warn>1?' Beiträge zum Prüfen':' Beitrag zum Prüfen'),'','mod','Ansehen');
   const anf=ANF.filter(a=>a.status==='neu'||a.status==='in_pruefung');
-  if(anf.length)add(2,C,'hand','AAFRAGE','LEAD',anf.length+' offeni Aafrag'+(anf.length>1?'e':''),(anf[0].lokal_name||anf[0].name||''),'anf','Aaluege');
-  if(wait)add(3,{bg:'#16161f',fg:'#c9c6be'},'shield','MODERATION','',wait+' wartet uf KI/manuell','','mod','Aaluege');
-  const tqg=(window.TQ||[]).filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length,tqv=(window.TQ||[]).filter(x=>x.status==='versteckt'&&(x.meldige||0)>=3).length;
-  if(tqg)add(1,R,'shield','TUUSCHI','GMELDET',tqg+' Tuuschi-Aagebot gmeldet','Aaluege und verstecke oder so lah','tuuschi','Prüefe');
-  if(tqv)add(2,G,'shield','TUUSCHI','AUTO',tqv+' Aagebot automatisch versteckt','3+ Meldige — wieder freigä oder lösche','tuuschi','Aaluege');
+  if(anf.length)add(2,C,'hand','PARTNER','ANFRAGE',anf.length+(anf.length>1?' offene Anfragen':' offene Anfrage'),(anf[0].lokal_name||anf[0].name||''),'anf','Ansehen');
+  if(wait)add(3,{bg:'#16161f',fg:'#c9c6be'},'shield','BEITRÄGE','',wait+(wait>1?' Beiträge warten auf dich':' Beitrag wartet auf dich'),'','mod','Ansehen');
+  const om=(MELD||[]).filter(x=>x.status==='offen'),tqg=TQ.filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length,tqv=TQ.filter(x=>x.status==='versteckt'&&(x.meldige||0)>=3).length;
+  if(om.length)add(0,R,'shield','MELDUNGEN','CHAT',om.length+(om.length===1?' Chat gemeldet':' Chats gemeldet'),[...new Set(om.map(x=>x.grund))].slice(0,3).join(', '),'meld','Prüfen');
+  if(tqg)add(1,R,'shield','MELDUNGEN','ZETTEL',tqg+(tqg===1?' Zettel gemeldet':' Zettel gemeldet'),'Verstecken, löschen oder so lassen','meld','Prüfen');
+  if(tqv)add(2,G,'shield','MELDUNGEN','AUTOMATISCH',tqv+' Zettel automatisch versteckt','Nach 3 Meldungen. Freigeben oder löschen?','meld','Ansehen');
+  const bots=USR.filter(istBot).length;if(bots)add(2,G,'hand','USER','VERDÄCHTIG',bots+(bots===1?' Konto sieht':' Konten sehen')+' nach einem Bot aus','Kurz anschauen und wenn nötig löschen','usr','Ansehen');
   items.sort((a,b)=>a.prio-b.prio);
   const n=items.filter(i=>i.prio<3).length;
   setCnt('t-hut',n,n?'alert':'');
-  document.getElementById('ov-sub').textContent=n?(n+(n===1?' Sach bruucht':' Sache bruuched')+' dich. De Rescht lauft vo sälber.'):'Alles ruhig. De Rescht lauft vo sälber.';
+  document.getElementById('ov-sub').textContent=n?(n+(n===1?' Sache braucht':' Sachen brauchen')+' dich. Der Rest läuft von selbst.'):'Alles ruhig. Der Rest läuft von selbst.';
   const el=document.getElementById('ov-attention');
-  if(!items.length){el.innerHTML='<div class="calm">'+ico('check','#c8ff00')+'<span>Nüt offe. Gnüss de Kafi.</span></div>';return;}
+  if(!items.length){el.innerHTML='<div class="calm">'+ico('check','#c8ff00')+'<span>Nichts offen. Geniess den Kaffee.</span></div>';return;}
   el.innerHTML='<div class="q">'+items.map(i=>'<article class="qi"><div class="ic" style="background:'+i.col.bg+'">'+ico(i.icon,i.col.fg)+'</div><div class="bd"><div class="kd">'+esc(i.kind)+(i.tag?'<span class="tag" style="background:'+(i.prio===0?'#ff2d00':i.col.bg)+';color:'+(i.prio===0?'#fff':i.col.fg)+'">'+esc(i.tag)+'</span>':'')+'</div><div class="tt">'+esc(i.title)+'</div>'+(i.sub?'<div class="sb">'+esc(i.sub)+'</div>':'')+'<div class="ac"><button class="btn btn-ok" onclick="go(\''+i.go_+'\')">'+esc(i.btn)+'</button></div></div></article>').join('')+'</div>';
 }
 function renderMoney(){
@@ -683,9 +703,9 @@ function renderMoney(){
   const monat=monthRevenue(),aktivSum=aktiv.reduce((s,b)=>s+(+b.preis_chf||0),0),offen=BOOSTS.filter(b=>!b.bezahlt&&b.status!=='abgelaufen').reduce((s,b)=>s+(+b.preis_chf||0),0);
   document.getElementById('ov-money').innerHTML=`
     <div class="ki-rule"><div class="dot" style="background:#c8ff00"></div><div style="font-size:11px;color:#ccc">Bezahlt diesen Monat: <b style="color:#c8ff00">${chf(monat)}</b></div></div>
-    <div class="ki-rule"><div class="dot" style="background:#00f5ff"></div><div style="font-size:11px;color:#ccc">Aktiver Umsatz (laufende Boosts): <b style="color:#00f5ff">${chf(aktivSum)}</b></div></div>
+    <div class="ki-rule"><div class="dot" style="background:#00f5ff"></div><div style="font-size:11px;color:#ccc">Laufende Pakete: <b style="color:#00f5ff">${chf(aktivSum)}</b></div></div>
     <div class="ki-rule"><div class="dot" style="background:#ffcc00"></div><div style="font-size:11px;color:#ccc">Noch offen / unbezahlt: <b style="color:#ffcc00">${chf(offen)}</b></div></div>
-    <div style="margin-top:12px"><button class="btn btn-ok" onclick="jump('boost')">+ Boost verkaufen</button></div>`;
+    <div style="margin-top:12px"><button class="btn btn-ok" onclick="jump('boost')">Zu den Kunden</button></div>`;
 }
 function renderActivity(){
   const items=[...MOD].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,6);
@@ -698,7 +718,7 @@ async function loadModeration(){
   MOD=[];const src=[
     {tbl:'comments',q:'comments?status=eq.neu&order=created_at.desc&limit=100',map:r=>({id:r.id,table:'comments',srcLabel:'KOMMENTAR',src:'comment',text:r.text,autor:r.autor_name||r.user_id,user_id:r.user_id,created_at:r.created_at,ki_urteil:r.ki_urteil,ki_konf:r.ki_konfidenz,ki_grund:r.ki_grund})},
     {tbl:'inserate',q:'inserate?status=eq.pending&order=created_at.desc&limit=100',map:r=>({id:r.id,table:'inserate',srcLabel:'INSERAT',src:'inserat',text:(r.titel?('»'+r.titel+'« '):'')+(r.beschreibung||''),autor:r.user_id,user_id:r.user_id,created_at:r.created_at,ki_urteil:r.ki_urteil,ki_konf:r.ki_konfidenz,ki_grund:r.ki_grund})},
-    {tbl:'feedback',q:'feedback?typ=eq.moment&status=eq.neu&order=created_at.desc&limit=100',map:r=>({id:r.id,table:'feedback',srcLabel:'ZÜRI MOMÄNT',src:'moment',text:r.text,autor:'anonym',user_id:null,created_at:r.created_at,ki_urteil:r.ki_urteil,ki_konf:r.ki_konfidenz,ki_grund:r.ki_grund})}
+    {tbl:'feedback',q:'feedback?typ=eq.moment&status=eq.neu&order=created_at.desc&limit=100',map:r=>({id:r.id,table:'feedback',srcLabel:'ZÜRI-MOMENT',src:'moment',text:r.text,autor:'anonym',user_id:null,created_at:r.created_at,ki_urteil:r.ki_urteil,ki_konf:r.ki_konfidenz,ki_grund:r.ki_grund})}
   ];
   let anyKI=false;
   for(const s of src){try{const rows=await sget(s.q);TBL[s.tbl]=true;rows.forEach(r=>{const m=s.map(r);m.verdict=verdictOf(m);if(m.ki_urteil)anyKI=true;MOD.push(m);});}catch(e){TBL[s.tbl]=false;}}
@@ -712,33 +732,33 @@ function verdictOf(m){const u=(m.ki_urteil||'').toLowerCase();if(u==='schwerwieg
 function modFilter(f,el){modF=f;document.querySelectorAll('#mod-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderMod();}
 function renderMod(){
   const list=MOD.filter(m=>modF==='all'||m.verdict===modF),el=document.getElementById('mod-list');
-  if(!MOD.length){el.innerHTML=`<div class="empty">Kei offeni Biiträg.</div>`+setupHintMod();return;}
+  if(!MOD.length){el.innerHTML=`<div class="empty">Keine offenen Beiträge.</div>`+setupHintMod();return;}
   if(!list.length){el.innerHTML=`<div class="empty">Nichts in diesem Filter.</div>`;return;}
   el.innerHTML=list.map(m=>{const v=m.verdict;
-    const badge=v==='bad'?'<span class="kibadge bad">Schwer</span>':v==='warn'?'<span class="kibadge warn">Prüefe'+(m.ki_konf!=null?(' '+Math.round(m.ki_konf*100)+'%'):'')+'</span>':v==='ok'?'<span class="kibadge ok">KI sicher'+(m.ki_konf!=null?(' '+Math.round(m.ki_konf*100)+'%'):'')+'</span>':'<span class="kibadge wait">Wartet uf KI</span>';
+    const badge=v==='bad'?'<span class="kibadge bad">Schwer</span>':v==='warn'?'<span class="kibadge warn">Prüfen'+(m.ki_konf!=null?(' '+Math.round(m.ki_konf*100)+'%'):'')+'</span>':v==='ok'?'<span class="kibadge ok">KI sicher'+(m.ki_konf!=null?(' '+Math.round(m.ki_konf*100)+'%'):'')+'</span>':'<span class="kibadge wait">Wartet</span>';
     return `<div class="mrow v-${v}"><div class="mrow-top"><div><div class="mrow-src">${m.srcLabel}</div><div class="mrow-meta">${esc((m.autor||'anonym')+'')} · ${ago(m.created_at)}</div></div>${badge}</div>
       <div class="mrow-text">${esc(m.text||'(kein Text)')}</div>${m.ki_grund?`<div class="ki-reason"><b>KI:</b> ${esc(m.ki_grund)}</div>`:''}
-      <div class="mrow-actions"><button class="btn btn-ok" onclick="modAct('${m.table}','${m.id}','frei')">${m.table==='feedback'?'Uf d Startsite':'✓ Freischalten'}</button><button class="btn btn-no" onclick="modAct('${m.table}','${m.id}','ab')">Ablehnen</button>${m.user_id?`<button class="btn btn-block" onclick="modBlock('${m.table}','${m.id}','${esc(m.user_id||'')}','${esc((m.autor||'')+'')}','${m.src}')">User sperren</button>`:''}</div></div>`;
+      <div class="mrow-actions"><button class="btn btn-ok" onclick="modAct('${m.table}','${m.id}','frei')">${m.table==='feedback'?'Auf die Startseite':'✓ Freischalten'}</button><button class="btn btn-no" onclick="modAct('${m.table}','${m.id}','ab')">Ablehnen</button>${m.user_id?`<button class="btn btn-block" onclick="modBlock('${m.table}','${m.id}','${esc(m.user_id||'')}','${esc((m.autor||'')+'')}','${m.src}')">User sperren</button>`:''}</div></div>`;
   }).join('');
 }
 const apV=t=>t==='comments'?'freigeschaltet':t==='news_stories'?'live':'approved',reV=t=>t==='comments'?'abgelehnt':t==='news_stories'?'gsperrt':'rejected';
 async function modAct(t,id,w){const ok=await spatch(t,id,{status:w==='frei'?apV(t):reV(t)});if(ok){toast(w==='frei'?'Freigeschaltet':'Abgelehnt',w==='frei'?'ok':'');audit(w==='frei'?'freigeschaltet':'abgelehnt',t,id,'');rmMod(id);if(t==='feedback')loadMomaentLive();}else toast('Fehler — RLS?');}
-async function modBlock(t,id,uid,autor,src){if(!confirm('User sperren? Beitrag wird abgelehnt, User informiert.'))return;await spatch(t,id,{status:reV(t)});const ok=await spost('user_sperren',{user_id:uid||null,autor_name:autor||null,grund:'manuell',aktion:'gesperrt',quelle_typ:src,quelle_id:id,erstellt_von:'operator'});if(uid)await spost('notifications',{user_id:uid,typ:'sperre',titel:'Konto gesperrt',text:'Dein Beitrag verstösst gegen die Stadtpuls-Regeln. Dein Konto wurde gesperrt.'});audit('user gesperrt',src,id,autor);toast(ok?'User gesperrt':'user_sperren fehlt');rmMod(id);}
+async function modBlock(t,id,uid,autor,src){if(!uid)return toast('Dieser Beitrag kommt von niemandem mit Konto.');sperrDialog(uid,autor||'User',async()=>{await spatch(t,id,{status:reV(t)});rmMod(id);});}
 function rmMod(id){MOD=MOD.filter(m=>m.id!=id);setCnt('t-mod',MOD.length);document.getElementById('hs-mod').textContent=MOD.length;renderMod();renderAttention();}
 
-/* ZÜRI MOMÄNT — live uf de Startsite (zrugziehbar) */
+/* ZÜRI-MOMENT — live uf de Startsite (zrugziehbar) */
 async function loadMomaentLive(){
   const el=document.getElementById('momaent-live');if(!el)return;
   try{
     const rows=await sget('feedback?typ=eq.moment&status=eq.approved&order=created_at.desc&limit=20');
     if(!rows.length){el.innerHTML='';return;}
-    el.innerHTML=`<div class="section-sub" style="color:#ffd93d;margin-bottom:10px">LIVE UF DE STARTSITE (${rows.length}) — die 3 nöisten erschiined ude</div>`+
-      rows.map(r=>`<div class="mrow" style="border-left:3px solid #ffd93d"><div class="mrow-top"><div><div class="mrow-src" style="color:#ffd93d">ZÜRI MOMÄNT · LIVE</div><div class="mrow-meta">${ago(r.created_at)}</div></div></div>
+    el.innerHTML=`<div class="section-sub" style="color:#ffd93d;margin-bottom:10px">LIVE AUF DER STARTSEITE (${rows.length}), die 3 neusten erscheinen</div>`+
+      rows.map(r=>`<div class="mrow" style="border-left:3px solid #ffd93d"><div class="mrow-top"><div><div class="mrow-src" style="color:#ffd93d">ZÜRI-MOMENT · LIVE</div><div class="mrow-meta">${ago(r.created_at)}</div></div></div>
         <div class="mrow-text">${esc(r.text||'')}</div>
-        <div class="mrow-actions"><button class="btn btn-no" onclick="momaentZrugg('${r.id}')">↩ Vo de Startsite näh</button></div></div>`).join('');
+        <div class="mrow-actions"><button class="btn btn-no" onclick="momaentZrugg('${r.id}')">Von der Startseite nehmen</button></div></div>`).join('');
   }catch(e){el.innerHTML='';}
 }
-async function momaentZrugg(id){const ok=await spatch('feedback',id,{status:'neu'});if(ok){toast('Vo de Startsite gnoh');audit('momänt zruggzoge','feedback',id,'');loadModeration();loadMomaentLive();}else toast('Fehler — RLS?');}
+async function momaentZrugg(id){const ok=await spatch('feedback',id,{status:'neu'});if(ok){toast('Von der Startseite genommen');audit('Moment zurückgezogen','feedback',id,'');loadModeration();loadMomaentLive();}else toast('Fehler — RLS?');}
 
 /* INBOX — Kontaktformular + Feedback-Blasen (ohne Momänt) */
 const FBTYP={idea:['IDEE','#00f5ff'],design:['DESIGN','#c8ff00'],bug:['BUG','#ff2d00'],dampf:['DAMPF','#ff6b00'],lob:['LOB','#c8ff00'],other:['ANDERS','#9333ea']};
@@ -757,13 +777,13 @@ async function loadInbox(){
 }
 function renderInbox(){
   const el=document.getElementById('inbox-list');if(!el)return;
-  if(!INBOX.length){el.innerHTML=`<div class="empty">Kei nöii Nachrichte.</div>`;return;}
+  if(!INBOX.length){el.innerHTML=`<div class="empty">Keine neuen Nachrichten.</div>`;return;}
   el.innerHTML=INBOX.map(m=>`<div class="mrow" style="border-left:3px solid ${m.col}">
     <div class="mrow-top"><div><div class="mrow-src" style="color:${m.col}">${m.lbl}</div><div class="mrow-meta">${esc(m.head||'')}${m.email?(' · '+esc(m.email)):''} · ${ago(m.created_at)}</div></div></div>
     <div class="mrow-text">${esc(m.text||'(kein Text)')}</div>
-    <div class="mrow-actions">${m.email?`<a class="btn" style="text-decoration:none" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: Dini Nachricht a Stadtpuls')}">↩ Antworte</a>`:''}<button class="btn btn-ok" onclick="inboxDone('${m.tbl}','${m.id}')">✓ Gelese</button></div></div>`).join('');
+    <div class="mrow-actions">${m.email?`<a class="btn" style="text-decoration:none" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Deine Nachricht an Stadtpuls')}">Antworten</a>`:''}<button class="btn btn-ok" onclick="inboxDone('${m.tbl}','${m.id}')">Gelesen</button></div></div>`).join('');
 }
-async function inboxDone(tbl,id){const ok=await spatch(tbl,id,{status:'gelesen'});if(ok){toast('Als gelese markiert','ok');audit('gelesen',tbl,id,'');INBOX=INBOX.filter(m=>m.id!=id);setCnt('t-inbox',INBOX.length,INBOX.length?'warn':'');renderInbox();}else toast('Fehler — Tabelle/Spalte fehlt? setup_inbox.sql!');}
+async function inboxDone(tbl,id){const ok=await spatch(tbl,id,{status:'gelesen'});if(ok){toast('Als gelesen markiert','ok');audit('gelesen',tbl,id,'');INBOX=INBOX.filter(m=>m.id!=id);setCnt('t-inbox',INBOX.length,INBOX.length?'warn':'');renderInbox();}else toast('Fehler — Tabelle/Spalte fehlt? setup_inbox.sql!');}
 
 function setupHintMod(){const miss=['comments','news_stories','inserate'].filter(t=>TBL[t]===false);return miss.length?`<div class="setup"><div class="st">Hinweis</div><p>Quell-Tabellen fehlen: <b>${miss.join(', ')}</b>. Lege sie via setup.sql an.</p></div>`:'';}
 
@@ -782,10 +802,10 @@ function renderAnf(){const el=document.getElementById('anf-list');
     <div class="anf-msg">${esc(a.nachricht||'(keine Nachricht)')}</div>
     <div class="anf-actions" onclick="event.stopPropagation()">
       <button class="btn btn-ok" onclick="anfStatus('${a.id}','angenommen')">✓ Annehmen</button>
-      <button class="btn btn-cyan" onclick="openBoost('${esc(a.lokal_name||a.name||'')}','${esc(a.location_id||'')}')">Boost erstelle</button>
+      <button class="btn btn-cyan" onclick="openBoost('${esc(a.lokal_name||a.name||'')}','${esc(a.location_id||'')}')">Paket buchen</button>
       <button class="btn btn-ghost" onclick="anfStatus('${a.id}','in_pruefung')">In Prüfung</button>
       <button class="btn btn-no" onclick="anfStatus('${a.id}','abgelehnt')">Ablehnen</button>
-      ${a.email?`<button class="btn btn-ghost" onclick="window.location.href='mailto:${esc(a.email)}'">Antworte</button>`:''}
+      ${a.email?`<button class="btn btn-ghost" onclick="window.location.href='mailto:${esc(a.email)}'">Antworten</button>`:''}
     </div></div>`).join('');
 }
 function anfTyp(t){return({platzierung:'Platzierung',popup:'Pop-up',event:'Event',partnerschaft:'Partner'}[t])||'Sonstiges';}
@@ -815,18 +835,18 @@ function renderVerkauf(){
   let list=VERKAUF.slice();
   if(verkF==='offen')list=list.filter(r=>r.status==='neu'||r.status==='bezahlt');else if(verkF!=='all')list=list.filter(r=>r.status===verkF);
   if(!list.length){el.innerHTML=`<div class="empty">Keine Anfragen hier.</div>`;return;}
-  el.innerHTML=list.map(r=>{const tier=r.listing_typ==='event'?({featured:{label:'Event · Hervorghobe'},boost:{label:'Event · Top'},premium:{label:'Event · Mega'}}[r.tier]||{label:r.tier}):(TIERS[r.tier]||{label:r.tier,col:'#888'});
+  el.innerHTML=list.map(r=>{const tier=r.listing_typ==='event'?({featured:{label:'Event · Hervorgehoben'},boost:{label:'Event · Top'},premium:{label:'Event · Mega'}}[r.tier]||{label:r.tier}):(TIERS[r.tier]||{label:r.tier,col:'#888'});
     const sCls=r.status==='freigeschaltet'?'angenommen':r.status==='abgelehnt'?'abgelehnt':r.status==='bezahlt'?'in_pruefung':'neu';
     return `<div class="anfrage open">
-      <div class="anf-top"><span class="tier-badge tier-${r.tier}">${tier.label} · ${r.push_von?(new Date(r.push_von).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+'–'+new Date(r.push_bis).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})):(r.tage>=365?'1 Jahr':r.tage>=28?Math.round(r.tage/30)+' Mt':r.tage+' Täg')}</span>
+      <div class="anf-top"><span class="tier-badge tier-${r.tier}">${tier.label} · ${r.push_von?(new Date(r.push_von).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+'–'+new Date(r.push_bis).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})):(r.tage>=365?'1 Jahr':r.tage>=28?Math.round(r.tage/30)+' Mt':r.tage+' Tage')}</span>
         <span style="display:flex;gap:6px;align-items:center">${r.status==='abgelehnt'?'':`<span class="paybadge ${r.bezahlt?'pay-yes':'pay-no'}">${r.bezahlt?'bezahlt':'offen'}</span>`}${r.status==='bezahlt'?'':`<span class="anf-status s-${sCls}">${r.status}</span>`}</span></div>
       <div class="anf-name">${esc(r.listing_name||'—')} <span class="price-tag" style="font-size:16px">${chf(r.preis_chf)}</span></div>
-      <div class="anf-line">${esc(rolleLabel(r.rolle))} · ${esc(r.name||'')}${r.email?(' · '+esc(r.email)):''}${r.telefon?(' · '+esc(r.telefon)):''}${r.kreis?(' · Kreis '+r.kreis):''} · ${ago(r.created_at)}${(()=>{const g=verkGepflegt(r);return g===true?' · <span style="color:#c8ff00">✓ gepflegt</span>':g===false?' · <span style="color:#ff3b1d;font-weight:700">Zersch Profil freigäh</span>':'';})()}${r.listing_id?'':r._frei?' · <span style="color:#c8ff00">✓ Profil isch frei, jetzt s Paket freischalte</span>':' · <span style="color:#ff6600">Neus Lokal: zersch Profil freigäh</span>'}</div>
+      <div class="anf-line">${esc(rolleLabel(r.rolle))} · ${esc(r.name||'')}${r.email?(' · '+esc(r.email)):''}${r.telefon?(' · '+esc(r.telefon)):''}${r.kreis?(' · Kreis '+r.kreis):''} · ${ago(r.created_at)}${(()=>{const g=verkGepflegt(r);return g===true?' · <span style="color:#c8ff00">✓ gepflegt</span>':g===false?' · <span style="color:#ff3b1d;font-weight:700">Zersch Profil freigäh</span>':'';})()}${r.listing_id?'':r._frei?' · <span style="color:#c8ff00">Das Profil ist frei, jetzt das Paket freischalten</span>':' · <span style="color:#ff6600">Neus Lokal: zersch Profil freigäh</span>'}</div>
       ${r.nachricht&&!r._frei?`<div class="anf-msg" style="display:block">${esc(r.nachricht)}</div>`:''}
       <div class="anf-actions" style="display:flex">
         ${(r.status!=='freigeschaltet'&&r.status!=='abgelehnt')?`<button class="btn btn-ok" onclick="freischaltenRequest('${r.id}')">✓ Verifiziert &amp; Freischalten</button>`:''}
         ${(!r.bezahlt&&r.status!=='abgelehnt')?`<button class="btn btn-gold" onclick="requestPaid('${r.id}')">Als bezahlt markieren</button>`:''}
-        ${r.email?`<button class="btn btn-ghost" onclick="window.location.href='mailto:${esc(r.email)}'">Mail schriibe</button>`:''}
+        ${r.email?`<button class="btn btn-ghost" onclick="window.location.href='mailto:${esc(r.email)}'">E-Mail schreiben</button>`:''}
         ${(r.status!=='abgelehnt'&&r.status!=='freigeschaltet')?`<button class="btn btn-no" onclick="requestReject('${r.id}')">Ablehnen</button>`:''}
       </div></div>`;
   }).join('');
@@ -861,7 +881,7 @@ async function requestReject(id){if(!confirm('Anfrage ablehnen?'))return;const o
 
 /* BOOSTS */
 async function loadBoosts(){try{BOOSTS=await sget('boosts?order=created_at.desc&limit=300');TBL['boosts']=true;await reconcileBoosts();}catch(e){BOOSTS=[];TBL['boosts']=false;}
-  const aktiv=BOOSTS.filter(b=>b.status==='aktiv').length;setCnt('t-boost',aktiv,'cyan');document.getElementById('hs-boost').textContent=aktiv;
+  const aktiv=BOOSTS.filter(b=>b.status==='aktiv').length;setCnt('t-boost',BOOSTS.filter(b=>!b.bezahlt&&+b.preis_chf>0&&b.status==='aktiv').length,'warn');document.getElementById('hs-boost').textContent=aktiv;
   const exp=BOOSTS.filter(b=>b.status==='aktiv'&&daysLeft(b.ende)<=3).length;document.getElementById('hs-exp').textContent=exp;}
 async function reconcileBoosts(){ // auto-expire abgelaufene
   const now=Date.now();
@@ -869,27 +889,47 @@ async function reconcileBoosts(){ // auto-expire abgelaufene
     else if(b.status==='geplant'&&new Date(b.start)<=now&&new Date(b.ende)>now){await spatch('boosts',b.id,{status:'aktiv'});b.status='aktiv';}}
 }
 function monthRevenue(){const n=new Date(),m=n.getMonth(),y=n.getFullYear();return BOOSTS.filter(b=>b.bezahlt&&b.start&&new Date(b.start).getMonth()===m&&new Date(b.start).getFullYear()===y).reduce((s,b)=>s+(+b.preis_chf||0),0);}
-function boostFilter(f,el){boostF=f;document.querySelectorAll('#s-boost .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderBoost();}
-function renderBoost(){const el=document.getElementById('boost-list');
-  if(TBL['boosts']===false){el.innerHTML=`<div class="setup"><div class="st">Tabelle fehlt</div><p>Lege <b>boosts</b> via setup.sql an, dann kannst du bezahlte Platzierungen verkaufen.</p></div>`;return;}
-  let list=BOOSTS.slice();if(boostF!=='all')list=list.filter(b=>b.status===boostF);
-  if(!list.length){el.innerHTML=`<div class="empty">Keine Boosts ${boostF==='all'?'':'('+boostF+')'}. ${boostF==='aktiv'?'Verkauf einen über „+ Neuer Boost".':''}</div>`;return;}
-  el.innerHTML=list.map(b=>{
-    const dl=daysLeft(b.ende),total=Math.max(1,Math.ceil((new Date(b.ende)-new Date(b.start))/864e5)),pct=Math.max(0,Math.min(100,Math.round(dl/total*100))),warn=dl<=3;
-    const tier=TIERS[b.tier]||{label:b.tier,col:'#888'};
-    return `<div class="boost ${b.status}">
-      <div class="boost-top"><div><div class="boost-name">${esc(b.ziel_name||'—')}</div><div class="boost-meta">${esc(b.ziel_typ||'')} · gestartet ${ago(b.start)} · ${esc(b.tier_label||tier.label)}</div></div>
-        <div style="text-align:right"><div class="price-tag">${chf(b.preis_chf)}</div><span class="paybadge ${b.bezahlt?'pay-yes':'pay-no'}">${b.bezahlt?'bezahlt':'offen'}</span></div></div>
-      <div style="display:flex;gap:6px;margin-top:8px"><span class="tier-badge tier-${b.tier}">${tier.label}</span><span class="bstatus b-${b.status}">${b.status}</span></div>
-      ${b.status==='aktiv'?`<div class="cd-wrap"><div class="cd-bar"><div class="cd-fill ${warn?'warn':''}" style="width:${pct}%"></div></div><div class="cd-label"><span>${new Date(b.start).toLocaleDateString('de-CH')} → ${new Date(b.ende).toLocaleDateString('de-CH')}</span><span class="days ${warn?'warn':''}">${dl>0?('noch '+dl+' Tag'+(dl>1?'e':'')):'läuft heute aus'}</span></div></div>`:''}
-      <div class="boost-actions">
-        ${b.status==='aktiv'?`<button class="btn btn-cyan" onclick="extendBoost('${b.id}',30)">+1 Monet</button><button class="btn btn-ghost" onclick="extendBoost('${b.id}',90)">+3 Monet</button><button class="btn btn-no" onclick="stopBoost('${b.id}')">Stoppen</button>`:''}
-        ${!b.bezahlt?`<button class="btn btn-gold" onclick="markPaid('${b.id}')">Als bezahlt markieren</button>`:''}
-        ${b.status==='abgelaufen'?`<button class="btn btn-ok" onclick="renewBoost('${b.id}')">Erneut starten</button>`:''}
-      </div></div>`;
-  }).join('');
+/* SP_KUNDEN v1: jedes Lokal genau einmal, Paket und Pro-Profil zusammen */
+let PROLOK=null;
+async function ladePro(){try{PROLOK=await sget('locations?or=(pro_bis.not.is.null,pro_galerie.not.is.null,pro_spezialitaeten.not.is.null,pro_karte_url.not.is.null)&select=id,name,kategorie,kreis,pro_bis,pro_galerie,pro_karte_url,pro_spezialitaeten&order=name.asc&limit=500');}catch(e){PROLOK=PROLOK||[];}}
+const dat=d=>new Date(d).toLocaleDateString('de-CH');
+const PSTAT={aktiv:['gruen','Aktiv'],geplant:['blau','Geplant'],abgelaufen:['','Abgelaufen'],gestoppt:['','Gestoppt']};
+function kunden(){
+  const K={},key=b=>b.ziel_id?String(b.ziel_id):'n:'+b.ziel_name;
+  BOOSTS.filter(b=>b.ziel_typ!=='event').forEach(b=>{const k=key(b);(K[k]=K[k]||{id:b.ziel_id,name:b.ziel_name,P:[]}).P.push(b);});
+  (PROLOK||[]).forEach(l=>{const k=String(l.id);K[k]=K[k]||{id:l.id,name:l.name,P:[]};K[k].pro=l;});
+  return Object.values(K).map(k=>{const rang={aktiv:0,geplant:1,gestoppt:2,abgelaufen:3};k.P.sort((a,b)=>(rang[a.status]??4)-(rang[b.status]??4)||new Date(b.ende)-new Date(a.ende));
+    k.b=k.P[0]||null;k.lauft=!!(k.b&&['aktiv','geplant'].includes(k.b.status));
+    k.proBis=k.pro&&k.pro.pro_bis?new Date(k.pro.pro_bis):null;k.proAktiv=!!(k.proBis&&k.proBis>new Date());k.proWartet=!!(k.pro&&!k.proBis&&!k.lauft);
+    k.offen=(k.lauft&&!k.b.bezahlt&&+k.b.preis_chf>0)||k.proWartet;k.aktiv=k.lauft||k.proAktiv;
+    const e=k.lauft?new Date(k.b.ende):k.proBis;k.tage=e?daysLeft(e):null;k.bald=k.aktiv&&k.tage!=null&&k.tage<=30;return k;})
+    .sort((a,b)=>(b.offen-a.offen)||(b.aktiv-a.aktiv)||((a.tage??9e9)-(b.tage??9e9)));
 }
-async function extendBoost(id,tage){const b=BOOSTS.find(x=>x.id==id);if(!b)return;const ende=new Date(new Date(b.ende).getTime()+tage*864e5);const preis=(+b.preis_chf||0)+preisFuer(b.tier,tage);const ok=await spatch('boosts',id,{ende:ende.toISOString(),preis_chf:preis});if(b.ziel_id)await spatch(spBoostTable(b.ziel_typ),b.ziel_id,{boost_until:ende.toISOString()});if(ok){toast('+'+tage+' Tage verlängert','cyan');audit('boost verlängert','boosts',id,b.ziel_name+' +'+tage+'d');loadBoosts().then(renderBoost);loadOverview();}}
+function boostFilter(f,el){boostF=f;document.querySelectorAll('#s-boost .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderBoost();}
+async function renderBoost(){const el=document.getElementById('boost-list');if(PROLOK===null)await ladePro();
+  const alle=kunden(),n=alle.filter(k=>k.aktiv).length;document.getElementById('kp-kunden').textContent=n;
+  const L=alle.filter(k=>boostF==='all'||(boostF==='aktiv'&&(k.aktiv||k.offen))||(boostF==='offen'&&k.offen)||(boostF==='bald'&&k.bald)||(boostF==='alt'&&!k.aktiv&&!k.offen));
+  el.innerHTML=L.length?L.map(kundeKarte).join(''):'<div class="empty">'+({aktiv:'Noch kein aktiver Kunde.',offen:'Alles bezahlt.',bald:'In den nächsten 30 Tagen läuft nichts ab.',alt:'Nichts abgelaufen.',all:'Noch keine Kunden.'}[boostF]||'Nichts hier.')+'</div>';
+  const ev=BOOSTS.filter(b=>b.ziel_typ==='event').sort((a,b)=>(a.status==='aktiv'?0:1)-(b.status==='aktiv'?0:1)).slice(0,60),EN={featured:'Hervorgehoben',boost:'Top-Event',premium:'Mega-Event'};
+  document.getElementById('push-list').innerHTML=ev.length?ev.map(b=>{const st=PSTAT[b.status]||['',b.status];return '<div class="boost"><div class="boost-top"><div><div class="boost-name" style="margin:0">'+esc(b.ziel_name||'—')+'</div><div class="boost-meta">'+(EN[b.tier]||esc(b.tier))+' · '+dat(b.start)+' bis '+dat(b.ende)+' · '+chf(b.preis_chf)+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="b '+st[0]+'">'+st[1]+'</span><span class="b '+(b.bezahlt?'gruen':'gelb')+'">'+(b.bezahlt?'Bezahlt':'Nicht bezahlt')+'</span></div></div><div class="boost-actions">'+(b.bezahlt?'':'<button class="btn btn-ok" onclick="markPaid(\''+b.id+'\')">Als bezahlt markieren</button>')+(b.status==='aktiv'?'<button class="btn btn-no" onclick="stopBoost(\''+b.id+'\')">Stoppen</button>':'')+'</div></div>';}).join(''):'<div class="empty">Noch keine Event-Pushes.</div>';
+}
+function kundeKarte(k){const b=k.b,T=b?(TIERS[b.tier]||{label:b.tier}).label:'',st=k.lauft?PSTAT[b.status]:k.proAktiv?['gruen','Aktiv']:k.proWartet?['gelb','Wartet auf Zahlung']:['','Abgelaufen'],gratis=b&&!(+b.preis_chf>0);
+  const z=[];
+  z.push('<div><small>PAKET</small>'+(k.lauft?'<b>'+esc(T)+'</b>':k.pro?'<b>Nur Pro-Profil</b>':'Keines'+(b?', früher '+esc(T):''))+'</div>');
+  z.push('<div><small>PRO-PROFIL</small>'+(k.lauft?'<span style="color:#c8ff00">Inklusive</span>':k.proAktiv?'Aktiv bis '+dat(k.proBis):k.proWartet?'<span style="color:#ffb020">Gewünscht</span>':k.proBis?'Abgelaufen am '+dat(k.proBis):'Nein')+'</div>');
+  z.push('<div><small>LÄUFT BIS</small>'+(k.lauft?dat(b.ende)+(k.tage>0?' <span class="mut">(noch '+k.tage+' Tage)</span>':' <span style="color:#ffb020">(heute)</span>'):k.proAktiv?dat(k.proBis)+' <span class="mut">(noch '+k.tage+' Tage)</span>':'—')+'</div>');
+  z.push('<div><small>ZAHLUNG</small>'+(k.lauft?(gratis?'<span style="color:#00e0ff">Gratis</span>':chf(b.preis_chf)+' · '+(b.bezahlt?'<span style="color:#c8ff00">bezahlt</span>':'<span style="color:#ffb020">nicht bezahlt</span>')):k.proAktiv?'<span style="color:#c8ff00">Pro bezahlt</span>':k.proWartet?'<span style="color:#ffb020">'+chf(PREISE.pro.jahr)+' offen</span>':'—')+'</div>');
+  const nm=esc((k.name||'').replace(/'/g,'’')),A=[];
+  if(k.lauft){if(!b.bezahlt&&!gratis)A.push('<button class="btn btn-ok" onclick="markPaid(\''+b.id+'\')">Als bezahlt markieren</button>');
+    if(b.status==='aktiv')A.push('<button class="btn" onclick="extendBoost(\''+b.id+'\',30)">+1 Monat</button><button class="btn" onclick="extendBoost(\''+b.id+'\',90)">+3 Monate</button><button class="btn" onclick="extendBoost(\''+b.id+'\',365)">+1 Jahr</button><button class="btn btn-no" onclick="stopBoost(\''+b.id+'\')">Stoppen</button>');}
+  else{if(k.pro)A.push('<button class="btn btn-ok" onclick="kdPro(\''+k.id+'\',\''+nm+'\')">'+(k.proAktiv?'Pro +1 Jahr (bezahlt)':'Pro bezahlt, 1 Jahr freischalten')+'</button>');if(k.proAktiv)A.push('<button class="btn btn-no" onclick="kdProStop(\''+k.id+'\',\''+nm+'\')">Pro stoppen</button>');
+    A.push('<button class="btn" onclick="openBoost(\''+nm+'\',\''+(k.id||'')+'\')">Paket buchen</button>');}
+  if(k.pro)A.push('<a class="btn" href="/'+profilPage(k.pro.kategorie)+'?id='+esc(k.id)+'" target="_blank" rel="noopener">Profil ansehen</a>');
+  return '<div class="boost"><div class="boost-top"><div class="boost-name" style="margin:0;font-size:20px">'+esc(k.name||'—')+(k.pro&&k.pro.kreis?' <span class="mut" style="font-size:14px;font-weight:400">Kreis '+k.pro.kreis+'</span>':'')+'</div><span class="b '+st[0]+'">'+st[1]+'</span></div><div class="kd-z">'+z.join('')+'</div>'
+    +(k.lauft&&k.pro?'<div class="note">Das Pro-Profil ist im Paket '+esc(T)+' drin. Dafür gibt es keine eigene Rechnung.</div>':'')+'<div class="boost-actions">'+A.join('')+'</div></div>';}
+async function kdPro(id,n){await spProPay(id,n);PROLOK=null;renderBoost();}
+async function kdProStop(id,n){await spProStop(id,n);PROLOK=null;renderBoost();}
+async function extendBoost(id,tage){const b=BOOSTS.find(x=>x.id==id);if(!b)return;if(!confirm('«'+b.ziel_name+'» um '+({30:'1 Monat',90:'3 Monate',365:'1 Jahr'}[tage]||tage+' Tage')+' verlängern? Preis dafür: '+chf(+b.preis_chf>0?preisFuer(b.tier,tage):0)))return;const ende=new Date(new Date(b.ende).getTime()+tage*864e5);const preis=+b.preis_chf>0?(+b.preis_chf)+preisFuer(b.tier,tage):0;const ok=await spatch('boosts',id,{ende:ende.toISOString(),preis_chf:preis});if(b.ziel_id)await spatch(spBoostTable(b.ziel_typ),b.ziel_id,{boost_until:ende.toISOString()});if(ok){toast('+'+tage+' Tage verlängert','cyan');audit('boost verlängert','boosts',id,b.ziel_name+' +'+tage+'d');loadBoosts().then(renderBoost);loadOverview();}}
 async function stopBoost(id){if(!confirm('Boost jetzt stoppen? Eintrag fällt sofort zurück.'))return;const b=BOOSTS.find(x=>x.id==id);const ok=await spatch('boosts',id,{status:'gestoppt'});if(b&&b.ziel_id)await spatch(spBoostTable(b.ziel_typ),b.ziel_id,{featured:false,boost_until:null,boost_tier:null});if(ok){toast('Boost gestoppt');audit('boost gestoppt','boosts',id,b?.ziel_name);loadBoosts().then(renderBoost);loadOverview();}}
 async function markPaid(id){const ok=await spatch('boosts',id,{bezahlt:true});if(ok){const b=BOOSTS.find(x=>x.id==id);if(b)b.bezahlt=true;toast('Als bezahlt markiert','ok');audit('boost bezahlt','boosts',id,b?.ziel_name);renderBoost();loadOverview();}}
 async function renewBoost(id){const b=BOOSTS.find(x=>x.id==id);if(!b)return;preBoost={ziel_name:b.ziel_name,ziel_id:b.ziel_id,ziel_typ:b.ziel_typ};openBoost(b.ziel_name,b.ziel_id);}
@@ -936,15 +976,108 @@ function loadFinanzen(){
   document.getElementById('fin-list').innerHTML=BOOSTS.length?BOOSTS.map(b=>`<div class="fin-row"><div class="fin-name">${esc(b.ziel_name)}<div class="fin-tier">${TIERS[b.tier]?.label||b.tier} · ${new Date(b.start).toLocaleDateString('de-CH')} · ${b.status}</div></div><span class="paybadge ${b.bezahlt?'pay-yes':'pay-no'}">${b.bezahlt?'bezahlt':'offen'}</span><div class="fin-amt">${chf(b.preis_chf)}</div></div>`).join(''):'<div class="empty">Noch keine Boosts.</div>';
 }
 
-/* USERS */
-let usrLoaded=false;
-async function loadUsers(){if(usrLoaded)return;usrLoaded=true;
-  try{const u=await sget('users?select=id,nickname,created_at&order=created_at.desc&limit=30');document.getElementById('usr-list').innerHTML=u.length?u.map(x=>`<div class="urow"><div class="uava">${esc((x.nickname||'?')[0]||'?').toUpperCase()}</div><div class="uinfo"><div class="uname">${esc(x.nickname||x.id)}</div><div class="umeta">${ago(x.created_at)}</div></div></div>`).join(''):'<div class="empty">Keine Users.</div>';}
-  catch(e){document.getElementById('usr-list').innerHTML='<div class="empty">Tabelle users fehlt / kein Zugriff.</div>';}
-  try{const s=await sget('user_sperren?order=created_at.desc&limit=40');document.getElementById('usr-blocked').innerHTML=s.length?s.map(x=>`<div class="urow"><div class="uava" style="color:${x.aktion==='gesperrt'?'#ff2d00':'#ff6600'}">${x.aktion==='gesperrt'?'!':'?'}</div><div class="uinfo"><div class="uname">${esc(x.autor_name||x.user_id||'anonym')}</div><div class="umeta">${esc(x.grund)} · ${esc(x.aktion)} · ${esc(x.erstellt_von)} · ${ago(x.created_at)}</div></div>${x.aktion==='gesperrt'?`<button class="btn btn-ghost" onclick="unblock('${x.id}')">entsperren</button>`:''}</div>`).join(''):'<div class="empty">Niemer gsperrt.</div>';}
-  catch(e){document.getElementById('usr-blocked').innerHTML='<div class="setup"><div class="st">Tabelle fehlt</div><p>user_sperren via setup.sql anlegen.</p></div>';}
+/* ═══ KONTROLLE (SP_KONTROLLE v1): User, Akte, Meldungen, Suche ═══ */
+let USR=[],usrF='alle',usrOk=null,MELD=[],meldF='offen',CUR_A=null;
+async function rpc(n,b){const r=await fetch(SU+'/rest/v1/rpc/'+n,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(b||{})});let j=null;try{j=await r.json();}catch(e){}if(!r.ok)throw new Error((j&&j.message)||('Fehler '+r.status));return j;}
+const userName=id=>{const u=USR.find(x=>x.auth_id===id);return u?u.name:'';};
+const istBot=u=>!u.ich&&!u.sperre&&!u.zettel_total&&!u.nachrichten&&/^[a-z]{4,}[-_][a-z0-9]{6,}$/i.test(u.name||'');
+const vor=ts=>{if(!ts)return 'noch nie';const d=Math.floor((Date.now()-new Date(ts))/864e5);return d<1?'heute':d===1?'gestern':d<60?'vor '+d+' Tagen':'am '+new Date(ts).toLocaleDateString('de-CH');};
+const seit=ts=>ts?new Date(ts).toLocaleDateString('de-CH'):'unbekannt';
+async function loadUsers(){
+  try{USR=await rpc('sp_user_liste')||[];usrOk=true;}catch(e){usrOk=/404|not find|schema cache/i.test(e.message)?false:e.message;USR=[];}
+  const neu=USR.filter(u=>Date.now()-new Date(u.created_at)<7*864e5).length,sp=USR.filter(u=>u.sperre).length;
+  document.getElementById('kp-user').textContent=usrOk===true?USR.filter(u=>u.auth_id).length:'–';document.getElementById('kp-user-s').textContent=usrOk===true?neu+' neu in 7 Tagen'+(sp?' · '+sp+' gesperrt':''):'SQL fehlt noch';
+  renderUsers();renderAttention();
 }
-async function unblock(id){if(!confirm('User entsperren (Eintrag entfernen)?'))return;const r=await fetch(SU+'/rest/v1/user_sperren?id=eq.'+id,{method:'DELETE',headers:H});if(r.ok){toast('Entsperrt','ok');audit('user entsperrt','user_sperren',id,'');usrLoaded=false;loadUsers();}else toast('Fehler — RLS (delete)?');}
+function uBadges(u){return (u.ich?'<span class="b blau">Du</span>':'')+(u.sperre?'<span class="b rot">Gesperrt'+(u.sperre.bis?' bis '+seit(u.sperre.bis):'')+'</span>':'')+(u.offene_meldungen?'<span class="b rot">'+u.offene_meldungen+' offene Meldung'+(u.offene_meldungen>1?'en':'')+'</span>':'')+(u.warnungen?'<span class="b gelb">'+u.warnungen+'× verwarnt</span>':'')+(u.bestellungen?'<span class="b gruen">Kunde</span>':'')+(!u.auth_id?'<span class="b">Altes Profil ohne Konto</span>':!u.bestaetigt?'<span class="b">E-Mail nicht bestätigt</span>':'')+(istBot(u)?'<span class="b gelb">Vielleicht ein Bot</span>':'');}
+const UF={alle:['Alle',()=>true],neu:['Neu',u=>Date.now()-new Date(u.created_at)<7*864e5],gemeldet:['Gemeldet',u=>+u.meldungen>0],gesperrt:['Gesperrt',u=>!!u.sperre],verdacht:['Verdächtig',u=>istBot(u)||!u.auth_id||!u.bestaetigt]};
+function renderUsers(){
+  const f=document.getElementById('usr-filter'),el=document.getElementById('usr-list');if(!el)return;
+  if(usrOk!==true){f.innerHTML='';el.innerHTML='<div class="setup"><div class="st">'+(usrOk===false?'EIN SCHRITT FEHLT':'FEHLER')+'</div><p>'+(usrOk===false?'Führe zuerst <b>1_zentrale_kontrolle.sql</b> in Supabase aus. Danach siehst du hier alle User.':esc(usrOk||'Lade …'))+'</p></div>';return;}
+  f.innerHTML=Object.keys(UF).map(k=>'<div class="chip'+(k===usrF?' active':'')+'" role="button" tabindex="0" onclick="usrF=\''+k+'\';renderUsers()">'+UF[k][0]+' '+USR.filter(UF[k][1]).length+'</div>').join('');
+  const q=document.getElementById('usr-q').value.trim().toLowerCase(),L=USR.filter(UF[usrF][1]).filter(u=>!q||(u.name+' '+(u.email||'')+' kreis '+(u.kreis||'')).toLowerCase().includes(q));
+  el.innerHTML=L.length?L.slice(0,300).map(uZeile).join('')+(L.length>300?'<div class="note">Es gibt noch '+(L.length-300)+' mehr. Nutze die Suche.</div>':''):'<div class="empty">Niemand gefunden.</div>';
+}
+const uZeile=u=>'<button class="urow" type="button" onclick="akte(\''+(u.auth_id||u.profil_id)+'\')"><span class="uava">'+esc((u.name||'?')[0].toUpperCase())+'</span><span class="uinfo"><span class="uname">'+esc(u.name)+uBadges(u)+'</span><span class="umeta" style="display:block">'+esc(u.email||'keine E-Mail')+' · zuletzt da '+vor(u.last_sign_in_at)+'<span class="weg"> · '+u.zettel+' Zettel · '+u.nachrichten+' Nachrichten</span></span></span><span class="pf">›</span></button>';
+
+/* Akte: alles über eine Person */
+async function akte(id){
+  const u=USR.find(x=>x.auth_id===id||x.profil_id===id);if(!u)return toast(usrOk===true?'Diesen User gibt es nicht mehr.':'Zuerst das SQL ausführen.');
+  CUR_A=id;const a=u.auth_id,Z=TQ.filter(x=>x.user_id===a),M=MELD.filter(x=>x.gegen_user===a),el=document.getElementById('akte'),inn=document.getElementById('akte-in');
+  const zeile=(t,k)=>'<div class="ak-l"><span>'+t+'</span>'+(k||'')+'</div>';
+  const knopf=(kl,fn,t,sub)=>'<button class="btn '+kl+'" type="button" onclick="'+fn+'"><span>'+t+'<small>'+sub+'</small></span></button>';
+  let h='<button class="blatt-x" type="button" aria-label="Schliessen" onclick="akteZu()">×</button><div class="ak-n bc">'+esc(u.name)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+uBadges(u)+'</div>'
+    +'<div class="note" style="font-size:15px">'+esc(u.email||'Keine E-Mail')+'<br>Dabei seit '+seit(u.created_at)+' · zuletzt da '+vor(u.last_sign_in_at)+(u.kreis?' · Kreis '+u.kreis:'')+'</div>'
+    +(u.sperre?'<div class="hinweis"><b>Gesperrt '+(u.sperre.bis?'bis '+seit(u.sperre.bis):'ohne Ende')+'.</b> Grund: '+esc(u.sperre.grund)+'. Zettel sind unsichtbar, Schreiben geht nicht.</div>':'')
+    +'<div class="ak-z"><div><b>'+u.zettel+'</b>Zettel am Brett</div><div><b>'+u.anfragen+'</b>Anfragen</div><div><b>'+u.getauscht+'</b>Getauscht</div><div><b>'+u.nachrichten+'</b>Nachrichten</div><div><b style="'+(+u.meldungen?'color:#ff2d00':'')+'">'+u.meldungen+'</b>Meldungen</div><div><b>'+u.warnungen+'</b>Verwarnungen</div></div>';
+  h+='<div class="ak-h">WAS TUN?</div><div class="ak-k">';
+  if(u.ich)h+='<div class="note">Das bist du. Dein eigenes Konto ist hier geschützt.</div>';
+  else{
+    if(u.email)h+='<a class="btn" href="mailto:'+esc(u.email)+'"><span>E-Mail schreiben<small>Öffnet dein Mail-Programm</small></span></a>';
+    if(a&&u.profil_id&&!u.sperre)h+=knopf('btn-gold','warnDialog(\''+a+'\')','Verwarnen','Die Person sieht die Verwarnung im Dashboard');
+    if(a)h+=u.sperre?knopf('btn-ok','entsperren(\''+a+'\')','Entsperren','Alles geht wieder, die Zettel kommen zurück'):knopf('btn-block','sperrDialog(\''+a+'\')','Sperren','Kann nichts mehr schreiben. Jederzeit rückgängig');
+    if(a&&u.email)h+=knopf('btn-block','loeschDialog(\''+id+'\',true)','Rauswerfen','Konto löschen und diese E-Mail für immer aussperren');
+    h+=knopf('btn-no','loeschDialog(\''+id+'\',false)',a?'Konto löschen':'Altes Profil löschen',a?'Kann sich später neu anmelden':'Dazu gehört kein Konto mehr');
+  }
+  h+='</div>';
+  if(M.length)h+='<div class="ak-h">GEMELDETE CHATS</div>'+M.map(m=>zeile('<b>'+esc(m.grund)+'</b> · «'+esc(m.titel)+'»<br><span class="mut">'+(m.automatisch?'automatisch erkannt':'gemeldet von '+esc(m.von_name||'jemandem'))+' · '+vor(m.created_at)+(m.status==='erledigt'?' · erledigt':'')+'</span>','<button class="btn" onclick="akteZu();go(\'meld\')">Zeigen</button>')).join('');
+  h+='<div class="ak-h">ZETTEL</div>'+(Z.length?Z.map(x=>zeile('<b>'+esc(x.titel)+'</b><br><span class="mut">Kreis '+x.kreis+' · '+({live:'am Brett',reserviert:'reserviert',tuuscht:'getauscht',versteckt:'versteckt'}[x.status]||x.status)+(x.meldige?' · '+x.meldige+'× gemeldet':'')+'</span>',(x.status==='versteckt'?'<button class="btn btn-ok" onclick="tqFree(\''+x.id+'\')">Freigeben</button>':'<button class="btn" onclick="tqHide(\''+x.id+'\')">Verstecken</button>')+'<button class="btn btn-block" onclick="tqDel(\''+x.id+'\')">Löschen</button>')).join(''):'<div class="note">Keine Zettel.</div>');
+  h+='<div class="ak-h">VERLAUF</div><div id="ak-v"><div class="note">Lade …</div></div>';
+  inn.innerHTML=h;if(el.hidden){el.hidden=false;document.body.style.overflow='hidden';inn.scrollTop=0;inn.querySelector('.blatt-x').focus();}
+  let V=[];if(a)try{V=await sget('user_sperren?user_id=eq.'+a+'&order=created_at.desc&limit=50');}catch(e){}
+  if(CUR_A===id&&document.getElementById('ak-v'))document.getElementById('ak-v').innerHTML=V.length?V.map(v=>zeile('<b>'+(v.aktion==='gewarnt'?'Verwarnt':'Gesperrt'+(v.bis?' bis '+seit(v.bis):' ohne Ende'))+'</b> · '+esc(v.grund||'')+'<br><span class="mut">'+seit(v.created_at)+(v.aufgehoben_am?' · aufgehoben am '+seit(v.aufgehoben_am):'')+'</span>')).join(''):'<div class="note">Bisher keine Verwarnung und keine Sperre.</div>';
+}
+function akteZu(){CUR_A=null;document.getElementById('akte').hidden=true;document.body.style.overflow='';}
+document.getElementById('akte').addEventListener('click',e=>{if(e.target.id==='akte')akteZu();});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!document.getElementById('frage').hidden)frageZu();else if(!document.getElementById('akte').hidden)akteZu();else gsZu();});
+
+/* Ein Dialog für alles */
+let FR=null;
+function frage(o){FR=o;const el=document.getElementById('frage'),w=(n,W,v)=>'<div class="wahl" id="fr-'+n+'">'+W.map((x,i)=>'<div class="chip'+(x[0]===v?' active':'')+'" role="button" tabindex="0" data-v="'+esc(x[0])+'">'+esc(x[1])+'</div>').join('')+'</div>';
+  document.getElementById('frage-in').innerHTML='<h2 class="bc" id="fr-t">'+esc(o.titel)+'</h2>'+(o.text?'<p>'+o.text+'</p>':'')+(o.gruende?'<div class="fld"><label>Grund</label>'+w('grund',o.gruende.map(x=>[x,x]),o.gruende[0])+'</div>':'')+(o.dauer?'<div class="fld"><label>Wie lange?</label>'+w('dauer',[['7','7 Tage'],['30','30 Tage'],['','Ohne Ende']],'30')+'</div>':'')+(o.feld?'<div class="fld"><label for="fr-f">'+esc(o.feld)+'</label><textarea id="fr-f" rows="3" maxlength="300">'+esc(o.wert||'')+'</textarea></div>':'')+(o.wort?'<div class="fld"><label for="fr-w">Schreib '+o.wort+' zur Bestätigung</label><input type="text" id="fr-w" autocomplete="off" autocapitalize="characters"></div>':'')+'<p id="fr-e" role="alert" style="color:#ff8a70" hidden></p><div class="modal-actions"><button class="btn '+(o.rot?'btn-red':'btn-ok')+'" style="flex:1" id="fr-ok" type="button">'+esc(o.ok)+'</button><button class="btn" type="button" onclick="frageZu()">Abbrechen</button></div>';
+  el.hidden=false;el.querySelectorAll('.wahl .chip').forEach(c=>c.onclick=()=>{c.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');});
+  document.getElementById('fr-ok').onclick=async()=>{const b=document.getElementById('fr-ok'),e=document.getElementById('fr-e'),v=n=>{const c=document.querySelector('#fr-'+n+' .active');return c?c.dataset.v:null;};
+    if(o.wort&&document.getElementById('fr-w').value.trim().toUpperCase()!==o.wort){e.textContent='Schreib '+o.wort+' ins Feld, dann geht es weiter.';e.hidden=false;return;}
+    b.disabled=true;e.hidden=true;try{await o.tu({grund:v('grund'),dauer:v('dauer'),text:o.feld?document.getElementById('fr-f').value.trim():''});if(FR===o)frageZu();}catch(x){e.textContent=x.message||'Das hat nicht geklappt.';e.hidden=false;b.disabled=false;}};
+  (el.querySelector('textarea,input')||document.getElementById('fr-ok')).focus();}
+function frageZu(){FR=null;document.getElementById('frage').hidden=true;}
+const GRUENDE=['Belästigung','Drohung','Beleidigung oder Hass','Betrug oder Geld verlangt','Verbotene Sachen','Spam oder Werbung'];
+async function danach(id){await loadUsers();await loadMeld();if(CUR_A){if(USR.some(x=>x.auth_id===CUR_A||x.profil_id===CUR_A))akte(CUR_A);else akteZu();}}
+function sperrDialog(id,name,extra){const u=USR.find(x=>x.auth_id===id||x.profil_id===id),n=u?u.name:name;
+  frage({titel:'«'+n+'» sperren?',text:'Die Person kann nichts mehr aufhängen, anfragen oder schreiben. Ihre Zettel sind sofort unsichtbar. Sie sieht den Grund und kann dir schreiben.',gruende:GRUENDE,dauer:1,ok:'Sperren',rot:1,tu:async v=>{await rpc('sp_user_sperren',{p_user:id,p_grund:v.grund,p_tage:v.dauer?+v.dauer:null});audit('User gesperrt','users',id,n+' · '+v.grund+' · '+(v.dauer?v.dauer+' Tage':'ohne Ende'));toast('Gesperrt');if(extra)await extra();await danach();}});}
+function entsperren(id){const n=userName(id);frage({titel:'«'+n+'» entsperren?',text:'Die Person kann sofort wieder alles nutzen, und ihre Zettel sind wieder am Brett.',ok:'Entsperren',tu:async()=>{await rpc('sp_user_entsperren',{p_user:id});audit('User entsperrt','users',id,n);toast('Entsperrt','ok');await danach();}});}
+function warnDialog(id){const n=userName(id);frage({titel:'«'+n+'» verwarnen',text:'Die Person sieht deinen Text in ihrem Dashboard. Sonst ändert sich nichts.',feld:'Dein Text',wert:'Bitte halte dich an die Regeln von Stadtpuls. Beim nächsten Mal sperren wir dein Konto.',ok:'Verwarnung schicken',tu:async v=>{await rpc('sp_user_warnen',{p_user:id,p_text:v.text});audit('User verwarnt','users',id,n);toast('Verwarnt','ok');await danach();}});}
+function loeschDialog(id,raus){const u=USR.find(x=>x.auth_id===id||x.profil_id===id),n=u?u.name:'';
+  frage({titel:raus?'«'+n+'» rauswerfen?':'«'+n+'» löschen?',text:'Konto, Zettel, Anfragen und Nachrichten sind <b>endgültig weg</b>. Das kann niemand rückgängig machen.'+(raus?' Mit dieser E-Mail kann sich die Person nicht mehr neu anmelden.':'')+(u&&u.bestellungen?'<br><br><b style="color:#ffb020">Achtung, Kunde:</b> Es gibt '+u.bestellungen+' Bestellung'+(u.bestellungen>1?'en':'')+' mit dieser E-Mail. Die Bestellungen bleiben für die Buchhaltung erhalten.':'')+'<br><br>Nur Ärger mit der Person? Dann ist Sperren meistens besser.',wort:'LÖSCHEN',ok:raus?'Endgültig rauswerfen':'Endgültig löschen',rot:1,
+    tu:async()=>{await rpc('sp_user_loeschen',{p_user:id,p_bestaetigung:'LÖSCHEN',p_aussperren:!!raus});if(u&&u.auth_id)fotosWeg(u.auth_id);audit(raus?'User rausgeworfen':'User gelöscht','users',id,'');toast(raus?'Rausgeworfen':'Gelöscht','ok');await tqCount();await danach();}});}
+async function fotosWeg(uid){try{const {data}=await sb.storage.from('tausch').list(uid,{limit:200});if(data&&data.length)await sb.storage.from('tausch').remove(data.map(f=>uid+'/'+f.name));}catch(e){}}
+async function fotoWeg(url){const p='/storage/v1/object/public/tausch/',i=String(url||'').indexOf(p);if(i>-1)try{await sb.storage.from('tausch').remove([decodeURIComponent(url.slice(i+p.length))]);}catch(e){}}
+
+/* Meldungen: gemeldete Chats und gemeldete Zettel */
+async function loadMeld(){try{MELD=await rpc('sp_meldungen_liste')||[];}catch(e){MELD=[];}meldZahl();renderMeld();renderAttention();}
+const gemZettel=()=>TQ.filter(x=>(x.meldige||0)>0);
+function meldZahl(){const n=MELD.filter(x=>x.status==='offen').length+gemZettel().filter(x=>x.status!=='versteckt').length;setCnt('t-meld',n,'alert');}
+function meldFilter(f,el){meldF=f;document.querySelectorAll('#meld-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderMeld();}
+function renderMeld(){const el=document.getElementById('meld-list');if(!el)return;
+  const C=MELD.filter(x=>x.status===meldF).map(m=>'<div class="mrow v-bad" id="md-'+m.id+'"><div class="mrow-top"><div><div class="mrow-src">CHAT · '+(m.automatisch?'AUTOMATISCH ERKANNT':'GEMELDET VON '+esc((m.von_name||'jemandem').toUpperCase()))+'</div><div class="anf-name">'+esc(m.gegen_name)+': '+esc(m.grund)+'</div><div class="mrow-meta">Zettel «'+esc(m.titel)+'» · '+vor(m.created_at)+'</div></div>'+(m.gesperrt?'<span class="b rot">Gesperrt</span>':'')+'</div><div class="mrow-actions"><button class="btn btn-ok" onclick="chatZeigen(\''+m.id+'\')">Gespräch lesen</button><button class="btn" onclick="akte(\''+m.gegen_user+'\')">'+esc(m.gegen_name)+' öffnen</button>'+(m.gesperrt?'':'<button class="btn btn-block" onclick="sperrDialog(\''+m.gegen_user+'\')">Sperren</button>')+(m.status==='offen'?'<button class="btn" onclick="meldFertig(\''+m.id+'\')">Erledigt</button>':'')+'</div><div class="cht-w"></div></div>');
+  const Zt=gemZettel().filter(x=>(meldF==='offen')===(x.status!=='versteckt'||x.meldige>=3)).map(x=>'<div class="mrow v-warn"><div class="mrow-src">ZETTEL · '+x.meldige+'× GEMELDET'+(x.status==='versteckt'?' · VERSTECKT':'')+'</div><div class="anf-name">'+esc(x.titel)+'</div><div class="mrow-meta">von '+esc(userName(x.user_id)||x.name)+((TQM[x.id]||[]).length?' · '+TQM[x.id].map(g=>esc(g.grund||'ohne Grund')).join(', '):'')+'</div><div class="mrow-actions"><button class="btn btn-ok" onclick="tqOk(\''+x.id+'\')">Ist in Ordnung</button>'+(x.status==='versteckt'?'':'<button class="btn btn-no" onclick="tqHide(\''+x.id+'\')">Verstecken</button>')+'<button class="btn btn-block" onclick="tqDel(\''+x.id+'\')">Löschen</button><button class="btn" onclick="akte(\''+x.user_id+'\')">User öffnen</button></div></div>');
+  el.innerHTML=(C.join('')+Zt.join(''))||'<div class="calm">'+ico('check','#c8ff00')+'<span>'+(meldF==='offen'?'Nichts gemeldet. Alles sauber.':'Noch nichts erledigt.')+'</span></div>';}
+async function chatZeigen(id){const w=document.querySelector('#md-'+id+' .cht-w');if(w.innerHTML){w.innerHTML='';return;}w.innerHTML='<div class="note">Lade …</div>';
+  try{const m=MELD.find(x=>x.id===id),M=await rpc('sp_chat_lesen',{p_meldung:id});w.innerHTML='<div class="cht">'+M.map(n=>'<div class="'+(n.von===m.gegen_user?'g ':'')+(n.treffer?'t':'')+'">'+esc(n.text)+'<small>'+esc(n.name)+' · '+new Date(n.zeit).toLocaleString('de-CH',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+(n.treffer?' · '+esc(n.treffer):'')+'</small></div>').join('')+'</div><div class="note">Rot umrandet ist, was das System erkannt hat. Dass du den Chat gelesen hast, steht im Protokoll.</div>';}catch(e){w.innerHTML='<div class="note">'+esc(e.message)+'</div>';}}
+async function meldFertig(id){try{await rpc('sp_meldung_erledigt',{p_id:id});audit('Meldung erledigt','sp_chat_meldungen',id,'');toast('Erledigt','ok');loadMeld();}catch(e){toast(e.message);}}
+async function tqOk(id){const x=TQ.find(v=>v.id===id);if(await tqPatch(id,{status:'live',meldige:0})){audit('Zettel geprüft, in Ordnung','tausch_inserate',id,(x&&x.titel)||'');toast('Bleibt am Brett','ok');await tqCount();renderMeld();}else toast('Das hat nicht geklappt.');}
+
+/* Suche über alles */
+let gsT;
+function gsZu(){document.getElementById('gs-res').hidden=true;}
+function gSuche(){clearTimeout(gsT);const q=document.getElementById('gs').value.trim(),el=document.getElementById('gs-res');if(q.length<2)return gsZu();
+  gsT=setTimeout(async()=>{const l=q.toLowerCase(),grp=(t,A)=>A.length?'<div class="gr-h">'+t+'</div>'+A.join(''):'',zl=(fn,t,s)=>'<button class="gr" type="button" onclick="gsZu();'+fn+'">'+esc(t)+'<small>'+esc(s)+'</small></button>';
+    const U=USR.filter(u=>(u.name+' '+(u.email||'')).toLowerCase().includes(l)).slice(0,6).map(u=>zl("akte('"+(u.auth_id||u.profil_id)+"')",u.name,u.email||''));
+    const Zt=TQ.filter(x=>((x.titel||'')+' '+(x.name||'')).toLowerCase().includes(l)).slice(0,6).map(x=>zl("go('tuuschi');tqSuch('"+x.id+"')",x.titel,x.name+', Kreis '+x.kreis));
+    let Lk=[];try{Lk=(await sget('locations?select=id,name,kategorie,kreis&name=ilike.*'+encodeURIComponent(q.replace(/[*,()%]/g,' '))+'*&limit=8')).map(x=>zl("window.open('/"+profilPage(x.kategorie)+"?id="+x.id+"','_blank','noopener')",x.name,(x.kategorie||'')+(x.kreis?', Kreis '+x.kreis:'')));}catch(e){}
+    if(document.getElementById('gs').value.trim()!==q)return;el.innerHTML=(grp('USER',U)+grp('ZETTEL',Zt)+grp('LOKALE',Lk))||'<div class="gr-h" style="padding-bottom:14px">NICHTS GEFUNDEN</div>';el.hidden=false;},250);}
+document.addEventListener('click',e=>{if(!e.target.closest('.gsuche'))gsZu();});
+function tqSuch(id){const x=TQ.find(v=>v.id===id);tqF='alli';document.querySelectorAll('#tq-filter .chip').forEach((c,i,a)=>c.classList.toggle('active',i===a.length-1));document.getElementById('tq-q').value=x?x.titel:'';renderTQ();}
 
 /* INHALTE */
 let inhLoaded=false;
@@ -994,24 +1127,24 @@ function renderNewsMod(){
   const el=document.getElementById('news-list');if(!el)return;
   if(TBL['news_stories']===false){el.innerHTML=`<div class="setup"><div class="st">Tabelle fehlt</div><p>news_stories via news_stories_schema.sql anlegen.</p></div>`;return;}
   const list=NEWS.filter(n=>n.status===newsF);
-  if(!list.length){el.innerHTML=`<div class="empty">${newsF==='pruefig'?'Kei wartendi Biiträg.':'Nüt in dere Uswahl.'}</div>`;return;}
+  if(!list.length){el.innerHTML=`<div class="empty">${newsF==='pruefig'?'Keine wartenden Beiträge.':'Nichts in dieser Auswahl.'}</div>`;return;}
   el.innerHTML=list.map(n=>{
     const v=n.status==='live'?'v-ok':n.status==='gsperrt'?'v-bad':'v-wait';
-    const badge=n.status==='live'?'<span class="kibadge ok">Live</span>':n.status==='gsperrt'?'<span class="kibadge bad">Gsperrt</span>':'<span class="kibadge wait">Wartend</span>';
+    const badge=n.status==='live'?'<span class="kibadge ok">Live</span>':n.status==='gsperrt'?'<span class="kibadge bad">Abgelehnt</span>':'<span class="kibadge wait">Wartend</span>';
     return `<div class="mrow ${v}"><div class="mrow-top"><div><div class="mrow-src">KREIS ${n.kreis||'?'} · ${esc(n.kategorie||'Quartier')}</div><div class="mrow-meta">${esc(n.autor||n.autor_id||'anonym')} · ${ago(n.created_at)}</div></div>${badge}</div>
       <div class="mrow-text"><b>${esc(n.titel||'(kein Titel)')}</b><br>${esc(n.teaser||n.inhalt||'')}</div>
       <div class="mrow-actions">
-        ${n.status!=='live'?`<button class="btn btn-ok" onclick="newsAct('${n.id}','live')">✓ Freischalte</button>`:''}
-        ${n.status!=='gsperrt'?`<button class="btn btn-no" onclick="newsAct('${n.id}','gsperrt')">Ablehne</button>`:''}
-        ${n.status!=='pruefig'?`<button class="btn btn-ghost" onclick="newsAct('${n.id}','pruefig')">↩ Zrugg zu wartend</button>`:''}
-        ${n.autor_id?`<button class="btn btn-block" onclick="newsBlock('${n.id}','${esc(n.autor_id)}','${esc((n.autor||'')+'')}')">User sperre</button>`:''}
-        <button class="btn btn-block" onclick="newsDelete('${n.id}')">Lösche</button>
+        ${n.status!=='live'?`<button class="btn btn-ok" onclick="newsAct('${n.id}','live')">Freischalten</button>`:''}
+        ${n.status!=='gsperrt'?`<button class="btn btn-no" onclick="newsAct('${n.id}','gsperrt')">Ablehnen</button>`:''}
+        ${n.status!=='pruefig'?`<button class="btn btn-ghost" onclick="newsAct('${n.id}','pruefig')">Zurück zu wartend</button>`:''}
+        ${n.autor_id?`<button class="btn btn-block" onclick="newsBlock('${n.id}','${esc(n.autor_id)}','${esc((n.autor||'')+'')}')">User sperren</button>`:''}
+        <button class="btn btn-block" onclick="newsDelete('${n.id}')">Löschen</button>
       </div></div>`;
   }).join('');
 }
-async function newsAct(id,st){const b={status:st};if(st==='live')b.published_at=new Date().toISOString();const ok=await spatch('news_stories',id,b);if(ok){toast(st==='live'?'Freigschalte — live!':st==='gsperrt'?'Gsperrt':'Zrugg gsetzt',st==='live'?'ok':'');audit('news '+st,'news_stories',id,'');const n=NEWS.find(x=>x.id==id);if(n)n.status=st;loadNewsMod();}else toast('Fehler — news_operator_update-Policy fehlt (SQL)?');}
-async function newsBlock(id,uid,autor){if(!confirm('User sperre? Beitrag wird gsperrt, User informiert.'))return;await spatch('news_stories',id,{status:'gsperrt'});const ok=await spost('user_sperren',{user_id:uid||null,autor_name:autor||null,grund:'news-moderation',aktion:'gesperrt',quelle_typ:'news',quelle_id:id,erstellt_von:'operator'});if(uid)await spost('notifications',{user_id:uid,typ:'sperre',titel:'Konto gsperrt',text:'Din News-Biitrag verstosst gäge d Stadtpuls-Regle. Din Konto isch gsperrt.'});audit('user gsperrt (news)','news_stories',id,autor);toast(ok?'User gsperrt':'user_sperren fehlt');loadNewsMod();}
-async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitrag »'+((n&&n.titel)||'')+'« ändgültig lösche? Cha nöd rückgängig gmacht werde.'))return;const r=await fetch(SU+'/rest/v1/news_stories?id=eq.'+id,{method:'DELETE',headers:H});if(r.ok){toast('Glöscht','ok');audit('news glöscht','news_stories',id,(n&&n.titel)||'');NEWS=NEWS.filter(x=>x.id!=id);setCnt('t-news',NEWS.filter(x=>x.status==='pruefig').length,NEWS.some(x=>x.status==='pruefig')?'alert':'');renderNewsMod();}else toast('Fehler — Lösch-Policy fehlt (SQL)?');}
+async function newsAct(id,st){const b={status:st};if(st==='live')b.published_at=new Date().toISOString();const ok=await spatch('news_stories',id,b);if(ok){toast(st==='live'?'Freigeschaltet, ist live':st==='gsperrt'?'Abgelehnt':'Zurückgesetzt',st==='live'?'ok':'');audit('news '+st,'news_stories',id,'');const n=NEWS.find(x=>x.id==id);if(n)n.status=st;loadNewsMod();}else toast('Fehler — news_operator_update-Policy fehlt (SQL)?');}
+async function newsBlock(id,uid,autor){sperrDialog(uid,autor||'User',async()=>{await spatch('news_stories',id,{status:'gsperrt'});loadNewsMod();});}
+async function newsDelete(id){const n=NEWS.find(x=>x.id==id);if(!confirm('Beitrag »'+((n&&n.titel)||'')+'« endgültig löschen? Das geht nicht rückgängig.'))return;const r=await fetch(SU+'/rest/v1/news_stories?id=eq.'+id,{method:'DELETE',headers:H});if(r.ok){toast('Gelöscht','ok');audit('News gelöscht','news_stories',id,(n&&n.titel)||'');NEWS=NEWS.filter(x=>x.id!=id);setCnt('t-news',NEWS.filter(x=>x.status==='pruefig').length,NEWS.some(x=>x.status==='pruefig')?'alert':'');renderNewsMod();}else toast('Fehler — Lösch-Policy fehlt (SQL)?');}
 /* ═══════════════════════════════════════════════════════════ */
 function setCnt(id,n,cls){const c='cnt'+(n?((cls?' '+cls:'')):' zero');const e=document.getElementById(id);if(e){e.textContent=n||'';e.className=c;}document.querySelectorAll('[data-cnt="'+id+'"]').forEach(x=>{x.textContent=n||'';x.className=c;});if(typeof renderSub==='function')renderSub();if(id!=='t-hut'&&typeof renderAttention==='function')renderAttention();}
 
@@ -1047,8 +1180,8 @@ function diffRow(lab,ov,nv,full){
 }
 function editDiff(r){
   const o=EDIT_OLD[r.location_id];
-  if(!o)return '<div class="ediff ediff-none">Kei Vergliich möglich (alts Profil nöd gfunde).</div>';
-  const F=[['name','Name'],['kategorie','Sparte'],['subkategorie','Unterkat.'],['adresse','Adräss'],['plz','PLZ'],['kreis','Kreis'],['stadt','Stadt'],['telefon','Telefon'],['email','E-Mail'],['website','Website'],['beschreibung','Beschrieb']];
+  if(!o)return '<div class="ediff ediff-none">Kein Vergleich möglich (altes Profil nicht gefunden).</div>';
+  const F=[['name','Name'],['kategorie','Sparte'],['subkategorie','Unterkat.'],['adresse','Adresse'],['plz','PLZ'],['kreis','Kreis'],['stadt','Stadt'],['telefon','Telefon'],['email','E-Mail'],['website','Website'],['beschreibung','Beschreibung']];
   const rows=[];
   F.forEach(function(p){
     const k=p[0],lab=p[1];
@@ -1058,10 +1191,10 @@ function editDiff(r){
   });
   const noz=JSON.stringify(r.oeffnungszeiten||[]);
   const ooArr=Array.isArray(o.oeffnungszeiten)?o.oeffnungszeiten:(o.oeffnungszeiten?[o.oeffnungszeiten]:[]);
-  if(noz!==JSON.stringify(ooArr))rows.push(diffRow('Öffnigsziite',fmtOz(ooArr),fmtOz(r.oeffnungszeiten),true));
-  if((r.bild_url||'')!==(o.bild_url||''))rows.push(diffRow('Bild',o.bild_url?'(bestehend)':'(kes)',r.bild_url?'(neus Bild)':'(kes)'));
-  if(!rows.length)return '<div class="ediff ediff-none">Kei Fäld gänderet (nur neu iigreicht).</div>';
-  return '<div class="ediff"><div class="ediff-h">Gänderet ('+rows.length+')</div>'+rows.join('')+'</div>';
+  if(noz!==JSON.stringify(ooArr))rows.push(diffRow('Öffnungszeiten',fmtOz(ooArr),fmtOz(r.oeffnungszeiten),true));
+  if((r.bild_url||'')!==(o.bild_url||''))rows.push(diffRow('Bild',o.bild_url?'(bestehend)':'(keines)',r.bild_url?'(neues Bild)':'(keines)'));
+  if(!rows.length)return '<div class="ediff ediff-none">Kein Feld geändert (nur neu eingereicht).</div>';
+  return '<div class="ediff"><div class="ediff-h">Geändert ('+rows.length+')</div>'+rows.join('')+'</div>';
 }
 function profilPage(kat){const k=(kat||'').toLowerCase();if(k.indexOf('shop')>-1)return'shopping-profil.html';if(k.indexOf('kultur')>-1)return'kultur-profil.html';if(k.indexOf('nacht')>-1)return'nachtleben-profil.html';return'gastro-profil.html';}
 function freeFilter(f,el){freeF=f;document.querySelectorAll('#free-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderFree();}
@@ -1070,13 +1203,13 @@ function renderFree(){
   const el=document.getElementById('free-list');if(!el)return;
   if(freeF==='pro'){if(window.spProList)spProList(el);return;}
   if(freeF==='profil'){
-    if(!SSP.length){el.innerHTML='<div class="empty">Kei wartendi Profil.</div>';return;}
+    if(!SSP.length){el.innerHTML='<div class="empty">Keine wartenden Profile.</div>';return;}
     el.innerHTML=SSP.map(renderProfilCard).join('');
   }else if(freeF==='event'){
-    if(!SSE.length){el.innerHTML='<div class="empty">Kei wartendi Events.</div>';return;}
+    if(!SSE.length){el.innerHTML='<div class="empty">Keine wartenden Events.</div>';return;}
     el.innerHTML=SSE.map(renderEventCard).join('');
   }else{
-    if(!SSEDIT.length){el.innerHTML='<div class="empty">Kei wartendi Änderige.</div>';return;}
+    if(!SSEDIT.length){el.innerHTML='<div class="empty">Keine wartenden Änderungen.</div>';return;}
     el.innerHTML=SSEDIT.map(renderEditCard).join('');
   }
 }
@@ -1086,15 +1219,15 @@ function renderEditCard(r){
   const kon=[r.telefon?('Tel. '+esc(r.telefon)):'',r.email?esc(r.email):'',r.website?esc(r.website):''].filter(Boolean).join(' · ');
   const lbl=esc((r.name||'').replace(/'/g,'’'));
   const link=profilPage(r.kategorie)+'?id='+esc(r.location_id||'');
-  return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">ÄNDERIG · ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${ago(r.created_at)} · ersetzt bestehends Profil</div></div><span class="kibadge warn">Änderig</span></div>
+  return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">ÄNDERUNG · ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${ago(r.created_at)} · ersetzt das bestehende Profil</div></div><span class="kibadge warn">Änderung</span></div>
     <div class="mrow-text"><b>${esc(r.name||'')}</b><br>${adr}<br>${esc(r.beschreibung||'')}${kon?('<br>'+kon):''}</div>
     ${img}
     ${editDiff(r)}
     ${window.spProEditBlock?spProEditBlock(r):''}
-    <div class="ki-reason">${kontaktLine(r)} · <a href="/${link}" target="_blank" rel="noopener" style="color:#00f5ff">alts Profil vergliche ↗</a></div>
+    <div class="ki-reason">${kontaktLine(r)} · <a href="/${link}" target="_blank" rel="noopener" style="color:#00f5ff">Altes Profil ansehen</a></div>
     <div class="mrow-actions">
-      <button class="btn btn-ok" onclick="ssAct('edit','${r.id}','live','${lbl}')">✓ Übernäh → live</button>
-      <button class="btn btn-no" onclick="ssAct('edit','${r.id}','abglehnt','${lbl}')">Ablehne</button>
+      <button class="btn btn-ok" onclick="ssAct('edit','${r.id}','live','${lbl}')">Übernehmen, geht live</button>
+      <button class="btn btn-no" onclick="ssAct('edit','${r.id}','abglehnt','${lbl}')">Ablehnen</button>
     </div></div>`;
 }
 function renderProfilCard(r){
@@ -1108,126 +1241,113 @@ function renderProfilCard(r){
     ${window.spProEditBlock?spProEditBlock(r):''}
     <div class="ki-reason">${kontaktLine(r)}</div>
     <div class="mrow-actions">
-      <button class="btn btn-ok" onclick="ssAct('profil','${r.id}','live','${lbl}')">✓ Freischalte → live</button>
-      <button class="btn btn-no" onclick="ssAct('profil','${r.id}','abglehnt','${lbl}')">Ablehne</button>
+      <button class="btn btn-ok" onclick="ssAct('profil','${r.id}','live','${lbl}')">Freischalten, geht live</button>
+      <button class="btn btn-no" onclick="ssAct('profil','${r.id}','abglehnt','${lbl}')">Ablehnen</button>
     </div></div>`;
 }
 function renderEventCard(r){
   const img=r.bild_url?`<img src="${esc(r.bild_url)}" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:8px 0">`:'';
   const when=esc([r.datum_start,r.uhrzeit_start].filter(Boolean).join(' '))+(r.datum_ende?(' – '+esc([r.datum_ende,r.uhrzeit_ende].filter(Boolean).join(' '))):'');
   const paid=!!r.push_stufe||(r.budget&&r.budget!=='Gratis');
-  const fd=d=>d?String(d).split('-').reverse().slice(0,2).join('.')+'.':'';const badge=r.push_stufe?`<span class="kibadge warn">${esc({hervor:'Hervorghobe',top:'Top-Event',mega:'Mega-Event'}[r.push_stufe]||r.push_stufe)} · ${fd(r.push_von)}–${fd(r.push_bis)} · CHF ${r.preis_chf||0} · ${r.bezahlt?'zahlt':'offe'}</span>`:paid?`<span class="kibadge warn">${esc(r.budget)} · ${r.push_wochen||1} Wuche · CHF ${r.preis_chf||0}</span>`:'<span class="kibadge wait">Gratis · wartend</span>';
-  const age=r.alterslimit&&r.alterslimit!=='Alli Alter'?(' · <b style="color:#ff2d00">'+esc(r.alterslimit)+'</b>'):'';
+  const fd=d=>d?String(d).split('-').reverse().slice(0,2).join('.')+'.':'';const badge=r.push_stufe?`<span class="kibadge warn">${esc({hervor:'Hervorghobe',top:'Top-Event',mega:'Mega-Event'}[r.push_stufe]||r.push_stufe)} · ${fd(r.push_von)}–${fd(r.push_bis)} · CHF ${r.preis_chf||0} · ${r.bezahlt?'bezahlt':'offen'}</span>`:paid?`<span class="kibadge warn">${esc(r.budget)} · ${r.push_wochen||1} Wuche · CHF ${r.preis_chf||0}</span>`:'<span class="kibadge wait">Gratis · wartend</span>';
+  const age=r.alterslimit&&r.alterslimit!=='Alle Altersgruppen'?(' · <b style="color:#ff2d00">'+esc(r.alterslimit)+'</b>'):'';
   const lbl=esc((r.titel||'').replace(/'/g,'’'));
   return `<div class="mrow v-wait"><div class="mrow-top"><div><div class="mrow-src">EVENT · ${esc(r.kategorie||'')} · Kreis ${r.kreis||'?'}</div><div class="mrow-meta">${when} · ${ago(r.created_at)}</div></div>${badge}</div>
     <div class="mrow-text"><b>${esc(r.titel||'(kein Titel)')}</b>${r.veranstalter?(' · '+esc(r.veranstalter)):''}<br>${esc([r.adresse,r.plz].filter(Boolean).join(', '))}${age}${r.eintritt?(' · '+esc(r.eintritt)):''}<br>${esc(r.beschreibung||'')}</div>
     ${img}
-    <div class="ki-reason">${kontaktLine(r)}${paid?' · Push wird bim Freischalte automatisch aktiviert · Rechnig separat':''}</div>
+    <div class="ki-reason">${kontaktLine(r)}${paid?' · Der Push startet beim Freischalten von selbst · Rechnung separat':''}</div>
     <div class="mrow-actions">
-      <button class="btn btn-ok" onclick="ssAct('event','${r.id}','live','${lbl}')">✓ Freischalte → live</button>
-      <button class="btn btn-no" onclick="ssAct('event','${r.id}','abglehnt','${lbl}')">Ablehne</button>
+      <button class="btn btn-ok" onclick="ssAct('event','${r.id}','live','${lbl}')">Freischalten, geht live</button>
+      <button class="btn btn-no" onclick="ssAct('event','${r.id}','abglehnt','${lbl}')">Ablehnen</button>
     </div></div>`;
 }
 async function ssAct(type,id,action,label){
-  if(action==='live'&&!confirm((type==='profil'?'Profil':'Event')+' »'+label+'« live schalte?'))return;
-  if(action==='abglehnt'&&!confirm('»'+label+'« ablehne?'))return;
+  if(action==='live'&&!confirm((type==='profil'?'Profil':'Event')+' »'+label+'« live schalten?'))return;
+  if(action==='abglehnt'&&!confirm('»'+label+'« ablehnen?'))return;
   const fn=type==='profil'?'stadtpuls_ss_profil_action':type==='event'?'stadtpuls_ss_event_action':'stadtpuls_ss_edit_action';
   const tbl=type==='profil'?'self_serve_profile':type==='event'?'self_serve_event':'self_serve_edit';
   try{
     const r=await fetch(SU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_action:action})});
-    if(r.ok){if(action==='live'&&type==='edit'&&window.spProAfterLive)await spProAfterLive(id);toast(action==='live'?'Freigschalte — live!':'Abglehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,tbl,id,label);loadFree();loadVerkauf();}
+    if(r.ok){if(action==='live'&&type==='edit'&&window.spProAfterLive)await spProAfterLive(id);toast(action==='live'?'Freigeschaltet, ist live':'Abgelehnt',action==='live'?'ok':'');audit('self-serve '+type+' '+action,tbl,id,label);loadFree();loadVerkauf();}
     else{let m='';try{m=(await r.json()).message||'';}catch(e){}toast('Fehler: '+(m||('http '+r.status)));}
   }catch(e){toast('Fehler: '+(e.message||e));}
 }
-setInterval(()=>{if(KZ_IN){loadBoosts().then(()=>{loadOverview();renderBoost();});loadModeration();loadAnfragen();loadVerkauf();}},120000);
+setInterval(()=>{if(KZ_IN){loadMeld();loadBoosts().then(()=>{loadOverview();renderBoost();});loadModeration();loadAnfragen();loadVerkauf();}},120000);
 
 /* SP_BOOST v1 */function spBoostTable(t){return t==='event'?'eventfrog_events':'locations';}
 
-let _tuuscheLoaded=false;
+let _tuuscheLoaded=false,WT=[];
 async function spTuuscheLoad(){
   if(_tuuscheLoaded)return;_tuuscheLoaded=true;
-  try{
-    const H={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'};
-    const r=await fetch(SU+'/rest/v1/rpc/stadtpuls_tuusche_feed',{method:'POST',headers:H,body:'{}'});
-    if(!r.ok){document.getElementById('tuusche-list').innerHTML='<div style="color:#ff2d00;padding:14px 0">Feed-RPC fählt — setup_tuusche_v2.sql usführe.</div>';_tuuscheLoaded=false;return;}
-    const rows=await r.json();
-    setCnt('t-tuusche',rows.length,'');renderTuuscheGoal(rows.length);
-    if(!rows.length){document.getElementById('tuusche-list').innerHTML='<div style="color:#555;padding:14px 0">No kei Iiträg — verzell\u2019s wiiter.</div>';return;}
-    const week=rows.filter(x=>Date.now()-new Date(x.erfasst).getTime()<7*864e5).length;
-    const top=(k)=>{const c={};rows.forEach(x=>{const v=x[k];if(v!=null)c[v]=(c[v]||0)+1;});const e=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return e?((e[0]==='0'?'EGAL':'K'+e[0])+' ('+e[1]+'\u00d7)'):'\u2014';};
-    document.getElementById('tuusche-stats').innerHTML=
-      '<span><b style="color:#c8ff00;font-size:16px">'+rows.length+'</b> TOTAL</span>'+
-      '<span><b style="color:#e8e4d9;font-size:16px">'+week+'</b> LETSCHTI 7 T\u00c4G</span>'+
-      '<span>TOP BIETE: <b style="color:#ff2d00">'+top('biete_kreis')+'</b></span>'+
-      '<span>TOP SUECHT: <b style="color:#c8ff00">'+top('suche_kreis')+'</b></span>';
-    document.getElementById('tuusche-list').innerHTML=rows.map(x=>
-      '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(232,228,217,.06)">'+
-      '<span style="color:#ff2d00">BIETET K'+(x.biete_kreis||'?')+' \u00b7 '+(x.biete_zimmer||'?')+' Zi \u00b7 ~CHF '+(x.miete_ca||'?')+'</span>'+
-      '<span style="color:#555">\u2192</span>'+
-      '<span style="color:#c8ff00">SUECHT '+(x.suche_kreis===0?'EGAL':'K'+(x.suche_kreis||'?'))+' \u00b7 '+(x.suche_zimmer||'?')+' Zi</span>'+
-      '<span style="color:#555;margin-left:auto">'+(x.mail_maskiert||'')+' \u00b7 '+new Date(x.erfasst).toLocaleDateString('de-CH')+'</span></div>').join('');
-  }catch(e){_tuuscheLoaded=false;}
+  try{WT=await sget('wohnig_tuusche?select=*&order=created_at.desc&limit=1000');setCnt('t-tuusche',WT.length,'');renderTuuscheGoal(WT.length);
+    const top=k=>{const c={};WT.forEach(x=>{if(x[k]!=null)c[x[k]]=(c[x[k]]||0)+1;});const e=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return e?((e[0]==='0'?'egal':'Kreis '+e[0])+' ('+e[1]+'×)'):'—';};
+    document.getElementById('tuusche-stats').innerHTML='<span><b style="color:#f2efe8;font-size:16px">'+WT.filter(x=>Date.now()-new Date(x.created_at)<7*864e5).length+'</b> NEU IN 7 TAGEN</span><span>MEIST ANGEBOTEN: <b style="color:#f2efe8">'+top('biete_kreis')+'</b></span><span>MEIST GESUCHT: <b style="color:#c8ff00">'+top('suche_kreis')+'</b></span>';
+    renderWT();
+  }catch(e){_tuuscheLoaded=false;document.getElementById('tuusche-list').innerHTML='<div class="empty">Die Liste konnte nicht geladen werden.</div>';}
 }
-
+function renderWT(){const passt=(a,b)=>a.id!==b.id&&a.email!==b.email&&(a.suche_kreis===0||a.suche_kreis===b.biete_kreis)&&+a.suche_zimmer===+b.biete_zimmer;
+  document.getElementById('tuusche-list').innerHTML=WT.length?WT.map(x=>{const m=WT.filter(y=>passt(x,y)&&passt(y,x)).length;
+    return '<div class="ak-l"><span><b>'+(+x.biete_zimmer||'?')+' Zimmer, Kreis '+(x.biete_kreis||'?')+', CHF '+(x.biete_miete||'?')+'</b> → sucht '+(+x.suche_zimmer||'?')+' Zimmer, '+(x.suche_kreis===0?'Kreis egal':'Kreis '+(x.suche_kreis||'?'))+(m?' <span class="b gruen">'+m+' passt</span>':'')+'<br><span class="mut">'+esc(x.email||'ohne E-Mail')+' · '+dat(x.created_at)+'</span></span>'+(x.email?'<a class="btn" href="mailto:'+esc(x.email)+'?subject='+encodeURIComponent('Dein Wohnungstausch auf Stadtpuls')+'">Schreiben</a>':'')+'<button class="btn btn-block" onclick="wtWeg(\''+x.id+'\')">Löschen</button></div>';}).join(''):'<div class="empty">Noch keine Einträge.</div>';}
+function wtWeg(id){frage({titel:'Eintrag löschen?',text:'Der Eintrag verschwindet endgültig aus der Wohnungstausch-Liste.',ok:'Löschen',rot:1,tu:async()=>{const r=await fetch(SU+'/rest/v1/wohnig_tuusche?id=eq.'+id,{method:'DELETE',headers:{...H,'Prefer':'return=representation'}});const j=r.ok?await r.json():[];if(!j.length)throw new Error('Nicht gelöscht.');audit('Wohnungstausch-Eintrag gelöscht','wohnig_tuusche',id,'');WT=WT.filter(x=>x.id!==id);renderWT();setCnt('t-tuusche',WT.length,'');renderTuuscheGoal(WT.length);toast('Gelöscht','ok');}});}
 
 /* ═══ TUUSCHI (SP_TUUSCHI_ZENTRALE v1) ═══ */
-var TQ=[],TQM={},tqF='gmeldet';
+var TQ=[],TQM={},tqF='live';
 const TQ_UID='71b0efa7-4941-4ada-ae5e-514c9abfa3fd';
-const TQ_KAT={buech:'Büecher & Platte',chleider:'Chleider & Schmuck',wohne:'Wohne & Möbel',chuchi:'Chuchi & Ässe',tech:'Elektro & Tech',velo:'Velo & Sport',kids:'Kids & Baby',pflanze:'Pflanze & Ableger',kunst:'Kunst & Handwärk',anders:'Anders',flicke:'Flicke & Repariere',lerne:'Sprache & Nachhilf',kreativ:'Foto, Design & Musig',digital:'Computer & Handy',bache:'Choche & Bache',zuegle:'Zügle & Träge',tier:'Tier hüete',garte:'Garte & Balkon',hilf:'Begleite & Hälfe'};
-const TQ_ART={sach:'Sach',skill:'Chönne',ziit:'Ziit'};
+const TQ_KAT={buech:'Bücher & Platten',chleider:'Kleider & Schmuck',wohne:'Wohnen & Möbel',chuchi:'Küche & Essen',tech:'Elektro & Tech',velo:'Velo & Sport',kids:'Kids & Baby',pflanze:'Pflanzen & Ableger',kunst:'Kunst & Handwerk',anders:'Anderes',flicke:'Flicken & Reparieren',lerne:'Sprachen & Nachhilfe',kreativ:'Foto, Design & Musik',digital:'Computer & Handy',bache:'Kochen & Backen',zuegle:'Zügeln & Tragen',tier:'Tiere hüten',garte:'Garten & Balkon',hilf:'Begleiten & Helfen'};
+const TQ_ART={sach:'Sache',skill:'Können',ziit:'Zeit'};
 async function tqCount(){
   try{TQ=await sget('tausch_inserate?select=id,user_id,name,titel,beschrieb,art,kat,kreis,status,meldige,bild_url,bis,created_at,verschaenke&order=created_at.desc&limit=1000');TBL['tausch_inserate']=true;}
   catch(e){TQ=[];TBL['tausch_inserate']=false;return;}
-  const g=TQ.filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length;setCnt('t-tuuschi',g,g?'alert':'');
+  meldZahl();const jetzt=TQ.filter(x=>x.status==='live');document.getElementById('kp-tq').textContent=jetzt.length;document.getElementById('kp-tq-s').textContent=TQ.filter(x=>Date.now()-new Date(x.created_at)<7*864e5).length+' neu in 7 Tagen';
   try{renderAttention();}catch(e){}
 }
 async function loadTuuschi(){
   let uid=null;try{const {data:{session}}=await sb.auth.getSession();uid=session&&session.user?session.user.id:null;}catch(e){}
-  document.getElementById('tq-admin').innerHTML=uid===TQ_UID?'<span style="color:#c8ff00">● Admin-Rächt aktiv</span> — du gsehsch au versteckti Aagebot und Meldige.'
-    :'<span style="color:#ffb020">● Kei Tuuschi-Admin erkannt</span> — versteckti Aagebot und Meldige sind drum nöd sichtbar. Dini Konto-ID: <code style="color:#e8e4d9">'+esc(uid||'nöd iiglogt')+'</code> (dem Claude schicke).';
+  document.getElementById('tq-admin').innerHTML=uid===TQ_UID?'<span style="color:#c8ff00">● Betreiber-Rechte aktiv</span>. Du siehst auch versteckte Zettel.'
+    :'<span style="color:#ffb020">● Betreiber-Rechte fehlen</span>. Versteckte Zettel sind darum nicht sichtbar. Deine Konto-ID: <code style="color:#e8e4d9">'+esc(uid||'nicht angemeldet')+'</code> (schick sie Claude).';
   await tqCount();
-  if(TBL['tausch_inserate']===false){document.getElementById('tq-stats').innerHTML='';document.getElementById('tq-list').innerHTML='<div class="empty">Tabälle tausch_inserate fählt — setup_tuuschmaert.sql im Supabase usführe.</div>';return;}
+  if(TBL['tausch_inserate']===false){document.getElementById('tq-stats').innerHTML='';document.getElementById('tq-list').innerHTML='<div class="empty">Die Tuuschi-Tabelle fehlt.</div>';return;}
   TQM={};try{(await sget('tausch_meldige?select=inserat_id,grund,created_at&order=created_at.desc&limit=2000')).forEach(m=>{(TQM[m.inserat_id]=TQM[m.inserat_id]||[]).push(m);});}catch(e){}
   const [offe,aagnoh,erledigt]=await Promise.all([scount('tausch_anfrage?status=eq.offe'),scount('tausch_anfrage?status=eq.aagnoh'),scount('tausch_anfrage?status=eq.erledigt')]);
   const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),c=st=>TQ.filter(x=>x.status===st).length;
   const live=TQ.filter(x=>x.status==='live'&&x.bis>=td).length,abgl=TQ.filter(x=>['live','reserviert'].includes(x.status)&&x.bis<td).length;
   const gm=TQ.filter(x=>(x.meldige||0)>0&&x.status!=='versteckt').length,ppl=new Set(TQ.map(x=>x.user_id)).size,wk=TQ.filter(x=>Date.now()-new Date(x.created_at)<7*864e5).length;
   const S=(n,l,col)=>'<span><b style="color:'+(col||'#e8e4d9')+';font-size:16px">'+(n==null?'—':n)+'</b> '+l+'</span>';
-  document.getElementById('tq-stats').innerHTML=S(live,'LIVE','#c8ff00')+S(c('reserviert'),'RESERVIERT')+S(c('tuuscht'),'TUUSCHT')+S(erledigt,'TÜÜSCH ERLEDIGT','#c8ff00')+S(offe,'AAFRAGE OFFE','#00e0ff')+S(aagnoh,'AAGNOH')+S(gm,'GMELDET',gm?'#ff2d00':null)+S(c('versteckt'),'VERSTECKT')+S(abgl,'ABGLAUFE')+S(ppl,'MITMACHER')+S(wk,'NÖI 7 TÄG');
-  renderTQ();
+  document.getElementById('tq-stats').innerHTML=S(live,'LIVE','#c8ff00')+S(c('reserviert'),'RESERVIERT')+S(c('tuuscht'),'GETAUSCHT')+S(erledigt,'TAUSCHE ERLEDIGT','#c8ff00')+S(offe,'ANFRAGEN OFFEN','#00e0ff')+S(aagnoh,'ANGENOMMEN')+S(gm,'GEMELDET',gm?'#ff2d00':null)+S(c('versteckt'),'VERSTECKT')+S(abgl,'ABGELAUFEN')+S(ppl,'MITMACHER')+S(wk,'NEU IN 7 TAGEN');
+  renderTQ();if(CUR_S==='meld')renderMeld();
 }
 function tqFilter(f,el){tqF=f;document.querySelectorAll('#tq-filter .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderTQ();}
 function renderTQ(){
   const el=document.getElementById('tq-list');if(!el)return;const q=((document.getElementById('tq-q')||{}).value||'').trim().toLowerCase();
   let L=TQ.filter(x=>tqF==='alli'?true:tqF==='gmeldet'?((x.meldige||0)>0&&x.status!=='versteckt'):x.status===tqF);
   if(q)L=L.filter(x=>((x.titel||'')+' '+(x.name||'')+' kreis '+x.kreis+' '+(TQ_KAT[x.kat]||'')).toLowerCase().includes(q));
-  if(!TQ.length){el.innerHTML='<div class="empty">No kei Aagebot im Tuuschi.</div>';return;}
-  if(!L.length){el.innerHTML='<div class="empty">'+(tqF==='gmeldet'?'Nüt gmeldet. Alles suuber.':'Nüt i dem Filter.')+'</div>';return;}
+  if(!TQ.length){el.innerHTML='<div class="empty">Noch keine Zettel.</div>';return;}
+  if(!L.length){el.innerHTML='<div class="empty">'+(tqF==='gmeldet'?'Nichts gemeldet. Alles sauber.':'Nichts in dieser Auswahl.')+'</div>';return;}
   if(tqF==='gmeldet')L.sort((a,b)=>(b.meldige||0)-(a.meldige||0));
   el.innerHTML=L.slice(0,200).map(x=>{const m=TQM[x.id]||[],bad=(x.meldige||0)>0;
-    const st={live:['ok','Live'],reserviert:['wait','Reserviert'],tuuscht:['ok','Tuuscht'],versteckt:['bad','Versteckt']}[x.status]||['wait',x.status];
+    const st={live:['ok','Live'],reserviert:['wait','Reserviert'],tuuscht:['ok','Getauscht'],versteckt:['bad','Versteckt']}[x.status]||['wait',x.status];
     const img=(typeof x.bild_url==='string'&&x.bild_url.indexOf(SU+'/storage/v1/object/public/tausch/')===0)?'<img src="'+esc(x.bild_url)+'" alt="" style="width:64px;height:52px;object-fit:cover;border-radius:8px;filter:grayscale(.2);flex-shrink:0">':'';
     return '<div class="mrow v-'+(x.status==='versteckt'?'bad':bad?'warn':'ok')+'"><div class="mrow-top"><div style="display:flex;gap:12px;align-items:flex-start">'+img+'<div><div class="mrow-src">TUUSCHI · '+(TQ_ART[x.art]||'')+' · '+esc(TQ_KAT[x.kat]||x.kat||'')+' · KREIS '+(x.kreis||'?')+(x.verschaenke?' · GRATIS':'')+'</div><div class="mrow-meta">'+esc(x.name||'')+' · '+ago(x.created_at)+' · online bis '+String(x.bis||'').split('-').reverse().join('.')+'</div></div></div>'
-      +'<span class="kibadge '+st[0]+'">'+st[1]+(bad?' · '+x.meldige+'× gmeldet':'')+'</span></div>'
+      +'<span class="kibadge '+st[0]+'">'+st[1]+(bad?' · '+x.meldige+'× gemeldet':'')+'</span></div>'
       +'<div class="mrow-text"><b>'+esc(x.titel||'')+'</b>'+(x.beschrieb?'<br>'+esc(String(x.beschrieb).slice(0,220)):'')+'</div>'
-      +(m.length?'<div class="ki-reason"><b>Meldige:</b> '+m.map(r=>esc(r.grund||'—')+' ('+ago(r.created_at)+')').join(' · ')+'</div>':'')
-      +'<div class="mrow-actions"><a class="btn" href="/tuuschi.html?id='+x.id+'" target="_blank" rel="noopener" style="text-decoration:none">Aaluege</a>'
-      +(x.status!=='versteckt'?'<button class="btn btn-no" onclick="tqHide(\''+x.id+'\')">Verstecke</button>':'<button class="btn btn-ok" onclick="tqFree(\''+x.id+'\')">Wieder freigä</button>')
-      +'<button class="btn btn-block" onclick="tqDel(\''+x.id+'\')">Lösche</button></div></div>';}).join('')+(L.length>200?'<div class="empty">… und '+(L.length-200)+' wiiteri (Suechi bruuche)</div>':'');
+      +(m.length?'<div class="ki-reason"><b>Meldungen:</b> '+m.map(r=>esc(r.grund||'—')+' ('+ago(r.created_at)+')').join(' · ')+'</div>':'')
+      +'<div class="mrow-actions"><a class="btn" href="/tuuschi.html?id='+x.id+'" target="_blank" rel="noopener" style="text-decoration:none">Ansehen</a>'
+      +(x.status!=='versteckt'?'<button class="btn btn-no" onclick="tqHide(\''+x.id+'\')">Verstecken</button>':'<button class="btn btn-ok" onclick="tqFree(\''+x.id+'\')">Wieder freigeben</button>')
+      +'<button class="btn btn-block" onclick="tqDel(\''+x.id+'\')">Löschen</button><button class="btn" onclick="akte(\''+x.user_id+'\')">'+esc(userName(x.user_id)||'User')+' öffnen</button></div></div>';}).join('')+(L.length>200?'<div class="empty">… und '+(L.length-200)+' weitere (nutze die Suche)</div>':'');
 }
 async function tqPatch(id,b){try{const r=await fetch(SU+'/rest/v1/tausch_inserate?id=eq.'+id,{method:'PATCH',headers:{...H,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(b)});if(!r.ok)return false;const j=await r.json();return Array.isArray(j)&&j.length>0&&j[0].status===b.status;}catch(e){return false;}}
-async function tqHide(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» verstecke? Es isch sofort nüme sichtbar.'))return;
-  const ok=await tqPatch(id,{status:'versteckt'});if(ok){toast('Versteckt','ok');audit('tuuschi versteckt','tausch_inserate',id,(x&&x.titel)||'');loadTuuschi();}else toast('Fehler — Admin-Rächt?');}
-async function tqFree(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» wieder freigä?'))return;
-  const ok=await tqPatch(id,{status:'live',meldige:0});if(ok){toast('Wieder live','ok');audit('tuuschi freigä','tausch_inserate',id,(x&&x.titel)||'');loadTuuschi();}else toast('Fehler — Admin-Rächt?');}
-async function tqDel(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» ÄNDGÜLTIG lösche? Au alli Aafrage und Nachrichte dezue verschwinded. Cha nöd rückgängig gmacht wärde.'))return;
+async function tqHide(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» verstecken? Der Zettel ist sofort unsichtbar.'))return;
+  const ok=await tqPatch(id,{status:'versteckt'});if(ok){toast('Versteckt','ok');audit('Zettel versteckt','tausch_inserate',id,(x&&x.titel)||'');await loadTuuschi();if(CUR_A)akte(CUR_A);}else toast('Das hat nicht geklappt. Bist du angemeldet?');}
+async function tqFree(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» wieder freigeben?'))return;
+  const ok=await tqPatch(id,{status:'live',meldige:0});if(ok){toast('Wieder live','ok');audit('Zettel freigegeben','tausch_inserate',id,(x&&x.titel)||'');await loadTuuschi();if(CUR_A)akte(CUR_A);}else toast('Das hat nicht geklappt. Bist du angemeldet?');}
+async function tqDel(id){const x=TQ.find(v=>v.id===id);if(!confirm('«'+((x&&x.titel)||'')+'» endgültig löschen? Auch alle Anfragen und Nachrichten dazu verschwinden.'))return;
   const r=await fetch(SU+'/rest/v1/tausch_inserate?id=eq.'+id,{method:'DELETE',headers:{...H,'Prefer':'return=representation'}});let ok=r.ok;try{const j=await r.json();if(Array.isArray(j)&&!j.length)ok=false;}catch(e){}
-  if(ok){toast('Glöscht','ok');audit('tuuschi glöscht','tausch_inserate',id,(x&&x.titel)||'');loadTuuschi();}else toast('Nöd glöscht — Admin-Rächt?');}
+  if(ok){toast('Gelöscht','ok');audit('Zettel gelöscht','tausch_inserate',id,(x&&x.titel)||'');fotoWeg(x&&x.bild_url);await loadTuuschi();if(CUR_A)akte(CUR_A);}else toast('Nicht gelöscht. Bist du angemeldet?');}
 
 /* ═══ NEU IN DER ZENTRALE ═══ */
 function spTuuscheCount(){try{fetch(SU+'/rest/v1/rpc/stadtpuls_tuusche_count',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(n=>{if(typeof n==='number'){setCnt('t-tuusche',n,'');renderTuuscheGoal(n);}}).catch(()=>{});}catch(e){}}
 function renderTuuscheGoal(n){const el=document.getElementById('tuusche-goal');if(!el)return;const p=Math.min(100,Math.round(n/200*100));
-  el.innerHTML='<div class="bc" style="font-size:56px;line-height:1">'+n+'<span style="color:#8a877f;font-size:32px"> / 200</span></div><div style="height:8px;border-radius:8px;background:#1e1e2a;margin-top:12px;max-width:520px"><div style="width:'+p+'%;height:100%;border-radius:8px;background:#00e0ff;min-width:4px"></div></div><div class="note">Match-Motor startet ab 200 Iiträg · '+p+' % erreicht</div>';}
+  el.innerHTML='<div class="bc" style="font-size:56px;line-height:1">'+n+'<span style="color:#8a877f;font-size:32px"> / 200</span></div><div style="height:8px;border-radius:8px;background:#1e1e2a;margin-top:12px;max-width:520px"><div style="width:'+p+'%;height:100%;border-radius:8px;background:#00e0ff;min-width:4px"></div></div><div class="note">Ziel sind 200 Einträge, '+p+' % erreicht</div>';}
 function renderHut(){
   const d=new Date(),h=d.getHours();
   document.getElementById('ov-hello').innerHTML=(h<11?'GUETE MORGE':h<17?'GUETE TAG':'GUETE ABIG')+', <em>REMO.</em>';
@@ -1241,7 +1361,7 @@ function renderHut(){
 function renderKreise(map){let h='';for(let i=1;i<=12;i++){const s=map[i];h+=s?'<div class="on" title="'+esc(s)+'"><b>'+i+'</b><span>'+esc(s)+'</span></div>':'<div><b>'+i+'</b><span>FREI</span></div>';}document.getElementById('ov-kreise').innerHTML=h;}
 async function loadSponsor(){try{const rows=await sget('locations?boost_tier=eq.premium&aktiv=eq.true&select=name,kreis,boost_until&limit=100');const now=Date.now(),map={};
   rows.filter(r=>!r.boost_until||new Date(r.boost_until)>now).forEach(r=>{const k=parseInt(r.kreis,10);if(k>=1&&k<=12&&!map[k])map[k]=r.name;});
-  const n=Object.keys(map).length;document.getElementById('kp-sponsor').textContent=n;document.getElementById('kp-sponsor-s').textContent=(12-n)+' Kreis no frei';renderKreise(map);}catch(e){document.getElementById('kp-sponsor-s').textContent='nöd ladbar';}}
+  const n=Object.keys(map).length;document.getElementById('kp-sponsor').textContent=n;document.getElementById('kp-sponsor-s').textContent=(12-n)+' Kreise sind noch frei';renderKreise(map);}catch(e){document.getElementById('kp-sponsor-s').textContent='nicht ladbar';}}
 let EV7=null;
 async function loadEvents7(){try{const r=await fetch('/events-data.json?'+Date.now());const d=await r.json();const ev=Array.isArray(d)?d:(d.events||[]);const gr=ev.filter(e=>e.eintritt_typ==='kostenlos').length;EV7={n:ev.length,gr};
   document.getElementById('kp-events').textContent=ev.length;document.getElementById('kp-gratis').textContent=gr;
@@ -1259,38 +1379,38 @@ async function loadMega(){try{const r=await fetch(SU+'/rest/v1/rpc/sp_mega_kalen
   document.getElementById('kp-mega').textContent=free+' frei';}catch(e){}}
 /* Letschti Aktivität = Audit-Log */
 renderActivity=async function(){const el=document.getElementById('ov-activity');try{const r=await sget('audit_log?order=created_at.desc&limit=6');
-  el.innerHTML=r.length?r.map(x=>'<div class="arow"><div class="atime">'+ago(x.created_at)+'</div><div class="aakt">'+esc(x.aktion)+'</div><div class="adet">'+esc(x.detail||'')+'</div></div>').join(''):'<div class="empty">No kei Aktivität.</div>';}catch(e){el.innerHTML='<div class="empty">Audit-Log nöd ladbar.</div>';}};
+  el.innerHTML=r.length?r.map(x=>'<div class="arow"><div class="atime">'+ago(x.created_at)+'</div><div class="aakt">'+esc(x.aktion)+'</div><div class="adet">'+esc(x.detail||'')+'</div></div>').join(''):'<div class="empty">Noch keine Aktionen.</div>';}catch(e){el.innerHTML='<div class="empty">Protokoll nicht ladbar.</div>';}};
 /* Priislischt + Push-Rechner */
 function renderPreise(){const L=PREISE.lokal,E=PREISE.event;const row=(a,b,c,d,col,e)=>'<tr><th scope="row" style="font-weight:600">'+a+'</th><td class="mut">'+b+'</td><td class="r">'+c+'</td><td class="r"><span style="color:'+col+'">'+d+'</span> <span class="mut" style="font-size:12px">'+e+'</span></td></tr>';
-  document.getElementById('preis-table').innerHTML='<thead><tr><th scope="col" style="width:40%">PRODUKT</th><th scope="col" style="width:18%">IIHEIT</th><th scope="col" class="r" style="width:16%">LISCHTE</th><th scope="col" class="r" style="width:26%">VORTEIL</th></tr></thead><tbody>'+
-  row('Lokal · Featured','pro Monet',L.featured.mt,L.featured.jahr,'#c8ff00','Jahr')+row('Lokal · Boost','pro Monet',L.boost.mt,L.boost.jahr,'#c8ff00','Jahr')+row('Lokal · Sponsor','pro Monet',L.premium.mt,L.premium.jahr,'#c8ff00','Jahr')+
-  row('Pro-Profil','pro Jahr',PREISE.pro.liste,PREISE.pro.jahr,'#c8ff00','Start')+row('Event · Hervorghobe','pro Tag',E.hervor.liste,E.hervor.gruender,'#ff2d00','Gründer')+row('Event · Top','pro Tag',E.top.liste,E.top.gruender,'#ff2d00','Gründer')+
+  document.getElementById('preis-table').innerHTML='<thead><tr><th scope="col" style="width:40%">PRODUKT</th><th scope="col" style="width:18%">EINHEIT</th><th scope="col" class="r" style="width:16%">LISTE</th><th scope="col" class="r" style="width:26%">VORTEIL</th></tr></thead><tbody>'+
+  row('Lokal · Featured','pro Monat',L.featured.mt,L.featured.jahr,'#c8ff00','Jahr')+row('Lokal · Boost','pro Monat',L.boost.mt,L.boost.jahr,'#c8ff00','Jahr')+row('Lokal · Sponsor','pro Monat',L.premium.mt,L.premium.jahr,'#c8ff00','Jahr')+
+  row('Pro-Profil','pro Jahr',PREISE.pro.liste,PREISE.pro.jahr,'#c8ff00','Start')+row('Event · Hervorgehoben','pro Tag',E.hervor.liste,E.hervor.gruender,'#ff2d00','Gründer')+row('Event · Top','pro Tag',E.top.liste,E.top.gruender,'#ff2d00','Gründer')+
   row('Event · Mega','pro Tag',E.mega.liste,E.mega.gruender,'#ff2d00','Gründer')+row('Event · Gratis','immer',0,0,'#00e0ff','')+'</tbody>';}
 function pushPreis(stufe,tage,gruender){const p=PREISE.event[stufe];const proTag=gruender?p.gruender:p.liste;let t=proTag*tage;if(tage>=7)t=t*(1-PREISE.regel.rabatt7);return Math.max(PREISE.regel.minimum,Math.round(t));}
 function calcPush(){const st=document.getElementById('pc-stufe').value,vor=parseInt(document.getElementById('pc-start').value,10),evt=Math.max(1,Math.min(30,parseInt(document.getElementById('pc-tage').value,10)||1));
   const tage=vor+evt;const g=PREISE.regel.gruenderAktiv;const p=pushPreis(st,tage,g),liste=pushPreis(st,tage,false);const pt=g?PREISE.event[st].gruender:PREISE.event[st].liste;
-  document.getElementById('pc-text').textContent=tage+' Täg × CHF '+pt+(tage>=7?' · −20 % ab 7 Täg':'')+(p===PREISE.regel.minimum?' · Minimum':'');
+  document.getElementById('pc-text').textContent=tage+' Tage × CHF '+pt+(tage>=7?' · −20 % ab 7 Tagen':'')+(p===PREISE.regel.minimum?' · Minimum':'');
   document.getElementById('pc-list').textContent=g&&liste!==p?'CHF '+liste:'';document.getElementById('pc-preis').textContent='CHF '+p;}
 /* Finanze: Ziel-Pfad (Plan us de Umsatzrechnig, Annahme) */
-function renderPlan(){const P=[['Lokal-Abos',2610],['Events',1339],['Veranstalter-Abos',396],['Pro-Profile',186],['Einmal-Platzierige',120]];
-  const mx=Math.max(...P.map(x=>x[1]));document.getElementById('fin-plan').innerHTML=P.map(x=>'<div class="bar-row"><div class="bar-nm">'+x[0]+'</div><div class="bar-wrap"><div class="bar-fill" style="width:'+Math.round(x[1]/mx*100)+'%;background:#2a2a38"></div></div><div class="bar-ct">'+x[1].toLocaleString('de-CH')+'</div></div>').join('')+'<div class="note">Plan pro Monet in CHF (Annahme us de Umsatzrechnig, kei Marktdate). Ist-Zahle chömed mit Stripe.</div>';}
+function renderPlan(){const P=[['Lokal-Abos',2610],['Events',1339],['Veranstalter-Abos',396],['Pro-Profile',186],['Einmal-Platzierungen',120]];
+  const mx=Math.max(...P.map(x=>x[1]));document.getElementById('fin-plan').innerHTML=P.map(x=>'<div class="bar-row"><div class="bar-nm">'+x[0]+'</div><div class="bar-wrap"><div class="bar-fill" style="width:'+Math.round(x[1]/mx*100)+'%;background:#2a2a38"></div></div><div class="bar-ct">'+x[1].toLocaleString('de-CH')+'</div></div>').join('')+'<div class="note">Plan pro Monat in CHF. Das ist eine Annahme, keine gemessene Zahl.</div>';}
 /* Maschineraum: live us GitHub Actions */
 let ghLoaded=0;
 async function loadGitHub(){if(Date.now()-ghLoaded<60000)return;ghLoaded=Date.now();
   try{const r=await fetch('https://api.github.com/repos/remoschenk007/Stadtpuls/actions/runs?per_page=30');const d=await r.json();const runs=d.workflow_runs||[];
     const pick=n=>runs.find(x=>(x.name||'').indexOf(n)>-1);const sync=pick('Daten-Sync'),dep=pick('Deploy');
-    const st=x=>!x?['#55535e','unbekannt']:x.status!=='completed'?['#00e0ff','lauft grad']:x.conclusion==='success'?['#c8ff00','grüen']:['#ff2d00','Fehler'];
+    const st=x=>!x?['#55535e','unbekannt']:x.status!=='completed'?['#00e0ff','läuft gerade']:x.conclusion==='success'?['#c8ff00','grün']:['#ff2d00','Fehler'];
     const when=x=>x?new Date(x.updated_at).toLocaleString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
     const s1=st(sync),s2=st(dep);
-    document.getElementById('gh-when').textContent='LETSCHTE SYNC: '+when(sync).toUpperCase();
-    const steps=[['Eventfrog + Zürich Tourismus','Import',s1[0]],['Supabase','Kategorie, Gratis, Ziite',s1[0]],['Siite baue','Events, Lokal, Kreis, News',s1[0]],['Deploy','#'+(dep?dep.run_number:'?')+' '+s2[1],s2[0]],['depuls.ch',s2[1]==='grüen'?'live':'prüefe',s2[0]]];
+    document.getElementById('gh-when').textContent='LETZTER SYNC: '+when(sync).toUpperCase();
+    const steps=[['Eventfrog + Zürich Tourismus','Import',s1[0]],['Supabase','Kategorien, Gratis, Zeiten',s1[0]],['Seiten bauen','Events, Lokale, Kreise, News',s1[0]],['Deploy','#'+(dep?dep.run_number:'?')+' '+s2[1],s2[0]],['depuls.ch',s2[1]==='grün'?'live':'prüfen',s2[0]]];
     document.getElementById('gh-pipe').innerHTML=steps.map((x,i)=>'<div class="st"><div class="n"><i style="background:'+x[2]+'"></i>SCHRITT '+(i+1)+'</div><div class="a">'+x[0]+'</div><div class="b">'+esc(x[1])+'</div></div>').join('');
-    const rows=[['Date-Sync',when(sync)+' · '+s1[1],s1[0]],['Website-Deploy',when(dep)+' · '+s2[1],s2[0]],['Supabase','Online · Sicherheit aktiv','#c8ff00'],['Story-Automatik','Pausiert · Storys schriibt Claude im Chat','#ffb020'],['Stripe','No nöd verbunde','#55535e']];
+    const rows=[['Daten-Sync',when(sync)+' · '+s1[1],s1[0]],['Website-Deploy',when(dep)+' · '+s2[1],s2[0]],['Supabase','Online · Sicherheit aktiv','#c8ff00'],['Story-Automatik','Pausiert, Storys schreibt Claude im Chat','#ffb020'],['Stripe','Noch nicht verbunden','#55535e']];
     document.getElementById('gh-runs').innerHTML=rows.map(x=>'<div class="ki-rule"><div class="dot" style="background:'+x[2]+'"></div><div><b style="color:#f2efe8">'+x[0]+'</b><br><span style="font-size:13px">'+esc(x[1])+'</span></div></div>').join('');
     const bad=[sync,dep].some(x=>x&&x.status==='completed'&&x.conclusion!=='success');
     document.getElementById('sys-mini-dot').style.background=bad?'#ff2d00':'#c8ff00';document.getElementById('sys-mini-h').style.color=bad?'#ff2d00':'#c8ff00';
-    document.getElementById('sys-mini-t').textContent=bad?'PRÜEFE':'ALLES LAUFT';document.getElementById('sys-mini').textContent='Sync '+when(sync);
-  }catch(e){document.getElementById('sys-mini-t').textContent='STATUS UNBEKANNT';document.getElementById('gh-runs').innerHTML='<div class="empty">GitHub nöd erreichbar.</div>';}}
+    document.getElementById('sys-mini-t').textContent=bad?'PRÜFEN':'ALLES LÄUFT';document.getElementById('sys-mini').textContent='Sync '+when(sync);
+  }catch(e){document.getElementById('sys-mini-t').textContent='STATUS UNBEKANNT';document.getElementById('gh-runs').innerHTML='<div class="empty">GitHub ist nicht erreichbar.</div>';}}
 document.getElementById('lb-featured').textContent='CHF '+PREISE.lokal.featured.mt+'/Mt';document.getElementById('lb-boost').textContent='CHF '+PREISE.lokal.boost.mt+'/Mt';document.getElementById('lb-premium').textContent='CHF '+PREISE.lokal.premium.mt+'/Mt';
 </script>
 </body>
