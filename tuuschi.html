@@ -863,7 +863,7 @@ async function openItem(id){
    +'<div class="md-n">'+esc(l.titel)+'</div>'+(l.beschrieb?'<div class="md-t">'+esc(l.beschrieb)+'</div>':'')
    +(mt?'<div class="md-meet" style="border-color:rgba(200,255,0,.4);background:rgba(200,255,0,.07)"><b style="color:#c8ff00">'+(mt.t==='ring'?'3er-Ring':'Match')+':</b> '+(mt.t==='ring'?'Du gibst '+esc(mt.c.n)+' «'+esc(mt.m.h.t)+'», '+esc(mt.c.n)+' gibt '+esc(l.name)+' «'+esc(mt.c.h.t)+'» und du bekommst das hier.':'passt zu deinem Zettel «'+esc(mt.m.h.t)+'».')+'</div>':'')
    +'<div class="md-box"><div><i>'+esc(l.name)+' bietet</i>'+esc(l.titel)+'</div><div><i>Sucht dafür</i>'+sucht+'</div></div>'
-   +'<div class="md-meet">Kreis '+l.kreis+' · '+KN[l.kreis]+' · erfasst '+age(l.created_at)+'<br><b>Sicher tauschen:</b> Trefft euch an einem öffentlichen Ort, im Kreis '+l.kreis+' zum Beispiel <b>'+MEET[l.kreis]+'</b>. Keine Adresse, keine Vorkasse.</div>'
+   +'<div class="md-meet">Kreis '+l.kreis+' · '+KN[l.kreis]+' · erfasst '+age(l.created_at)+'<br><b>Sicher tauschen:</b> Trefft euch an einem öffentlichen Ort, im Kreis '+l.kreis+' zum Beispiel <b>'+MEET[l.kreis]+'</b>. Schick keine Adresse. Geld gibt es hier keins: Verlangt jemand welches, melde den Zettel.</div>'
    +'<div class="md-a">'+act+'<button class="btn ghost" onclick="share(\''+l.id+'\')">Teilen</button></div>'
    +(mine?'':'<div class="md-small"><button onclick="report(\''+l.id+'\')">Angebot melden</button></div>')+'</div>');
 }
@@ -950,7 +950,7 @@ async function openThread(id){
    +'<div class="md-t" style="font-size:11.5px;color:rgba(232,228,217,.6)">'+(inn?esc(a.von_name)+' möchte dein Angebot':'Du hast '+esc(other)+' angefragt')+(g?' · im Tausch gegen «'+esc(g.titel)+'»':'')+'</div>'
    +'<div class="thread" id="thread">'+msgs.map(m=>'<div class="msg'+(m.von_user===ME.id?' me':'')+'">'+esc(m.text)+'<small>'+(m.von_user===ME.id?'Du':esc(other))+' · '+new Date(m.created_at).toLocaleString('de-CH',{timeZone:'Europe/Zurich',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small></div>').join('')+'<div class="msg sys">'+sys+'</div></div>'
    +(open?'<div class="send"><textarea id="t-msg" maxlength="1000" placeholder="Nachricht an '+esc(other)+' …"></textarea><button onclick="sendMsg(\''+id+'\')" aria-label="Senden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div>':'')
-   +(act?'<div class="md-a">'+act+'</div>':'')+'<div class="md-meet" style="margin-top:6px">Sicher tauschen: nur an einem öffentlichen Ort treffen, keine Vorkasse, keine Adresse verschicken.</div></div>');
+   +(act?'<div class="md-a">'+act+'</div>':'')+'<div class="md-meet" style="margin-top:6px">Sicher tauschen: nur an einem öffentlichen Ort treffen, keine Adresse verschicken. Geld gibt es hier keins: Verlangt jemand welches, melde den Zettel.</div></div>');
   const t=$('thread');if(t)t.scrollTop=t.scrollHeight;
   clearInterval(poll);poll=setInterval(async()=>{if(THREAD!==id)return clearInterval(poll);const c=await sb.from('tausch_nachricht').select('id',{count:'exact',head:true}).eq('anfrage_id',id);if(c.count!=null&&c.count!==msgs.length&&!($('t-msg')&&$('t-msg').value))openThread(id);},15000);
 }
