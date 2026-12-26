@@ -620,7 +620,10 @@ const KB={buech:'buch',chleider:'shirt',wohne:'sofa',chuchi:'kochen',tech:'handy
 const THEMA=Object.fromEntries(W.map(w=>[w.c,w]));
 /* Ding = {t:Titel, c:Thema, b:Bild, k:Kategorie, f:Foto, u:nur Kategorie gemeint} */
 const th=c=>({t:THEMA[c].t,c,b:THEMA[c].b,k:TK[c],f:null});
-function ding(txt,kat){txt=String(txt||'').trim();const w=W.find(w=>w.re.test(txt)&&(!kat||TK[w.c]===kat));
+function ding(txt,kat){txt=String(txt||'').trim();
+  /* Sachen für Tiere (Hundebox, Katzenbaum) sind keine Tierbetreuung */
+  if((!kat||kat==='anders')&&/hund(?!ert)|katz|chatz|büsi/i.test(txt)&&TIERDING.test(txt)&&!TIERHUET.test(txt)&&!/foto|shooting|port/i.test(txt))return{t:txt,c:'x:'+txt.toLowerCase(),b:/hund/i.test(txt)?'hund':'katze',k:kat||'anders',f:null};
+  const w=W.find(w=>w.re.test(txt)&&(!kat||TK[w.c]===kat));
   return w?{t:txt,c:w.c,b:w.b,k:TK[w.c],f:null}:{t:txt,c:'x:'+txt.toLowerCase(),b:KB[kat]||'stern',k:kat||null,f:null};}
 const fits=(w,h)=>w.u?w.k===h.k:w.c===h.c;
 const dr=d=>d.f?'<span class="tz-foto" style="background-image:url(\''+esc(d.f)+'\')"></span>':'<svg class="tz-d" viewBox="0 0 64 64" aria-hidden="true">'+(D[d.b]||D.stern)+'</svg>';
@@ -632,8 +635,13 @@ function lies(satz){let s=' '+satz.replace(/\s+/g,' ').trim()+' ',k=0,g=/versche
   if(!putz(w)&&!g){const p=putz(h).split(/ für /i);if(p.length===2&&W.some(x=>x.re.test(p[1]))&&!/^(zwei|drei|vier|kinder|anfänger)/i.test(p[1])){h=p[0];w=p[1]}}
   return{h:putz(h),w:g?'':putz(w),g,k}}
 
-const NEIN=/\b(geld|chf|franken|euro|\d+ ?fr\b|bezahl|preis\b|twint|paypal|waffe|pistole|messer\b|medikament|tablette|droge|cannabis|gras\b|wein\b|bier\b|schnaps|alkohol|whisky|zigarette|tabak|vape|snus)|€|\$/i,TIER=/(katze|kater|büsi|hund(?!ert)|hamster|kaninchen|vogel(?!h))/i,TIEROK=/(hüt|hüet|spazier|ausführ|gassi|futter|fütter|betreu|bett|leine|korb|spiel)/i;
-const darf=t=>NEIN.test(t)?'Das geht bei Tuuschi nicht: kein Geld, keine Waffen, keine Medikamente, kein Alkohol und kein Tabak.':TIER.test(t)&&!TIEROK.test(t)?'Tiere tauschen wir nicht. Hüten oder spazieren gehen ist super, schreib es so hin.':'';
+/* SP_TIERE v2: nur lebende Tiere sind gesperrt. Hundebox, Katzenbaum, Vogelkäfig, Plüschhund und Hüten sind erlaubt. */
+const NEIN=/\b(geld\b|bargeld|geldschein|chf|franken\b|euro\b|\d+ ?fr\b|bezahl|preis\b|twint|paypal|waffe\b|waffen\b|pistolen?\b|messer\b|medikament|tabletten?\b|drogen?\b|cannabis|gras\b|wein\b|bier\b|schnaps\b|alkohol\b|whisky\b|zigaretten?\b|tabak\b|vapes?\b|snus)|€|\$/i,
+  TIER=/(?:^|[^a-zäöü])[a-zäöü]*(katzen?|kätzchen|chatz|chatze|büsi|kater|hunde?|hündin|hündchen|welpen?|hamster|kaninchen|meerschweinchen|vogel|vögel|wellensittiche?)(?![a-zäöü])/i,
+  TIERHUET=/hüt|hüet|spazier|ausführ|gassi|fütter|betreu|sitt(?:ing|er|e)|aufpass/i,
+  TIERDING=/(?:^|[^a-zäöü])(hunde|katzen?|chatze|büsi|vogel|hamster|kaninchen|welpen|tier)-?(?!welpe|baby|sitt)[a-zäöü]{3,}|box|käfig|korb|körb|napf|bett|leine|futter|halsband|decke|kissen|mantel|klappe|haus|häus|baum|toilette|transport|tasche|anhänger|geschirr|bürste|kurs|training|stoff|plüsch|kuschel|spiel|schaukel|bild|poster|figur|buch|foto|port|für .*(hund|katz|chatz|büsi|vogel|vögel|hamster|kaninchen)/i;
+const darf=t=>{if(NEIN.test(t))return 'Das geht bei Tuuschi nicht: kein Geld, keine Waffen, keine Medikamente, kein Alkohol und kein Tabak.';const m=TIER.exec(t);
+  return m&&!TIERHUET.test(t)&&!TIERDING.test(t)?'«'+m[0].replace(/^[^a-zäöü]+/i,'')+'» klingt nach einem lebenden Tier, die tauschen wir nicht. Hüten, Spazieren oder Sachen wie eine Hundebox sind kein Problem, schreib es einfach dazu.':'';};
 const PC=['#efe9d8','#ff4a22','#c8ff00','#00e0ff','#ffd9e4'],AC={'#efe9d8':'#ff2d00','#ff4a22':'#ffe600','#c8ff00':'#ffffff','#00e0ff':'#ffffff','#ffd9e4':'#ff2d00'};
 /* Vier Demo-Zettel: nur Anzeige, stehen NICHT in der Datenbank und werden nie mitgezählt. Sie verschwinden, sobald genug echte hängen. */
 const DEMO=[['platte',4,['velo']],['haar',3,['platte']],['grill',9,['velo','kaffee']],['katz',10,['koch']]].map((o,i)=>({id:'demo'+i,i,n:'Demo',demo:1,uid:'d'+i,k:o[1],h:th(o[0]),w:o[2].map(th),g:0,x:[2,1,0,3][i],live:1}));
