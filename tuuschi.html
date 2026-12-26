@@ -634,7 +634,7 @@ function lies(satz){let s=' '+satz.replace(/\s+/g,' ').trim()+' ',k=0,g=/versche
 
 const NEIN=/\b(geld|chf|franken|euro|\d+ ?fr\b|bezahl|preis\b|twint|paypal|waffe|pistole|messer\b|medikament|tablette|droge|cannabis|gras\b|wein\b|bier\b|schnaps|alkohol|whisky|zigarette|tabak|vape|snus)|€|\$/i,TIER=/(katze|kater|büsi|hund(?!ert)|hamster|kaninchen|vogel(?!h))/i,TIEROK=/(hüt|hüet|spazier|ausführ|gassi|futter|fütter|betreu|bett|leine|korb|spiel)/i;
 const darf=t=>NEIN.test(t)?'Das geht bei Tuuschi nicht: kein Geld, keine Waffen, keine Medikamente, kein Alkohol und kein Tabak.':TIER.test(t)&&!TIEROK.test(t)?'Tiere tauschen wir nicht. Hüten oder spazieren gehen ist super, schreib es so hin.':'';
-const PC=['#efe9d8','#ff4a22','#c8ff00','#efe9d8','#00e0ff','#ffd9e4','#efe9d8'],AC={'#efe9d8':'#ff2d00','#ff4a22':'#ffe600','#c8ff00':'#ffffff','#00e0ff':'#ffffff','#ffd9e4':'#ff2d00'};
+const PC=['#efe9d8','#ff4a22','#c8ff00','#00e0ff','#ffd9e4'],AC={'#efe9d8':'#ff2d00','#ff4a22':'#ffe600','#c8ff00':'#ffffff','#00e0ff':'#ffffff','#ffd9e4':'#ff2d00'};
 /* Vier Demo-Zettel: nur Anzeige, stehen NICHT in der Datenbank und werden nie mitgezählt. Sie verschwinden, sobald genug echte hängen. */
 const DEMO=[['platte',4,['velo']],['haar',3,['platte']],['grill',9,['velo','kaffee']],['katz',10,['koch']]].map((o,i)=>({id:'demo'+i,i,n:'Demo',demo:1,uid:'d'+i,k:o[1],h:th(o[0]),w:o[2].map(th),g:0,x:[2,1,0,3][i],live:1}));
 const BRETT_VOLL=8; /* ab so vielen echten Zetteln hängen keine Demos mehr */
@@ -646,14 +646,21 @@ function zettelVon(l,i){const h=ding(l.titel,l.kat),z=/\/z-([a-z]+)-[^/]*$/.exec
     if(st)w=st.split(/ oder /i).slice(0,3).map(x=>{const d=ding(x);if(d.c[0]==='x'&&l.suche_kat){d.u=1;d.k=l.suche_kat;}return d;});
     else if(l.suche_kat)w=[{t:katN(l.suche_kat),c:'k:'+l.suche_kat,b:KB[l.suche_kat]||'stern',k:l.suche_kat,u:1,f:null}];}
   return {id:l.id,i,n:l.name,uid:l.user_id,k:+l.kreis,h,w,g:l.verschaenke?1:0,x:ANF.some(a=>ME&&a.von_user===ME.id&&a.inserat_id===l.id)?1:0,live:l.status==='live',l};}
-const farbe=o=>o.i%PC.length;
-function bauN(){let s=0;for(const c of 'tuuschi')s+=c.charCodeAt(0);N=ALL.map(l=>{let q=0;for(const c of String(l.id))q=(q*31+c.charCodeAt(0))%9973;return zettelVon(l,q);});}
+/* SP_ZETTEL_FARBEN v2: jeder neue Zettel bekommt eine andere Farbe als die drei davor. Sie steht in der Spalte «farbe», so sehen alle dieselbe.
+   Fehlt die Spalte noch, wechseln die Farben der Reihe nach. */
+let FR=[],FC=true;const farbe=o=>o.c!=null?o.c:o.i%PC.length;
+function farben(){FR=[];N.slice().sort((a,b)=>String(a.l.created_at).localeCompare(String(b.l.created_at))).forEach((o,i)=>{const f=o.l.farbe;o.c=Number.isInteger(f)&&f>=0&&f<PC.length?f:i%PC.length;FR.push(o.c);});}
+const naechsteFarbe=()=>{let c=FR.length?(FR[FR.length-1]+1)%PC.length:0;while(FR.slice(-3).includes(c))c=(c+1)%PC.length;return c;};
+/* Meldungen aus der Datenbank in klarem Deutsch */
+const klar=e=>{const m=String(e&&e.message||'');for(const [a,b] of [[/iilogge/i,'Bitte melde dich zuerst an.'],[/maximal 12/i,'Du hast schon 12 Zettel am Brett. Nimm zuerst einen ab.'],[/scho 6 inserat/i,'Heute hast du schon 6 Zettel aufgehängt. Morgen geht es weiter.'],[/nüme verfüegbar/i,'Dieser Zettel ist nicht mehr zu haben.'],[/dis eigets/i,'Das ist dein eigener Zettel.'],[/scho 20 vorschläg/i,'Heute hast du schon 20 Vorschläge gemacht. Morgen geht es weiter.'],[/aafrag isch zue/i,'Dieses Gespräch ist abgeschlossen.'],[/z vill nachrichte/i,'Das waren viele Nachrichten. Mach bitte eine kurze Pause.'],[/failed to fetch|load failed|network/i,'Keine Verbindung. Versuch es bitte nochmals.']])if(a.test(m))return b;return m||'Das hat nicht geklappt. Versuch es bitte nochmals.';};
+function bauN(){let s=0;for(const c of 'tuuschi')s+=c.charCodeAt(0);N=ALL.map(l=>{let q=0;for(const c of String(l.id))q=(q*31+c.charCodeAt(0))%9973;return zettelVon(l,q);});farben();}
 const demos=()=>N.length>=BRETT_VOLL?[]:DEMO.filter(d=>!N.some(o=>o.h.c===d.h.c)).slice(0,Math.min(4,BRETT_VOLL-N.length)); /* gleiche Sache echt am Brett → Demo weg */
 
 S.h=th('velo');S.w=th('haar');
 /* ── LADE ── */
 const SPALTEN='id,user_id,name,titel,beschrieb,art,kat,suche_kat,suche_text,verschaenke,kreis,zustand,bild_url,status,created_at';
-const holAlle=()=>sb.from('tausch_inserate').select(SPALTEN).in('status',['live','reserviert']).gte('bis',today()).order('created_at',{ascending:false}).limit(1000);
+const holAlle=async()=>{let r=await holBrett();if(r.error&&FC){FC=false;r=await holBrett();if(r.error)FC=true;}return r;};
+const holBrett=()=>sb.from('tausch_inserate').select(SPALTEN+(FC?',farbe':'')).in('status',['live','reserviert']).gte('bis',today()).order('created_at',{ascending:false}).limit(1000);
 function setAlle(d){ALL=d||[];ALL.forEach(l=>l._s=(l.titel+' '+(l.beschrieb||'')+' '+katN(l.kat)+' '+(l.suche_text||'')+' '+katN(l.suche_kat)+' kreis '+l.kreis).toLowerCase());}
 let FEHLER=false,GELADEN=false;
 async function load(){
@@ -688,8 +695,9 @@ async function loadMine(){
   await refreshUnread(true);computeMatch();
 }
 async function refreshUnread(quiet){
-  if(!ME)return;const r=await sb.from('tausch_nachricht').select('anfrage_id').eq('gelese',false).neq('von_user',ME.id).limit(500);
-  UNREAD={};(r.data||[]).forEach(x=>UNREAD[x.anfrage_id]=(UNREAD[x.anfrage_id]||0)+1);
+  if(!ME)return;const r=await sb.from('tausch_nachricht').select('anfrage_id,a:tausch_anfrage(von_user,an_user)').eq('gelese',false).neq('von_user',ME.id).limit(500);
+  const U=(r.data||[]).filter(x=>x.a&&(x.a.von_user===ME.id||x.a.an_user===ME.id));if(!quiet&&U.some(x=>!ANF.some(a=>a.id===x.anfrage_id)))return loadMine();
+  UNREAD={};U.forEach(x=>UNREAD[x.anfrage_id]=(UNREAD[x.anfrage_id]||0)+1);
   const ids=new Set(Object.keys(UNREAD));ANF.forEach(a=>{if(a.an_user===ME.id&&a.status==='offe')ids.add(a.id);});const n=ids.size;
   $('mine-n').hidden=!n;$('mine-n').textContent=n;
 }
@@ -767,9 +775,9 @@ function liste(ohneKreis){
   echt.sort((a,b)=>(b.id===NEU)-(a.id===NEU)||b.live-a.live||MATCH.ids.has(b.id)-MATCH.ids.has(a.id)||(S.naehe&&POS?dist({kreis:a.k})-dist({kreis:b.k}):0)||mir(b)-mir(a)||new Date(b.l.created_at)-new Date(a.l.created_at));
   return [...echt,...d];
 }
-function zettel(o){const mir=ME&&o.uid===ME.id,p=mir?'#c8ff00':PC[farbe(o)],n=innerWidth<600?4:6,h=[78,112,92,130][o.i%4],fit=!o.demo&&!mir&&MATCH.ids.has(o.id);
+function zettel(o){const mir=ME&&o.uid===ME.id,p=PC[farbe(o)],n=innerWidth<600?4:6,h=[78,112,92,130][o.i%4],fit=!o.demo&&!mir&&MATCH.ids.has(o.id);
   return '<article class="tz-z tz-p'+(o.id===NEU?' neu':'')+(fit?' fit':'')+(o.live?'':' res')+'" style="--p:'+p+';--a:'+AC[p]+';--r:'+[-2.2,1.6,-.8,2.6,-1.5,.9,-2.8][o.i%7]+'deg;--h:'+h+'px">'+(!o.live?'<span class="tz-ok r">reserviert</span>':fit?'<span class="tz-ok">passt zu dir</span>':'')
-   +'<button class="tz-zb" data-o="'+o.id+'"><span class="tz-zt"><span>'+(o.demo?'<b class="tz-dm">DEMO</b>':mir?'Dein Zettel':esc(o.n))+'</span><span>Kreis '+o.k+'</span></span>'+dr(o.h)+'<span class="tz-c" lang="de">'+esc(o.h.t)+'</span><div class="tz-m">'+(o.g?'zum Verschenken!':o.w.length?'wett: '+o.w.map(k=>esc(k.t)).join(' oder '):'mach en Vorschlag!')+'</div></button>'
+   +'<button class="tz-zb" data-o="'+o.id+'"><span class="tz-zt"><span>'+(o.demo?'<b class="tz-dm">DEMO</b>':mir?'<b class="tz-dm">Deiner</b>':esc(o.n))+'</span><span>Kreis '+o.k+'</span></span>'+dr(o.h)+'<span class="tz-c" lang="de">'+esc(o.h.t)+'</span><div class="tz-m">'+(o.g?'zum Verschenken!':o.w.length?'wett: '+o.w.map(k=>esc(k.t)).join(' oder '):'mach en Vorschlag!')+'</div></button>'
    +'<button class="tz-tabs" data-r="'+o.id+'" aria-label="Streifen abreissen: '+esc(o.h.t)+'">'+Array.from({length:n},(_,i)=>'<span class="'+(i<Math.min(o.x,n-1)?'x':'')+'">Kreis '+o.k+'</span>').join('')+'</button></article>';}
 function render(keep){
   if(!keep)shown=PAGE;
@@ -849,7 +857,7 @@ async function openItem(id){
   if(mine)act='<button class="btn v" onclick="openMine(\'ins\')">Meinen Zettel verwalten</button>';
   else if(l.status!=='live')act='<button class="btn ghost" disabled>Gerade reserviert</button>';
   else act='<button class="btn v" onclick="'+(mt&&mt.t==='ring'?'ringAus':'propose')+'(\''+l.id+'\')">'+(l.verschaenke?'Ich hätte es gern':mt&&mt.t==='ring'?'3er-Ring vorschlagen':'Tausch vorschlagen')+'</button>';
-  const zo=zettelVon(l,0),zf=(N.find(x=>x.id===l.id)||zo),pp=mine?'#c8ff00':PC[farbe(zf)];
+  const zo=zettelVon(l,0),zf=(N.find(x=>x.id===l.id)||zo),pp=PC[farbe(zf)];
   md((zo.h.f?'<div class="md-img" style="background-image:url(\''+esc(zo.h.f)+'\')"></div>':'<div class="tz-p tz-bigp" style="--p:'+pp+';--a:'+AC[pp]+'">'+dr(zo.h)+'</div>')
    +'<div class="md-b"><div class="tc-k">'+svg(l.kat,13)+ARTN[l.art]+' · '+esc(katN(l.kat))+(l.zustand&&ZUST[l.zustand]?' · '+ZUST[l.zustand]:'')+'</div>'
    +'<div class="md-n">'+esc(l.titel)+'</div>'+(l.beschrieb?'<div class="md-t">'+esc(l.beschrieb)+'</div>':'')
@@ -897,7 +905,7 @@ async function sendProposal(ids,g){
     if(r.error){fehler=fehler||r.error;continue;}
     const n=await sb.from('tausch_nachricht').insert({anfrage_id:r.data.id,text:msg});if(n.error)fehler=fehler||n.error;erste=erste||r.data.id;
     if(window.spTrack)try{spTrack('click','tausch',id,{meta:{via:ids.length>1?'ring':'vorschlag'}});}catch(e){}}
-  if(!erste){$('p-go').disabled=false;return err(/duplicate|unique/i.test(fehler.message)?'Du hast für diesen Zettel schon einen offenen Vorschlag. Schau unter «Meine Tausche».':fehler.message);}
+  if(!erste){$('p-go').disabled=false;return err(/duplicate|unique/i.test(fehler.message)?'Du hast für diesen Zettel schon einen offenen Vorschlag. Schau unter «Meine Tausche».':klar(fehler));}
   await loadMine();render(true);toast(fehler?'Abgeschickt, aber nicht an beide. Schau unter «Meine Tausche».':'Abgeschickt! Die Antwort kommt unter «Meine Tausche».');openThread(erste);
 }
 
@@ -918,9 +926,9 @@ function openMine(tab){
   md(h+'</div>');
 }
 const addDays=n=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
-async function setStatus(id,st){const r=await sb.from('tausch_inserate').update({status:st}).eq('id',id);if(r.error)return toast(r.error.message);await reloadAll();openMine('ins');toast('Gespeichert.');}
-async function renew(id){const r=await sb.from('tausch_inserate').update({bis:addDays(60)}).eq('id',id);if(r.error)return toast(r.error.message);await reloadAll();openMine('ins');toast('Wieder 60 Tage online.');}
-async function delIns(id){if(!confirm('Das Angebot wirklich löschen?'))return;const m=MINE.find(x=>x.id===id);const r=await sb.from('tausch_inserate').delete().eq('id',id);if(r.error)return toast(r.error.message);
+async function setStatus(id,st){const r=await sb.from('tausch_inserate').update({status:st}).eq('id',id);if(r.error)return toast(klar(r.error));await reloadAll();openMine('ins');toast('Gespeichert.');}
+async function renew(id){const r=await sb.from('tausch_inserate').update({bis:addDays(60)}).eq('id',id);if(r.error)return toast(klar(r.error));await reloadAll();openMine('ins');toast('Wieder 60 Tage online.');}
+async function delIns(id){if(!confirm('Das Angebot wirklich löschen?'))return;const m=MINE.find(x=>x.id===id);const r=await sb.from('tausch_inserate').delete().eq('id',id);if(r.error)return toast(klar(r.error));
   if(m&&okImg(m.bild_url))try{await sb.storage.from('tausch').remove([m.bild_url.slice(IMG_OK.length)]);}catch(e){}
   await reloadAll();openMine('ins');toast('Gelöscht.');}
 async function reloadAll(){const li=await holAlle();if(!li.error)setAlle(li.data);if(ME)await loadMine();bauN();const st=await sb.rpc('tausch_stats');if(!st.error)STATS=st.data;render(true);}
@@ -947,10 +955,10 @@ async function openThread(id){
   clearInterval(poll);poll=setInterval(async()=>{if(THREAD!==id)return clearInterval(poll);const c=await sb.from('tausch_nachricht').select('id',{count:'exact',head:true}).eq('anfrage_id',id);if(c.count!=null&&c.count!==msgs.length&&!($('t-msg')&&$('t-msg').value))openThread(id);},15000);
 }
 async function sendMsg(id){const t=$('t-msg'),v=t.value.trim();if(!v)return;t.disabled=true;
-  const r=await sb.from('tausch_nachricht').insert({anfrage_id:id,text:v});t.disabled=false;if(r.error)return toast(r.error.message);t.value='';openThread(id);}
+  const r=await sb.from('tausch_nachricht').insert({anfrage_id:id,text:v});t.disabled=false;if(r.error)return toast(klar(r.error));t.value='';openThread(id);}
 async function setAnf(id,st){
   if(st==='abglehnt'&&!confirm('Anfrage wirklich ablehnen?'))return;
-  const r=await sb.from('tausch_anfrage').update({status:st}).eq('id',id);if(r.error)return toast(r.error.message);
+  const r=await sb.from('tausch_anfrage').update({status:st}).eq('id',id);if(r.error)return toast(klar(r.error));
   await reloadAll();openThread(id);toast({aagnoh:'Angenommen. Macht einen Treffpunkt ab.',abglehnt:'Abgelehnt.',erledigt:'Getauscht! Merci fürs Mitmachen.',zrugzoge:'Zurückgezogen.'}[st]);}
 
 /* ── ZETTEL SCHREIBEN: ein Satz genügt ── */
@@ -980,7 +988,7 @@ function openNew(vor,editId){
    +'<p class="tz-warn" id="zw" role="alert" hidden></p><button class="tz-bt" id="zg" type="button">'+(e?'Speichern':'Aufhängen')+'</button>'+(ME?'':'<p class="tz-s" style="margin-top:10px">Zum Aufhängen brauchst du ein gratis Stadtpuls-Konto. Dein Zettel bleibt gespeichert.</p>')+'</div></div></div>');
   const auto=()=>{const d=ding(Z.h);return d.k||(/(^| )(kann|cha|chan)( |$)/i.test(Z.satz)?'kreativ':/(stunde|ziit|zeit)/i.test(Z.satz.split(/gegen|suche|möchte/i)[0])?'hilf':'anders');};
   const mal=()=>{if(!Z.hand.kat&&!Z.id)Z.kat=auto();$('zc').value=Z.kat;const h=ding(Z.h||'…',Z.hand.kat||Z.id?Z.kat:null);if(h.c[0]==='x')h.b=Z.h?KB[Z.kat]:'stern';if(Z.bild)h.b=Z.bild;h.f=Z.foto;Z.d=h;
-    $('vor').innerHTML='<div class="tz-p" style="--p:#c8ff00;--a:#fff"><div class="tz-zb" style="--h:104px"><span class="tz-zt"><span>'+esc($('zn').value.trim()||'Du')+'</span><span>Kreis '+(Z.kr||'?')+'</span></span>'+dr(h)+'<span class="tz-c">'+esc(h.t)+'</span><div class="tz-m">'+(Z.m==='gift'?'zum Verschenken!':Z.m==='offe'?'mach en Vorschlag!':'wett: '+esc(Z.w||'…'))+'</div></div></div>';
+    const vf=N.find(x=>x.id===Z.id),vp=PC[vf?farbe(vf):Z.fa=naechsteFarbe()];$('vor').innerHTML='<div class="tz-p" style="--p:'+vp+';--a:'+AC[vp]+'"><div class="tz-zb" style="--h:104px"><span class="tz-zt"><span>'+esc($('zn').value.trim()||'Du')+'</span><span>Kreis '+(Z.kr||'?')+'</span></span>'+dr(h)+'<span class="tz-c">'+esc(h.t)+'</span><div class="tz-m">'+(Z.m==='gift'?'zum Verschenken!':Z.m==='offe'?'mach en Vorschlag!':'wett: '+esc(Z.w||'…'))+'</div></div></div>';
     $('zk').querySelectorAll('button').forEach(b=>{const on=+b.dataset.n===Z.kr;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     $('zm').querySelectorAll('button').forEach(b=>{const on=b.dataset.m===Z.m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     const m=darf(Z.h+' ')||(Z.m==='kat'?darf(Z.w+' '):'');$('zw').hidden=!m;$('zw').textContent=m;$('zb0').hidden=!Z.foto;$('zi').disabled=Z.m!=='kat';$('zi').value=Z.m==='kat'?Z.w:'';$('zi').placeholder=Z.m==='gift'?'nichts, geschenkt':Z.m==='offe'?'lass dich überraschen':'';};
@@ -1025,9 +1033,9 @@ async function saveNew(){
       const up=await sb.storage.from('tausch').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;bild=sb.storage.from('tausch').getPublicUrl(path).data.publicUrl;}}
   catch(x){if(Z.fotoNeu){go.disabled=false;go.textContent=lbl;return err('Foto: '+(x.message||'Hochladen hat nicht geklappt')+'. Du kannst den Zettel auch ohne Foto aufhängen.');}}
   const sk=Z.m!=='kat'?null:Z.id&&w===Z.wAlt?Z.skAlt:ding(w).k,art=KAT[Z.kat][0];
-  const row={name,titel,beschrieb:text||null,art,kat:Z.kat,suche_kat:sk,suche_text:Z.m==='kat'?w:null,verschaenke:Z.m==='gift',kreis:Z.kr,zustand:art==='sach'?Z.zustand:null,bild_url:bild};
+  const row={name,titel,beschrieb:text||null,art,kat:Z.kat,suche_kat:sk,suche_text:Z.m==='kat'?w:null,verschaenke:Z.m==='gift',kreis:Z.kr,zustand:art==='sach'?Z.zustand:null,bild_url:bild};if(!Z.id&&FC&&Z.fa!=null)row.farbe=Z.fa;
   const r=Z.id?await sb.from('tausch_inserate').update(row).eq('id',Z.id).select().single():await sb.from('tausch_inserate').insert(row).select().single();
-  if(r.error){go.disabled=false;go.textContent=lbl;return err(r.error.message);}
+  if(r.error){go.disabled=false;go.textContent=lbl;return err(klar(r.error));}
   try{localStorage.removeItem(EK);}catch(x){}
   if(window.spTrack)try{spTrack('click','tausch',r.data.id,{meta:{via:Z.id?'bearbeite':'neu'}});}catch(x){}
   const war=Z.id;try{const u=new URL(location);u.searchParams.delete('neu');history.replaceState(null,'',u);}catch(x){}

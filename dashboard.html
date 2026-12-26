@@ -994,7 +994,7 @@ async function loadTuuschi(){
   const el=document.getElementById('tz-content'),me=CURRENT_USER&&CURRENT_USER.id;if(!el||!me)return;
   let m,a,n;
   try{[m,a,n]=await Promise.all([
-    sb.from('tausch_inserate').select('id,titel,suche_text,suche_kat,verschaenke,kreis,bild_url,status,bis,created_at').eq('user_id',me).order('created_at',{ascending:false}),
+    sb.from('tausch_inserate').select('*').eq('user_id',me).order('created_at',{ascending:false}),
     sb.from('tausch_anfrage').select('*,i:tausch_inserate!tausch_anfrage_inserat_fk(id,titel,name)').or('von_user.eq.'+me+',an_user.eq.'+me).order('updated_at',{ascending:false}).limit(100),
     sb.from('tausch_nachricht').select('anfrage_id').eq('gelese',false).neq('von_user',me).limit(500)]);}catch(e){m={error:e};}
   if(m.error||a.error){el.innerHTML='<p class="tz-h">Deine Zettel konnten gerade nicht geladen werden.</p><a class="tz-b" href="/tuuschi.html">Zum Brett</a>';return;}
@@ -1007,7 +1007,9 @@ async function loadTuuschi(){
   const tage=d=>Math.round((new Date(d+'T12:00:00Z')-new Date(heute+'T12:00:00Z'))/864e5);
   const unten=z=>{if(z.status==='versteckt')return 'wird geprüft';if(z.status==='tuuscht')return 'getauscht';const t=tage(z.bis);if(t<0)return 'abgelaufen, verlängern?';return (z.status==='reserviert'?'reserviert, ':'')+(t===0?'hängt noch heute':t===1?'hängt noch 1 Tag':'hängt noch '+t+' Tage');};
   const aktiv=z=>(z.status==='live'||z.status==='reserviert')&&z.bis>=heute;
-  const zettel=z=>'<a class="tz-zn'+(aktiv(z)?'':' alt')+'" lang="de" href="/tuuschi.html?'+(aktiv(z)?'id='+encodeURIComponent(z.id):'meine=ins')+'"><span class="o"><span>Kreis '+esc2(z.kreis)+'</span></span>'+(tzImg(z.bild_url)?'<i style="background-image:url(\''+esc2(z.bild_url)+'\')"></i>':'')+'<span class="t">'+esc2(z.titel)+'</span><span class="w">'+(z.verschaenke?'zum Verschenken!':z.suche_text||z.suche_kat?'wett: '+esc2(z.suche_text||TZ_KAT[z.suche_kat]||'Vorschläge'):'mach en Vorschlag!')+'</span><span class="u">'+unten(z)+'</span></a>';
+  /* SP_ZETTEL_FARBEN v2: gleiche Farben wie am Brett (tuuschi.html), aus der Spalte «farbe» */
+  const PC=['#efe9d8','#ff4a22','#c8ff00','#00e0ff','#ffd9e4'],farbe=z=>PC[z.farbe]||PC[(Z.length-1-Z.indexOf(z))%PC.length];
+  const zettel=z=>'<a class="tz-zn'+(aktiv(z)?'" style="background:'+farbe(z):' alt')+'" lang="de" href="/tuuschi.html?'+(aktiv(z)?'id='+encodeURIComponent(z.id):'meine=ins')+'"><span class="o"><span>Kreis '+esc2(z.kreis)+'</span></span>'+(tzImg(z.bild_url)?'<i style="background-image:url(\''+esc2(z.bild_url)+'\')"></i>':'')+'<span class="t">'+esc2(z.titel)+'</span><span class="w">'+(z.verschaenke?'zum Verschenken!':z.suche_text||z.suche_kat?'wett: '+esc2(z.suche_text||TZ_KAT[z.suche_kat]||'Vorschläge'):'mach en Vorschlag!')+'</span><span class="u">'+unten(z)+'</span></a>';
   const S=[...Z].sort((x,y)=>aktiv(y)-aktiv(x)),zeig=S.slice(0,7);
   el.innerHTML=(ent?'<div class="tz-wait"><span>Dein Zettel «'+esc2(ent.h)+'» ist fertig geschrieben, hängt aber noch nicht.</span><a href="/tuuschi.html?neu=1">Jetzt aufhängen</a></div>':'')
     +(w.length?'<div class="tz-sub" style="margin-top:0">'+(w.length===1?'Hier wartet jemand auf dich:':'Hier warten '+w.length+' Leute auf dich:')+'</div>'+w.slice(0,5).map(zeile).join(''):'')
