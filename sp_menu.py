@@ -200,6 +200,58 @@ def fix_links(s):
     return re.sub(r'(<a\b[^>]*\bhref=")/index\.html"', r'\1/"', s)
 
 
+# SP_GROSSFUSS v1 (26.12.2026): Seiten mit Mini-Fusszeile bekommen die normale grosse, mit Datenschutz, Impressum und AGB.
+# Eigene Klassen (spf-…), damit nichts mit dem Aussehen der jeweiligen Seite zusammenstösst.
+GF_CSS = """<style id="spf-css">
+footer.spf{all:unset;display:block;box-sizing:border-box;clear:both;width:100%;margin:64px 0 0;background:#04040a;border-top:1px solid rgba(255,45,0,.1);text-align:left;font-family:'DM Mono',monospace;overflow:hidden;position:relative;z-index:1}
+footer.spf *{box-sizing:border-box}
+.spf .spf-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;max-width:1320px;margin:0 auto;padding:40px 24px 32px}
+.spf .spf-l{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:2.5px;line-height:1.2;display:flex;align-items:center;gap:10px;margin:0 0 11px;color:#e8e4d9}
+.spf .spf-l i{width:8px;height:8px;background:#ff2d00;border-radius:50%;box-shadow:0 0 8px #ff2d00;flex-shrink:0}
+.spf .spf-b p{font-family:'DM Mono',monospace;font-size:12px;color:rgba(232,228,217,.4);line-height:1.9;max-width:280px;margin:0;letter-spacing:0;text-transform:none}
+.spf h3{font-family:'DM Mono',monospace;font-style:normal;font-size:10px;letter-spacing:2.7px;line-height:1.5;text-transform:uppercase;color:#ff2d00;margin:0 0 16px;padding:0;border:0;font-weight:500}
+.spf ul{list-style:none;margin:0;padding:0}
+.spf li{font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;margin:0 0 10px;padding:0;border:0;background:none}
+.spf li::before{content:none}
+.spf a{display:inline;color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;font:inherit}
+.spf li a{color:rgba(232,228,217,.45)}.spf a:hover{color:#e8e4d9}
+.spf .spf-u{max-width:1320px;margin:0 auto;padding:19px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.05)}
+.spf .spf-u p{font-family:'DM Mono',monospace;font-size:10.5px;line-height:1.6;letter-spacing:1px;color:rgba(232,228,217,.25);text-transform:uppercase;margin:0}
+@media(max-width:768px){.spf .spf-g{grid-template-columns:1fr 1fr;padding:32px 24px}.spf .spf-b{grid-column:span 2}}
+</style>"""
+
+
+def gross_fuss():
+    def spalte(titel, links):
+        return f'<div><h3>{titel}</h3><ul>' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in links) + '</ul></div>'
+    return ('<footer class="spf"><!-- SP_GROSSFUSS v1 -->' + GF_CSS + '<div class="spf-g"><div class="spf-b"><div class="spf-l"><i></i>STADTPULS</div>'
+            '<p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle &amp; City Guide für Zürich. Social Media &amp; Marktplattform.</p></div>'
+            + spalte('Entdecken', [('/gastro.html', 'Gastro &amp; Bars'), ('/nachtleben.html', 'Nachtleben'), ('/shopping.html', 'Shopping'),
+                                   ('/events.html', 'Events'), ('/mobilitaet.html', 'Mobilität'), ('/kultur.html', 'Kultur')])
+            + spalte('Community', [('/news/', 'News &amp; Storys')])
+            + spalte('Mitmachen', [('/login.html', 'Anmelden'), ('/login.html', 'Profil anlegen'), ('/tuuschi.html', 'Tauschbörse Tuuschi'),
+                                   ('/wohnungstausch/', 'Wohnungstausch'), ('/partners.html', 'Preise'), ('/kontakt.html', 'Kontakt')])
+            + '</div><div class="spf-u"><p>© 2026 depuls.ch — <a href="https://www.byraimondo.com" target="_blank" rel="noopener">by raimondo</a> — Zürich</p>'
+            '<p><a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/agb.html">AGB</a></p></div></footer>')
+
+
+GF_MINI = re.compile(r'(?:STADTPULS — D[eä] Puls vo|^<footer>\s*(?:<div class="fbot"><span>)?© 2026 depuls\.ch )')
+GF_NEU = {"kontakt.html"}   # hatte bisher gar keine Fusszeile
+
+
+def grosse_fusszeile(s, rel):
+    alle = list(re.finditer(r'<footer\b[^>]*>.*?</footer>\s*', s, re.S))
+    if alle:
+        f = alle[-1]
+        if len(alle) > 1 or not ('class="spf"' in f.group(0)[:40] or (len(f.group(0)) < 700 and GF_MINI.search(f.group(0)))):
+            return s
+        s = s[:f.start()] + s[f.end():]
+    elif rel.replace("\\", "/") not in GF_NEU:
+        return s
+    i = s.lower().rfind("</body>")
+    return s[:i].rstrip() + "\n" + gross_fuss() + "\n" + s[i:] if i >= 0 else s
+
+
 def clean_footer(s):
     s = FOOTER_DROP.sub('', s)
     s = s.replace('<span>AGB</span> · ', '')
@@ -273,6 +325,7 @@ def process(path, rel):
     s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tauschbörse Tuuschi</a>', s)
     s = s.replace('>News &amp; Stories</a>', '>News &amp; Storys</a>').replace('>News & Stories</a>', '>News & Storys</a>')
     s = clean_footer(s)
+    s = grosse_fusszeile(s, rel)
     s = fix_links(s)
     i = s.lower().rfind("</body>")
     s = s[:i] + overlay(rel) + "\n" + s[i:]
