@@ -18,7 +18,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v8"
+VERSION = "v9"
 ITEMS = [
     ("/", "Dihei", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -27,6 +27,7 @@ ITEMS = [
     ("/events.html", "Events", ("events", "event-profil")),
     ("/shopping.html", "Shopping", ("shopping",)),
     ("/tuuschi.html", "Tuuschi", ("tuuschi", "marktplatz")),
+    ("/wohnungstausch/", "Wohnungstausch", ("wohnungstausch",)),
     ("/news/", "News &amp; Storys", ("news",)),
 ]
 SKIP_FILES = {"admin.html", "master.html", "zentrale.html", "kommandozentrale.html", "mindmap.html",
@@ -51,10 +52,10 @@ CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B
 .spm-burger span{display:block;width:16px;height:2px;background:#e8e4d9}
 .spm-burger:hover{border-color:#ff2d00!important}
 .ftk,.gps-strip{display:none!important}
-.spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;justify-content:center;padding:70px 32px 32px;overflow-y:auto}
+.spm-ov{position:fixed;inset:0;background:rgba(4,4,10,.98);z-index:100000;display:none;flex-direction:column;padding:clamp(24px,7vh,70px) 32px 24px;overflow-y:auto}
 .spm-ov.open{display:flex}
-.spm-ov .spm-in{max-width:720px;width:100%;margin:0 auto}
-.spm-ov a{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(232,228,217,.07);text-transform:uppercase}
+.spm-ov .spm-in{max-width:720px;width:100%;margin:auto}
+.spm-ov a{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(26px,min(8vw,4.7vh),52px);line-height:1.05;letter-spacing:1px;color:#e8e4d9;text-decoration:none;padding:clamp(5px,.9vh,9px) 0;border-bottom:1px solid rgba(232,228,217,.07);text-transform:uppercase}
 .spm-ov a:hover{color:#ff2d00}
 .spm-ov a.on{color:#ff2d00}
 .spm-ov a.spm-octa{color:#c8ff00;border-bottom:none;margin-top:10px}
@@ -215,6 +216,9 @@ def clean_footer(s):
                      ('<h4>Mitmache</h4>', '<h4>Mitmachen</h4>')):
         s = s.replace(alt, neu)
     s = re.sub(r'(<li><a href="[^"]*">)Profil aalege</a></li>', r'\1Profil anlegen</a></li>', s)
+    # SP_FOOTER v15 (26.12.2026): Wohnungstausch steht direkt unter Tuuschi (nur einmal)
+    s = re.sub(r'(<li><a href="/tuuschi\.html">Tauschbörse Tuuschi</a></li>)(?!\s*<li><a href="/wohnungstausch/">)',
+               r'\1<li><a href="/wohnungstausch/">Wohnungstausch</a></li>', s)
     # SP_FOOTER v13 (23.12.2026): «Kooperatione» weg — zeigt uf di gliich Siite wie «Priise»
     s = re.sub(r'\s*<li><a href="/?partners\.html">Kooperatione</a></li>', '', s)
     # SP_FOOTER v12 (18.12.2026): Rechts-Links absolut (au i Unterordner) + AGB-Link
