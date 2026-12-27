@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""SP_MENU v8 — eis einheitlichs Menü uf ALLNE Siite.
+"""SP_MENU v10 — eis einheitlichs Menü uf ALLNE Siite.
+
+v10 (27.12.2026): Wer aagmäldet isch, gseht obe rechts sin Avatar statt «MITMACHE» (sp-konto.js).
 
 v8 (25.12.2026): Zile «Hesch es Lokal?» → Priis-Siite. Seitesprach isch jetzt Hochdeutsch (de-CH),
 Footer-Links uf Hochdeutsch. Menü-Name bliibed Züritüütsch.
@@ -18,7 +20,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v9"
+VERSION = "v10"
 ITEMS = [
     ("/", "Dihei", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -70,7 +72,8 @@ JS = """<script id="spm-js">
 function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':'';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
 window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
-</script>"""
+</script>
+<script src="/sp-konto.js"></script>"""
 
 
 def active_key(rel):
