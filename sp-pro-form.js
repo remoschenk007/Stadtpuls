@@ -117,9 +117,9 @@ function visText(){var v=VIS[S.paket];return 'CHF '+visPreis(S.paket,S.dauer).to
 function kreisJetzt(){var m={'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12},p=$('f-plz');return m[p?p.value.trim():'']||S.kreis||'';}
 function visCard(){return '<button type="button" class="spp-o vis'+(S.paket?' on':'')+'" onclick="spPro.vis(\'\')"><span class="spp-r"></span><div class="spp-n">Mehr Sichtbarkeit</div><div class="spp-p"><b>ab CHF '+VIS.featured.mt+'</b> im Monat</div><ul><li>'+OK+'Pro ist inklusive</li><li>'+OK+'Oben in deiner Kategorie</li><li>'+OK+'Auf Wunsch Kreis- und Startseite</li></ul></button>';}
 function visBox(){if(!S.paket)return '';
-  return '<div class="spp-v on"><div class="spp-l">Wo willst du gesehen werden?</div><div class="spp-vg">'+Object.keys(VIS).map(function(k){var v=VIS[k];return '<button type="button" class="spp-vo'+(S.paket===k?' on':'')+'" aria-pressed="'+(S.paket===k)+'" style="--vc:'+v.c+'" onclick="spPro.vis(\''+k+'\')"><b>'+v.n+'</b>CHF '+(S.dauer==='jahr'?v.jahr:v.mt)+' im Monat<br>'+v.s+'</button>';}).join('')+'</div>'
-   +'<div class="spp-vp">'+[['mt','3 Monate Start'],['jahr','1 Jahr, 2 Monate günstiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
-   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusive. Die Rechnung kommt nach der Freigabe, per TWINT oder Überweisung. Online geht es nach der Zahlung. '+(S.dauer==='jahr'?'Verlängert sich um 1 Jahr, wir erinnern dich 30 Tage vorher.':'Nach den 3 Monaten läuft es monatlich weiter und ist jeden Monat kündbar.')+'</div></div>';}
+  return '<div class="spp-v on"><div class="spp-l">Wo willst du gesehen werden?</div><div class="spp-vg">'+Object.keys(VIS).map(function(k){var v=VIS[k];return '<button type="button" class="spp-vo'+(S.paket===k?' on':'')+'" aria-pressed="'+(S.paket===k)+'" style="--vc:'+v.c+'" onclick="spPro.vis(\''+k+'\')"><b>'+v.n+'</b>'+(k==='premium'&&sponsorZu()?(sponsorZu()==='auktion'?'Kreis 1: wird versteigert':'Kreis '+esc(kreisJetzt())+': vergeben'):'CHF '+(S.dauer==='jahr'?v.jahr:v.mt)+' im Monat')+'<br>'+v.s+'</button>';}).join('')+'</div>'
+   +(S.paket==='premium'&&sponsorZu()?'<div class="spp-sum">'+sponsorHinweis()+' Oder wähle Boost oder Featured, das geht sofort.</div></div>':'<div class="spp-vp">'+[['mt','3 Monate Start'],['jahr','1 Jahr, 2 Monate günstiger']].map(function(d){return '<button type="button" class="spp-c'+(S.dauer===d[0]?' on':'')+'" aria-pressed="'+(S.dauer===d[0])+'" onclick="spPro.dauer(\''+d[0]+'\')">'+d[1]+'</button>';}).join('')+'</div>'
+   +'<div class="spp-sum">'+VIS[S.paket].n+': <b>'+visText()+'</b>, Pro inklusive. Die Rechnung kommt nach der Freigabe, per TWINT oder Überweisung. Online geht es nach der Zahlung. '+(S.dauer==='jahr'?'Verlängert sich um 1 Jahr, wir erinnern dich 30 Tage vorher.':'Nach den 3 Monaten läuft es monatlich weiter und ist jeden Monat kündbar.')+'</div></div>');}
 function render(){
   var w=$('spp');if(!w)return;
   var sp=sparte(),kl=KARTE[sp]||'Karte';
@@ -154,7 +154,11 @@ function render(){
 }
 var PRO_PREIS=249;
 function preise(){if(!S.sb)return;S.sb.from('sp_preise').select('produkt,liste,vorteil').in('produkt',['lokal_featured','lokal_boost','lokal_sponsor']).then(function(r){((r&&r.data)||[]).forEach(function(x){var v=VIS[{lokal_featured:'featured',lokal_boost:'boost',lokal_sponsor:'premium'}[x.produkt]];if(v){if(x.liste)v.mt=+x.liste;if(x.vorteil)v.jahr=+x.vorteil;}});render();});
-  S.sb.from('locations').select('id,kreis').eq('aktiv',true).eq('boost_tier','premium').gt('boost_until',new Date().toISOString()).then(function(r){VERGEH=(r&&r.data)||[];});}
+  S.sb.from('locations').select('id,kreis').eq('aktiv',true).eq('boost_tier','premium').gt('boost_until',new Date().toISOString()).then(function(r){VERGEH=(r&&r.data)||[];if(S.paket)render();});}
+/* SP_SPONSOR v1: Kreis 1 nur per Versteigerung, sonst 1 pro Kreis. '' = frei */
+function sponsorZu(){var k=String(kreisJetzt());if(!k)return '';if(k==='1')return 'auktion';return VERGEH.some(function(x){return String(x.kreis)===k&&String(x.id)!==String(S.locId);})?'vergeben':'';}
+function sponsorHinweis(){var z=sponsorZu(),k=kreisJetzt(),l=S.locId?' <a href="/platzierung.html?id='+encodeURIComponent(S.locId)+'&typ=location&kreis='+encodeURIComponent(k)+'&paket=premium" style="color:#c8ff00">'+(z==='auktion'?'Für die nächste Runde anmelden →':'Sag mir Bescheid →')+'</a>':' Schick zuerst dein Profil ab, danach kannst du dich dafür anmelden.';
+  return (z==='auktion'?'Der Sponsor-Platz im Kreis 1 wird versteigert und hat keinen festen Preis.':'Der Sponsor-Platz im Kreis '+esc(k)+' ist im Moment vergeben.')+l;}
 function price(){document.querySelectorAll('.spp-pr').forEach(function(e){e.textContent=PRO_PREIS;});document.querySelectorAll('.spp-pm').forEach(function(e){e.textContent=Math.round(PRO_PREIS/12);});}
 function pickFile(accept,cb){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){if(i.files&&i.files[0])cb(i.files[0]);};i.click();}
 function tooBig(f){if(f.size>5*1024*1024){alert('Die Datei ist zu gross (max. 5 MB).');return true;}return false;}
@@ -177,6 +181,7 @@ window.spPro={
     var anchor=document.querySelector('#form .owner');if(!anchor||$('spp'))return;
     var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
     var d=document.createElement('div');d.className='spp';d.id='spp';anchor.parentNode.insertBefore(d,anchor);
+    var pz=$('f-plz');if(pz)pz.addEventListener('change',function(){if(S.paket)render();});
     var sw=$('sp-sparten');if(sw)sw.addEventListener('click',function(){setTimeout(render,0);});
     var sb2=$('sp-subs');if(sb2){sb2.addEventListener('click',function(){setTimeout(render,0);});sb2.addEventListener('change',function(){setTimeout(render,0);});}
     render();preise();
@@ -196,7 +201,7 @@ window.spPro={
   /* Für s Iireiche */
   check:function(){
     if(S.paket==='premium'){var k=kreisJetzt();if(!k)return 'Für Sponsor brauchen wir eine Zürcher PLZ, weil es nur 1 Platz pro Kreis gibt.';
-      if(VERGEH.some(function(x){return String(x.kreis)===String(k)&&String(x.id)!==String(S.locId);}))return 'Der Sponsor-Platz im Kreis '+k+' ist schon vergeben. Wähle bitte Boost oder Featured.';}
+      var z=sponsorZu();if(z)return z==='auktion'?'Der Sponsor-Platz im Kreis 1 wird versteigert. Wähle bitte Boost oder Featured, oder «Gratis».':'Der Sponsor-Platz im Kreis '+k+' ist schon vergeben. Wähle bitte Boost oder Featured.';}
     return '';},
   /* Sichtbarkeits-Bstellig (boost_requests) grad mit em Profil abschicke. o={id,name,kreis,rolle,person,email,tel} → '' (nüt bstellt) | {ok,text} */
   order:async function(o){

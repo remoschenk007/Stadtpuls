@@ -31,7 +31,7 @@ function open(p){
    +'<input type="search" autocomplete="off" placeholder="Name eingeben …" aria-label="Name deines Lokals"><div class="bu-r" aria-live="polite"><div class="bu-m">Viele Lokale sind schon auf Stadtpuls. Suche deins, dann musst du nicht alles neu eintippen.</div></div>'
    +'<a class="bu-n" href="'+ziel(null)+'"><b>Mein Lokal ist noch nicht dabei →</b>Leg das Profil neu an, '+N[p]+' ist schon ausgewählt.</a></div>';
   o.classList.add('on');document.documentElement.style.overflow='hidden';$('input').focus();
-  if(p==='premium'&&!vergeh)get('locations?select=id,kreis&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString())).then(function(d){vergeh=d;}).catch(function(){});
+  if(p==='premium'&&!vergeh)get('locations?select=id,kreis,boost_until&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString())).then(function(d){vergeh=d;}).catch(function(){});
 }
 function close(){o.classList.remove('on');document.documentElement.style.overflow='';if(zrugg&&zrugg.focus)zrugg.focus();}
 function suech(v){
@@ -46,9 +46,13 @@ o.addEventListener('input',function(e){clearTimeout(t);var v=e.target.value;t=se
 o.addEventListener('click',function(e){
   if(e.target===o||e.target.closest('.bu-x'))return close();
   if(e.target.closest('[data-boost]')){var v=$('input').value;open('boost');$('input').value=v;return suech(v);}
-  var b=e.target.closest('.bu-i');if(!b)return;var l=rows[+b.dataset.i];
-  if(paket==='premium'&&l.kreis&&(vergeh||[]).some(function(x){return String(x.kreis)===String(l.kreis)&&x.id!==l.id;})){
-    $('.bu-r').innerHTML='<div class="bu-m">Der Sponsor-Platz im <b>Kreis '+E(l.kreis)+'</b> ist im Moment vergeben. Es gibt nur einen pro Kreis.</div><button type="button" class="bu-i" data-boost="1"><b>Boost ansehen →</b>Die Nummer 2: oben in deiner Kategorie und auf der Kreis-Seite.</button>';return;}
+  var b=e.target.closest('.bu-i[data-i]');if(!b)return;var l=rows[+b.dataset.i];
+  /* SP_SPONSOR v1: Kreis 1 wird versteigert, sonst 1 pro Kreis. Wer selbst Sponsor ist, sieht auf der nächsten Seite seine Laufzeit */
+  var eigen=(vergeh||[]).some(function(x){return x.id===l.id;}),auk=String(l.kreis)==='1',weg=(vergeh||[]).some(function(x){return String(x.kreis)===String(l.kreis)&&x.id!==l.id;});
+  var pz='/platzierung.html?id='+encodeURIComponent(l.id)+'&typ=location&name='+encodeURIComponent(l.name)+'&kreis='+encodeURIComponent(l.kreis||'')+'&'+q();
+  if(paket==='premium'&&eigen){location.href=pz;return;}
+  if(paket==='premium'&&l.kreis&&(auk||weg)){
+    $('.bu-r').innerHTML='<div class="bu-m">'+(auk?'Der Sponsor-Platz im <b>Kreis 1</b> wird versteigert. Darum hat er keinen festen Preis.':'Der Sponsor-Platz im <b>Kreis '+E(l.kreis)+'</b> ist im Moment vergeben. Es gibt nur einen pro Kreis.')+'</div><a class="bu-i" style="text-decoration:none" href="'+E(pz)+'"><b>'+(auk?'Für die nächste Runde anmelden →':'Sag mir Bescheid →')+'</b>'+(auk?'Gratis und unverbindlich. Du erfährst es zuerst, wenn es losgeht.':'Wir schreiben dir, sobald der Platz frei wird.')+'</a><button type="button" class="bu-i" data-boost="1"><b>Boost ansehen →</b>Die Nummer 2: oben in deiner Kategorie und auf der Kreis-Seite.</button>';return;}
   location.href=ziel(l);
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.classList.contains('on'))close();});

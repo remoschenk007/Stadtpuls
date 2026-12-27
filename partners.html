@@ -385,6 +385,7 @@ footer.pf a{text-decoration:none}
     <div class="faq">
       <details><summary>Wie entsteht die Reihenfolge auf Stadtpuls?</summary><p>Zuerst kommen Sponsor, Boost und Featured, dann Pro-Profile, dann Lokale, die ihr Profil selbst pflegen, dann alle anderen. Wer etwas sucht, sieht zuerst, was passt. Alle bezahlten Plätze sind als «Gesponsert», «Sponsor» oder «Partner» gekennzeichnet.</p></details>
       <details><summary>Wie lange bin ich gebunden?</summary><p>Sichtbarkeit (Featured, Boost, Sponsor) startet mit 3 Monaten, weil es etwas Zeit braucht, bis sie wirkt. Danach kannst du jeden Monat kündigen. Zahlst du das ganze Jahr, läuft sie 1 Jahr und du sparst rund 2 Monate. Das Pro-Profil läuft immer 1 Jahr. Jahres-Pakete verlängern sich, wir erinnern dich 30 Tage vorher.</p></details>
+      <details><summary>Wie bekomme ich den Sponsor-Platz?</summary><p>Es gibt einen pro Kreis. In den Kreisen 2 bis 12 gilt der feste Preis, und wer zuerst kommt, bekommt den Platz. Ist er vergeben, schreiben wir dir, sobald er frei wird. Der Kreis 1 wird versteigert. Tippe beim Sponsor auf den Knopf und suche dein Lokal, dann kannst du dich gratis und unverbindlich für die nächste Runde anmelden. Sie startet, sobald sich genug Lokale angemeldet haben. Der Platz im Kreis 1 endet fix nach der gebuchten Zeit und verlängert sich nicht von selbst.</p></details>
       <details><summary>Wie bezahle ich?</summary><p>Du bekommst eine Rechnung, zahlbar per TWINT oder Überweisung. Bald kannst du auch direkt online bezahlen.</p></details>
       <details><summary>Brauche ich Pro, wenn ich Sichtbarkeit buche?</summary><p>Nein. Pro ist in jeder Sichtbarkeit schon enthalten, du zahlst nichts extra.</p></details>
       <details><summary>Mein Lokal ist schon auf Stadtpuls. Was mache ich?</summary><p>Gehe auf dein Profil und tippe auf «Mein Lokal». Pflege deine Daten, wir schalten dich frei. Danach kannst du Pro, Sichtbarkeit und Events buchen.</p></details>
@@ -454,9 +455,9 @@ render();load();
   if(typeof SU==='undefined'||typeof SK==='undefined')return;var U=SU,K=SK;
   fetch(U+'/rest/v1/locations?select=kreis&aktiv=eq.true&boost_tier=eq.premium&boost_until=gt.'+encodeURIComponent(new Date().toISOString()),
     {headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(!Array.isArray(d))return;var b={};d.forEach(function(x){if(x.kreis)b[x.kreis]=1;});
+    if(!Array.isArray(d))return;var b={};d.forEach(function(x){if(x.kreis)b[x.kreis]=1;});b[1]=1;/* SP_SPONSOR v1: Kreis 1 wird versteigert, ist nie frei zum Fixpreis */
     var frei=Math.max(0,12-Object.keys(b).length),el=document.querySelector('#spo-frei span');if(!el)return;
-    el.innerHTML=frei>0?'Nur 12 Plätze · noch <b>'+frei+' von 12</b> frei':'<b>Alle 12 Plätze vergeben</b> · Warteliste auf Anfrage';
+    el.innerHTML=frei>0?'Nur 12 Plätze · noch <b>'+frei+' von 12</b> frei. Kreis 1 wird versteigert':'<b>Alle 12 Plätze vergeben</b> · Warteliste auf Anfrage';
   }).catch(function(){});
 }catch(e){}})();
 </script>

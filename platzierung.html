@@ -59,6 +59,15 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
 .fld label,.target .meta{font-size:10px!important}
 .seg .opt{min-width:0!important;padding:12px 6px!important}
 .seg .opt .t{overflow-wrap:anywhere;font-size:clamp(10px,2.8vw,12px)!important}
+/* SP_SPONSOR v1 */
+.fld label,.target .lbl,.target .meta,.sub{color:#a5a196!important}.target .lbl{font-size:10px}.note,.summary .det,.tierdesc{color:#a5a196!important}.note{font-size:11px!important}
+.consent{font-size:12px;color:#bdb9ae}.consent a,.note a,.tierdesc a{color:#c8ff00}
+.fld input::placeholder,.fld textarea::placeholder{color:#85827a}
+.infob{background:#0a0a14;border:1px solid #ff2d0066;border-left:4px solid #ff2d00;border-radius:8px;padding:22px;margin-bottom:18px}
+.infob h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:32px;line-height:1.02;color:#e8e4d9;margin-bottom:12px}
+.infob p{font-size:13px;line-height:1.7;color:#bdb9ae}.infob p+p{margin-top:10px}.infob b{color:#e8e4d9;font-weight:500}
+.infob button{margin-top:16px;min-height:44px;padding:0 16px;background:none;border:1px solid #c8ff00;border-radius:5px;color:#c8ff00;font:500 12px 'DM Mono',monospace;cursor:pointer}
+.infob .rot{width:100%;min-height:54px;background:#ff2d00;border-color:#ff2d00;color:#04040a;font-size:14px}.infob .leise{width:100%;margin-top:10px;border-color:#ffffff33;color:#e8e4d9}
 </style>
 <!-- SP_SEO v1 -->
 <link rel="canonical" href="https://depuls.ch/platzierung.html">
@@ -99,23 +108,31 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
       <div class="meta" id="t-meta"></div>
     </div>
 
-    <div class="card">
+    <div class="infob" id="infob" hidden></div>
+    <div class="card" id="c-tier">
       <h3 id="h-tier">Platzierung wählen</h3>
       <div class="seg" id="seg-tier"></div>
       <div class="tierdesc" id="tierdesc"></div>
-      <div class="fld" style="margin-top:18px;margin-bottom:0"><label id="l-dur">Wie lange?</label>
+      <div class="fld" id="fld-dur" style="margin-top:18px;margin-bottom:0"><label id="l-dur">Wie lange?</label>
         <div class="seg" id="seg-dur"></div>
         <div class="tierdesc" id="durdesc"></div>
       </div>
     </div>
 
-    <div class="summary">
+    <div class="card" id="c-geb" style="display:none">
+      <h3>Wie lange möchtest du Sponsor sein?</h3>
+      <div class="seg" id="seg-geb"></div>
+      <div class="fld" style="margin:18px 0 0"><label for="f-geb">So viel wäre mir der Platz wert, in CHF (freiwillig)</label><input id="f-geb" inputmode="numeric" autocomplete="off"></div>
+      <div class="tierdesc">Das ist noch kein Gebot. Den Betrag sehen nur wir, nicht die anderen Lokale.</div>
+    </div>
+
+    <div class="summary" id="c-sum">
       <div class="price bc" id="s-price">CHF …</div>
       <div class="det" id="s-det"></div>
     </div>
 
     <div class="card">
-      <h3>Wer bist du?</h3>
+      <h3 id="h-wer">Wer bist du?</h3>
       <div class="fld"><label>Deine Rolle</label>
         <select id="f-rolle"><option value="inhaber">Inhaber / Besitzer</option><option value="gf">Geschäftsführer</option><option value="mitarbeiter">Mitarbeiter</option><option value="auftrag">Im Auftrag (Agentur etc.)</option></select></div>
       <div class="fld"><label>Name</label><input id="f-name" placeholder="Vor- und Nachname" autocomplete="name"></div>
@@ -124,12 +141,12 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
       <div class="fld" style="margin-bottom:0"><label>Nachricht (optional)</label><textarea id="f-msg" rows="3" placeholder="Etwas, das wir wissen sollten?"></textarea></div>
     </div>
 
-    <label class="consent"><input type="checkbox" id="f-consent"> Ich bestätige, dass ich dieses Profil vertreten darf und mit den <a href="/datenschutz.html" style="color:#c8ff00">Datenschutz</a>- und Platzierungsregeln einverstanden bin.</label>
+    <label class="consent"><input type="checkbox" id="f-consent"><span>Ich darf dieses Profil vertreten und bin mit den <a href="/agb.html" target="_blank" rel="noopener">AGB</a> und der <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> einverstanden.</span></label>
 
     <button class="cta" id="cta" onclick="submitReq()">Anfrage abschicken →</button>
     <div class="err" id="err"></div>
     <div class="note" id="paynote">Wir prüfen deine Anfrage und schicken dir die Rechnung (TWINT oder Überweisung). Nach der Zahlung schalten wir dich frei. Alle Platzierungen sind gekennzeichnet.</div>
-    <div class="note" style="margin-top:6px">Mit der Bestellung akzeptierst du die <a href="/agb.html" target="_blank" rel="noopener">AGB</a> und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</div><!-- SP_LEGAL v2 -->
+    <div class="note" id="agbnote" style="margin-top:6px">Mit der Bestellung akzeptierst du die <a href="/agb.html" target="_blank" rel="noopener">AGB</a> und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</div><!-- SP_LEGAL v2 -->
   </div>
 
   <div class="done" id="done">
@@ -174,6 +191,49 @@ const PAKET=(['featured','boost','premium'].includes(p.get('paket'))&&!IS_EV)?p.
 if(PAKET){sel.tier=PAKET;if(p.get('dauer')==='jahr')sel.dur=365;}
 let EV={start:null,ende:null,vorbii:false};
 let SPONSOR_VERGAE=false,MEGA_VOLL=[];
+/* SP_SPONSOR v1 (27.12.2026)
+   · Kreis 1: Sponsor nur per Versteigerung, nie zum Fixpreis
+   · Kreis 2 bis 12: 1 Sponsor pro Kreis, wer zuerst kommt
+   · Wer schon ein Paket hat, verlängert: die neue Zeit hängt hinten an
+   · Alles andere (vergeben, Versteigerung, Wechsel) → «Sag mir Bescheid», landet in der Zentrale */
+const AUKTION=['1'],RANG={featured:1,boost:2,premium:3};
+let EIGEN=null,SPONSOR_BIS=null; /* EIGEN={tier,bis} */
+const datum=d=>d.toLocaleDateString('de-CH',{timeZone:'Europe/Zurich',day:'numeric',month:'long',year:'numeric'});
+function modus(){
+  if(IS_EV)return 'kauf';
+  const auk=AUKTION.includes(String(LISTING.kreis));
+  if(EIGEN&&EIGEN.tier==='premium')return auk?'eigen1':'verl';
+  if(sel.tier==='premium'){if(!LISTING.kreis&&LISTING.id)return 'ohne';if(auk)return 'auktion';if(SPONSOR_VERGAE)return 'vergeben';}
+  if(EIGEN)return sel.tier===EIGEN.tier?'verl':'wechsel';
+  return 'kauf';
+}
+/* Anmeldung für die nächste Runde: Dauer und freiwilliger Wunschbetrag, unverbindlich. Startpreise = Preisliste (3 bzw. 12 Monate) */
+let GEB=90;
+const startPreis=()=>LOKAL.premium.mt*(GEB>=365?12:3);
+function pickGeb(d){GEB=d;zeigGeb();}
+function zeigGeb(){
+  document.getElementById('seg-geb').innerHTML=[[90,'3 Monate',3],[365,'1 Jahr',12]].map(d=>'<div class="opt'+(GEB===d[0]?' active':'')+'" onclick="pickGeb('+d[0]+')"><span class="t">'+d[1]+'</span><span class="p">Start bei '+chf(LOKAL.premium.mt*d[2])+'</span></div>').join('');
+  document.getElementById('f-geb').placeholder='zum Beispiel '+startPreis();
+}
+function zurAnmeldung(){document.getElementById('c-geb').scrollIntoView({behavior:'smooth',block:'start'});}
+function neuBis(){const a=EIGEN&&EIGEN.bis>new Date()?EIGEN.bis:new Date();return new Date(a.getTime()+sel.dur*864e5);}
+function zeigInfo(m){
+  const b=document.getElementById('infob'),K='Kreis '+LISTING.kreis,kauf=m==='kauf'||m==='verl',L=EIGEN?LOKAL[EIGEN.tier].label:'';
+  const T={
+    eigen1:['Du bist Sponsor von '+K,'<p>Dein Platz läuft bis <b>'+(EIGEN?datum(EIGEN.bis):'')+'</b>. Du musst nichts tun und nichts nochmals kaufen.</p><p>Der Sponsor-Platz im Kreis 1 wird versteigert. Willst du ihn behalten? Dann melde dich für die nächste Runde an. Sie startet, sobald sich genug Lokale angemeldet haben. Die Anmeldung ist gratis und unverbindlich.</p>'],
+    auktion:['Kreis 1 wird versteigert','<p>Der Sponsor-Platz im Kreis 1 hat keinen festen Preis. '+(SPONSOR_BIS?'Im Moment gehört er einem anderen Lokal, bis <b>'+datum(SPONSOR_BIS)+'</b>. ':'')+'</p><p>Willst du der nächste Sponsor sein? Dann melde dich jetzt an. Die Runde startet, sobald sich genug Lokale angemeldet haben, und du erfährst es zuerst. Die Anmeldung ist gratis und unverbindlich.</p><button type="button" class="rot" onclick="zurAnmeldung()">Für die nächste Runde anmelden</button><button type="button" class="leise" onclick="pickTier(\'boost\')">Bis dahin: Boost ansehen</button>'],
+    vergeben:['Der Platz ist vergeben','<p>'+K+' hat schon einen Sponsor'+(SPONSOR_BIS?', im Moment bis <b>'+datum(SPONSOR_BIS)+'</b>. Er kann verlängern':'')+'. Es gibt nur einen Platz pro Kreis.</p><p>Schick das Formular ab, dann schreiben wir dir, sobald er frei wird. Das kostet nichts und ist keine Bestellung.</p><button type="button" onclick="pickTier(\'boost\')">Lieber sofort: Boost ansehen</button>'],
+    ohne:['Uns fehlt dein Kreis','<p>Sponsor gibt es 1 Mal pro Zürcher Stadtkreis. Bei deinem Profil ist kein Kreis eingetragen. Schick das Formular ab, dann klären wir das mit dir.</p>'],
+    wechsel:['Wechsel zu '+LOKAL[sel.tier].label,'<p>Du hast '+L+' bis <b>'+(EIGEN?datum(EIGEN.bis):'')+'</b>. Schick das Formular ab, dann schreiben wir dir, ab wann der Wechsel geht und was er kostet. Das ist noch keine Bestellung.</p>'],
+    verl:[EIGEN&&EIGEN.tier==='premium'?'Du bist schon Sponsor':'Du hast schon '+L,'<p>Dein Paket läuft bis <b>'+(EIGEN?datum(EIGEN.bis):'')+'</b>. Hier kannst du verlängern. Die neue Zeit hängt hinten an, du verlierst keinen Tag.</p>']}[m];
+  b.hidden=!T;b.innerHTML=T?'<h2>'+T[0]+'</h2>'+T[1]:'';
+  const zu=(id,x)=>{document.getElementById(id).style.display=x?'none':'';};
+  zu('c-tier',m==='eigen1'||m==='auktion'||m==='vergeben');zu('c-sum',!kauf);const geb=m==='auktion'||m==='eigen1';zu('c-geb',!geb);if(geb)zeigGeb();zu('fld-dur',!kauf);zu('agbnote',!kauf);
+  document.getElementById('h-tier').textContent=IS_EV?'Push wählen':m==='verl'?'Paket verlängern':'Platzierung wählen';
+  document.getElementById('h-wer').textContent=kauf?'Wer bist du?':m==='wechsel'||m==='ohne'||geb?'Wohin dürfen wir schreiben?':'Sag mir Bescheid';
+  document.getElementById('cta').textContent=m==='verl'?'Verlängerung anfragen →':kauf?'Anfrage abschicken →':geb?'Für die nächste Runde anmelden →':m==='wechsel'||m==='ohne'?'Abschicken →':'Sag mir Bescheid →';
+  document.getElementById('paynote').textContent=m==='verl'?'Wir schicken dir die Rechnung (TWINT oder Überweisung). Nach der Zahlung verlängern wir dein Paket.':kauf?'Wir prüfen deine Anfrage und schicken dir die Rechnung (TWINT oder Überweisung). Nach der Zahlung schalten wir dich frei. Alle Platzierungen sind gekennzeichnet.':'Wir brauchen deine Angaben nur, um dir zu diesem Platz zu schreiben.';
+}
 
 function chf(n){return 'CHF '+Math.round(n).toLocaleString('de-CH');}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -209,21 +269,23 @@ function preis(){if(IS_EV){const r=evRange();return r?evPreis(sel.tier,r.tage,R.
 function renderTiers(){
   const T=IS_EV?EVENT:LOKAL;
   document.getElementById('seg-tier').innerHTML=Object.keys(T).map(k=>{
-    const x=T[k];const off=(!IS_EV&&k==='premium'&&SPONSOR_VERGAE);
+    const x=T[k];if(EIGEN&&RANG[k]<RANG[EIGEN.tier])return '';
+    const off=(!IS_EV&&k==='premium'&&!(EIGEN&&EIGEN.tier==='premium')&&(SPONSOR_VERGAE||AUKTION.includes(String(LISTING.kreis))));
     const pr=IS_EV?((R.gruender?'CHF '+x.g:'CHF '+x.liste)+' / Tag'):('CHF '+(sel.dur>=365?x.jahr:x.mt)+' / Mt');
-    return '<div class="opt'+(sel.tier===k?' active':'')+(off?' off':'')+'" onclick="pickTier(\''+k+'\')"><span class="t">'+x.label+'</span><span class="p">'+(off?'Kreis vergeben':pr)+'</span></div>';
+    return '<div class="opt'+(sel.tier===k?' active':'')+(off?' off':'')+'" onclick="pickTier(\''+k+'\')"><span class="t">'+x.label+'</span><span class="p">'+(off?(AUKTION.includes(String(LISTING.kreis))?'Wird versteigert':'Vergeben'):pr)+'</span></div>';
   }).join('');
   if(IS_EV)startOk();
   const D=IS_EV?startListe():DUR_LOKAL;
   const optP=d=>{if(!IS_EV)return d===365?'Jahres-Partner':'';if(!EV.start||EV.vorbii)return '';const m=sel.dur;sel.dur=d;const r=evRange();sel.dur=m;return r?chf(evPreis(sel.tier,r.tage,R.gruender))+' · '+(r.tage===1?'1 Tag':r.tage+' Tage'):'';};
-  document.getElementById('seg-dur').innerHTML=D.map(d=>'<div class="opt'+(sel.dur===d[0]?' active':'')+'" onclick="pickDur('+d[0]+')"><span class="t">'+d[1]+'</span>'+(optP(d[0])?'<span class="p">'+optP(d[0])+'</span>':'')+'</div>').join('');
+  document.getElementById('seg-dur').innerHTML=D.map(d=>'<div class="opt'+(sel.dur===d[0]?' active':'')+'" onclick="pickDur('+d[0]+')"><span class="t">'+(EIGEN?d[1].replace(' Start',''):d[1])+'</span>'+(optP(d[0])?'<span class="p">'+optP(d[0])+'</span>':'')+'</div>').join('');
 }
 function upd(){
   renderTiers();
   const T=IS_EV?EVENT:LOKAL,x=T[sel.tier];
   document.getElementById('tierdesc').textContent=x.desc;
   const det=document.getElementById('s-det'),pe=document.getElementById('s-price'),dd=document.getElementById('durdesc'),cta=document.getElementById('cta');
-  cta.disabled=false;
+  cta.disabled=false;const M=modus();zeigInfo(M);
+  if(M!=='kauf'&&M!=='verl')return;
   if(IS_EV){
     if(EV.vorbii){pe.textContent='—';det.textContent='Der Event ist schon vorbei.';dd.textContent='';cta.disabled=true;return;}
     const r=evRange();
@@ -234,13 +296,13 @@ function upd(){
     dd.textContent=startListe().length===1?'Dein Event '+(EV.start<heute()?'läuft schon':'ist heute')+', darum startet der Push sofort und läuft bis zum Schluss.':'Je früher der Start, desto mehr Tage ist dein Event oben. Ab 7 Tagen 20 % Rabatt. Der Push läuft bis zum Schluss des Events.';
     if(sel.tier==='premium'&&MEGA_VOLL.length){dd.innerHTML='<span style="color:#ff2d00">Mega-Platz schon voll am '+MEGA_VOLL.join(', ')+'. Wähle «Top-Event» oder einen späteren Start.</span>';cta.disabled=true;}
   }else{
-    if(sel.tier==='premium'&&SPONSOR_VERGAE){pe.textContent='—';det.textContent='Der Sponsor-Platz in deinem Kreis ist schon vergeben.';dd.textContent='Wähle Boost oder Featured. Oder schreib uns, wir setzen dich auf die Warteliste.';cta.disabled=true;return;}
     pe.textContent=chf(preis());
+    if(M==='verl'){det.textContent=x.label+' · '+(sel.dur>=365?'1 Jahr':'3 Monate')+' dazu · neu bis '+datum(neuBis());dd.textContent='Die neue Zeit beginnt am '+datum(EIGEN.bis)+'.'+(sel.dur>=365?' Du sparst '+chf((x.mt-x.jahr)*12)+' im Jahr.':'');return;}
     if(sel.dur>=365){det.textContent=x.label+' · 1 Jahr · CHF '+x.jahr+' / Mt statt '+x.mt;dd.textContent='Jahres-Partner: Du sparst '+chf((x.mt-x.jahr)*12)+' im Jahr. Verlängert sich um 1 Jahr, wir erinnern dich 30 Tage vorher.';}
     else{det.textContent=x.label+' · '+'3 Monate im Voraus · CHF '+x.mt+' / Mt';dd.textContent='Nach den 3 Monaten läuft es monatlich weiter für CHF '+x.mt+' und ist jeden Monat kündbar.';}
   }
 }
-function pickTier(t){sel.tier=t;upd();if(IS_EV&&t==='premium')checkMega();}
+function pickTier(t){if(NUR_BESCHEID&&t!=='premium'){location.href='/mein-lokal/?id='+encodeURIComponent(LISTING.id)+'&paket='+t;return;}sel.tier=t;upd();if(IS_EV&&t==='premium')checkMega();}
 function pickDur(d){sel.dur=d;upd();if(IS_EV&&sel.tier==='premium')checkMega();}
 
 /* ── Date lade ── */
@@ -273,20 +335,23 @@ async function checkMega(){
 }
 async function checkSponsor(kreis){
   if(!kreis)return;
-  try{const j=await sget('locations?boost_tier=eq.premium&aktiv=eq.true&kreis=eq.'+encodeURIComponent(kreis)+'&boost_until=gt.'+encodeURIComponent(new Date().toISOString())+'&select=id&limit=5');
-    SPONSOR_VERGAE=j.some(x=>String(x.id)!==String(LISTING.id));}catch(e){}
+  try{const j=await sget('locations?boost_tier=eq.premium&aktiv=eq.true&kreis=eq.'+encodeURIComponent(kreis)+'&boost_until=gt.'+encodeURIComponent(new Date().toISOString())+'&select=id,boost_until&limit=5');
+    const a=j.filter(x=>String(x.id)!==String(LISTING.id));SPONSOR_VERGAE=a.length>0;if(a.length)SPONSOR_BIS=new Date(a[0].boost_until);}catch(e){}
 }
 
 /* SP_GATE v1: gespiderti Lokal-Profile müend zerscht gepflegt sii (quelle='self-serve') */
-const ALLOW_QUELLE=['self-serve'];
+const ALLOW_QUELLE=['self-serve'];let NUR_BESCHEID=false;
 async function checkGate(){
   if(IS_EV||!LISTING.id)return;
   const fw=document.getElementById('formwrap');fw.style.display='none';
   try{
-    const j=await sget('locations?id=eq.'+encodeURIComponent(LISTING.id)+'&select=quelle,name,kreis&limit=1');const loc=j&&j[0];
+    const j=await sget('locations?id=eq.'+encodeURIComponent(LISTING.id)+'&select=quelle,name,kreis,boost_tier,boost_until&limit=1');const loc=j&&j[0];
+    if(loc&&LOKAL[loc.boost_tier]&&loc.boost_until&&new Date(loc.boost_until)>new Date()){EIGEN={tier:loc.boost_tier,bis:new Date(loc.boost_until)};if(!PAKET||RANG[PAKET]<RANG[EIGEN.tier])sel.tier=EIGEN.tier;}
     if(loc&&loc.name){LISTING.name=loc.name;document.getElementById('t-name').textContent=loc.name;}
     if(loc&&loc.kreis!=null){LISTING.kreis=String(loc.kreis);document.getElementById('t-meta').textContent='Kreis '+loc.kreis;}
-    if(loc&&ALLOW_QUELLE.includes(loc.quelle)){fw.style.display='';await checkSponsor(LISTING.kreis);upd();return;}
+    if(loc)await checkSponsor(LISTING.kreis);
+    /* «Sag mir Bescheid» geht auch, bevor das Profil gepflegt ist: es ist keine Bestellung */
+    if(loc&&(ALLOW_QUELLE.includes(loc.quelle)||EIGEN||(PAKET==='premium'&&modus()!=='kauf'))){NUR_BESCHEID=!ALLOW_QUELLE.includes(loc.quelle)&&!EIGEN;fw.style.display='';upd();return;}
     document.getElementById('gate-btn').href='/mein-lokal/?id='+encodeURIComponent(LISTING.id)+'&paket='+(PAKET||'featured')+(p.get('dauer')==='jahr'?'&dauer=jahr':'');
     document.getElementById('gatewrap').style.display='block';
   }catch(e){fw.style.display='';}
@@ -321,10 +386,11 @@ async function submitReq(){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('Die E-Mail-Adresse stimmt nicht.');
   if(!consent)return fail('Bitte die Bestätigung ankreuzen.');
   err.style.display='none';
+  const M=modus();if(M!=='kauf'&&M!=='verl')return bescheid(M,name,email,tel,fail);
   const row={
     listing_id:LISTING.id,listing_typ:LISTING.typ,listing_name:document.getElementById('t-name').textContent,kreis:LISTING.kreis?parseInt(LISTING.kreis):null,
     rolle:document.getElementById('f-rolle').value,name,email,telefon:tel,
-    tier:sel.tier,preis_chf:preis(),nachricht:document.getElementById('f-msg').value.trim(),
+    tier:sel.tier,preis_chf:preis(),nachricht:(M==='verl'?'VERLÄNGERUNG: hängt an, neu bis '+datum(neuBis())+'. ':'')+document.getElementById('f-msg').value.trim(),
     status:'neu',bezahlt:false,zahlart:'manual'
   };
   if(IS_EV){const r=evRange();if(!r)return fail('Das Event-Datum fehlt. Bitte versuche es später nochmals.');row.tage=r.tage;row.push_von=iso(r.von);row.push_bis=iso(r.bis);}
@@ -335,11 +401,31 @@ async function submitReq(){
     if(!r.ok)throw new Error('http '+r.status);
     document.getElementById('formwrap').classList.add('hide');
     document.getElementById('done').classList.add('on');
-    document.getElementById('done-txt').innerHTML='Deine Anfrage für «'+row.listing_name.replace(/</g,'&lt;')+'» ist da ('+chf(row.preis_chf)+'). Wir prüfen sie und schicken dir die Rechnung. Nach der Zahlung schalten wir dich frei.<br><br><a href="/" style="color:#c8ff00">Zurück zur Startseite</a>';
+    document.getElementById('done-txt').innerHTML='Deine Anfrage für «'+row.listing_name.replace(/</g,'&lt;')+'» ist da ('+chf(row.preis_chf)+'). Wir prüfen sie und schicken dir die Rechnung. '+(M==='verl'?'Nach der Zahlung verlängern wir dein Paket bis '+datum(neuBis())+'.':'Nach der Zahlung schalten wir dich frei.')+'<br><br><a href="/" style="color:#c8ff00">Zurück zur Startseite</a>';
   }catch(e){
-    btn.disabled=false;btn.textContent='Anfrage abschicken →';
+    upd();
     fail('Da ist etwas schiefgelaufen. Versuche es nochmals oder schreib uns über das Kontaktformular.');
   }
+}
+/* «Sag mir Bescheid» → kontakt_submissions, in der Zentrale unter «Nachrichten» und «Kunden» */
+async function bescheid(M,name,email,tel,fail){
+  const btn=document.getElementById('cta'),lok=document.getElementById('t-name').textContent,msg=document.getElementById('f-msg').value.trim();
+  const was=M==='wechsel'?'Wechsel zu '+LOKAL[sel.tier].label:'Sponsor-Platz '+(LISTING.kreis?'Kreis '+LISTING.kreis:'ohne Kreis');
+  let wunsch='';
+  if(M==='auktion'||M==='eigen1'){
+    const roh=document.getElementById('f-geb').value.trim(),z=roh.replace(/chf|fr\.?|[\s'’.–-]/gi,'');
+    if(roh&&!/^\d{1,6}$/.test(z))return fail('Beim Betrag bitte nur eine Zahl eingeben, zum Beispiel '+startPreis()+'. Oder leer lassen.');
+    if(roh&&+z<startPreis())return fail('Der Startpreis für '+(GEB>=365?'1 Jahr':'3 Monate')+' ist '+chf(startPreis())+'. Gib mindestens so viel ein oder lass das Feld leer.');
+    wunsch='Möchte '+(GEB>=365?'1 Jahr':'3 Monate')+(roh?', Wunschbetrag CHF '+z:', ohne Wunschbetrag')+'. ';
+  }
+  btn.disabled=true;btn.textContent='…';
+  try{
+    const r=await fetch(SU+'/rest/v1/kontakt_submissions',{method:'POST',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({wer:lok,was:was,email:email,
+      nachricht:wunsch+name+' ('+document.getElementById('f-rolle').selectedOptions[0].textContent+')'+(tel?', Tel. '+tel:'')+(M==='eigen1'?'. Ist jetzt Sponsor bis '+datum(EIGEN.bis):M==='wechsel'?'. Hat jetzt '+LOKAL[EIGEN.tier].label+' bis '+datum(EIGEN.bis):'')+(msg?'. '+msg:'')})});
+    if(!r.ok)throw new Error('http '+r.status);
+    document.getElementById('formwrap').classList.add('hide');document.getElementById('done').classList.add('on');
+    document.getElementById('done-txt').innerHTML=(M==='wechsel'||M==='ohne'?'Deine Anfrage ist da. Wir schreiben dir':M==='vergeben'?'Du bist vorgemerkt. Wir schreiben dir, sobald der Platz frei wird':'Du bist für die nächste Runde angemeldet. Wir schreiben dir, sobald sie startet')+' an '+email.replace(/</g,'&lt;')+'.<br><br><a href="/" style="color:#c8ff00">Zurück zur Startseite</a>';
+  }catch(e){upd();fail('Da ist etwas schiefgelaufen. Versuche es nochmals oder schreib uns über das Kontaktformular.');}
 }
 </script>
 

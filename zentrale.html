@@ -374,6 +374,7 @@ button.urow{width:100%;text-align:left;background:none;border:0;border-bottom:1p
     <div class="filterbar"><button class="btn btn-red" onclick="openBoost()">+ Paket buchen</button><div class="spacer"></div><div class="chip active" data-f="aktiv" onclick="boostFilter('aktiv',this)">Aktiv</div><div class="chip" data-f="offen" onclick="boostFilter('offen',this)">Nicht bezahlt</div><div class="chip" data-f="bald" onclick="boostFilter('bald',this)">Läuft bald ab</div><div class="chip" data-f="alt" onclick="boostFilter('alt',this)">Abgelaufen</div><div class="chip" data-f="all" onclick="boostFilter('all',this)">Alle</div></div>
     <div id="boost-list" style="margin-top:16px"><div class="loading">Lade …</div></div>
   </div>
+  <div class="card"><h3>WILL SPONSOR WERDEN</h3><div id="spi-list" style="margin-top:12px"><div class="loading">Lade …</div></div></div>
   <div class="card"><h3>EVENT-PUSHES</h3><div id="push-list" style="margin-top:12px"><div class="loading">Lade …</div></div></div>
   <div hidden><span id="g-aktiv"></span><span id="hs-exp"></span><span id="hs-mod"></span></div>
 </section>
@@ -865,10 +866,13 @@ async function freischaltenRequest(id){
   if(verkGepflegt(r)===false){alert('Zuerst die Profil-Änderung von «'+(r.listing_name||'')+'» freischalten, danach dieses Paket.');return;}
   if(!r.bezahlt && !confirm('Achtung: noch NICHT als bezahlt markiert. Trotzdem freischalten?'))return;
   if(!confirm('»'+r.listing_name+'« als berechtigt bestätigt & Platzierung freischalten?'))return;
+  let PP=null;if((r.listing_typ||'location')==='location'){PP=await paketPruefen({id:r.listing_id,name:r.listing_name||'',tier:r.tier,tage:r.tage||90});if(!PP)return;}
   /* SP_PLATZ v2: Event-Push mit fixem Ziitruum (push_von/push_bis) */
-  let start=new Date(),ende=new Date(Date.now()+(r.tage||7)*864e5);
+  let start=new Date(),ende=new Date(Date.now()+(r.tage||7)*864e5);if(PP){start=PP.start;ende=PP.ende;}
   if(r.push_von&&r.push_bis){const a=r.push_von.split('-').map(Number),b=r.push_bis.split('-').map(Number);start=new Date(a[0],a[1]-1,a[2]);ende=new Date(b[0],b[1]-1,b[2]+1);if(start<new Date())start=new Date();}
   const ok=await spost('boosts',{ziel_typ:r.listing_typ||'location',ziel_id:r.listing_id||null,ziel_name:r.listing_name,tier:r.tier,tier_label:(TIERS[r.tier]?.label||r.tier),dauer_tage:r.tage,start:start.toISOString(),ende:ende.toISOString(),preis_chf:r.preis_chf,bezahlt:!!r.bezahlt,status:'aktiv'});
+  if(ok&&PP)await alteSchliessen(PP.alte);
+  if(!ok){toast('Boost-Fehler');return;}
   const evPatch=(r.listing_typ==='event'&&r.push_von)?{push_stufe:({featured:'hervor',boost:'top',premium:'mega'})[r.tier]||null,push_von:r.push_von,push_bis:r.push_bis}:{};
   if(r.listing_id)await spatch(spBoostTable(r.listing_typ),r.listing_id,{featured:true,boost_until:ende.toISOString(),boost_tier:r.tier,...evPatch});
   await spatch('boost_requests',id,{status:'freigeschaltet'});
@@ -889,6 +893,37 @@ async function reconcileBoosts(){ // auto-expire abgelaufene
     else if(b.status==='geplant'&&new Date(b.start)<=now&&new Date(b.ende)>now){await spatch('boosts',b.id,{status:'aktiv'});b.status='aktiv';}}
 }
 function monthRevenue(){const n=new Date(),m=n.getMonth(),y=n.getFullYear();return BOOSTS.filter(b=>b.bezahlt&&b.start&&new Date(b.start).getMonth()===m&&new Date(b.start).getFullYear()===y).reduce((s,b)=>s+(+b.preis_chf||0),0);}
+/* SP_SPONSOR v1: 1 Sponsor pro Kreis, Kreis 1 nur per Versteigerung, neue Zeit hängt immer hinten an.
+   Gibt null zurück, wenn abgebrochen wurde, sonst {start,ende} */
+async function paketPruefen(o){
+  let l=null;const jetzt=new Date();
+  if(o.id){try{l=(await sget('locations?id=eq.'+encodeURIComponent(o.id)+'&select=id,name,kreis,boost_tier,boost_until'))[0]||null;}catch(e){alert('Das Lokal konnte nicht geprüft werden. Versuche es nochmals.');return null;}}
+  const alt=l&&TIERS[l.boost_tier]&&l.boost_until&&new Date(l.boost_until)>jetzt?{tier:l.boost_tier,bis:new Date(l.boost_until)}:null;
+  if(o.tier==='premium'&&!(alt&&alt.tier==='premium')){
+    const k=l&&l.kreis;
+    if(!k){alert('Sponsor geht nur mit einem Stadtkreis. Bei «'+o.name+'» ist kein Kreis eingetragen.');return null;}
+    let S=[];try{S=await sget('locations?boost_tier=eq.premium&aktiv=eq.true&kreis=eq.'+k+'&boost_until=gt.'+encodeURIComponent(jetzt.toISOString())+'&select=id,name,boost_until');}catch(e){alert('Der Sponsor-Platz konnte nicht geprüft werden. Versuche es nochmals.');return null;}
+    S=S.filter(x=>String(x.id)!==String(o.id));
+    if(S.length){alert('Im Kreis '+k+' ist schon «'+S[0].name+'» Sponsor, bis '+dat(S[0].boost_until)+'. Es gibt nur einen Platz pro Kreis.');return null;}
+    if(+k===1&&!confirm('Kreis 1 wird versteigert. Hat «'+o.name+'» den Platz ersteigert oder machst du bewusst eine Ausnahme?'))return null;
+  }
+  if(alt){
+    const B=BOOSTS.filter(b=>b.status==='aktiv'&&String(b.ziel_id)===String(o.id)),offen=B.find(b=>!b.bezahlt&&+b.preis_chf>0);
+    if(offen){alert('Beim laufenden Paket von «'+o.name+'» ist die Zahlung noch offen. Markiere sie zuerst unter «Kunden» als bezahlt, sonst geht sie vergessen.');return null;}
+    const gleich=alt.tier===o.tier,ende=new Date((gleich?alt.bis.getTime():Date.now())+o.tage*864e5);
+    if(!confirm(gleich?'«'+o.name+'» hat '+TIERS[alt.tier].label+' schon bis '+dat(alt.bis)+'. Die neue Zeit hängt hinten an, neu bis '+dat(ende)+'. Gut so?':'«'+o.name+'» hat noch '+TIERS[alt.tier].label+' bis '+dat(alt.bis)+'. Der Wechsel zu '+TIERS[o.tier].label+' gilt ab sofort bis '+dat(ende)+'. Die restliche Zeit vom alten Paket verfällt. Trotzdem wechseln?'))return null;
+    return {start:jetzt,ende,alte:B};
+  }
+  return {start:jetzt,ende:new Date(Date.now()+o.tage*864e5),alte:[]};
+}
+/* Das alte Paket ist im neuen aufgegangen. So bleibt nur eine laufende Zeile pro Lokal */
+async function alteSchliessen(A){for(const b of A||[])await spatch('boosts',b.id,{status:'abgelaufen'});}
+function spiWunsch(r){const m=String(r.nachricht||'').match(/^Möchte (3 Monate|1 Jahr)(?:, Wunschbetrag CHF (\d+))?/);return m?' <span class="b '+(m[2]?'gruen':'')+'">'+m[1]+(m[2]?' · '+chf(+m[2]):'')+'</span>':'';}
+async function ladeInteressenten(){const el=document.getElementById('spi-list');if(!el)return;let R=[];
+  try{R=await sget('kontakt_submissions?was=ilike.Sponsor-Platz*&order=created_at.desc&limit=200');}catch(e){el.innerHTML='<div class="empty">Die Liste konnte nicht geladen werden.</div>';return;}
+  const K={};R.forEach(r=>{const k=String(r.was).replace('Sponsor-Platz ','');(K[k]=K[k]||[]).push(r);});
+  el.innerHTML=R.length?Object.keys(K).sort((a,b)=>(parseInt(a.replace(/\D/g,''))||99)-(parseInt(b.replace(/\D/g,''))||99)).map(k=>{const n=new Set(K[k].map(r=>String(r.email).toLowerCase())).size;
+    return '<div style="margin:14px 0 4px"><b>'+esc(k)+'</b> <span class="b '+(n>=3?'gruen':'blau')+'">'+n+(n>1?' Interessenten':' Interessent')+'</span>'+(k==='Kreis 1'?' <span class="mut">Die Versteigerung lohnt sich ab 3.</span>':'')+'</div>'+K[k].map(r=>'<div class="ak-l"><span><b>'+esc(r.wer||'—')+'</b>'+spiWunsch(r)+'<br><span class="mut">'+esc(r.email||'')+' · '+dat(r.created_at)+(r.nachricht?'<br>'+esc(r.nachricht):'')+'</span></span>'+(r.email?'<a class="btn" href="mailto:'+esc(r.email)+'?subject='+encodeURIComponent('Sponsor-Platz '+k+' auf Stadtpuls')+'">Schreiben</a>':'')+'</div>').join('');}).join(''):'<div class="empty">Noch niemand vorgemerkt.</div>';}
 /* SP_KUNDEN v1: jedes Lokal genau einmal, Paket und Pro-Profil zusammen */
 let PROLOK=null;
 async function ladePro(){try{PROLOK=await sget('locations?or=(pro_bis.not.is.null,pro_galerie.not.is.null,pro_spezialitaeten.not.is.null,pro_karte_url.not.is.null)&select=id,name,kategorie,kreis,pro_bis,pro_galerie,pro_karte_url,pro_spezialitaeten&order=name.asc&limit=500');}catch(e){PROLOK=PROLOK||[];}}
@@ -906,7 +941,7 @@ function kunden(){
     .sort((a,b)=>(b.offen-a.offen)||(b.aktiv-a.aktiv)||((a.tage??9e9)-(b.tage??9e9)));
 }
 function boostFilter(f,el){boostF=f;document.querySelectorAll('#s-boost .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderBoost();}
-async function renderBoost(){const el=document.getElementById('boost-list');if(PROLOK===null)await ladePro();
+async function renderBoost(){ladeInteressenten();const el=document.getElementById('boost-list');if(PROLOK===null)await ladePro();
   const alle=kunden(),n=alle.filter(k=>k.aktiv).length;document.getElementById('kp-kunden').textContent=n;
   const L=alle.filter(k=>boostF==='all'||(boostF==='aktiv'&&(k.aktiv||k.offen))||(boostF==='offen'&&k.offen)||(boostF==='bald'&&k.bald)||(boostF==='alt'&&!k.aktiv&&!k.offen));
   el.innerHTML=L.length?L.map(kundeKarte).join(''):'<div class="empty">'+({aktiv:'Noch kein aktiver Kunde.',offen:'Alles bezahlt.',bald:'In den nächsten 30 Tagen läuft nichts ab.',alt:'Nichts abgelaufen.',all:'Noch keine Kunden.'}[boostF]||'Nichts hier.')+'</div>';
@@ -952,13 +987,14 @@ function pickTier(t,el){bSel.tier=t;document.querySelectorAll('#b-tier .opt').fo
 function pickDur(d,el){bSel.dur=d;document.querySelectorAll('#b-dur .opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');updSummary();}
 function pickPaid(p,el){bSel.paid=p;document.querySelectorAll('#b-paid .opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');updSummary();}
 function boostPreis(){return bSel.paid===2?0:preisFuer(bSel.tier,bSel.dur);}
-function updSummary(){const ende=new Date(Date.now()+bSel.dur*864e5);document.getElementById('b-summary').innerHTML=`<b>${TIERS[bSel.tier].label}</b> · ${bSel.dur} Tage · läuft bis <b>${ende.toLocaleDateString('de-CH')}</b><br>Preis: <b>${chf(boostPreis())}</b> · ${bSel.paid===2?'gratis':bSel.paid?'bezahlt':'offen'}${bSel.target_name?'':'<br><span style="color:#ff6600">Noch kein Ziel gewählt</span>'}`;}
+function updSummary(){const ende=new Date(Date.now()+bSel.dur*864e5);document.getElementById('b-summary').innerHTML=`<b>${TIERS[bSel.tier].label}</b> · ${bSel.dur} Tage · bis <b>${ende.toLocaleDateString('de-CH')}</b>, oder hinten angehängt, wenn schon ein Paket läuft<br>Preis: <b>${chf(boostPreis())}</b> · ${bSel.paid===2?'gratis':bSel.paid?'bezahlt':'offen'}${bSel.target_name?'':'<br><span style="color:#ff6600">Noch kein Ziel gewählt</span>'}`;}
 async function saveBoost(){
   if(!bSel.target_name){toast('Erst ein Ziel wählen');return;}
-  const start=new Date(),ende=new Date(Date.now()+bSel.dur*864e5),preis=boostPreis();
+  const PP=bSel.target_typ==='location'&&(bSel.target_id||bSel.tier==='premium')?await paketPruefen({id:bSel.target_id,name:bSel.target_name,tier:bSel.tier,tage:bSel.dur}):{start:new Date(),ende:new Date(Date.now()+bSel.dur*864e5),alte:[]};if(!PP)return;
+  const start=PP.start,ende=PP.ende,preis=boostPreis();
   const row={ziel_typ:bSel.target_typ,ziel_id:bSel.target_id||null,ziel_name:bSel.target_name,tier:bSel.tier,tier_label:TIERS[bSel.tier].label,dauer_tage:bSel.dur,start:start.toISOString(),ende:ende.toISOString(),preis_chf:preis,bezahlt:bSel.paid!==0,status:'aktiv'};
   const ok=await spost('boosts',row);
-  if(ok){ if(bSel.target_id){await spatch(spBoostTable(bSel.target_typ),bSel.target_id,{featured:true,boost_until:ende.toISOString(),boost_tier:bSel.tier});}
+  if(ok){ await alteSchliessen(PP.alte);if(bSel.target_id){await spatch(spBoostTable(bSel.target_typ),bSel.target_id,{featured:true,boost_until:ende.toISOString(),boost_tier:bSel.tier});}
     toast('Boost gestartet: '+bSel.target_name,'ok');audit('boost gestartet','boosts',bSel.target_id||'',bSel.target_name+' '+bSel.tier+' '+chf(preis));closeModal();await loadBoosts();renderBoost();loadOverview();}
   else toast('Fehler — Tabelle boosts da? RLS?');
 }
