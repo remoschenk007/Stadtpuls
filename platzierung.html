@@ -60,6 +60,8 @@ header{padding:18px 22px;border-bottom:1px solid #1a1a2e;display:flex;align-item
 .seg .opt{min-width:0!important;padding:12px 6px!important}
 .seg .opt .t{overflow-wrap:anywhere;font-size:clamp(10px,2.8vw,12px)!important}
 /* SP_SPONSOR v1 */
+.done p{font-size:14px;color:#bdb9ae}.done p b{color:#e8e4d9;font-weight:500;overflow-wrap:anywhere}
+.fld select{-webkit-appearance:none;appearance:none;padding-right:42px;background:#04040a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23e8e4d9' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center}
 .fld label,.target .lbl,.target .meta,.sub{color:#a5a196!important}.target .lbl{font-size:10px}.note,.summary .det,.tierdesc{color:#a5a196!important}.note{font-size:11px!important}
 .consent{font-size:12px;color:#bdb9ae}.consent a,.note a,.tierdesc a{color:#c8ff00}
 .fld input::placeholder,.fld textarea::placeholder{color:#85827a}
@@ -424,7 +426,7 @@ async function bescheid(M,name,email,tel,fail){
       nachricht:wunsch+name+' ('+document.getElementById('f-rolle').selectedOptions[0].textContent+')'+(tel?', Tel. '+tel:'')+(M==='eigen1'?'. Ist jetzt Sponsor bis '+datum(EIGEN.bis):M==='wechsel'?'. Hat jetzt '+LOKAL[EIGEN.tier].label+' bis '+datum(EIGEN.bis):'')+(msg?'. '+msg:'')})});
     if(!r.ok)throw new Error('http '+r.status);
     document.getElementById('formwrap').classList.add('hide');document.getElementById('done').classList.add('on');
-    document.getElementById('done-txt').innerHTML=(M==='wechsel'||M==='ohne'?'Deine Anfrage ist da. Wir schreiben dir':M==='vergeben'?'Du bist vorgemerkt. Wir schreiben dir, sobald der Platz frei wird':'Du bist für die nächste Runde angemeldet. Wir schreiben dir, sobald sie startet')+' an '+email.replace(/</g,'&lt;')+'.<br><br><a href="/" style="color:#c8ff00">Zurück zur Startseite</a>';
+    document.getElementById('done-txt').innerHTML=(M==='wechsel'||M==='ohne'?'Deine Anfrage ist da. Wir schreiben dir an ':M==='vergeben'?'Du bist vorgemerkt. Sobald der Platz frei wird, schreiben wir dir an ':'Du bist für die nächste Runde angemeldet. Sobald sie startet, schreiben wir dir an ')+'<b>'+email.replace(/</g,'&lt;')+'</b>.<br><br><a href="/" style="color:#c8ff00">Zurück zur Startseite</a>';
   }catch(e){upd();fail('Da ist etwas schiefgelaufen. Versuche es nochmals oder schreib uns über das Kontaktformular.');}
 }
 </script>
