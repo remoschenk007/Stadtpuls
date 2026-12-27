@@ -1,481 +1,212 @@
 <!DOCTYPE html>
-
 <html lang="de">
 <head>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STADTPULS -- Architektur Mindmap</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>STADTPULS — Mindmap</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;min-height:100vh;overflow:hidden;}
-
-/* LOGIN */
-#login-screen{position:fixed;inset:0;z-index:9999;background:#04040a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
-.login-logo{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:64px;color:#ff2d00;letter-spacing:4px;text-align:center;line-height:1;}
-.login-logo span{display:block;font-size:12px;letter-spacing:6px;color:#333;font-style:normal;margin-top:6px;}
-.login-box{background:#0a0a14;border:1px solid #1a1a2e;border-radius:8px;padding:32px;width:340px;display:flex;flex-direction:column;gap:16px;}
-.login-box h2{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#555;text-align:center;}
-.login-input{background:#04040a;border:1px solid #1a1a2e;color:#e8e4d9;padding:12px 16px;font-family:‘DM Mono’,monospace;font-size:13px;border-radius:3px;width:100%;outline:none;transition:border-color .2s;}
-.login-input:focus{border-color:#ff2d00;}
-.login-btn{background:#ff2d00;color:#04040a;border:none;padding:14px;font-family:‘DM Mono’,monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:3px;font-weight:500;transition:background .2s;}
-.login-btn:hover{background:#ff4422;}
-.login-error{color:#ff2d00;font-size:10px;text-align:center;display:none;}
-.login-hint{color:#333;font-size:9px;text-align:center;letter-spacing:1px;}
-
-/* HEADER */
-header{position:fixed;top:0;left:0;right:0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(4,4,10,.95);border-bottom:1px solid #1a1a2e;z-index:100;}
-.logo{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:22px;color:#ff2d00;letter-spacing:2px;}
-.logo span{color:#333;font-size:8px;font-family:‘DM Mono’,monospace;display:block;font-style:normal;letter-spacing:3px;}
-.hdr-right{display:flex;align-items:center;gap:16px;}
-.legend{display:flex;align-items:center;gap:12px;}
-.leg-item{display:flex;align-items:center;gap:5px;font-size:8px;letter-spacing:1px;color:#555;}
-.leg-dot{width:8px;height:8px;border-radius:50%;}
-.leg-dot.live{background:#c8ff00;}
-.leg-dot.soon{background:#ff6600;}
-.leg-dot.future{background:#333;}
-.phase-tag{font-size:8px;letter-spacing:2px;color:#ff2d00;border:1px solid #ff2d0033;padding:3px 8px;border-radius:3px;}
-.logout-btn{background:transparent;border:1px solid #333;color:#555;padding:4px 10px;font-family:‘DM Mono’,monospace;font-size:9px;cursor:pointer;border-radius:3px;transition:all .2s;}
-.logout-btn:hover{border-color:#ff2d00;color:#ff2d00;}
-
-/* CANVAS */
-#canvas{position:fixed;inset:57px 0 0 0;cursor:grab;overflow:hidden;}
-#canvas:active{cursor:grabbing;}
-#map{position:absolute;width:3000px;height:2200px;transform-origin:0 0;}
-#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-
-/* NODES */
-.node{position:absolute;border-radius:8px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;user-select:none;}
-.node:hover{transform:scale(1.05)!important;z-index:50;}
-
-.node-center{width:200px;background:linear-gradient(135deg,#1a0505,#0a0005);border:2px solid #ff2d00;padding:24px 20px;text-align:center;box-shadow:0 0 60px rgba(255,45,0,.3),0 0 120px rgba(255,45,0,.1);}
-.node-center .node-title{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#ff2d00;text-shadow:0 0 20px rgba(255,45,0,.5);line-height:1;}
-.node-center .node-sub{font-size:8px;color:#555;letter-spacing:2px;margin-top:4px;}
-.node-center .node-pulse{width:8px;height:8px;background:#c8ff00;border-radius:50%;margin:10px auto 0;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,255,0,.4)}50%{box-shadow:0 0 0 8px rgba(200,255,0,0)}}
-
-.node-file{width:160px;background:#0a0a14;border:1px solid #1a1a2e;padding:14px 16px;}
-.node-file.live{border-color:#c8ff00;box-shadow:0 0 20px rgba(200,255,0,.1);}
-.node-file.soon{border-color:#ff6600;box-shadow:0 0 20px rgba(255,102,0,.08);}
-.node-file.future{border-color:#333;}
-.node-file .node-icon{font-size:16px;margin-bottom:6px;}
-.node-file .node-name{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:15px;line-height:1;}
-.node-file.live .node-name{color:#e8e4d9;}
-.node-file.soon .node-name{color:#ff6600;}
-.node-file.future .node-name{color:#444;}
-.node-file .node-desc{font-size:8px;color:#444;margin-top:4px;line-height:1.5;letter-spacing:.3px;}
-.node-file .node-status{font-size:7px;letter-spacing:2px;text-transform:uppercase;margin-top:8px;padding:2px 6px;border-radius:2px;display:inline-block;}
-.node-file.live .node-status{background:#0a1a0a;color:#c8ff00;border:1px solid #c8ff0033;}
-.node-file.soon .node-status{background:#1a0a00;color:#ff6600;border:1px solid #ff660033;}
-.node-file.future .node-status{background:#111;color:#333;border:1px solid #1a1a2e;}
-
-.node-db{width:180px;background:#0a0a14;border:1px solid #00f5ff44;padding:14px 16px;box-shadow:0 0 20px rgba(0,245,255,.05);}
-.node-db .node-icon{font-size:14px;margin-bottom:6px;color:#00f5ff;}
-.node-db .node-name{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:13px;color:#00f5ff;line-height:1;}
-.node-db .node-desc{font-size:8px;color:#444;margin-top:4px;line-height:1.5;}
-.node-db .node-count{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:22px;color:#00f5ff;margin-top:6px;}
-.node-db .node-count span{font-size:8px;color:#444;font-family:‘DM Mono’,monospace;font-style:normal;font-weight:400;}
-
-.node-api{width:150px;background:#0a0a14;border:1px solid #9333ea44;padding:12px 14px;}
-.node-api .node-name{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:13px;line-height:1;}
-.node-api.live .node-name{color:#9333ea;}
-.node-api.soon .node-name{color:#555;}
-.node-api .node-desc{font-size:8px;color:#444;margin-top:4px;line-height:1.5;}
-.node-api .node-status{font-size:7px;letter-spacing:2px;margin-top:6px;padding:2px 6px;border-radius:2px;display:inline-block;text-transform:uppercase;}
-.node-api.live .node-status{background:#1a0a1a;color:#9333ea;border:1px solid #9333ea33;}
-.node-api.soon .node-status{background:#111;color:#333;border:1px solid #1a1a2e;}
-
-.node-supa{width:190px;background:linear-gradient(135deg,#050a0a,#020808);border:1px solid #00f5ff66;padding:18px 16px;box-shadow:0 0 40px rgba(0,245,255,.08);}
-.node-supa .node-title{font-family:‘Barlow Condensed’,sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#00f5ff;text-shadow:0 0 15px rgba(0,245,255,.3);}
-.node-supa .node-sub{font-size:8px;color:#1a6666;letter-spacing:2px;margin-top:2px;}
-.node-supa .supa-tables{margin-top:10px;display:flex;flex-direction:column;gap:4px;}
-.supa-table{font-size:8px;padding:3px 8px;border-radius:2px;background:#0a1a1a;color:#00f5ff;border-left:2px solid #00f5ff44;letter-spacing:.5px;}
-.supa-table.active{border-left-color:#c8ff00;color:#c8ff00;background:#0a1a0a;}
-
-.tooltip{position:fixed;background:#0a0a14;border:1px solid #1a1a2e;border-radius:6px;padding:10px 14px;font-size:9px;color:#e8e4d9;pointer-events:none;z-index:200;display:none;max-width:220px;line-height:1.6;box-shadow:0 10px 40px rgba(0,0,0,.8);}
-.tooltip .tt-title{font-size:11px;color:#c8ff00;margin-bottom:4px;font-weight:500;}
-
-.zoom-controls{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:6px;z-index:100;}
-.zoom-btn{width:36px;height:36px;background:#0a0a14;border:1px solid #1a1a2e;color:#e8e4d9;font-size:16px;cursor:pointer;border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:‘DM Mono’,monospace;}
-.zoom-btn:hover{border-color:#ff2d00;color:#ff2d00;}
-.map-date{position:fixed;bottom:24px;left:24px;font-size:8px;color:#222;letter-spacing:2px;}
+/* SP_MINDMAP v4 (27.12.2026) */
+*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#04040a;color:#f2efe8;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,input,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #00e0ff;outline-offset:2px}
+.bc{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900}
+#buehne{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#buehne.zieht{cursor:grabbing}
+#linien{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#welt{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.n{position:absolute;left:0;top:0;display:flex;align-items:center;text-align:left;border:1px solid #2a2a38;background:#0c0c16;border-radius:12px;transition:border-color .2s,background .2s;touch-action:none}
+.n.mitte{width:210px;height:210px;border-radius:50%;flex-direction:column;justify-content:center;gap:4px;border:2px solid #ff2d00;background:#0a0509}
+.n.mitte b{font-size:40px;line-height:.9;letter-spacing:.5px}.n.mitte span{font-family:'DM Mono',monospace;font-size:11px;color:#a19e96}.n.mitte svg{width:92px;height:30px;margin-bottom:4px}
+.n.ast{width:230px;height:76px;gap:14px;padding:0 16px;border-color:var(--c);border-width:2px}.n.ast b{font-size:25px;line-height:.95;flex:1}.n.ast small{font-family:'DM Mono',monospace;font-size:12px;color:var(--c)}.n.ast.offen{background:var(--c);color:#04040a}.n.ast.offen small{color:#04040a}
+.n.blatt{width:300px;height:52px;gap:12px;padding:0 14px}.n.blatt b{font-size:15px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n.blatt i{flex:none;width:9px;height:9px;border-radius:50%}.n.blatt em{font-style:normal;font-family:'DM Mono',monospace;font-size:14px;color:#c9c6be}
+.n.blatt:hover{border-color:#6d6a77}.n.blatt.an{border-color:var(--c);background:#1a1a28}.n.blatt.nah{border-color:var(--c)}.n.leise{filter:brightness(.42)}
+.live i{background:#c8ff00}.bald i{background:none;box-shadow:inset 0 0 0 2px #ffb020}.alt i{background:#5c5966}.alt b{color:#a19e96}
+.kopf{position:fixed;z-index:5;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 18px 0;display:flex;gap:10px;align-items:flex-start;pointer-events:none}.kopf>*{pointer-events:auto}
+.such{position:relative;flex:0 1 330px;min-width:0}.such input{width:100%;height:46px;border:1px solid #2a2a38;border-radius:12px;background:#0c0c16;padding:0 14px;font-size:16px}.such input::placeholder{color:#8d8a94}
+#treffer{position:absolute;left:0;right:0;top:52px;background:#0c0c16;border:1px solid #2a2a38;border-radius:12px;overflow:auto;max-height:50vh}#treffer button{display:block;width:100%;min-height:46px;padding:8px 14px;background:none;border:0;border-top:1px solid #1e1e2a;text-align:left;font-size:15px}#treffer button:first-child{border:0}#treffer small{display:block;font-size:12px;color:#a19e96}#treffer p{padding:14px;font-size:14px;color:#a19e96}
+.kn{height:46px;padding:0 15px;border:1px solid #2a2a38;border-radius:12px;background:#0c0c16;font-size:14px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}.kn:hover{border-color:#6d6a77}.luft{flex:1}
+.kopf::before,.fuss::before{content:'';position:absolute;z-index:-1;left:-18px;right:-18px;pointer-events:none}.kopf::before{top:0;height:86px;left:0;right:0;background:linear-gradient(#04040a 62%,transparent)}.fuss::before{bottom:-40px;height:112px;background:linear-gradient(transparent,#04040a 40%)}
+.viel .n.blatt b{font-size:19px}.viel .n.ast b{font-size:31px}
+.fuss{position:fixed;z-index:5;left:18px;right:18px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;pointer-events:none}.fuss>*{pointer-events:auto}
+.fl{height:44px;padding:0 14px;border:1px solid #2a2a38;border-radius:22px;background:#0c0c16;font-size:13px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.fl i{width:9px;height:9px;border-radius:50%}.fl[aria-pressed=true]{background:#f2efe8;color:#04040a}.zo{width:44px;height:44px;border:1px solid #2a2a38;border-radius:12px;background:#0c0c16;font-size:21px}
+#blatt{position:fixed;z-index:6;right:18px;top:76px;width:350px;max-height:calc(100dvh - 160px);overflow:auto;background:#0c0c16;border:1px solid var(--c,#2a2a38);border-radius:16px;padding:20px}
+#blatt .zu{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:24px;color:#a19e96}#blatt h2{font-size:34px;line-height:.95;padding-right:40px;margin:6px 0 12px;overflow-wrap:anywhere}#blatt .st{font-size:13px;color:#c9c6be;display:flex;align-items:center;gap:8px}#blatt .st i{width:9px;height:9px;border-radius:50%}
+#blatt p{font-size:15px;line-height:1.6;color:#dcd9d1}#blatt .gr{font-size:46px;line-height:1;color:var(--c);margin:14px 0 2px}#blatt .gr+span{font-size:13px;color:#a19e96}#blatt h3{font-size:13px;font-weight:600;color:#a19e96;margin:20px 0 8px}#blatt .vb{display:flex;flex-wrap:wrap;gap:8px}#blatt .vb button{min-height:44px;padding:0 13px;border:1px solid #2a2a38;border-radius:22px;background:none;font-size:14px}#blatt .auf{display:inline-flex;align-items:center;height:48px;padding:0 18px;border-radius:12px;background:#c8ff00;color:#04040a;font-weight:600;text-decoration:none;margin-top:20px}
+#tor{position:fixed;inset:0;z-index:9;background:#04040a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}#tor b{font-size:54px;line-height:.9}#tor p{font-size:16px;line-height:1.6;color:#c9c6be;max-width:380px}
+@media(max-width:700px){.kopf{padding-left:12px;padding-right:12px;gap:8px}.such{flex:1}.kopf .luft{display:none}#treffer{width:calc(100vw - 24px);right:auto}.kn{padding:0 12px}.kn.weg{display:none}.fuss{left:12px;right:12px}.zo{display:none}.fl{padding:0 12px}.n.blatt{width:290px}#blatt{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62dvh;border-radius:20px 20px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}}
 </style>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-R1B1HL5W61');
-</script>
 </head>
 <body>
+<div id="tor"><b class="bc">STADT<span style="color:#ff2d00">PULS</span></b><p id="tor-t">Einen Moment …</p><a class="kn" id="tor-k" href="/zentrale.html" hidden>Zur Zentrale</a></div>
+<div id="buehne"><canvas id="linien"></canvas><div id="welt"></div></div>
+<header class="kopf"><div class="such"><input id="q" type="search" placeholder="In der Mindmap suchen" aria-label="In der Mindmap suchen" autocomplete="off"><div id="treffer" hidden></div></div><button class="kn" id="k-alle" type="button">Alles öffnen</button><span class="luft"></span><a class="kn" href="/zentrale.html">Zentrale</a></header>
+<div class="fuss" role="group" aria-label="Filter und Zoom"><button class="fl live" data-f="live" aria-pressed="false" type="button"><i></i><span></span></button><button class="fl bald" data-f="bald" aria-pressed="false" type="button"><i></i><span></span></button><button class="fl alt" data-f="alt" aria-pressed="false" type="button"><i></i><span></span></button><span class="luft"></span><button class="zo" id="z-" type="button" aria-label="Kleiner">−</button><button class="zo" id="z+" type="button" aria-label="Grösser">+</button></div>
+<aside id="blatt" hidden aria-live="polite"></aside>
 
-<!-- LOGIN -->
-
-<div id="login-screen">
-  <div class="login-logo">STADTPULS<span>ARCHITEKTUR MINDMAP</span></div>
-  <div class="login-box">
-    <h2>Admin Login</h2>
-    <input class="login-input" type="password" id="pw-input" placeholder="Passwort" onkeydown="if(event.key==='Enter')doLogin()">
-    <button class="login-btn" onclick="doLogin()">▶ EINLOGGEN</button>
-    <div class="login-error" id="login-error">Falsches Passwort</div>
-    <div class="login-hint">Erstes Login? Einfach dein Passwort eingeben -- wird gespeichert.</div>
-  </div>
-</div>
-
-<header>
-  <div class="logo">STADTPULS <span>⚡ ARCHITEKTUR MINDMAP · v3</span></div>
-  <div class="hdr-right">
-    <div class="legend">
-      <div class="leg-item"><div class="leg-dot live"></div>LIVE</div>
-      <div class="leg-item"><div class="leg-dot soon"></div>BALD</div>
-      <div class="leg-item"><div class="leg-dot future"></div>PHASE 5+</div>
-    </div>
-    <div class="phase-tag">27. JUNI 2026</div>
-    <button class="logout-btn" onclick="doLogout()">Logout</button>
-  </div>
-</header>
-
-<div id="canvas">
-  <div id="map">
-    <svg id="lines" xmlns="http://www.w3.org/2000/svg"></svg>
-
-<!-- ZENTRUM -->
-<div class="node node-center" id="n-center" style="left:1350px;top:950px" data-tip="depuls.ch -- GitHub Pages hosted. Domain via hosttech CHF 4.90/J. HTTPS via Let's Encrypt. ✅ Live seit April 2026.">
-  <div class="node-title">STADTPULS</div>
-  <div class="node-sub">depuls.ch · LIVE</div>
-  <div class="node-pulse"></div>
-</div>
-
-<!-- FRONTEND -->
-<div class="node node-file live" id="n-index" style="left:980px;top:680px" data-tip="index.html -- Hauptseite. 132KB. Gastro, Nachtleben, People & Dates, Voting. Filter noch nicht mit Supabase verbunden → Phase 4s.">
-  <div class="node-icon">🏠</div><div class="node-name">index.html</div>
-  <div class="node-desc">Hauptseite · Gastro · Nachtleben · Voting</div>
-  <div class="node-status">LIVE · Filter Phase 4s</div>
-</div>
-
-<div class="node node-file live" id="n-admin" style="left:1580px;top:660px" data-tip="admin.html -- Master Control Center. 61KB. Login. Supabase Live-Daten: Locations, Votes, Heatmap, Feedback, Kontakt, Züri Momente.">
-  <div class="node-icon">⚡</div><div class="node-name">admin.html</div>
-  <div class="node-desc">Master Control · Login · Alle Panels</div>
-  <div class="node-status">LIVE ✅</div>
-</div>
-
-<div class="node node-file live" id="n-feedback" style="left:900px;top:980px" data-tip="feedback.html -- Blasen-Interface. 7 Typen. Shake Easter Egg. → Supabase feedback_submissions.">
-  <div class="node-icon">💬</div><div class="node-name">feedback.html</div>
-  <div class="node-desc">Blasen · 7 Typen · Shake Easter Egg</div>
-  <div class="node-status">LIVE → Supabase ✅</div>
-</div>
-
-<div class="node node-file live" id="n-kontakt" style="left:900px;top:1180px" data-tip="kontakt.html -- 4-Step Conversational Flow. → Supabase kontakt_submissions + mailto Backup.">
-  <div class="node-icon">✉</div><div class="node-name">kontakt.html</div>
-  <div class="node-desc">4-Step Flow · Wer · Was · Email</div>
-  <div class="node-status">LIVE → Supabase ✅</div>
-</div>
-
-<div class="node node-file future" id="n-import" style="left:1580px;top:1200px" data-tip="import.html -- altes manuelles Import-Tool. Seit Juni 2026 ersetzt durch den nächtlichen Auto-Sync (GitHub Action). Nur noch als Notfall-Werkzeug.">
-  <div class="node-icon">↑</div><div class="node-name">import.html</div>
-  <div class="node-desc">manuell · archiviert</div>
-  <div class="node-status">ARCHIVIERT</div>
-</div>
-
-<div class="node node-file live" id="n-mindmap" style="left:1150px;top:1280px" data-tip="mindmap.html -- Architektur Mindmap. Interaktiv. Pan/Zoom/Touch. Login geschützt.">
-  <div class="node-icon">◎</div><div class="node-name">mindmap.html</div>
-  <div class="node-desc">Architektur · Interaktiv · Login</div>
-  <div class="node-status">LIVE · LOGIN ✅</div>
-</div>
-
-<div class="node node-file live" id="n-master" style="left:1350px;top:1280px" data-tip="master.html -- Living Masterplan. KI-Hirn. Login geschützt. Supabase live.">
-  <div class="node-icon">⚡</div><div class="node-name">master.html</div>
-  <div class="node-desc">KI-Hirn · Living Document · Login</div>
-  <div class="node-status">LIVE · LOGIN ✅</div>
-</div>
-
-<div class="node node-file live" id="n-impressum" style="left:1100px;top:1150px" data-tip="impressum.html + datenschutz.html -- DSG/DSGVO. by raimondo*.">
-  <div class="node-icon">📄</div><div class="node-name">Impressum / Datenschutz</div>
-  <div class="node-desc">DSG · DSGVO · CH-konform</div>
-  <div class="node-status">LIVE</div>
-</div>
-
-<div class="node node-file future" id="n-login" style="left:980px;top:1380px" data-tip="login.html -- Phase 5. User-Registrierung, Profil, Kreis, Interessen. Supabase Auth.">
-  <div class="node-icon">👤</div><div class="node-name">login.html</div>
-  <div class="node-desc">User Auth · Profil · Phase 5</div>
-  <div class="node-status">PHASE 5</div>
-</div>
-
-<!-- SUPABASE -->
-<div class="node node-supa" id="n-supa" style="left:1340px;top:720px" data-tip="Supabase -- Backend. PostgreSQL. RLS auf allen Tabellen. 14 Tabellen. Hosted EU.">
-  <div class="node-title">SUPABASE</div>
-  <div class="node-sub">BACKEND · DATABASE · RLS</div>
-  <div class="supa-tables">
-    <div class="supa-table active">locations · live ✅</div>
-    <div class="supa-table active">dating_votes · 10 ✅</div>
-    <div class="supa-table active">feedback_submissions ✅</div>
-    <div class="supa-table active">kontakt_submissions ✅</div>
-    <div class="supa-table active">roadmap ✅</div>
-    <div class="supa-table">location_images</div>
-    <div class="supa-table active">eventfrog_events · live ✅</div>
-    <div class="supa-table">users · community_posts</div>
-  </div>
-</div>
-
-<!-- DB TABELLEN -->
-<div class="node node-db" id="n-locations" style="left:1080px;top:500px" data-tip="locations -- Live aus Supabase. PLZ→Kreis auto. RLS aktiv. Auto-Sync täglich.">
-  <div class="node-icon">📍</div><div class="node-name">locations</div>
-  <div class="node-desc">Gastro · Nachtleben · Kultur</div>
-  <div class="node-count"><span id="c-locations">…</span> <span>einträge</span></div>
-</div>
-
-<div class="node node-db" id="n-votes" style="left:1560px;top:480px" data-tip="dating_votes -- People & Dates Voting. 10 JA-Votes.">
-  <div class="node-icon">🗳</div><div class="node-name">dating_votes</div>
-  <div class="node-desc">People & Dates · JA/NEIN</div>
-  <div class="node-count">10 <span>ja-votes</span></div>
-</div>
-
-<div class="node node-db" id="n-fb-table" style="left:700px;top:860px" data-tip="feedback_submissions -- NEU. typ · text · created_at. RLS Public Insert + Read.">
-  <div class="node-icon">💬</div><div class="node-name">feedback_submissions</div>
-  <div class="node-desc">typ · text · created_at</div>
-  <div class="node-count">2+ <span>einträge</span></div>
-</div>
-
-<div class="node node-db" id="n-kt-table" style="left:700px;top:1080px" data-tip="kontakt_submissions -- NEU. wer · was · nachricht · email · created_at.">
-  <div class="node-icon">✉</div><div class="node-name">kontakt_submissions</div>
-  <div class="node-desc">wer · was · nachricht · email</div>
-  <div class="node-count">2+ <span>einträge</span></div>
-</div>
-
-<div class="node node-db" id="n-roadmap" style="left:1560px;top:860px" data-tip="roadmap -- NEU. phase · titel · status · datum. Admin und Master lesen live.">
-  <div class="node-icon">📋</div><div class="node-name">roadmap</div>
-  <div class="node-desc">phase · status · datum</div>
-  <div class="node-count">22 <span>phasen</span></div>
-</div>
-
-<!-- EXTERNE APIs -->
-<div class="node node-api live" id="n-zt" style="left:1760px;top:1100px" data-tip="ZT API -- Zürich Tourismus. CC BY-SA. Locations-Quelle. Wird vom Auto-Sync täglich abgefragt.">
-  <div class="node-name">ZT API</div>
-  <div class="node-desc">Zürich Tourismus · Locations</div>
-  <div class="node-status live">LIVE → Auto-Sync</div>
-</div>
-
-<!-- NEU: Eventfrog API -->
-<div class="node node-api live" id="n-eventfrog" style="left:1980px;top:1100px" data-tip="Eventfrog API -- Event-Quelle für Zürich. Bearer-Auth. Wird vom Auto-Sync täglich pro PLZ abgefragt.">
-  <div class="node-name">Eventfrog API</div>
-  <div class="node-desc">Events Zürich · Bearer</div>
-  <div class="node-status live">LIVE → Auto-Sync</div>
-</div>
-
-<!-- NEU: Auto-Sync GitHub Action -->
-<div class="node node-api live" id="n-autosync" style="left:1760px;top:920px" data-tip="Auto-Sync -- GitHub Action. Läuft täglich 04:00 + manuell. import_eventfrog.py + import_locations.py. Holt neue Events & Locations, räumt abgelaufene Events auf (service_role).">
-  <div class="node-name">⚙ AUTO-SYNC</div>
-  <div class="node-desc">GitHub Action · täglich 04:00</div>
-  <div class="node-status live">LIVE ✅</div>
-</div>
-
-<!-- NEU: eventfrog_events DB -->
-<div class="node node-db" id="n-events" style="left:1080px;top:340px" data-tip="eventfrog_events -- Live aus Supabase. Quelle Eventfrog. Auto-Sync täglich. Abgelaufene werden aufgeräumt.">
-  <div class="node-icon">☄️</div><div class="node-name">eventfrog_events</div>
-  <div class="node-desc">Events · Pop-Ups · Kategorien</div>
-  <div class="node-count"><span id="c-events">…</span> <span>einträge</span></div>
-</div>
-
-<div class="node node-api soon" id="n-google" style="left:1760px;top:1260px" data-tip="Google Places API -- Phase 4q. Kreis 3/4/5 befüllen.">
-  <div class="node-name">Google Places API</div>
-  <div class="node-desc">Kreis 3/4/5 · Langstrasse</div>
-  <div class="node-status soon">PHASE 4q</div>
-</div>
-
-<div class="node node-api soon" id="n-opentable" style="left:1760px;top:1400px" data-tip="OpenTable -- Phase 5. CHF 1–5 pro Reservation.">
-  <div class="node-name">OpenTable API</div>
-  <div class="node-desc">Reservationen · CHF 1–5</div>
-  <div class="node-status soon">PHASE 5</div>
-</div>
-
-<div class="node node-api soon" id="n-ticket" style="left:1760px;top:1530px" data-tip="Ticketcorner -- Phase 5. 5–10% Revenue.">
-  <div class="node-name">Ticketcorner</div>
-  <div class="node-desc">Event-Tickets · 5–10%</div>
-  <div class="node-status soon">PHASE 5</div>
-</div>
-
-<div class="node node-api live" id="n-plausible" style="left:980px;top:500px" data-tip="Plausible Analytics -- Privacy-first. Eingebaut. Verifizieren nach HTTPS.">
-  <div class="node-name">Plausible Analytics</div>
-  <div class="node-desc">Privacy-first · kein Cookie</div>
-  <div class="node-status live">AKTIV · verifizieren</div>
-</div>
-
-<div class="node node-api live" id="n-github" style="left:1350px;top:500px" data-tip="GitHub Pages -- Hosting. main branch. AI Training Opt-out. Google Search Console.">
-  <div class="node-name">GitHub Pages</div>
-  <div class="node-desc">Hosting · main · AI Opt-out</div>
-  <div class="node-status live">LIVE</div>
-</div>
-
-<div class="node node-api live" id="n-https" style="left:1560px;top:1000px" data-tip="HTTPS -- Let's Encrypt. Hosttech. depuls.ch sicher. ✅">
-  <div class="node-name">HTTPS · SSL</div>
-  <div class="node-desc">Let's Encrypt · depuls.ch</div>
-  <div class="node-status live">LIVE ✅</div>
-</div>
-
-<div class="node node-api soon" id="n-zuribot" style="left:980px;top:1480px" data-tip="Züri-Bot -- Phase 6. Claude API. Personalisierte Empfehlungen.">
-  <div class="node-name">ZÜRI-BOT</div>
-  <div class="node-desc">Claude API · Empfehlungen</div>
-  <div class="node-status soon">PHASE 6</div>
-</div>
-
-<div class="node node-api soon" id="n-mood" style="left:1160px;top:1480px" data-tip="Züri Mood + Spontan-Modus -- Phase 6.">
-  <div class="node-name">MOOD · SPONTAN</div>
-  <div class="node-desc">Stimmung → Location</div>
-  <div class="node-status soon">PHASE 6</div>
-</div>
-
-  </div>
-</div>
-
-<div class="tooltip" id="tooltip">
-  <div class="tt-title" id="tt-title"></div>
-  <div id="tt-body"></div>
-</div>
-
-<div class="zoom-controls">
-  <button class="zoom-btn" onclick="zoomIn()">+</button>
-  <button class="zoom-btn" onclick="zoomOut()">−</button>
-  <button class="zoom-btn" onclick="resetView()" style="font-size:10px;letter-spacing:1px">↺</button>
-</div>
-<div class="map-date">STADTPULS ARCHITEKTUR · 27. JUNI 2026 · v3</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* LOGIN */
-function doLogin(){
-  const pw=document.getElementById('pw-input').value.trim();
-  if(!pw)return;
-  const saved=localStorage.getItem('sp_pw');
-  if(!saved){localStorage.setItem('sp_pw',btoa(pw));localStorage.setItem('sp_map_auth','1');hideLogin();}
-  else{if(btoa(pw)===saved){localStorage.setItem('sp_map_auth','1');hideLogin();}
-  else{document.getElementById('login-error').style.display='block';document.getElementById('pw-input').value='';document.getElementById('pw-input').focus();}}
-}
-function hideLogin(){document.getElementById('login-screen').style.display='none';drawLines();resetView();}
-function doLogout(){localStorage.removeItem('sp_map_auth');document.getElementById('login-screen').style.display='flex';}
-window.addEventListener('DOMContentLoaded',function(){
-  if(localStorage.getItem('sp_map_auth')==='1'){document.getElementById('login-screen').style.display='none';drawLines();resetView();}
-});
-
-/* CONNECTIONS */
-const connections=[
-  {from:'n-center',to:'n-index',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-center',to:'n-admin',color:'#ff2d00',width:2,dash:''},
-  {from:'n-center',to:'n-feedback',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-center',to:'n-kontakt',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-center',to:'n-import',color:'#9333ea',width:1.5,dash:''},
-  {from:'n-center',to:'n-impressum',color:'#333',width:1,dash:'4,4'},
-  {from:'n-center',to:'n-mindmap',color:'#ff6600',width:1,dash:''},
-  {from:'n-center',to:'n-master',color:'#ff6600',width:1,dash:''},
-  {from:'n-center',to:'n-login',color:'#333',width:1,dash:'4,4'},
-  {from:'n-center',to:'n-supa',color:'#00f5ff',width:2.5,dash:''},
-  {from:'n-supa',to:'n-locations',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-supa',to:'n-votes',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-supa',to:'n-fb-table',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-supa',to:'n-kt-table',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-supa',to:'n-roadmap',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-feedback',to:'n-fb-table',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-kontakt',to:'n-kt-table',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-import',to:'n-locations',color:'#333',width:1,dash:'4,4'},
-  {from:'n-import',to:'n-zt',color:'#333',width:1,dash:'4,4'},
-  {from:'n-import',to:'n-google',color:'#ff6600',width:1,dash:'4,4'},
-  {from:'n-admin',to:'n-locations',color:'#ff2d00',width:1,dash:'4,4'},
-  {from:'n-admin',to:'n-votes',color:'#ff2d00',width:1,dash:'4,4'},
-  {from:'n-admin',to:'n-fb-table',color:'#ff2d00',width:1,dash:'4,4'},
-  {from:'n-admin',to:'n-kt-table',color:'#ff2d00',width:1,dash:'4,4'},
-  {from:'n-admin',to:'n-roadmap',color:'#ff2d00',width:1,dash:'4,4'},
-  {from:'n-master',to:'n-roadmap',color:'#ff6600',width:1,dash:''},
-  {from:'n-center',to:'n-github',color:'#555',width:1,dash:''},
-  {from:'n-center',to:'n-plausible',color:'#555',width:1,dash:''},
-  {from:'n-center',to:'n-https',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-center',to:'n-opentable',color:'#333',width:1,dash:'4,4'},
-  {from:'n-center',to:'n-ticket',color:'#333',width:1,dash:'4,4'},
-  {from:'n-center',to:'n-zuribot',color:'#9333ea',width:1,dash:'4,4'},
-  {from:'n-center',to:'n-mood',color:'#9333ea',width:1,dash:'4,4'},
-  {from:'n-index',to:'n-votes',color:'#ff6600',width:1,dash:''},
-  {from:'n-index',to:'n-locations',color:'#c8ff00',width:1,dash:'4,4'},
-  {from:'n-zt',to:'n-autosync',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-eventfrog',to:'n-autosync',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-autosync',to:'n-locations',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-autosync',to:'n-events',color:'#c8ff00',width:1.5,dash:''},
-  {from:'n-supa',to:'n-events',color:'#00f5ff',width:1.5,dash:''},
-  {from:'n-center',to:'n-autosync',color:'#555',width:1,dash:''},
+/* ═══ INHALT ═══ Neues hier eintragen: [id, Name, Stand (live|bald|alt), Erklärung, Link, Zahl, Verbindungen] */
+const AESTE=[
+{id:'entdecken',t:'Entdecken',c:'#c8ff00',s:1,k:[
+ ['start','Startseite','live','Hüt Abig, Grad angsagt, die 12 Quartiere, Tuuschi und der Zufalls-Tipp. Hier stehen auch die Sponsoren.','/','',['sponsor','events','kreise']],
+ ['gastro','Essen & Trinken','live','Alle Restaurants, Bars und Cafés mit eigenem Profil, Karte und Öffnungszeiten.','/gastro.html','gastro',['featured','tourismus']],
+ ['nacht','Nachtleben','live','Clubs und Bars für die Nacht, mit Nacht-Route.','/nachtleben.html','nachtleben',['featured']],
+ ['shopping','Shopping','live','Läden und Märkte in Zürich.','/shopping.html','shopping',['featured']],
+ ['kultur','Kultur','live','Museen, Galerien und Theater. Hier ist auch die Galerie Reitz.','/kultur.html','kultur',['sponsor']],
+ ['events','Events','live','Alle Events in Zürich. Sie kommen jeden Tag von selbst dazu, und vergangene verschwinden.','/events.html','events',['eventfrog','push']],
+ ['kreise','12 Kreis-Seiten','live','Jeder Kreis hat seine eigenen Seiten mit Lokalen und News.','/gastro/kreis-1/','',['boost','sponsor','news']],
+ ['news','News & Storys','live','Geschichten aus den Quartieren. Jede wird von dir geprüft, bevor sie erscheint.','/news/','news',['pruefen','ki']],
+ ['oev','Mobilität & Umgebung','live','Tram und Bus live, dazu was gerade in der Nähe ist.','/mobilitaet.html','',[]]]},
+{id:'mitmachen',t:'Mitmachen',c:'#00e0ff',s:1,k:[
+ ['konto','Konto & Dashboard','live','Anmelden, Herzen sammeln, Einstellungen und eigene Zettel. Das Konto kann jeder selbst löschen.','/dashboard.html','user',['user']],
+ ['tuuschi','Tuuschi','live','Die Tauschbörse: Sachen, Können und Zeit, ohne Geld. Auch zu dritt im 3er-Ring.','/tuuschi.html','zettel',['meldungen','schutz']],
+ ['wohnung','Wohnungstausch','live','Wohnung gegen Wohnung, anonym und gratis. Du siehst die Einträge in der Zentrale.','/wohnungstausch/','',['jarvis']],
+ ['profil','Profil anlegen','live','Ein Lokal trägt sich selbst ein. Gratis, und du schaltest es frei.','/mitmache/','',['pro','freischalten']],
+ ['eventrein','Event eintragen','live','Veranstalter tragen ihre Events gratis ein.','/events/iigeh/','',['push','freischalten']],
+ ['dating','People & Dates','live','Die Abstimmung über Dates in Zürich. Die Seite ist online, steht aber in keinem Menü.','/dating.html','',[]],
+ ['kontakt','Kontakt & Feedback','live','Was hier geschrieben wird, landet bei den Nachrichten in der Zentrale.','/kontakt.html','',['jarvis']]]},
+{id:'geld',t:'Geld',c:'#ffb020',s:1,k:[
+ ['pro','Pro-Profil, CHF 249 im Jahr','live','Goldenes Design, Galerie, Speisekarte und «Bekannt für». Bei jeder Sichtbarkeit ist es schon dabei.','/partners.html','',['profil']],
+ ['featured','Featured, CHF 35 im Monat','live','Das Lokal steht oben in seiner Kategorie.','/partners.html','',['gastro','nacht','shopping']],
+ ['boost','Boost, CHF 90 im Monat','live','Noch weiter oben und zusätzlich auf der Kreis-Seite.','/partners.html','',['kreise']],
+ ['sponsor','Sponsor, CHF 240 im Monat','live','Nur ein Platz pro Kreis, mit Auftritt auf der Startseite. Galerie Reitz ist das Beispiel im Kreis 1, gratis bis 31. März 2027.','/partners.html','sponsor',['start','auktion']],
+ ['push','Event-Push, ab CHF 5 am Tag','live','Hervorgehoben, Top-Event oder Mega-Event auf der Startseite.','/partners.html','',['events']],
+ ['auktion','Anmeldung Kreis 1','live','Der Platz im Kreis 1 wird versteigert. Wer will, meldet sich unverbindlich an. Ab 3 Interessenten lohnt es sich.','/partners.html','interessenten',['versteigerung','radar']],
+ ['rechnung','Rechnung & TWINT','live','So wird heute bezahlt. Der Geld-Check in der Zentrale erinnert dich, bis du «Geld ist da» tippst.','/zentrale.html','',['jarvis','stripe']]]},
+{id:'next',t:'Als Nächstes',c:'#ff7ab8',s:1,k:[
+ ['resend','Eigene Mails','bald','Januar. Mails von Stadtpuls, wenn jemand eine Anfrage oder Nachricht bekommt, dazu die Erinnerung 30 Tage vor einer Verlängerung.','','',['tuuschi','morgenmail']],
+ ['morgenmail','Mail am Morgen','bald','Januar. Jarvis schickt dir die Lage jeden Morgen, auch nach Sardinien. Braucht zuerst die eigenen Mails.','','',['jarvis','resend']],
+ ['fertig','Portal steht','bald','Ende Januar. Bis dann ist alles gebaut und geprüft.','','',[]],
+ ['verkauf','Verkauf startet','bald','Februar. Mit den gezählten Besuchen weiss der Radar, wen du zuerst ansprechen sollst.','','',['radar','zaehler']],
+ ['ankuendigung','Grosse Ankündigung','bald','Mitte Februar. «Dieser Platz wird frei», solange du noch in Zürich bist.','','',['versteigerung']],
+ ['hirn','KI-Hirn für Jarvis','bald','Februar. Dann kannst du ihn alles fragen, und er denkt frei mit.','','',['jarvis']],
+ ['stripe','Bezahlen mit Karte','bald','Nach dem Umzug. Die Kunden zahlen direkt online, und das Paket geht von selbst live.','','',['rechnung','versteigerung']],
+ ['versteigerung','Versteigerung Kreis 1','bald','Zweite Hälfte März. Der Gewinner übernimmt am 1. April.','','',['auktion','sponsor','stripe']]]},
+{id:'zentrale',t:'Zentrale',c:'#ff2d00',s:-1,k:[
+ ['jarvis','Jarvis','live','Sagt dir, was ansteht, das Wichtigste zuerst. Kennt Uhrzeit, Ort, Wetter und deine Termine und beantwortet Fragen in der Suche.','/zentrale.html','aufgaben',['radar','rechnung']],
+ ['radar','Verkaufs-Radar','live','Zeigt, welche Lokale noch nichts zahlen und gute Chancen haben, mit fertigem Gesprächseinstieg.','/zentrale.html','',['zaehler','auktion']],
+ ['kunden','Kunden & Bestellungen','live','Jedes Lokal steht genau einmal da: Paket, Laufzeit und Zahlung.','/zentrale.html','kunden',['rechnung']],
+ ['user','User','live','Alle Konten mit Akte: verwarnen, sperren, löschen oder rauswerfen.','/zentrale.html','user',['konto','schutz']],
+ ['meldungen','Meldungen','live','Gemeldete Zettel und Gespräche. Drohungen und Geldforderungen meldet das System selbst.','/zentrale.html','',['tuuschi','schutz']],
+ ['freischalten','Freischalten','live','Neue Profile und Events warten hier auf dein Ja.','/zentrale.html','',['profil','eventrein']],
+ ['pruefen','Beiträge & Storys prüfen','live','Nichts erscheint, bevor du es gesehen hast.','/zentrale.html','',['news']],
+ ['protokoll','Protokoll','live','Wer hat wann was geändert.','/zentrale.html','',[]]]},
+{id:'daten',t:'Daten',c:'#a78bfa',s:-1,k:[
+ ['supabase','Supabase','live','Das Gedächtnis von Stadtpuls: alle Lokale, Events, Konten und Bilder. Steht in der EU.','https://supabase.com/dashboard/project/pnynkzrqnfoshojqfqxn','',['schutz','github']],
+ ['lokale','Alle Lokale','live','So viele Profile sind gerade online.','/gastro.html','lokale',['tourismus','google']],
+ ['zaehler','Besuchs-Zähler','live','Zählt seit dem 27. Dezember, welche Profile angeschaut werden. Deine eigenen Besuche zählen nicht.','','',['radar']],
+ ['github','GitHub','live','Hier liegt die ganze Website. Jede Änderung geht von hier aus live.','https://github.com/remoschenk007/Stadtpuls','',['sync']],
+ ['tourismus','Zürich Tourismus','live','Von hier kommen viele Lokale mit Bildern und Texten.','','',['sync','lokale']],
+ ['eventfrog','Eventfrog','live','Von hier kommen die Events.','','',['sync','events']],
+ ['schutz','Schutz der Daten','live','Jeder sieht nur, was ihn etwas angeht. Private Angaben der User sind von aussen nicht lesbar.','/datenschutz.html','',['supabase']]]},
+{id:'automatik',t:'Läuft von selbst',c:'#3ddc97',s:-1,k:[
+ ['sync','Täglicher Daten-Sync','live','Holt jeden Tag neue Events und Lokale und räumt Vergangenes auf. Startet manchmal erst gegen Mittag.','https://github.com/remoschenk007/Stadtpuls/actions','sync',['eventfrog','tourismus']],
+ ['seiten','Seiten bauen','live','Aus den Daten entsteht für jedes Lokal, jeden Event und jeden Kreis eine eigene Seite.','','',['lokale','events','kreise']],
+ ['ki','KI-Entwürfe für Storys','live','Schreibt Vorschläge für neue Lokale. Veröffentlicht wird nur, was du freigibst.','','',['news','pruefen']],
+ ['google','Google & KI-Suche','live','Die Seitenliste für Google wird jeden Tag erneuert. Am 26. Dezember waren 1568 Seiten bei Google drin.','https://search.google.com/search-console','',['seiten']],
+ ['menue','Gleiches Menü überall','live','Menü und Fuss werden auf alle Seiten verteilt. Eine Änderung genügt.','','',['seiten']]]},
+{id:'alt',t:'Abstellraum',c:'#8d8a94',s:-1,k:[
+ ['alt1','Alte Kommandozentrale','alt','Der Vorgänger der Zentrale. Jarvis kann alles davon und mehr.','/kommandozentrale.html','',['jarvis']],
+ ['alt2','Altes Dashboard (admin)','alt','Die allererste Verwaltung, vom Frühling.','/admin.html','',['jarvis']],
+ ['alt3','Master Control','alt','Der alte Masterplan. Die Termine stehen heute in der Zentrale.','/master.html','',['jarvis']],
+ ['alt4','Community, Musik, Jobs, Quartiere','alt','Vier alte Seiten, die in keinem Menü mehr stehen.','/community.html','',[]]]}
 ];
+const STAND={live:'Läuft',bald:'Kommt',alt:'Alt'};
+/* ═══ KARTE ═══ */
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const welt=$('welt'),bu=$('buehne'),cv=$('linien'),cx=cv.getContext('2d'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N={},K=[],offen=new Set();let ZAHL={},wahl=null,filter=null,V={x:0,y:0,z:1},Z={x:0,y:0,z:1},eng=innerWidth<=700,frei=false;
+function mk(id,art,html,w,h,x){const e=document.createElement(art==='mitte'?'button':'button');e.type='button';e.className='n '+art+(x.st?' '+x.st:'');e.innerHTML=html;e.style.setProperty('--c',x.c);welt.appendChild(e);const n={id,art,e,w,h,x:0,y:0,o:0,tx:0,ty:0,to:0,...x};N[id]=n;K.push(n);e.addEventListener('click',()=>{if(!gezogen)tipp(n);});e.addEventListener('focus',()=>{if(e.matches(':focus-visible'))zeig(n);});return n;}
+mk('mitte','mitte','<svg viewBox="0 0 92 30" fill="none" stroke="#ff2d00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h22l8-13 12 24 9-17 5 6h32"/></svg><b class="bc">STADTPULS</b><span>dä puls vo dä stadt</span>',210,210,{c:'#ff2d00'});
+AESTE.forEach(a=>{const A=mk(a.id,'ast','<b class="bc">'+esc(a.t).toUpperCase()+'</b><small>'+a.k.length+'</small>',230,76,{c:a.c,s:a.s,kinder:[],t:a.t});A.e.setAttribute('aria-expanded','false');
+  a.k.forEach(k=>{const n=mk(k[0],'blatt','<i></i><b>'+esc(k[1])+'</b><em></em>',eng?290:300,52,{c:a.c,s:a.s,st:k[2],eltern:A,t:k[1],txt:k[3],link:k[4],zahl:k[5],verb:k[6]});A.kinder.push(n);});});
+const B=K.filter(n=>n.art==='blatt'),AST=K.filter(n=>n.art==='ast');
+/* Verbindungen gelten in beide Richtungen */
+B.forEach(n=>n.verb.forEach(v=>{if(N[v]&&!N[v].verb.includes(n.id))N[v].verb.push(n.id);}));
 
-function drawLines(){
-  const svg=document.getElementById('lines');
-  svg.innerHTML='';
-  connections.forEach(c=>{
-    const a=document.getElementById(c.from);
-    const b=document.getElementById(c.to);
-    if(!a||!b)return;
-    const ax=parseFloat(a.style.left)+a.offsetWidth/2;
-    const ay=parseFloat(a.style.top)+a.offsetHeight/2;
-    const bx=parseFloat(b.style.left)+b.offsetWidth/2;
-    const by=parseFloat(b.style.top)+b.offsetHeight/2;
-    const mx=(ax+bx)/2;
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',`M ${ax} ${ay} C ${mx} ${ay}, ${mx} ${by}, ${bx} ${by}`);
-    path.setAttribute('stroke',c.color);
-    path.setAttribute('stroke-width',c.width);
-    path.setAttribute('fill','none');
-    path.setAttribute('opacity','0.4');
-    if(c.dash)path.setAttribute('stroke-dasharray',c.dash);
-    svg.appendChild(path);
-  });
-}
+function anordnen(){const m=N.mitte;m.to=1;
+  if(eng){m.tx=0;m.ty=0;let y=150;AST.forEach(a=>{a.tx=-30;a.ty=y;a.to=1;y+=92;const o=offen.has(a.id);a.kinder.forEach(k=>{k.tx=o?18:a.tx;k.ty=o?y:a.ty;k.to=o?1:0;if(o)y+=62;});if(o)y+=16;});return;}
+  [1,-1].forEach(s=>{const A=AST.filter(a=>a.s===s),zwei=offen.size>1&&innerWidth>innerHeight,R=a=>zwei?Math.ceil(a.kinder.length/2):a.kinder.length,H=A.map(a=>offen.has(a.id)?Math.max(110,R(a)*62+(zwei?54:34)):112);let y=-H.reduce((x,h)=>x+h,0)/2;
+    A.forEach((a,i)=>{const o=offen.has(a.id);a.tx=s*350;a.ty=y+H[i]/2;a.to=1;a.kinder.forEach((k,j)=>{const n=R(a),sp=j>=n?1:0;k.tx=o?s*((zwei?650:705)+sp*314):a.tx;k.ty=o?a.ty+(j-sp*n-(n-1)/2)*62:a.ty;k.to=o?1:0;});y+=H[i];});});}
+function rahmen(L,opt={}){if(!L.length)return;const x0=Math.min(...L.map(n=>n.tx-n.w/2)),x1=Math.max(...L.map(n=>n.tx+n.w/2)),y0=Math.min(...L.map(n=>n.ty-n.h/2)),y1=Math.max(...L.map(n=>n.ty+n.h/2)),W=innerWidth,Hh=innerHeight,p=$('blatt').hidden?0:eng?0:368,o=80,u=eng?($('blatt').hidden?80:Hh*.6):76;
+  const bw=W-p-(eng?20:50),bh=Hh-o-u;let z=Math.min(bw/(x1-x0),bh/(y1-y0),opt.max||1.15);if(eng){z=Math.min(1,bw/340);Z={z,x:W/2,y:opt.oben?o+16-y0*z:o+bh/2-(y0+y1)/2*z};if(!opt.oben&&(y1-y0)*z>bh)Z.y=o+16-y0*z;return;}
+  z=Math.max(z,.3);Z={z,x:(W-p)/2-(x0+x1)/2*z,y:o+bh/2-(y0+y1)/2*z};}
+const sicht=()=>K.filter(n=>n.to);
+function schau(){if(wahl)rahmen(eng?[wahl]:[wahl.eltern,...wahl.eltern.kinder]);else if(offen.size===1&&!filter){const a=N[[...offen][0]];rahmen(eng?[a,...a.kinder]:[N.mitte,a,...a.kinder],{oben:1});}else rahmen(sicht(),{oben:1});los();}
+function klasse(){document.body.classList.toggle('viel',!eng&&offen.size>1);AST.forEach(a=>{a.e.classList.toggle('offen',offen.has(a.id));a.e.setAttribute('aria-expanded',offen.has(a.id));});
+  B.forEach(n=>{n.e.classList.toggle('an',n===wahl);n.e.classList.toggle('nah',!!wahl&&wahl.verb.includes(n.id));n.e.classList.toggle('leise',!!((filter&&n.st!==filter)||(wahl&&n!==wahl&&!wahl.verb.includes(n.id)&&n.eltern!==wahl.eltern)));n.e.tabIndex=n.to?0:-1;});
+  $('k-alle').textContent=offen.size?'Überblick':'Alles öffnen';document.querySelectorAll('.fl').forEach(f=>f.setAttribute('aria-pressed',f.dataset.f===filter));}
+function neu(){anordnen();klasse();schau();}
+function tipp(n){if(n.art==='mitte'){offen.clear();wahl=null;filter=null;blatt();return neu();}
+  if(n.art==='ast'){const zu=offen.has(n.id)&&!wahl;const viele=offen.size>1;wahl=null;filter=null;blatt();if(zu)offen.delete(n.id);else{if(!viele)offen.clear();offen.add(n.id);}return neu();}
+  waehle(n);}
+function waehle(n){if(!offen.has(n.eltern.id)){if(offen.size<=1)offen.clear();offen.add(n.eltern.id);}if(filter&&n.st!==filter)filter=null;wahl=n;blatt();neu();}
+function zeig(n){const x=n.tx*V.z+V.x,y=n.ty*V.z+V.y;if(x<80||x>innerWidth-80||y<90||y>innerHeight-90){Z={z:V.z,x:innerWidth/2-n.tx*V.z,y:innerHeight/2-n.ty*V.z};los();}}
+const zT=n=>n.zahl&&ZAHL[n.zahl]!=null?ZAHL[n.zahl]:null;
+const EINHEIT={gastro:'Profile',nachtleben:'Profile',shopping:'Profile',kultur:'Profile',lokale:'Profile online',events:'Events online',news:'Storys online',zettel:'Zettel am Brett',user:'Konten',sponsor:'von 12 Plätzen belegt',interessenten:'Interessenten',kunden:'laufende Pakete',aufgaben:'Termine und Erinnerungen',sync:'letzter Lauf'};
+function blatt(){const b=$('blatt');if(!wahl){b.hidden=true;return;}const n=wahl,z=zT(n);b.style.setProperty('--c',n.c);b.hidden=false;b.scrollTop=0;
+  b.innerHTML='<button class="zu" type="button" aria-label="Schliessen" onclick="wahl=null;blatt();neu()">×</button><div class="st '+n.st+'"><i></i>'+STAND[n.st]+' · '+esc(n.eltern.t)+'</div><h2 class="bc">'+esc(n.t).toUpperCase()+'</h2>'+(z!=null?'<div class="gr bc">'+esc(z)+'</div><span>'+EINHEIT[n.zahl]+'</span><p style="margin-top:14px">':'<p>')+esc(n.txt)+'</p>'+(n.link?'<a class="auf" href="'+esc(n.link)+'" target="_blank" rel="noopener">Öffnen</a>':'')+(n.verb.length?'<h3>Hängt zusammen mit</h3><div class="vb">'+n.verb.filter(v=>N[v]).map(v=>'<button type="button" onclick="waehle(N[\''+v+'\'])">'+esc(N[v].t.split(', CHF')[0].split(', ab')[0])+'</button>').join('')+'</div>':'');}
 
-/* LIVE COUNTS (Supabase) */
-const SP_SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
-const SP_SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
-async function spCount(path){try{const r=await fetch(SP_SU+'/rest/v1/'+path+'&select=id',{headers:{apikey:SP_SK,Authorization:'Bearer '+SP_SK,Prefer:'count=exact',Range:'0-0'}});const cr=r.headers.get('content-range')||'';const t=cr.split('/')[1];return (t&&t!=='*')?parseInt(t,10):null;}catch(e){return null;}}
-async function loadLiveCounts(){
-  const[l,e]=await Promise.all([spCount('locations?aktiv=eq.true'),spCount('eventfrog_events?aktiv=eq.true')]);
-  const el=document.getElementById('c-locations'); if(el) el.textContent=(l!=null?l:'—');
-  const ev=document.getElementById('c-events'); if(ev) ev.textContent=(e!=null?e:'—');
-}
-loadLiveCounts();
+/* Zeichnen: Linien und der Puls, der durch das Netz läuft */
+let laeuft=false,letzt=0;
+function los(){if(!laeuft){laeuft=true;letzt=performance.now();requestAnimationFrame(bild);}}
+const kurve=(a,b)=>{if(eng){const x0=a.art==='mitte'?0:a.x-a.w/2+20,y0=a.y+a.h/2-4,x1=b.x-b.w/2,y1=b.y;return a.art==='mitte'?[-60,86,-190,130,-166,b.y,b.x-b.w/2,b.y]:[x0-8,y0,x0-8,y1,x0-8,y1,x1,y1];}const s=b.s,x0=a.art==='mitte'?s*96:a.x+s*a.w/2,x1=b.x-s*b.w/2,m=(x0+x1)/2,y0=a.art==='mitte'?a.y+Math.max(-50,Math.min(50,b.y*.18)):a.y;return [x0,y0,m,y0,m,b.y,x1,b.y];};
+const pkt=(k,t)=>{const u=1-t;return [u*u*u*k[0]+3*u*u*t*k[2]+3*u*t*t*k[4]+t*t*t*k[6],u*u*u*k[1]+3*u*u*t*k[3]+3*u*t*t*k[5]+t*t*t*k[7]];};
+function bild(jetzt){const dt=Math.min(50,jetzt-letzt);letzt=jetzt;const f=ruhig?1:1-Math.pow(.0009,dt/420);let weg=0;
+  K.forEach(n=>{const dx=n.tx-n.x,dy=n.ty-n.y,d=n.to-n.o;weg=Math.max(weg,Math.abs(dx),Math.abs(dy),Math.abs(d)*20);n.x+=dx*f;n.y+=dy*f;n.o+=d*f;if(Math.abs(d)<.01)n.o=n.to;n.e.style.transform='translate('+(n.x-n.w/2)+'px,'+(n.y-n.h/2)+'px)';n.e.style.opacity=n.o;n.e.style.visibility=n.o<.02?'hidden':'visible';n.e.style.pointerEvents=n.to?'auto':'none';});
+  if(!frei){['x','y','z'].forEach(k=>{const d=Z[k]-V[k];weg=Math.max(weg,Math.abs(d)*(k==='z'?200:1));V[k]+=d*f;});}
+  welt.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.z+')';malen(jetzt);
+  if(!document.hidden&&(!ruhig||weg>.3))requestAnimationFrame(bild);else laeuft=false;}
+function malen(t){const r=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);}
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(r*V.z,0,0,r*V.z,r*V.x,r*V.y);cx.lineCap='round';
+  const T=(t%2600)/2600,strich=(k,c,b,al)=>{cx.globalAlpha=al;cx.strokeStyle=c;cx.lineWidth=b;cx.beginPath();cx.moveTo(k[0],k[1]);cx.bezierCurveTo(...k.slice(2));cx.stroke();},puls=(k,c,p,g)=>{if(ruhig||p<0||p>1)return;for(let i=0;i<9;i++){const q=p-i*.022;if(q<0)break;const [x,y]=pkt(k,q);cx.globalAlpha=(1-i/9)*.95;cx.fillStyle=c;cx.beginPath();cx.arc(x,y,g*(1-i/12),0,7);cx.fill();}};
+  const dim=!!(wahl||filter);
+  AST.forEach(a=>{const k=kurve(N.mitte,a);strich(k,a.c,3,dim&&!(wahl&&wahl.eltern===a)?.25:.75);puls(k,a.c,T/.42,5);
+    a.kinder.forEach(b=>{if(b.o<.05)return;const l=kurve(a,b),matt=(filter&&b.st!==filter)||(wahl&&b!==wahl);strich(l,b.c,1.6,b.o*(matt?.18:.55));if(b.st==='live'&&!matt)puls(l,b.c,(T-.42)/.4,3.2);});});
+  if(wahl)wahl.verb.forEach(v=>{let b=N[v];if(!b)return;const auf=b.to;if(!auf)b=b.eltern;const a=wahl,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;const nah=a.eltern===b.eltern,k=nah?[a.x+a.s*a.w/2,a.y,a.x+a.s*(a.w/2+70),a.y,b.x+b.s*(b.w/2+70),b.y,b.x+b.s*b.w/2,b.y]:eng?[a.x+a.w/2,a.y,a.x+a.w/2+24,a.y,b.x+b.w/2+24,b.y,b.x+b.w/2,b.y]:[a.x,a.y,mx,a.y,mx,b.y,b.x,b.y];cx.setLineDash([2,8]);strich(k,'#f2efe8',2.4,.8);cx.setLineDash([]);});
+  if(!ruhig){const g=T<.14?1+Math.sin(T/.14*Math.PI)*.055:1;N.mitte.e.style.transform+=' scale('+g+')';}cx.globalAlpha=1;}
 
-/* PAN & ZOOM */
-let scale=0.55,panX=0,panY=0,dragging=false,lastX=0,lastY=0;
-const canvas=document.getElementById('canvas');
-const map=document.getElementById('map');
-function applyTransform(){map.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`;}
-function resetView(){
-  scale=0.55;
-  panX=canvas.offsetWidth/2-1450*scale;
-  panY=canvas.offsetHeight/2-1000*scale;
-  applyTransform();
-}
-function zoomIn(){scale=Math.min(scale+0.1,2);applyTransform();}
-function zoomOut(){scale=Math.max(scale-0.1,0.2);applyTransform();}
-canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;});
-canvas.addEventListener('mousemove',e=>{if(!dragging)return;panX+=e.clientX-lastX;panY+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;applyTransform();});
-canvas.addEventListener('mouseup',()=>dragging=false);
-canvas.addEventListener('mouseleave',()=>dragging=false);
-canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(0.2,Math.min(2,scale+(e.deltaY>0?-0.08:0.08)));applyTransform();},{passive:false});
-let lastTouchX=0,lastTouchY=0,lastDist=0;
-canvas.addEventListener('touchstart',e=>{if(e.touches.length===1){lastTouchX=e.touches[0].clientX;lastTouchY=e.touches[0].clientY;}if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
-canvas.addEventListener('touchmove',e=>{if(e.touches.length===1){panX+=e.touches[0].clientX-lastTouchX;panY+=e.touches[0].clientY-lastTouchY;lastTouchX=e.touches[0].clientX;lastTouchY=e.touches[0].clientY;applyTransform();}if(e.touches.length===2){const dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(0.2,Math.min(2,scale*(dist/lastDist)));lastDist=dist;applyTransform();}},{passive:true});
+/* Schieben und Zoomen mit Finger, Maus und Trackpad */
+const P=new Map();let gezogen=false,start=null;
+function zoomAn(x,y,f){const z=Math.max(.25,Math.min(2.2,V.z*f));V.x=x-(x-V.x)*z/V.z;V.y=y-(y-V.y)*z/V.z;V.z=z;Z={...V};}
+bu.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){gezogen=false;start=[e.clientX,e.clientY];}});
+addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a)return;const b=[e.clientX,e.clientY];
+  if(P.size===1){if(!gezogen&&Math.hypot(b[0]-start[0],b[1]-start[1])<7)return;if(!gezogen){gezogen=true;frei=true;bu.classList.add('zieht');}V.x+=b[0]-a[0];V.y+=b[1]-a[1];Z={...V};}
+  else if(P.size===2){gezogen=true;frei=true;const [o]=[...P].filter(p=>p[0]!==e.pointerId).map(p=>p[1]),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);V.x+=(b[0]-a[0])/2;V.y+=(b[1]-a[1])/2;zoomAn((b[0]+o[0])/2,(b[1]+o[1])/2,d1/Math.max(20,d0));}
+  P.set(e.pointerId,b);los();});
+const ab=e=>{if(!P.delete(e.pointerId))return;if(!P.size){frei=false;bu.classList.remove('zieht');setTimeout(()=>{gezogen=false;},0);}};addEventListener('pointerup',ab);addEventListener('pointercancel',ab);
+bu.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||!e.deltaX&&Math.abs(e.deltaY)>=80)zoomAn(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)));else{V.x-=e.deltaX;V.y-=e.deltaY;Z={...V};}los();},{passive:false});
+['gesturestart','gesturechange'].forEach(x=>document.addEventListener(x,e=>e.preventDefault()));
+$('z+').onclick=()=>{const v={...V};zoomAn(innerWidth/2,innerHeight/2,1.3);Z={...V};V=v;los();};$('z-').onclick=()=>{const v={...V};zoomAn(innerWidth/2,innerHeight/2,1/1.3);Z={...V};V=v;los();};
+$('k-alle').onclick=()=>{const zu=offen.size;wahl=null;filter=null;blatt();offen.clear();if(!zu)AST.forEach(a=>offen.add(a.id));neu();};
+document.querySelectorAll('.fl').forEach(f=>{f.querySelector('span').textContent=STAND[f.dataset.f]+' '+B.filter(b=>b.st===f.dataset.f).length;f.onclick=()=>{wahl=null;blatt();filter=filter===f.dataset.f?null:f.dataset.f;offen.clear();if(filter)AST.forEach(a=>{if(a.kinder.some(k=>k.st===filter))offen.add(a.id);});neu();};});
+/* Suche */
+const q=$('q'),tr=$('treffer');function such(){const s=q.value.trim().toLowerCase();if(!s){tr.hidden=true;return;}const R=B.map(n=>[n,n.t.toLowerCase().includes(s)?0:n.txt.toLowerCase().includes(s)?1:9]).filter(r=>r[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,8);tr.hidden=false;tr.innerHTML=R.map(([n])=>'<button type="button" data-n="'+n.id+'">'+esc(n.t)+'<small>'+esc(n.eltern.t)+' · '+STAND[n.st]+'</small></button>').join('')||'<p>Nichts gefunden.</p>';}
+q.oninput=such;q.onkeydown=e=>{if(e.key==='Enter'){const b=tr.querySelector('button');if(b)b.click();}};tr.onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value='';tr.hidden=true;q.blur();waehle(N[b.dataset.n]);};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!tr.hidden){tr.hidden=true;q.value='';}else if(wahl){wahl=null;blatt();neu();}}});
+addEventListener('resize',()=>{const e=innerWidth<=700;if(e!==eng){eng=e;B.forEach(b=>b.w=e?290:300);}neu();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)los();});
 
-/* TOOLTIP */
-const tooltip=document.getElementById('tooltip');
-document.querySelectorAll('.node').forEach(node=>{
-  node.addEventListener('mouseenter',e=>{
-    const tip=node.getAttribute('data-tip');
-    const name=node.querySelector('.node-name,.node-title')?.textContent||'';
-    if(!tip)return;
-    document.getElementById('tt-title').textContent=name;
-    document.getElementById('tt-body').textContent=tip;
-    tooltip.style.display='block';
-  });
-  node.addEventListener('mousemove',e=>{tooltip.style.left=(e.clientX+16)+'px';tooltip.style.top=(e.clientY-10)+'px';});
-  node.addEventListener('mouseleave',()=>{tooltip.style.display='none';});
-});
-window.addEventListener('resize',()=>{resetView();drawLines();});
+/* ═══ LIVE-ZAHLEN ═══ */
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+let H={apikey:SK,Authorization:'Bearer '+SK};
+async function zahl(k,pfad){try{const r=await fetch(SU+'/rest/v1/'+pfad+'&select=id',{headers:{...H,Prefer:'count=exact',Range:'0-0'}});const t=(r.headers.get('content-range')||'').split('/')[1];if(r.ok&&t&&t!=='*')setz(k,+t);}catch(e){}}
+function setz(k,v){ZAHL[k]=v;B.forEach(n=>{if(n.zahl===k)n.e.querySelector('em').textContent=v;});if(wahl&&wahl.zahl===k)blatt();}
+function zahlen(){const jetzt=encodeURIComponent(new Date().toISOString());
+  ['gastro','nachtleben','shopping','kultur'].forEach(k=>zahl(k,'locations?aktiv=eq.true&kategorie=eq.'+k));zahl('lokale','locations?aktiv=eq.true');zahl('events','eventfrog_events?aktiv=eq.true');zahl('news','news_stories?status=eq.live');zahl('zettel','tausch_inserate?status=eq.aktiv');
+  zahl('sponsor','locations?aktiv=eq.true&boost_tier=eq.premium&boost_until=gte.'+jetzt);zahl('kunden','boosts?status=eq.aktiv');zahl('aufgaben','sp_aufgaben?erledigt_am=is.null');
+  fetch(SU+'/rest/v1/kontakt_submissions?was=ilike.Sponsor-Platz Kreis 1&select=email',{headers:H}).then(r=>r.ok?r.json():null).then(d=>d&&setz('interessenten',new Set(d.map(x=>String(x.email).toLowerCase())).size)).catch(()=>{});
+  fetch(SU+'/rest/v1/rpc/sp_user_liste',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(d=>Array.isArray(d)&&setz('user',d.filter(u=>u.auth_id).length)).catch(()=>{});
+  fetch('https://api.github.com/repos/remoschenk007/Stadtpuls/actions/workflows/stadtpuls-sync.yml/runs?per_page=1').then(r=>r.ok?r.json():null).then(d=>{const x=d&&d.workflow_runs&&d.workflow_runs[0];if(x)setz('sync',new Date(x.updated_at).toLocaleString('de-CH',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}));}).catch(()=>{});}
+
+/* ═══ ZUGANG: die gleiche Anmeldung wie in der Zentrale ═══ */
+(async()=>{try{localStorage.removeItem('sp_map_auth');}catch(e){}const sag=(t,k)=>{$('tor-t').textContent=t;$('tor-k').hidden=!k;};
+  try{const sb=supabase.createClient(SU,SK);const {data:{session}}=await sb.auth.getSession();if(!session)return sag('Diese Karte ist nur für dich. Melde dich in der Zentrale an, dann komm wieder hierher.',1);
+    H={apikey:SK,Authorization:'Bearer '+session.access_token};sb.auth.onAuthStateChange((_e,s)=>{if(s)H.Authorization='Bearer '+s.access_token;});
+    const r=await fetch(SU+'/rest/v1/rpc/sp_woche',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return sag('Mit diesem Konto geht es nicht. Melde dich in der Zentrale mit dem Betreiber-Konto an.',1);
+    $('tor').hidden=true;anordnen();klasse();K.forEach(n=>{n.x=0;n.y=0;});schau();V={z:Z.z*.7,x:innerWidth/2,y:innerHeight/2};los();zahlen();setInterval(()=>{if(!document.hidden)zahlen();},3e5);
+  }catch(e){sag('Die Verbindung klappt gerade nicht. Lade die Seite nochmals.',0);}})();
 </script>
-
 </body>
 </html>
