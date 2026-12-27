@@ -44,8 +44,15 @@
     return _uidPromise;
   }
 
+  /* SP_ZAEHLER v1 (27.12.2026): eigene Besuche (Zentrale war auf diesem Gerät offen) und Roboter zählen nicht */
+  function nichtZaehlen() {
+    try { if (localStorage.getItem('sp_ich') === '1') return true; } catch (e) {}
+    return /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit/i.test(navigator.userAgent || '') || navigator.webdriver === true && !window.SP_TEST;
+  }
+
   window.spTrack = async function (aktion, ziel_typ, ziel_id, extra) {
     if (!_sb) return;
+    if (/^(view_|klick_)/.test(aktion) && nichtZaehlen()) return;
     extra = extra || {};
     try {
       const u = await uid();
@@ -110,4 +117,27 @@
       return data; // { merkt: n, views: n }
     } catch (e) { return null; }
   };
+
+  /* Lokal-Profile: Besuch zählen (einmal pro Sitzung, erst wenn jemand wirklich schaut) und Klicks auf Website, Telefon, Karte */
+  function profilZaehler() {
+    const id = document.body && document.body.dataset.locationId;
+    if (!id) return;
+    const kat = (location.pathname.split('/')[1] || '').replace(/[^a-z]/g, '');
+    const einmal = function (was) {
+      const k = 'sp_z_' + was + '_' + id;
+      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+      window.spTrack(was, 'location', id, { kategorie: kat });
+    };
+    let t = null;
+    const warte = function () { if (!document.hidden && !t) t = setTimeout(function () { t = null; if (!document.hidden) einmal('view_profile'); }, 2000); };
+    warte(); document.addEventListener('visibilitychange', warte);
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a,button'); if (!a || a.closest('footer,nav,.spm-ov')) return;
+      const h = a.getAttribute('href') || '', o = a.getAttribute('onclick') || '';
+      if (/^tel:/i.test(h)) einmal('klick_telefon');
+      else if (/google\.[a-z.]+\/maps|maps\.(google|apple)|goo\.gl\/maps/i.test(h + o)) einmal('klick_karte');
+      else if (/^https?:/i.test(h) && a.hostname !== location.hostname && !/byraimondo|depuls\.ch|transport\.opendata/i.test(a.hostname)) einmal('klick_website');
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', profilZaehler); else profilZaehler();
 })();
