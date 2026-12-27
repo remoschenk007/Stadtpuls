@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* SP_MINDMAP v4 (27.12.2026) */
+/* SP_MINDMAP v5 (27.12.2026) */
 *{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:#04040a;color:#f2efe8;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button,input,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #00e0ff;outline-offset:2px}
@@ -47,72 +47,8 @@ button,input,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{o
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ═══ INHALT ═══ Neues hier eintragen: [id, Name, Stand (live|bald|alt), Erklärung, Link, Zahl, Verbindungen] */
-const AESTE=[
-{id:'entdecken',t:'Entdecken',c:'#c8ff00',s:1,k:[
- ['start','Startseite','live','Hüt Abig, Grad angsagt, die 12 Quartiere, Tuuschi und der Zufalls-Tipp. Hier stehen auch die Sponsoren.','/','',['sponsor','events','kreise']],
- ['gastro','Essen & Trinken','live','Alle Restaurants, Bars und Cafés mit eigenem Profil, Karte und Öffnungszeiten.','/gastro.html','gastro',['featured','tourismus']],
- ['nacht','Nachtleben','live','Clubs und Bars für die Nacht, mit Nacht-Route.','/nachtleben.html','nachtleben',['featured']],
- ['shopping','Shopping','live','Läden und Märkte in Zürich.','/shopping.html','shopping',['featured']],
- ['kultur','Kultur','live','Museen, Galerien und Theater. Hier ist auch die Galerie Reitz.','/kultur.html','kultur',['sponsor']],
- ['events','Events','live','Alle Events in Zürich. Sie kommen jeden Tag von selbst dazu, und vergangene verschwinden.','/events.html','events',['eventfrog','push']],
- ['kreise','12 Kreis-Seiten','live','Jeder Kreis hat seine eigenen Seiten mit Lokalen und News.','/gastro/kreis-1/','',['boost','sponsor','news']],
- ['news','News & Storys','live','Geschichten aus den Quartieren. Jede wird von dir geprüft, bevor sie erscheint.','/news/','news',['pruefen','ki']],
- ['oev','Mobilität & Umgebung','live','Tram und Bus live, dazu was gerade in der Nähe ist.','/mobilitaet.html','',[]]]},
-{id:'mitmachen',t:'Mitmachen',c:'#00e0ff',s:1,k:[
- ['konto','Konto & Dashboard','live','Anmelden, Herzen sammeln, Einstellungen und eigene Zettel. Das Konto kann jeder selbst löschen.','/dashboard.html','user',['user']],
- ['tuuschi','Tuuschi','live','Die Tauschbörse: Sachen, Können und Zeit, ohne Geld. Auch zu dritt im 3er-Ring.','/tuuschi.html','zettel',['meldungen','schutz']],
- ['wohnung','Wohnungstausch','live','Wohnung gegen Wohnung, anonym und gratis. Du siehst die Einträge in der Zentrale.','/wohnungstausch/','',['jarvis']],
- ['profil','Profil anlegen','live','Ein Lokal trägt sich selbst ein. Gratis, und du schaltest es frei.','/mitmache/','',['pro','freischalten']],
- ['eventrein','Event eintragen','live','Veranstalter tragen ihre Events gratis ein.','/events/iigeh/','',['push','freischalten']],
- ['dating','People & Dates','live','Die Abstimmung über Dates in Zürich. Die Seite ist online, steht aber in keinem Menü.','/dating.html','',[]],
- ['kontakt','Kontakt & Feedback','live','Was hier geschrieben wird, landet bei den Nachrichten in der Zentrale.','/kontakt.html','',['jarvis']]]},
-{id:'geld',t:'Geld',c:'#ffb020',s:1,k:[
- ['pro','Pro-Profil, CHF 249 im Jahr','live','Goldenes Design, Galerie, Speisekarte und «Bekannt für». Bei jeder Sichtbarkeit ist es schon dabei.','/partners.html','',['profil']],
- ['featured','Featured, CHF 35 im Monat','live','Das Lokal steht oben in seiner Kategorie.','/partners.html','',['gastro','nacht','shopping']],
- ['boost','Boost, CHF 90 im Monat','live','Noch weiter oben und zusätzlich auf der Kreis-Seite.','/partners.html','',['kreise']],
- ['sponsor','Sponsor, CHF 240 im Monat','live','Nur ein Platz pro Kreis, mit Auftritt auf der Startseite. Galerie Reitz ist das Beispiel im Kreis 1, gratis bis 31. März 2027.','/partners.html','sponsor',['start','auktion']],
- ['push','Event-Push, ab CHF 5 am Tag','live','Hervorgehoben, Top-Event oder Mega-Event auf der Startseite.','/partners.html','',['events']],
- ['auktion','Anmeldung Kreis 1','live','Der Platz im Kreis 1 wird versteigert. Wer will, meldet sich unverbindlich an. Ab 3 Interessenten lohnt es sich.','/partners.html','interessenten',['versteigerung','radar']],
- ['rechnung','Rechnung & TWINT','live','So wird heute bezahlt. Der Geld-Check in der Zentrale erinnert dich, bis du «Geld ist da» tippst.','/zentrale.html','',['jarvis','stripe']]]},
-{id:'next',t:'Als Nächstes',c:'#ff7ab8',s:1,k:[
- ['resend','Eigene Mails','bald','Januar. Mails von Stadtpuls, wenn jemand eine Anfrage oder Nachricht bekommt, dazu die Erinnerung 30 Tage vor einer Verlängerung.','','',['tuuschi','morgenmail']],
- ['morgenmail','Mail am Morgen','bald','Januar. Jarvis schickt dir die Lage jeden Morgen, auch nach Sardinien. Braucht zuerst die eigenen Mails.','','',['jarvis','resend']],
- ['fertig','Portal steht','bald','Ende Januar. Bis dann ist alles gebaut und geprüft.','','',[]],
- ['verkauf','Verkauf startet','bald','Februar. Mit den gezählten Besuchen weiss der Radar, wen du zuerst ansprechen sollst.','','',['radar','zaehler']],
- ['ankuendigung','Grosse Ankündigung','bald','Mitte Februar. «Dieser Platz wird frei», solange du noch in Zürich bist.','','',['versteigerung']],
- ['hirn','KI-Hirn für Jarvis','bald','Februar. Dann kannst du ihn alles fragen, und er denkt frei mit.','','',['jarvis']],
- ['stripe','Bezahlen mit Karte','bald','Nach dem Umzug. Die Kunden zahlen direkt online, und das Paket geht von selbst live.','','',['rechnung','versteigerung']],
- ['versteigerung','Versteigerung Kreis 1','bald','Zweite Hälfte März. Der Gewinner übernimmt am 1. April.','','',['auktion','sponsor','stripe']]]},
-{id:'zentrale',t:'Zentrale',c:'#ff2d00',s:-1,k:[
- ['jarvis','Jarvis','live','Sagt dir, was ansteht, das Wichtigste zuerst. Kennt Uhrzeit, Ort, Wetter und deine Termine und beantwortet Fragen in der Suche.','/zentrale.html','aufgaben',['radar','rechnung']],
- ['radar','Verkaufs-Radar','live','Zeigt, welche Lokale noch nichts zahlen und gute Chancen haben, mit fertigem Gesprächseinstieg.','/zentrale.html','',['zaehler','auktion']],
- ['kunden','Kunden & Bestellungen','live','Jedes Lokal steht genau einmal da: Paket, Laufzeit und Zahlung.','/zentrale.html','kunden',['rechnung']],
- ['user','User','live','Alle Konten mit Akte: verwarnen, sperren, löschen oder rauswerfen.','/zentrale.html','user',['konto','schutz']],
- ['meldungen','Meldungen','live','Gemeldete Zettel und Gespräche. Drohungen und Geldforderungen meldet das System selbst.','/zentrale.html','',['tuuschi','schutz']],
- ['freischalten','Freischalten','live','Neue Profile und Events warten hier auf dein Ja.','/zentrale.html','',['profil','eventrein']],
- ['pruefen','Beiträge & Storys prüfen','live','Nichts erscheint, bevor du es gesehen hast.','/zentrale.html','',['news']],
- ['protokoll','Protokoll','live','Wer hat wann was geändert.','/zentrale.html','',[]]]},
-{id:'daten',t:'Daten',c:'#a78bfa',s:-1,k:[
- ['supabase','Supabase','live','Das Gedächtnis von Stadtpuls: alle Lokale, Events, Konten und Bilder. Steht in der EU.','https://supabase.com/dashboard/project/pnynkzrqnfoshojqfqxn','',['schutz','github']],
- ['lokale','Alle Lokale','live','So viele Profile sind gerade online.','/gastro.html','lokale',['tourismus','google']],
- ['zaehler','Besuchs-Zähler','live','Zählt seit dem 27. Dezember, welche Profile angeschaut werden. Deine eigenen Besuche zählen nicht.','','',['radar']],
- ['github','GitHub','live','Hier liegt die ganze Website. Jede Änderung geht von hier aus live.','https://github.com/remoschenk007/Stadtpuls','',['sync']],
- ['tourismus','Zürich Tourismus','live','Von hier kommen viele Lokale mit Bildern und Texten.','','',['sync','lokale']],
- ['eventfrog','Eventfrog','live','Von hier kommen die Events.','','',['sync','events']],
- ['schutz','Schutz der Daten','live','Jeder sieht nur, was ihn etwas angeht. Private Angaben der User sind von aussen nicht lesbar.','/datenschutz.html','',['supabase']]]},
-{id:'automatik',t:'Läuft von selbst',c:'#3ddc97',s:-1,k:[
- ['sync','Täglicher Daten-Sync','live','Holt jeden Tag neue Events und Lokale und räumt Vergangenes auf. Startet manchmal erst gegen Mittag.','https://github.com/remoschenk007/Stadtpuls/actions','sync',['eventfrog','tourismus']],
- ['seiten','Seiten bauen','live','Aus den Daten entsteht für jedes Lokal, jeden Event und jeden Kreis eine eigene Seite.','','',['lokale','events','kreise']],
- ['ki','KI-Entwürfe für Storys','live','Schreibt Vorschläge für neue Lokale. Veröffentlicht wird nur, was du freigibst.','','',['news','pruefen']],
- ['google','Google & KI-Suche','live','Die Seitenliste für Google wird jeden Tag erneuert. Am 26. Dezember waren 1568 Seiten bei Google drin.','https://search.google.com/search-console','',['seiten']],
- ['menue','Gleiches Menü überall','live','Menü und Fuss werden auf alle Seiten verteilt. Eine Änderung genügt.','','',['seiten']]]},
-{id:'alt',t:'Abstellraum',c:'#8d8a94',s:-1,k:[
- ['alt1','Alte Kommandozentrale','alt','Der Vorgänger der Zentrale. Jarvis kann alles davon und mehr.','/kommandozentrale.html','',['jarvis']],
- ['alt2','Altes Dashboard (admin)','alt','Die allererste Verwaltung, vom Frühling.','/admin.html','',['jarvis']],
- ['alt3','Master Control','alt','Der alte Masterplan. Die Termine stehen heute in der Zentrale.','/master.html','',['jarvis']],
- ['alt4','Community, Musik, Jobs, Quartiere','alt','Vier alte Seiten, die in keinem Menü mehr stehen.','/community.html','',[]]]}
-];
+/* Der Inhalt liegt geschützt in der Datenbank (Tabelle sp_mindmap), nicht in dieser Datei. */
+let AESTE=[];
 const STAND={live:'Läuft',bald:'Kommt',alt:'Alt'};
 /* ═══ KARTE ═══ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,11 +56,13 @@ const welt=$('welt'),bu=$('buehne'),cv=$('linien'),cx=cv.getContext('2d'),ruhig=
 const N={},K=[],offen=new Set();let ZAHL={},wahl=null,filter=null,V={x:0,y:0,z:1},Z={x:0,y:0,z:1},eng=innerWidth<=700,frei=false;
 function mk(id,art,html,w,h,x){const e=document.createElement(art==='mitte'?'button':'button');e.type='button';e.className='n '+art+(x.st?' '+x.st:'');e.innerHTML=html;e.style.setProperty('--c',x.c);welt.appendChild(e);const n={id,art,e,w,h,x:0,y:0,o:0,tx:0,ty:0,to:0,...x};N[id]=n;K.push(n);e.addEventListener('click',()=>{if(!gezogen)tipp(n);});e.addEventListener('focus',()=>{if(e.matches(':focus-visible'))zeig(n);});return n;}
 mk('mitte','mitte','<svg viewBox="0 0 92 30" fill="none" stroke="#ff2d00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h22l8-13 12 24 9-17 5 6h32"/></svg><b class="bc">STADTPULS</b><span>dä puls vo dä stadt</span>',210,210,{c:'#ff2d00'});
-AESTE.forEach(a=>{const A=mk(a.id,'ast','<b class="bc">'+esc(a.t).toUpperCase()+'</b><small>'+a.k.length+'</small>',230,76,{c:a.c,s:a.s,kinder:[],t:a.t});A.e.setAttribute('aria-expanded','false');
+let B=[],AST=[];
+function aufbauen(){AESTE.forEach(a=>{const A=mk(a.id,'ast','<b class="bc">'+esc(a.t).toUpperCase()+'</b><small>'+a.k.length+'</small>',230,76,{c:a.c,s:a.s,kinder:[],t:a.t});A.e.setAttribute('aria-expanded','false');
   a.k.forEach(k=>{const n=mk(k[0],'blatt','<i></i><b>'+esc(k[1])+'</b><em></em>',eng?290:300,52,{c:a.c,s:a.s,st:k[2],eltern:A,t:k[1],txt:k[3],link:k[4],zahl:k[5],verb:k[6]});A.kinder.push(n);});});
-const B=K.filter(n=>n.art==='blatt'),AST=K.filter(n=>n.art==='ast');
+B=K.filter(n=>n.art==='blatt');AST=K.filter(n=>n.art==='ast');
 /* Verbindungen gelten in beide Richtungen */
 B.forEach(n=>n.verb.forEach(v=>{if(N[v]&&!N[v].verb.includes(n.id))N[v].verb.push(n.id);}));
+document.querySelectorAll('.fl').forEach(f=>f.querySelector('span').textContent=STAND[f.dataset.f]+' '+B.filter(b=>b.st===f.dataset.f).length);}
 
 function anordnen(){const m=N.mitte;m.to=1;
   if(eng){m.tx=0;m.ty=0;let y=150;AST.forEach(a=>{a.tx=-30;a.ty=y;a.to=1;y+=92;const o=offen.has(a.id);a.kinder.forEach(k=>{k.tx=o?18:a.tx;k.ty=o?y:a.ty;k.to=o?1:0;if(o)y+=62;});if(o)y+=16;});return;}
@@ -181,7 +119,7 @@ bu.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||!e.deltaX&&Math
 ['gesturestart','gesturechange'].forEach(x=>document.addEventListener(x,e=>e.preventDefault()));
 $('z+').onclick=()=>{const v={...V};zoomAn(innerWidth/2,innerHeight/2,1.3);Z={...V};V=v;los();};$('z-').onclick=()=>{const v={...V};zoomAn(innerWidth/2,innerHeight/2,1/1.3);Z={...V};V=v;los();};
 $('k-alle').onclick=()=>{const zu=offen.size;wahl=null;filter=null;blatt();offen.clear();if(!zu)AST.forEach(a=>offen.add(a.id));neu();};
-document.querySelectorAll('.fl').forEach(f=>{f.querySelector('span').textContent=STAND[f.dataset.f]+' '+B.filter(b=>b.st===f.dataset.f).length;f.onclick=()=>{wahl=null;blatt();filter=filter===f.dataset.f?null:f.dataset.f;offen.clear();if(filter)AST.forEach(a=>{if(a.kinder.some(k=>k.st===filter))offen.add(a.id);});neu();};});
+document.querySelectorAll('.fl').forEach(f=>{f.onclick=()=>{wahl=null;blatt();filter=filter===f.dataset.f?null:f.dataset.f;offen.clear();if(filter)AST.forEach(a=>{if(a.kinder.some(k=>k.st===filter))offen.add(a.id);});neu();};});
 /* Suche */
 const q=$('q'),tr=$('treffer');function such(){const s=q.value.trim().toLowerCase();if(!s){tr.hidden=true;return;}const R=B.map(n=>[n,n.t.toLowerCase().includes(s)?0:n.txt.toLowerCase().includes(s)?1:9]).filter(r=>r[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,8);tr.hidden=false;tr.innerHTML=R.map(([n])=>'<button type="button" data-n="'+n.id+'">'+esc(n.t)+'<small>'+esc(n.eltern.t)+' · '+STAND[n.st]+'</small></button>').join('')||'<p>Nichts gefunden.</p>';}
 q.oninput=such;q.onkeydown=e=>{if(e.key==='Enter'){const b=tr.querySelector('button');if(b)b.click();}};tr.onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value='';tr.hidden=true;q.blur();waehle(N[b.dataset.n]);};
@@ -202,10 +140,10 @@ function zahlen(){const jetzt=encodeURIComponent(new Date().toISOString());
 
 /* ═══ ZUGANG: die gleiche Anmeldung wie in der Zentrale ═══ */
 (async()=>{try{localStorage.removeItem('sp_map_auth');}catch(e){}const sag=(t,k)=>{$('tor-t').textContent=t;$('tor-k').hidden=!k;};
-  try{const sb=supabase.createClient(SU,SK);const {data:{session}}=await sb.auth.getSession();if(!session)return sag('Diese Karte ist nur für dich. Melde dich in der Zentrale an, dann komm wieder hierher.',1);
+  try{const sb=supabase.createClient(SU,SK);const {data:{session}}=await sb.auth.getSession();if(!session)return sag('Hierher kommst du nur über die Zentrale. Melde dich dort an und tippe im Menü auf «Mindmap».',1);
     H={apikey:SK,Authorization:'Bearer '+session.access_token};sb.auth.onAuthStateChange((_e,s)=>{if(s)H.Authorization='Bearer '+s.access_token;});
-    const r=await fetch(SU+'/rest/v1/rpc/sp_woche',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return sag('Mit diesem Konto geht es nicht. Melde dich in der Zentrale mit dem Betreiber-Konto an.',1);
-    $('tor').hidden=true;anordnen();klasse();K.forEach(n=>{n.x=0;n.y=0;});schau();V={z:Z.z*.7,x:innerWidth/2,y:innerHeight/2};los();zahlen();setInterval(()=>{if(!document.hidden)zahlen();},3e5);
+    const r=await fetch(SU+'/rest/v1/sp_mindmap?id=eq.1&select=inhalt',{headers:H});if(r.status===404||r.status===400)return sag('Der Inhalt fehlt noch. Führe zuerst das SQL «1_mindmap.sql» aus.',0);const d=r.ok?await r.json():null;if(!d||!d.length)return sag('Mit diesem Konto geht es nicht. Melde dich in der Zentrale mit dem Betreiber-Konto an.',1);
+    AESTE=d[0].inhalt;aufbauen();$('tor').hidden=true;anordnen();klasse();K.forEach(n=>{n.x=0;n.y=0;});schau();V={z:Z.z*.7,x:innerWidth/2,y:innerHeight/2};los();zahlen();setInterval(()=>{if(!document.hidden)zahlen();},3e5);
   }catch(e){sag('Die Verbindung klappt gerade nicht. Lade die Seite nochmals.',0);}})();
 </script>
 </body>
