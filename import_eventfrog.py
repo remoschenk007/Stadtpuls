@@ -196,9 +196,21 @@ def ist_gratis(titel, text):
     return False
 
 
+def _txt(d):
+    """SP_SPRACHE v1 (28.12.2026): Text in der ersten vorhandenen Sprache. Manche Veranstalter tragen
+    ihren deutschen Text bei Eventfrog unter Französisch ein, der fehlte bisher."""
+    if not isinstance(d, dict):
+        return d.strip() if isinstance(d, str) else ''
+    for k in ['de', 'en', 'fr', 'it'] + list(d):
+        v = d.get(k)
+        if isinstance(v, str) and re.sub(r'<[^>]+>|&nbsp;|\s', '', v):
+            return v
+    return ''
+
+
 def map_item(item, loc_lookup):
     title = item.get('title') or {}
-    name = title.get('de') or title.get('en') or title.get('fr') or ''
+    name = _txt(title)
     if not name:
         return None
     if item.get('cancelled'):
@@ -215,8 +227,7 @@ def map_item(item, loc_lookup):
 
     plz = str(loc.get('zip') or '').strip()
     kreis = PLZ_KREIS.get(plz)
-    venue_name = (loc_title.get('de') or loc_title.get('en') or loc_title.get('fr')
-                  or alias.get('de') or alias.get('en') or alias.get('fr') or '')
+    venue_name = _txt(loc_title) or _txt(alias)
     adresse = loc.get('addressLine') or ''
     if not kreis and not plz:            # SP_ORT_FIX v1: PLZ steht manchmal im Ortsnamen («Hohlstrasse 236, 8004 Zürich»)
         m = re.search(r'\b(80\d\d)\b', venue_name)
@@ -241,8 +252,7 @@ def map_item(item, loc_lookup):
             is_popup = diff < 3
         except Exception:
             pass
-    beschreibung = (_clean_html(((item.get('descriptionAsHTML') or {}).get('de')) or ((item.get('descriptionAsHTML') or {}).get('en')))
-                    or ((item.get('shortDescription') or {}).get('de') or (item.get('shortDescription') or {}).get('en') or ''))
+    beschreibung = _clean_html(_txt(item.get('descriptionAsHTML'))) or _txt(item.get('shortDescription'))
     rubric = item.get('rubricId') or 0
     # SP_CLASS v1: fein kategorisiere us Titel+Beschriebig; Sektion ableite
     subkategorie = classify(name, beschreibung)
@@ -323,6 +333,63 @@ def cleanup_old():
         print(f'  FEHLER beim Löschen: {e}')
 
 
+def db_kommende():
+    """Kommende, sichtbare Eventfrog-Events in unserer Datenbank (seitenweise, höchstens 1000 aufs Mal).
+    Nur Events, die erst nach heute enden: heute schon beendete liefert Eventfrog nicht mehr, die sind nicht «weg»."""
+    out, off = {}, 0
+    while True:
+        url = (f'{SU}/rest/v1/{EF_TABLE}?select=ef_id,titel,datum_start&ef_id=not.is.null&aktiv=eq.true&datum_ende=gt.{HEUTE}'
+               f'&order=ef_id&limit=1000&offset={off}')
+        req = urllib.request.Request(url, headers={'apikey': SK, 'Authorization': 'Bearer ' + SK})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.loads(r.read())
+        out.update({str(x['ef_id']): x for x in rows if x.get('ef_id')})
+        if len(rows) < 1000:
+            return out
+        off += 1000
+
+
+def pruefen(raw, bericht):
+    """SP_PRUEFUNG v1 (28.12.2026): NUR LESEN. Events, die bei uns stehen, aber in der Liste von Eventfrog fehlen,
+    über ihre Nummer abfragen (so empfiehlt es Eventfrog) und zählen, was mit ihnen ist.
+    Ändert, versteckt und löscht nichts. Das Ergebnis steht in sync-bericht.json."""
+    db = db_kommende()
+    geliefert = {str(x.get('id') or '') for x in raw}
+    fehlt = sorted(set(db) - geliefert)
+    da, fehler = {}, 0
+    for i in range(0, len(fehlt), LOC_CHUNK):
+        chunk = fehlt[i:i + LOC_CHUNK]
+        try:
+            d = ef_get(EF_URL + '?' + '&'.join('id=' + urllib.parse.quote(x) for x in chunk) + f'&perPage={LOC_CHUNK}', tries=3)
+            da.update({str(it['id']): it for it in d['events'] if str(it.get('id') or '') in chunk})
+        except Exception as e:
+            fehler += 1
+            print(f'  ⚠ Prüfung, Paket {i // LOC_CHUNK + 1}: {e}')
+        time.sleep(PAUSE)
+    orte = ef_fetch_locations({x for it in da.values() for x in (it.get('locationIds') or [])}) if da else {}
+    g = {'bei_eventfrog_weg': [], 'abgesagt': [], 'lebt_in_zuerich': [], 'lebt_ausserhalb': [], 'lebt_ohne_ort': []}
+    for x in fehlt:
+        it = da.get(x)
+        kurz = {'id': x, 'titel': (db[x].get('titel') or '')[:60], 'datum': db[x].get('datum_start')}
+        if it is None:
+            g['bei_eventfrog_weg'].append(kurz)
+            continue
+        plz = [str((orte.get(str(l)) or {}).get('zip') or '') for l in (it.get('locationIds') or [])]
+        kurz['plz'] = plz
+        kurz['sprachen'] = sorted(k for k, v in (it.get('descriptionAsHTML') or {}).items() if v) if isinstance(it.get('descriptionAsHTML'), dict) else []
+        if it.get('cancelled'):
+            g['abgesagt'].append(kurz)
+        elif any(z in PLZ_KREIS for z in plz):
+            g['lebt_in_zuerich'].append(kurz)
+        elif any(plz):
+            g['lebt_ausserhalb'].append(kurz)
+        else:
+            g['lebt_ohne_ort'].append(kurz)
+    bericht['pruefung'] = {'sichtbar_in_db': len(db), 'nicht_in_liste': len(fehlt), 'fehlerhafte_abfragen': fehler,
+                           'anzahl': {k: len(v) for k, v in g.items()}, 'beispiele': {k: v[:25] for k, v in g.items()}}
+    print('  Prüfung (nur gelesen):', bericht['pruefung']['anzahl'], '· Fehler:', fehler)
+
+
 def main():
     mode = '🟡 DRY-RUN' if DRY else ('🟢 WRITE (+ Cleanup)' if HAS_SERVICE_KEY else '🟢 WRITE (nur Insert)')
     print(f'\n EVENTFROG SYNC — {mode} — ab {HEUTE}\n')
@@ -346,6 +413,7 @@ def main():
             break
         time.sleep(PAUSE)
     print()
+    bericht = {'datum': HEUTE, 'liste_geladen': len(raw), 'liste_total': total}
 
     # SP_LOC_FIX v1: alle eindeutigen locationIds sammeln und einmalig batch-weise aufloesen
     all_loc_ids = set()
@@ -382,6 +450,17 @@ def main():
     for gruppe in (mit_ort, ohne_ort):
         for i in range(0, len(gruppe), 200):
             written += insert_batch(gruppe[i:i + 200])
+
+    # Kurzer Bericht im Repository, damit man sieht, ob der Abruf vollständig war
+    bericht.update(geschrieben=written, erwartet=len(neu), ohne_text=sum(1 for r in neu if not r['beschreibung']), ohne_ort=len(ohne_ort))
+    if raw and not DRY:
+        try:
+            pruefen(raw, bericht)
+        except Exception as e:      # die Prüfung darf den täglichen Lauf nie stoppen
+            bericht['pruefung_fehler'] = str(e)[:200]
+            print(f'  ⚠ Prüfung übersprungen: {e}')
+        with open('sync-bericht.json', 'w', encoding='utf-8') as f:
+            json.dump(bericht, f, ensure_ascii=False, indent=1)
 
     cleanup_old()
     print(f'\nFERTIG — NEU geschrieben: {written if not DRY else str(len(neu)) + " (DRY, nichts geschrieben)"}')
