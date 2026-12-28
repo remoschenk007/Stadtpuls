@@ -361,12 +361,17 @@ def kommend(termine):
     return termine[-1]
 
 
+def _wann(e):
+    """Datum, oder «läuft bereits» bei Events, die schon begonnen haben."""
+    return fmt_date(e) if (e.get("datum_start") or "") >= TODAY else "läuft bereits"
+
+
 def mehr_block(kat, slug, liste):
     """6 weitere Events derselben Kategorie + Link auf die Übersicht."""
     pfad, name, _ = KATSEITEN[kat]
     pos = next((i for i, x in enumerate(liste) if x[0] == slug), 0)
     nb = [liste[(pos + i) % len(liste)] for i in range(1, min(7, len(liste)))]
-    li = ''.join(f'<li style="margin:0 0 8px"><a href="/events/{s}/" style="color:#e8e4d9">{_html.escape(e.get("titel") or "Event")}</a> <span style="color:#999">· {_html.escape(fmt_date(e) if (e.get('datum_start') or '') >= TODAY else 'läuft bereits')}</span></li>'
+    li = ''.join(f'<li style="margin:0 0 8px"><a href="/events/{s}/" style="color:#e8e4d9">{_html.escape(e.get("titel") or "Event")}</a> <span style="color:#999">· {_html.escape(_wann(e))}</span></li>'
                  for s, e in nb)
     return ('<!-- SP_MEHR v1 --><section style="max-width:900px;margin:40px auto;padding:0 20px;font-family:\'DM Mono\',monospace;font-size:13px;line-height:1.6;color:#e8e4d9">'
             f'<h2 style="font-size:16px;font-weight:500;margin:0 0 12px">Weitere Events: {_html.escape(name)}</h2><ul style="list-style:none;margin:0 0 14px;padding:0">{li}</ul>'
