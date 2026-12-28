@@ -2,7 +2,7 @@
    Antippen öffnet ein kleines Menü: Mis Konto und Uslogge. Wer nicht angemeldet ist, sieht weiterhin «MITMACHE».
    Eingebunden von sp_menu.py. */
 (function(){
-var SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ',KEY='sb-pnynkzrqnfoshojqfqxn-auth-token',MERK='sp_konto';
+var SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH',KEY='sb-pnynkzrqnfoshojqfqxn-auth-token',MERK='sp_konto';
 function lies(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
 function E(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var b=document.querySelector('.spm-nav .spm-cta');if(!b)return;

@@ -20,7 +20,7 @@
 import json, re, urllib.request, urllib.error, os, shutil, unicodedata, datetime, hashlib, html as _html
 
 SU = "https://pnynkzrqnfoshojqfqxn.supabase.co"
-SK = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ"
+SK = "sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH"
 TODAY = datetime.date.today().isoformat()
 OUT_DIR = "events"
 TEMPLATE_FILE = "event-profil.html"

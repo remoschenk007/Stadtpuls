@@ -33,7 +33,7 @@ script = r'''
 <script>
 (function(){
   var SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
-  var SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+  var SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
   var KREISE=[[1,'ALTSTADT'],[2,'ENGE'],[3,'WIEDIKON'],[4,'LANGSTRASSE'],[5,'INDUSTRIE'],[6,'UNTERSTRASS'],[7,'FLUNTERN'],[8,'SEEFELD'],[9,'ALTSTETTE'],[10,'HÖNGG'],[11,'OERLIKON'],[12,'SCHWAMENDINGE']];
   var CATS=[
     {key:'gastro',label:'GASTRO',unit:'Lokal',ico:'🍴',c:'#ff2d00',pos:[50,12],table:'locations',flt:'kategorie=eq.gastro',nf:function(r){return r.name;},prof:function(r){return 'gastro-profil.html?id='+r.id;}},

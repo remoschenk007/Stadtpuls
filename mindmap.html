@@ -127,7 +127,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!tr.hidden){tr.hidden=tru
 addEventListener('resize',()=>{const e=innerWidth<=700;if(e!==eng){eng=e;B.forEach(b=>b.w=e?290:300);}neu();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)los();});
 
 /* ═══ LIVE-ZAHLEN ═══ */
-const SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
 let H={apikey:SK,Authorization:'Bearer '+SK};
 async function zahl(k,pfad){try{const r=await fetch(SU+'/rest/v1/'+pfad+'&select=id',{headers:{...H,Prefer:'count=exact',Range:'0-0'}});const t=(r.headers.get('content-range')||'').split('/')[1];if(r.ok&&t&&t!=='*')setz(k,+t);}catch(e){}}
 function setz(k,v){ZAHL[k]=v;B.forEach(n=>{if(n.zahl===k)n.e.querySelector('em').textContent=v;});if(wahl&&wahl.zahl===k)blatt();}

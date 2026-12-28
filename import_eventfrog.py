@@ -21,7 +21,7 @@ import urllib.request, urllib.parse, urllib.error, json, re, os, sys, time
 from datetime import datetime
 
 SU = 'https://pnynkzrqnfoshojqfqxn.supabase.co'
-SK_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ'
+SK_ANON = 'sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH'
 SK = os.environ.get('SUPABASE_KEY') or SK_ANON
 HAS_SERVICE_KEY = bool(os.environ.get('SUPABASE_KEY'))
 DRY = '--dry' in sys.argv

@@ -222,7 +222,7 @@ html,body{height:100%;background:#04040a;color:#e8e4d9;font-family:'DM Mono',mon
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
 const SU = 'https://pnynkzrqnfoshojqfqxn.supabase.co';
-const SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const SK = 'sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
 const sb = createClient(SU, SK);
 /* SP_NEXT v1: nach em Login zrugg zur Siite, wo mer herchunnt (nur eigeti Siite) */
 const NEXT=(function(){try{const n=new URLSearchParams(location.search).get('next')||sessionStorage.getItem('sp_next')||'';if(/^\/(?!\/)[\w\-./?=&%]*$/.test(n)){sessionStorage.setItem('sp_next',n);return n;}}catch(e){}return 'dashboard.html';})();

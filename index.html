@@ -642,7 +642,7 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
 /* SP_TAUSCH_START v1 */
 (()=>{
 const $=i=>document.getElementById(i==='neu'?'tuusche':'tz-'+i),esc=v=>String(v??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SU='https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ',BILD='https://pnynkzrqnfoshojqfqxn.supabase.co/storage/v1/object/public/tausch/';
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH',BILD='https://pnynkzrqnfoshojqfqxn.supabase.co/storage/v1/object/public/tausch/';
 const D={
 velo:'<circle cx="16" cy="43" r="12"/><circle cx="48" cy="43" r="12"/><path d="M16 43l9-20h16l7 20M25 23l7 20h-16M41 23l-9 20M21 18h8M38 16h7v5"/><circle class="f" cx="32" cy="43" r="4"/>',
 pflanze:'<path class="f" d="M32 36C14 36 10 24 11 12c14 0 21 8 21 24zM32 30c0-14 7-20 21-20 1 13-7 22-21 22z"/><path d="M32 44V28"/><path class="b" d="M19 44h26l-4 15H23z"/>',
@@ -964,7 +964,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
-const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+const SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
 const sb=createClient(SU,SK);
 
 const dot=document.getElementById('dot'),ring=document.getElementById('ring');
@@ -1350,7 +1350,7 @@ loadNewsTeaser();
 /* SP_ROTATOR v2: GRAD ANGSAGT — 4 Rundene à 3 Kreis, Partner us DB, freii Kreis = Platz frei */
 (async()=>{
   const U='https://pnynkzrqnfoshojqfqxn.supabase.co';
-  const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+  const K='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
   const HD={'apikey':K,'Authorization':'Bearer '+K};
   const grid=document.getElementById('ga-grid');if(!grid)return;
   const pips=document.getElementById('ga-pips'),sbox=document.getElementById('ga-search');

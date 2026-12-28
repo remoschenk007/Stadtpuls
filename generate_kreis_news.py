@@ -17,7 +17,7 @@ import os, json, html, re, urllib.request, urllib.error
 
 # ── Supabase (öffentliche anon-Key, wie im Rest vom Code) ──────────────────
 SB_URL = "https://pnynkzrqnfoshojqfqxn.supabase.co"
-SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ"
+SB_KEY = "sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH"
 SITE = "https://depuls.ch"
 
 # ── Kreis-Date (Name, Farb, Title, Meta, Intro, FAQ) ──────────────────────
@@ -514,7 +514,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1);margin-top:40p
 <script>
 (function(){
   var SB='https://pnynkzrqnfoshojqfqxn.supabase.co';
-  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ';
+  var KEY='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
   var box=document.querySelector('.rx'); if(!box) return;
   var sid=box.getAttribute('data-sid'); if(!sid) return;
   var H={apikey:KEY,'Content-Type':'application/json'};

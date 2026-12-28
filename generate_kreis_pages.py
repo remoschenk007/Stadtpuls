@@ -6,7 +6,7 @@ import re
 import json, urllib.request, urllib.parse, os, datetime, html
 
 SU = "https://pnynkzrqnfoshojqfqxn.supabase.co"
-SK = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ"
+SK = "sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH"
 D = "https://depuls.ch"
 esc = html.escape
 

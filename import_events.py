@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta
 
 SU='https://pnynkzrqnfoshojqfqxn.supabase.co'
-SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ'
+SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH'
 ZT='https://www.zuerich.com/en/api/v2/data'
 HEADERS={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36','Accept':'application/json'}
 VON=datetime.now().strftime('%Y-%m-%d')

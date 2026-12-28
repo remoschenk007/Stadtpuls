@@ -339,7 +339,7 @@ function plan(z){z=Math.max(1,Math.min(7,z));const n=Math.floor(z),halb=z%1>0,B=
   else{const f=18,h=(H-f)/2;reihe(o,y0,h,true);reihe(u,y0+h+f,h,false);fl+='<rect class="h" x="'+x0+'" y="'+(y0+h)+'" width="'+B+'" height="'+f+'"/>';wa+=L(x0,y0+h,x0+B,y0+h)+L(x0,y0+h+f,x0+B,y0+h+f);g+=L(x0+B,y0+h+3,x0+B,y0+h+f-3)}
   wa+='M'+x0+' '+y0+'h'+B+'v'+H+'h-'+B+'z';
   return '<svg class="plan" viewBox="0 0 240 160" aria-hidden="true">'+fl+'<path class="wa" d="'+wa+'"/><path class="g" d="'+g+'"/><path class="t" d="'+t+'"/></svg>'}
-const SU='https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTg3NDEsImV4cCI6MjA5MTI5NDc0MX0.W3cOPU7lQKimHIYPc7ISuZGmOeV20GB3DEW-QdDJXZQ',HD={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'};
+const SU='https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH',HD={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'};
 /* Vor der ersten Eingabe: ein klar benanntes Beispiel. Danach nur echte Einträge. */
 const BSP=[[{k:6,z:2.5,m:0},{k:9,z:4.5,m:0}]];
 let S={k:3,z:3.5,m:0,wk:6,wz:2.5},A='h',T={h:0,w:0},M=BSP,mi=0,INFO=null,FL=[],lad=0,anim=[],raf=0;
