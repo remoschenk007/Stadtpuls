@@ -10,6 +10,8 @@ var CHIPS={
   'Nachtleben':['Cocktails','Wein','Bier','Apéro','Afterwork','Live-Musig','DJ','Party','Terrasse','Spät offen','Gruppen'],
   'Shopping':['Mode','Vintage','Design','Schmuck','Deli','Wein','Bücher','Geschenke','Bio','Lokal gemacht'],
   'Kultur':['Ausstellung','Zeitgenössische Kunst','Fotografie','Konzert','Theater','Kino','Lesung','Kurs'],
+  'Wellness':['Massage','Sauna','Hammam','Day Spa','Yoga','Für Paare','Gutscheine'],
+  'Sport':['Probetraining','Kurse','Personal Training','Für Anfänger','Für Kinder','Gruppen'],
   'Gwärb & Service':[]
 };
 var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) */
@@ -59,13 +61,25 @@ var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) 
   'Kino':['Arthouse','Originalversion','Premiere','Open Air'],
   'Konzertlokal':['Konzert','Klassik','Jazz','Pop'],
   'Atelier':['Kurs','Workshop','Handgemacht','Ausstellung'],
+  'Spa & Bad':['Day Spa','Thermalbad','Dampfbad','Massage','Für Paare','Gutscheine'],
+  'Sauna & Hammam':['Sauna','Hammam','Dampfbad','Peeling','Frauentag','Private Sauna'],
+  'Massage & Erholung':['Klassische Massage','Sportmassage','Thai-Massage','Fussreflexzonen','Floating','Gutscheine'],
+  'Yoga & Pilates':['Yoga','Pilates','Reformer','Meditation','Probelektion','Für Anfänger'],
+  'Fitness':['Krafttraining','Personal Training','Gruppenkurse','Probetraining','Früh offen'],
+  'Klettern & Bouldern':['Bouldern','Klettern','Einsteigerkurs','Für Kinder','Material-Miete'],
+  'Tanz':['Salsa','Hip-Hop','Paartanz','Ballett','Probelektion','Für Kinder'],
+  'Schwimmbad':['Schwimmkurse','50-Meter-Becken','Aqua-Fit','Familie','Sauna'],
+  'Wassersport':['Stand-up-Paddle','Segeln','Surfen','Kajak','Boot mieten','Kurse'],
+  'Eisbahn & Sportanlage':['Eislaufen','Schlittschuh-Miete','Platz mieten','Familie','Gruppen'],
+  'Velo & Bike':['Velo-Miete','E-Bike','Touren','Reparatur'],
+  'Sportschule & Kurse':['Kampfsport','Boxen','Selbstverteidigung','Tennis','Für Kinder','Probelektion'],
   'Coiffeur':['Herrenschnitt','Damenschnitt','Farbe','Barber','Bart'],
   'Beauty & Kosmetik':['Gesichtsbehandlung','Manicure','Massage','Wimpern','Naturkosmetik'],
   'Studio & Fitness':['Yoga','Pilates','Personal Training','Probelektion'],
   'Handwärch':['Reparatur','Massarbeit','Handgemacht','Restaurierung'],
   'Dienstleistig':['Beratung','Termin online','Schnell']
 };
-var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgemachte Lederjacke','Kultur':'z.B. Fotografie','Gwärb & Service':'z.B. Herrenschnitt'};
+var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgemachte Lederjacke','Kultur':'z.B. Fotografie','Wellness':'z.B. Hammam für zwei','Sport':'z.B. Boxen für Anfänger','Gwärb & Service':'z.B. Herrenschnitt'};
 var PHSUB={'Optik & Brille':'z.B. Handgemachte Titanbrille','Uhre & Schmuck':'z.B. Silberring nach Mass','Mode':'z.B. Lederjacke nach Mass','Food & Deli':'z.B. Alpkäse','Café':'z.B. Flat White','Italienisch':'z.B. Pizza Napoletana','Coiffeur':'z.B. Fade-Cut','Galerie':'z.B. Schwarz-Weiss-Fotografie','Velo':'z.B. Gravel-Bikes'};
 function subs(){var e=$('f-sub');return String((e&&e.value)||'').split(/[,·\/]+/).map(function(x){return x.trim();}).filter(Boolean);}
 function chipList(){var sp=sparte(),out=[];subs().forEach(function(u){(SUBCHIPS[u]||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});});
@@ -73,7 +87,7 @@ function chipList(){var sp=sparte(),out=[];subs().forEach(function(u){(SUBCHIPS[
   S.sel.forEach(function(c){if(out.indexOf(c)<0)out.unshift(c);}); /* scho gwählti bliibe sichtbar */
   return out.slice(0,18);}
 function placeholder(){var u=subs();for(var i=0;i<u.length;i++)if(PHSUB[u[i]])return PHSUB[u[i]];return PH[sparte()]||'z.B. eure Spezialität';}
-var KARTE={'Gastro':'Speisekarte','Nachtleben':'Karte','Shopping':'Preisliste','Kultur':'Programm','Gwärb & Service':'Preisliste'};
+var KARTE={'Gastro':'Speisekarte','Nachtleben':'Karte','Shopping':'Preisliste','Kultur':'Programm','Wellness':'Angebot','Sport':'Kursplan','Gwärb & Service':'Preisliste'};
 var S={mode:'full',sb:null,pro:false,aktivBis:null,sel:[],huus:'',gal:[],karte:null};
 // gal: [{url}|{file,prev}] · karte: {url,pdf}|{file,pdf,prev}
 

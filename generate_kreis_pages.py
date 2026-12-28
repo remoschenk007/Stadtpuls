@@ -34,7 +34,16 @@ KATEGORIEN = {
                     faqv='kauft man ein', faqv_de='kauft man ein'),
  'kultur':     dict(pfad='kultur',     h1='Museen, Galerien und Kultur im', slo='ERLÄBE IM', wort='Museen, Galerien, Theater und Konzertorte', titel='Kultur', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/kultur-profil.html?id={l['id']}",
                     faqv='findet man Kultur', faqv_de='findet man Kultur'),
+ 'wellness-sport': dict(pfad='wellness-sport', h1='Wellness und Sport im', slo='BEWEG DI IM', wort='Spas, Saunen, Bäder und Sportangebote', titel='Wellness und Sport', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/wellness-sport-profil.html?id={l['id']}",
+                    faqv='findet man Wellness und Sport', faqv_de='findet man Wellness und Sport', kats=('wellness', 'sport')),
+ 'gewerbe':    dict(pfad='gewerbe',    h1='Coiffeure, Kosmetik und Service im', slo='SERVICE IM', wort='Coiffeure, Kosmetik und Handwerk', titel='Gewerbe und Service', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/gewerbe-profil.html?id={l['id']}",
+                    faqv='findet man Coiffeure und Kosmetik', faqv_de='findet man Coiffeure und Kosmetik'),
 }
+# SP_WS v1 (28.12.2026): Wellness und Sport auf einer Seite; nur Betriebe, die eine eigene Seite haben
+def _kf(kat):
+    return 'in.(' + ','.join(KATEGORIEN[kat].get('kats', (kat,))) + ')'
+def _nur_echte(kat, rows):
+    return [r for r in rows if r.get('id') in _LOC_LINKS] if kat in ('wellness-sport', 'gewerbe') else rows
 MIN_LOKALE = 3  # unter 3 Lokal: kei Siite (Thin-Content-Schutz)
 
 # SP_PRETTY_LOC v1 -- huebsche Location-URLs, von generate_location_pages.py geschrieben
@@ -192,11 +201,12 @@ qde_map = {1:'Altstadt und City',2:'Enge und Wollishofen',3:'Wiedikon',4:'Langst
 for kat, K in KATEGORIEN.items():
   # nur uf Kreis-Siite verlinke, wo's git (susch tote Links)
   _zahl = {}
-  for _x in fetch(f"/rest/v1/locations?select=id,kreis&kategorie=eq.{kat}&aktiv=eq.true&limit=1000"):
+  for _x in _nur_echte(kat, fetch(f"/rest/v1/locations?select=id,kreis&kategorie={_kf(kat)}&aktiv=eq.true&limit=1000")):
       _zahl[_x.get('kreis')] = _zahl.get(_x.get('kreis'), 0) + 1
   _DA = {k for k in KREIS if _zahl.get(k, 0) >= MIN_LOKALE}
   for n, (qname, intro) in KREIS.items():
-    locs = fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count,boost_tier,boost_until,pro_bis,quelle&kategorie=eq.{kat}&aktiv=eq.true&kreis=eq.{n}&order=rating.desc.nullslast,rating_count.desc.nullslast&limit=500")
+    locs = fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count,boost_tier,boost_until,pro_bis,quelle&kategorie={_kf(kat)}&aktiv=eq.true&kreis=eq.{n}&order=rating.desc.nullslast,rating_count.desc.nullslast&limit=500")
+    locs = _nur_echte(kat, locs)
     locs = sorted(locs, key=_sp_key)[:80]  # alli Lokal vom Kreis (vorher 10) — so sind sie für Google verlinkt
     if len(locs) < MIN_LOKALE:
         print(f"SKIP {kat}/kreis-{n}: nur {len(locs)} Lokal (< {MIN_LOKALE})")
@@ -229,7 +239,7 @@ for kat, K in KATEGORIEN.items():
     grid = '\n'.join(f'    <a href="/{K["pfad"]}/kreis-{k}/">KREIS {k}</a>' for k in KREIS if k != n and k in _DA)
     out = TPL.format(N=n, QNAME=esc(qname), QNAME_DE=esc(qde), INTRO=esc(intro), D=D,
                      LD=json.dumps(ld, ensure_ascii=False), LOCS='\n'.join(rows),
-                     FAQ=faq_html, GRID=grid, SLO=K['slo'], H1=K['h1'], LISTE={'gastro':'Restaurants &amp; Bars','nachtleben':'Bars &amp; Clubs','shopping':'Läden','kultur':'Kultur-Orte'}[kat])
+                     FAQ=faq_html, GRID=grid, SLO=K['slo'], H1=K['h1'], LISTE={'gastro':'Restaurants &amp; Bars','nachtleben':'Bars &amp; Clubs','shopping':'Läden','kultur':'Kultur-Orte','wellness-sport':'Wellness und Sport','gewerbe':'Betriebe'}[kat])
     out = out.replace('Restaurants Kreis', f"{K['titel']} Kreis").replace('content="Restaurants, Cafés und Bars', f'content="{K["wort"]}')
     out = out.replace('/gastro.html?kreis=', f"/{K['pfad']}.html?kreis=").replace('href="/gastro.html"', f'href="/{K["pfad"]}.html"')
     out = out.replace('/gastro/kreis-', f"/{K['pfad']}/kreis-")
@@ -259,7 +269,7 @@ for _kat, _K in KATEGORIEN.items():
     if not os.path.exists(_hub):
         print(f"WARN Hub-Top: {_hub} fehlt"); continue
     try:
-        _top = fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count,kreis&kategorie=eq.{_kat}&aktiv=eq.true&order=rating.desc.nullslast,rating_count.desc.nullslast&limit=24")
+        _top = _nur_echte(_kat, fetch(f"/rest/v1/locations?select=id,slug,name,subkategorie,rating,rating_count,kreis&kategorie={_kf(_kat)}&aktiv=eq.true&order=rating.desc.nullslast,rating_count.desc.nullslast&limit={400 if _kat in ('wellness-sport', 'gewerbe') else 24}"))[:40 if _kat == 'wellness-sport' else 24]
     except Exception as _e:
         print(f"WARN Hub-Top {_hub}: fetch fehlgeschlagen ({_e})"); continue
     _items = []
@@ -280,6 +290,14 @@ for _kat, _K in KATEGORIEN.items():
               '</div><!-- SP_HUB_TOP:END -->')
     _html = open(_hub, encoding="utf-8").read()
     _new = _re_hub.sub(r'<!-- SP_HUB_TOP:START -->.*?<!-- SP_HUB_TOP:END -->', lambda _m: _block, _html, count=1, flags=_re_hub.DOTALL)
+    # SP_WS v1: Links auf die Kreis-Seiten, die es wirklich gibt
+    _ks = _links.get(_kat, [])
+    _kb = '' if not _ks else ('<section class="sp-faq" id="sp-kreis-guide" style="margin-top:8px"><div class="sp-faq-eye">' + _K['titel'].upper() + ' NACH KREIS</div>'
+        '<div id="sp-kreis-links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">'
+        + ''.join(f'<a href="/{_K["pfad"]}/kreis-{_n}/">Kreis {_n} · {esc(KREIS[_n][0])}</a>' for _n in _ks) + '</div></section>')
+    _new = _re_hub.sub(r'<!-- SP_KREIS_LINKS:START -->.*?<!-- SP_KREIS_LINKS:END -->', lambda _m: '<!-- SP_KREIS_LINKS:START -->' + _kb + '<!-- SP_KREIS_LINKS:END -->', _new, count=1, flags=_re_hub.DOTALL)
+    if not _items:
+        _new = _re_hub.sub(r'<!-- SP_HUB_TOP:START -->.*?<!-- SP_HUB_TOP:END -->', '<!-- SP_HUB_TOP:START --><!-- SP_HUB_TOP:END -->', _new, count=1, flags=_re_hub.DOTALL)
     if _new != _html:
         open(_hub, "w", encoding="utf-8").write(_new)
         print(f"OK Hub-Top {_hub} — {len(_items)} Lokal statisch")

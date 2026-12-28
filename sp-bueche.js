@@ -2,7 +2,7 @@
    Chnöpf: <a data-paket="pro|featured|boost|premium">. Bruucht SU, SK und PER ('mt'|'jahr') vo partners.html */
 (function(){
 var N={pro:'Pro-Profil',featured:'Featured',boost:'Boost',premium:'Sponsor'},C={pro:'#f2c14e',featured:'#c8ff00',boost:'#00e0ff',premium:'#ff2d00'};
-var K={gastro:'Essen & Trinken',nachtleben:'Nachtleben',shopping:'Shopping',kultur:'Kultur'};
+var K={gastro:'Essen & Trinken',nachtleben:'Nachtleben',shopping:'Shopping',kultur:'Kultur',wellness:'Wellness',sport:'Sport',gewerbe:'Gewerbe & Service'};
 var paket='',t=null,seq=0,rows=[],vergeh=null,zrugg=null;
 function E(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function per(){return typeof PER!=='undefined'&&PER==='jahr'?'jahr':'mt';}

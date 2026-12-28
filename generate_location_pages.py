@@ -105,7 +105,7 @@ def _plain_paras(txt, limit=2500):
     paras = [re.sub(r'[ \t]+', ' ', x).strip() for x in re.split(r'\n\s*\n|\n', t)]
     return [_html.escape(x) for x in paras if len(x) > 2]
 
-_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Bars und Clubs', 'shopping': 'Läden', 'kultur': 'Kultur'}
+_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Bars und Clubs', 'shopping': 'Läden', 'kultur': 'Kultur', 'wellness-sport': 'Wellness und Sport', 'gewerbe': 'Gewerbe und Service'}
 NEARBY = {}   # (cat_key, kreis) -> [(id, name, url_path, sub)]
 
 
@@ -141,7 +141,34 @@ CATEGORIES = {
         og_url_old='https://depuls.ch/kultur-profil.html',
         title_suffix=' | Stadtpuls Zürich',
     ),
+    # SP_WS v1 (28.12.2026): zwei Sparten auf einer Seite, nur echte Betriebe (siehe ARTEN)
+    'wellness-sport': dict(
+        template_file='wellness-sport-profil.html', out_dir='wellness-sport', schema_type='HealthAndBeautyBusiness',
+        kats=('wellness', 'sport'),
+    ),
+    'gewerbe': dict(
+        template_file='gewerbe-profil.html', out_dir='gewerbe', schema_type='LocalBusiness', kats=('gewerbe',),
+    ),
 }
+
+# Zürich Tourismus führt unter Sport und Wellness auch Velotouren, Parks und Berge. Gezeigt wird nur,
+# was selbst eingetragen ist oder eine dieser Arten hat. Gleiche Liste wie in wellness-sport.html.
+ARTEN = {
+    'wellness-sport': ['Spa & Bad', 'Sauna & Hammam', 'Massage & Erholung', 'Yoga & Pilates', 'Fitness', 'Klettern & Bouldern', 'Tanz', 'Schwimmbad', 'Wassersport', 'Eisbahn & Sportanlage', 'Velo & Bike', 'Sportschule & Kurse'],
+    'gewerbe': ['Coiffeur', 'Beauty & Kosmetik', 'Handwerk', 'Dienstleistung', 'Handwärch', 'Dienstleistig'],
+}
+WS_SCHEMA = {'Spa & Bad': 'DaySpa', 'Sauna & Hammam': 'DaySpa', 'Massage & Erholung': 'HealthAndBeautyBusiness',
+             'Yoga & Pilates': 'ExerciseGym', 'Fitness': 'ExerciseGym', 'Klettern & Bouldern': 'SportsActivityLocation',
+             'Tanz': 'SportsActivityLocation', 'Schwimmbad': 'PublicSwimmingPool', 'Wassersport': 'SportsActivityLocation',
+             'Eisbahn & Sportanlage': 'SportsActivityLocation', 'Velo & Bike': 'SportsActivityLocation',
+             'Sportschule & Kurse': 'SportsActivityLocation', 'Coiffeur': 'HairSalon', 'Beauty & Kosmetik': 'BeautySalon'}
+
+def erste_art(loc):
+    return str(loc.get('subkategorie') or '').split(',')[0].strip()
+
+def zeigen(loc, cat_key):
+    return cat_key not in ARTEN or loc.get('quelle') == 'self-serve' or erste_art(loc) in ARTEN[cat_key]
+
 
 ROOTIFY = ['index.html', 'gastro.html', 'nachtleben.html', 'events.html', 'shopping.html', 'kultur.html',
            'dating.html', 'community.html', 'datenschutz.html', 'gps.html', 'marktplatz.html',
@@ -311,7 +338,8 @@ def render_page(template, loc, cat_key, cfg):
     name = loc.get('name') or 'Lokal'
     name_esc = _html.escape(name)
     kreis = loc.get('kreis') or '?'
-    sub_defaults = {'gastro': 'Restaurant', 'shopping': 'Laden', 'nachtleben': 'Club', 'kultur': 'Kultur-Ort'}
+    sub_defaults = {'gastro': 'Restaurant', 'shopping': 'Laden', 'nachtleben': 'Club', 'kultur': 'Kultur-Ort',
+                    'wellness-sport': 'Sport' if loc.get('kategorie') == 'sport' else 'Wellness', 'gewerbe': 'Gewerbe & Service'}
     sub = typ_name(loc.get('subkategorie'), sub_defaults.get(cat_key, 'Lokal'))
     sub_esc = _html.escape(sub)
     title = f"{name_esc}: {sub_esc} in Zürich, Kreis {kreis} | Stadtpuls" if str(kreis) != '?' else f"{name_esc}: {sub_esc} in Zürich | Stadtpuls"
@@ -360,7 +388,7 @@ def render_page(template, loc, cat_key, cfg):
     out = out.replace('content="https://depuls.ch/og-image.png">', f'content="{bild}">')
 
     # JSON-LD id="schema-ld" (leeres <script> in der Vorlage -> befuellt)
-    schema_type = kultur_schema_type(loc) if cat_key == 'kultur' else cfg['schema_type']
+    schema_type = kultur_schema_type(loc) if cat_key == 'kultur' else WS_SCHEMA.get(erste_art(loc), 'SportsActivityLocation' if loc.get('kategorie') == 'sport' else cfg['schema_type']) if cat_key in ARTEN else cfg['schema_type']
     schema = {
         "@context": "https://schema.org", "@type": schema_type,
         "name": name, "description": desc_short, "url": canonical,
@@ -440,7 +468,7 @@ def render_page(template, loc, cat_key, cfg):
             rich_html += (f'<h3 style="font-size:13px;margin:18px 0 6px">{name_esc} ist bekannt für</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px">'
                           + ''.join(f'<li>{_html.escape(x)}</li>' for x in _psp) + '</ul>')
         if _pk:
-            _kl = {'gastro': 'Speisekarte', 'nachtleben': 'Karte', 'shopping': 'Sortiment & Preise', 'kultur': 'Programm'}.get(cat_key, 'Karte')
+            _kl = {'gastro': 'Speisekarte', 'nachtleben': 'Karte', 'shopping': 'Sortiment & Preise', 'kultur': 'Programm', 'wellness-sport': 'Angebot', 'gewerbe': 'Preisliste'}.get(cat_key, 'Karte')
             rich_html += f'<p style="font-size:13px;margin:0 0 14px"><a href="{_html.escape(_pk)}">{_kl} von {name_esc}</a></p>'
         _hl = _hours_lines(loc.get('oeffnungszeiten'))
         if _hl:
@@ -464,7 +492,7 @@ def render_page(template, loc, cat_key, cfg):
                           + ''.join(f'<li><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> · {_html.escape(x[3])}</li>' for x in _uniq) + '</ul>')
         _ff = out.rfind('<footer>')
         if _ff > 0:  # SP_MEHR v1: feschti Links (bliibed au, wenn s JS s Profil ufbaut)
-            _nl = {'gastro': 'Gastro', 'nachtleben': 'Nachtleben', 'shopping': 'Shopping', 'kultur': 'Kultur'}.get(cat_key, 'Lokale')
+            _nl = {'gastro': 'Gastro', 'nachtleben': 'Nachtleben', 'shopping': 'Shopping', 'kultur': 'Kultur', 'wellness-sport': 'Wellness und Sport', 'gewerbe': 'Gewerbe und Service'}.get(cat_key, 'Lokale')
             _li = ''.join(f'<li style="margin:0 0 8px"><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> <span style="color:#999">· {_html.escape(x[3])}</span></li>' for x in (_uniq if _nb else []))
             _kr = f'/{cat_key}/kreis-{kreis}/'
             _ue = f'<a href="{_kr}" style="color:#c8ff00">{_nl} im Kreis {kreis} →</a> &nbsp; ' if os.path.exists(_kr.strip('/') + '/index.html') else ''
@@ -511,8 +539,9 @@ def main():
     links = {}
     for cat_key, cfg in CATEGORIES.items():
         locs = fetch(
-            f"/rest/v1/locations?select=*&kategorie=eq.{cat_key}&aktiv=eq.true&limit=3000"
+            f"/rest/v1/locations?select=*&kategorie=in.({','.join(cfg.get('kats', (cat_key,)))})&aktiv=eq.true&limit=3000"
         )
+        locs = [l for l in locs if zeigen(l, cat_key)]
         template = open(cfg['template_file'], encoding='utf-8').read()
         mark_clean(locs)
 

@@ -313,6 +313,7 @@ select.inp{appearance:none}
         <button class="tab" data-t="nachtleben" onclick="favTab('nachtleben')">NACHTLEBE<span class="n" id="fn-nachtleben"></span></button>
         <button class="tab" data-t="shopping" onclick="favTab('shopping')">SHOPPING<span class="n" id="fn-shopping"></span></button>
         <button class="tab" data-t="kultur" onclick="favTab('kultur')">KULTUR<span class="n" id="fn-kultur"></span></button>
+        <button class="tab" data-t="wellness-sport" onclick="favTab('wellness-sport')">WELLNESS &amp; SPORT<span class="n" id="fn-wellness-sport"></span></button>
         <button class="tab" data-t="events" onclick="favTab('events')">EVENTS<span class="n" id="fn-events"></span></button>
         <button class="tab" data-t="storys" onclick="favTab('storys')">STORYS<span class="n" id="fn-storys"></span></button>
       </div>
@@ -806,9 +807,9 @@ window.deleteAccount=async function(){
 
 // ═══ SP_DASH v2 (17.12.2026): Avatar · Favorite · Neu bi dine Favorite · Für dich hüt ═══
 const esc2=s=>(s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PROFIL_URL={gastro:'/gastro-profil.html?id=',nachtleben:'/nachtleben-profil.html?id=',shopping:'/shopping-profil.html?id=',kultur:'/kultur-profil.html?id='};
+const PROFIL_URL={gastro:'/gastro-profil.html?id=',nachtleben:'/nachtleben-profil.html?id=',shopping:'/shopping-profil.html?id=',kultur:'/kultur-profil.html?id=',wellness:'/wellness-sport-profil.html?id=',sport:'/wellness-sport-profil.html?id=',gewerbe:'/gewerbe-profil.html?id='};
 const FAV_TABS=['gastro','nachtleben','shopping','kultur'];
-const HUB={gastro:['gastro.html','GASTRO'],nachtleben:['nachtleben.html','NACHTLEBE'],shopping:['shopping.html','SHOPPING'],kultur:['kultur.html','KULTUR'],events:['events.html','EVENTS'],storys:['/news/','STORYS']};
+const HUB={gastro:['gastro.html','GASTRO'],nachtleben:['nachtleben.html','NACHTLEBE'],shopping:['shopping.html','SHOPPING'],kultur:['kultur.html','KULTUR'],'wellness-sport':['wellness-sport.html','WELLNESS & SPORT'],events:['events.html','EVENTS'],storys:['/news/','STORYS']};
 const TG=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const isUuid=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||''));
 function isoDay(off){const d=new Date(Date.now()+(off||0)*864e5);return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});}
@@ -859,7 +860,7 @@ window.setVibe=async function(v){
 };
 
 // ── FAVORITE ──
-let FAV={gastro:[],nachtleben:[],shopping:[],kultur:[],events:[],storys:[]},FAVTAB='gastro',FAVLOAD=false;
+let FAV={gastro:[],nachtleben:[],shopping:[],kultur:[],'wellness-sport':[],events:[],storys:[]},FAVTAB='gastro',FAVLOAD=false;
 async function loadFavs(){
   if(!PROFILE)return;
   Object.keys(FAV).forEach(k=>FAV[k]=[]);
@@ -871,7 +872,7 @@ async function loadFavs(){
     if(locIds.length){
       const {data}=await sb.from('locations').select('id,name,kategorie,kreis,bild_url,adresse').in('id',locIds);
       const ord=new Map(locIds.map((id,i)=>[id,i]));
-      (data||[]).sort((a,b)=>ord.get(a.id)-ord.get(b.id)).forEach(l=>{(FAV_TABS.includes(l.kategorie)?FAV[l.kategorie]:FAV.kultur).push(l);});
+      (data||[]).sort((a,b)=>ord.get(a.id)-ord.get(b.id)).forEach(l=>{(FAV_TABS.includes(l.kategorie)?FAV[l.kategorie]:/^(wellness|sport)$/.test(l.kategorie||'')?FAV['wellness-sport']:l.kategorie==='gewerbe'?FAV.shopping:FAV.kultur).push(l);});
       locN=(data||[]).length;
     }
     if(evIds.length){
@@ -938,7 +939,7 @@ window.favIcs=function(){
 // ── NEU BI DINE FAVORITE: Events vo gmerkte Lokal (Zuordnig über de Name vom Ort) ──
 async function loadNeu(){
   const el=document.getElementById('neu-content');
-  const locs=[...FAV.gastro,...FAV.nachtleben,...FAV.shopping,...FAV.kultur];
+  const locs=[...FAV.gastro,...FAV.nachtleben,...FAV.shopping,...FAV.kultur,...FAV['wellness-sport']];
   if(!locs.length){el.innerHTML=emptyBox('NO NÜT','Gib Lokal es Herz. Denn gsehsch do ihri nächschte Events.','gastro.html','LOKAL ENTDECKE →');return;}
   const names=[...new Set(locs.map(l=>String(l.name||'').replace(/[^\p{L}\p{N} &'-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,40)).filter(n=>n.length>=4))].slice(0,25);
   if(!names.length){el.innerHTML=emptyBox('STILL','Dini Lokal händ i de nächschte 14 Täg kei Events.');return;}

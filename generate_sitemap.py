@@ -58,13 +58,13 @@ def urlset(urls):
     return out + "</urlset>\n"
 
 # 1) Statische Seiten  (news.html + immobilien.html sind noindex-Weiterleitungen -> NICHT in die Sitemap!)
-PAGES = ['','gastro.html','nachtleben.html','events.html','shopping.html','kultur.html',
+PAGES = ['','gastro.html','nachtleben.html','events.html','shopping.html','kultur.html','wellness-sport.html',
  'kontakt.html','platzierung.html','impressum.html','datenschutz.html','agb.html',
  'wohnungstausch/','mobilitaet.html','gps.html','partners.html','tuuschi.html','mitmache/','events/iigeh/']
 # SP_SITEMAP v2 (25.12.2026): Seiten im Bau (dating, quartiere, musik, jobs, community) gehören nicht hinein
 import glob as _g
 PAGES += [f'events/{k}/' for k in ('konzerte','party','klassik-oper','comedy','theater-show','kunst-ausstellungen','fuehrungen-vortraege','kurse-workshops','essen-trinken','sport-gesundheit','familie-kids','freizeit') if __import__('os').path.exists(f'events/{k}/index.html')]
-PAGES += sorted(p.replace('index.html','') for b in ('gastro','nachtleben','kultur','shopping') for p in _g.glob(b+'/kreis-*/index.html'))  # nur real existierende Kreis-Seiten (nöd Events, wo zfällig mit kreis- afanged)
+PAGES += sorted(p.replace('index.html','') for b in ('gastro','nachtleben','kultur','shopping','wellness-sport','gewerbe') for p in _g.glob(b+'/kreis-*/index.html'))  # nur real existierende Kreis-Seiten (nöd Events, wo zfällig mit kreis- afanged)
 open('sitemap-pages.xml','w',encoding='utf-8').write(urlset([BASE+p for p in PAGES]))
 print(f"sitemap-pages.xml: {len(PAGES)} URLs")
 
@@ -84,7 +84,7 @@ PROFIL = {'gastro':'gastro-profil.html?id={id}','shopping':'shopping-profil.html
 locs = fetch("/rest/v1/locations?select=id,slug,kategorie,aktiv&aktiv=eq.true&order=id.asc&limit=3000")
 lurls = []
 for l in locs:
-    if l.get('kategorie') in ('gastro', 'shopping', 'nachtleben', 'kultur') and l['id'] in _LOC_LINKS:
+    if l.get('kategorie') in ('gastro', 'shopping', 'nachtleben', 'kultur', 'wellness', 'sport', 'gewerbe') and l['id'] in _LOC_LINKS:
         lurls.append(BASE.rstrip('/') + _LOC_LINKS[l['id']])
         continue
     tpl = PROFIL.get(l.get('kategorie'))
