@@ -421,10 +421,6 @@ body.np-spo .np-ph{border-color:#ff2d0066;background:linear-gradient(135deg,#ff2
   </div>
 </div>
 
-<div class="btw">
-  <div class="tr"><div class="tick l" id="ta"></div></div>
-  <div class="tr"><div class="tick r" id="tb"></div></div>
-</div>
 
 
 <script>
@@ -867,9 +863,6 @@ function jnyResolve(uLat,uLng,dLat,dLng,btn,result){
 const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
 document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur2.style.left=e.clientX+'px';cur2.style.top=e.clientY+'px';});
 
-const TI=['ZÜRI SHOPPT','BAHNHOFSTRASSE','LANGSTRASSE STYLE','CONCEPT STORES','KREIS 4 FINDS'];
-const TIG=['FASHION ZÜRI','DESIGN OBJECTS','VINTAGE ZÜRICH','BY RAIMONDO','STADTPULS'];
-['ta','tb'].forEach((id,i)=>{const t=document.getElementById(id);if(!t)return;const items=i===0?TI:TIG;t.innerHTML=[...items,...items].map(x=>`<span class="ti"><b>●</b> ${x}</span>`).join('');});
 
 loadProfil();
 </script>
