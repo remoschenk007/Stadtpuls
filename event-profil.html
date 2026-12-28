@@ -359,7 +359,13 @@ async function load(){
       r=await fetch(SU+'/rest/v1/eventfrog_events?id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
       data=await r.json();
     }
-    if(!data.length)return showErr('Event nicht gefunden');
+    /* SP_NAECHSTER v1: erster Termin der Serie ist vorbei → der nächste, der noch kommt */
+    const serie=(document.body.dataset.termine||'').split(',').filter(Boolean);
+    if(!data.length&&serie.length>1){
+      r=await fetch(SU+'/rest/v1/eventfrog_events?id=in.('+serie.map(encodeURIComponent).join(',')+')&aktiv=eq.true&order=datum_start.asc,uhrzeit_start.asc&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+      if(r.ok)data=await r.json();
+    }
+    if(!data.length)return showErr(document.body.dataset.eventId?'Dieses Event ist vorbei.':'Event nicht gefunden',document.body.dataset.eventId?'Vorbei':'404');
     const ev=data[0];ev._k=gk(ev);
     if(!document.body.dataset.eventId && window.SP_EVENT_LINKS && window.SP_EVENT_LINKS[ev.id]){
       location.replace(window.SP_EVENT_LINKS[ev.id]); return; // SP_PRETTY v1 — alte URL -> huebsche URL
@@ -563,10 +569,10 @@ function render(ev,similar,venueEvs=[]){
   // SP_MAP_MATCH v1: initMap() nicht mehr noetig (Google-Maps-Embed statt Leaflet)
 }
 
-function showErr(msg){
+function showErr(msg,titel){
   document.getElementById('page').innerHTML=`
     <div class="error-wrap">
-      <div class="error-title">404</div>
+      <div class="error-title">${titel||'404'}</div>
       <div class="error-sub">${msg}</div>
       <a class="error-back" href="/events.html">← ZURÜCK ZU DEN EVENTS</a>
     </div>`;
