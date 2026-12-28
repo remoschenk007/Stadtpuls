@@ -6,26 +6,16 @@
 #  Lokal (oder in der GitHub Action) gibt es kein CORS → direkter,
 #  zuverlässiger API-Call mit deinem Eventfrog-Key.
 #
-#  ZIELE:
-#   • NEUE rein, ALTE raus  (vergangene Events werden entfernt;
-#     vergangene werden gar nicht erst importiert)
-#   • FEATURED (bezahlte Platzierung) bleibt unangetastet
-#     → bestehende Events werden nie überschrieben (nur neue eingefügt)
-#   • POPUPS zeitlich begrenzt (popup=True bei Dauer < 3 Tagen)
+#  Regeln: siehe SP_SAUBER v1 weiter unten.
 #
 #  SP_LOC_FIX v1: locationAlias liefert NUR einen Textnamen (kein street/zip/name-Feld!)
 #  Die echte Adresse steckt hinter locationIds -> GET /public/v1/locations?id=<id>
 #  (einzeln getestet, liefert addressLine/zip/city/title). Wird jetzt zusaetzlich
 #  abgefragt und korrekt in adresse/plz/kreis/venue_name eingetragen.
 #
-#  AUFRUFE:
+#  AUFRUFE (braucht immer SUPABASE_KEY = service_role, in GitHub das Secret SUPABASE_SERVICE_KEY):
 #   python3 import_eventfrog.py --dry     # holt + zeigt, schreibt NICHTS
-#   python3 import_eventfrog.py           # schreibt neue Events
-#   SUPABASE_KEY=<service_role> python3 import_eventfrog.py   # + löscht alte
-#
-#  ENV:
-#   SUPABASE_KEY  → service_role-Key nötig zum Löschen alter Events
-#                   (Supabase → Settings → API). Ohne ihn läuft nur Insert.
+#   python3 import_eventfrog.py           # täglicher Lauf
 # ============================================================
 import urllib.request, urllib.parse, urllib.error, json, re, os, sys, time
 from datetime import datetime
@@ -286,185 +276,240 @@ def map_item(item, loc_lookup):
     }
 
 
-def existing_efids():
-    """Schon vorhandene ef_ids holen → nur wirklich neue einfügen (Featured bleibt unangetastet)."""
-    try:
-        url = f'{SU}/rest/v1/{EF_TABLE}?select=ef_id&limit=100000'
-        req = urllib.request.Request(url, headers={'apikey': SK, 'Authorization': 'Bearer ' + SK})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return {row['ef_id'] for row in json.loads(r.read()) if row.get('ef_id')}
-    except Exception as e:
-        print(f'  ⚠ konnte bestehende ef_ids nicht laden: {e}')
-        return set()
+# ============================================================
+#  SP_SAUBER v1 (28.12.2026) — «lieber weniger Daten, dafür gute und saubere»
+#   1. Bekannte Events:  Text, Adresse, Datum usw. auffrischen.
+#      NIE angefasst werden: aktiv, featured, Push, Boost, slug. Leeres überschreibt nie etwas Vorhandenes.
+#   2. Neue Events:      nur mit Text, Adresse und Kreis, in den nächsten VORSCHAU_TAGE Tagen, keine Doppelten.
+#   3. Tote Events:      was Eventfrog auf Nachfrage nicht mehr kennt oder was abgesagt ist, wird ausgeblendet
+#      (aktiv=false), nicht gelöscht. Bei Fehlern oder auffällig vielen wird NICHTS ausgeblendet.
+#   4. Selbst eingetragene Events (ohne ef_id) werden nie berührt.
+#   5. Klappt das Speichern nicht, wird der Lauf ROT.
+# ============================================================
+VORSCHAU_TAGE = 183
+MIN_TEXT = 40                 # Zeichen Text, damit ein neues Event aufgenommen wird
+MAX_AUSBLENDEN = 0.15         # mehr als 15 % auf einmal = verdächtig, dann nichts ausblenden
+NIE_AENDERN = ('aktiv', 'featured', 'slug')
+ORT = ('venue_name', 'adresse', 'plz', 'kreis')
 
 
-def insert_batch(rows):
-    if not rows or DRY:
-        return len(rows) if DRY else 0
-    body = json.dumps(rows).encode('utf-8')
-    req = urllib.request.Request(f'{SU}/rest/v1/{EF_TABLE}?on_conflict=ef_id', data=body,
-        headers={'apikey': SK, 'Authorization': 'Bearer ' + SK, 'Content-Type': 'application/json',
-                 'Prefer': ('resolution=merge-duplicates,return=minimal' if HAS_SERVICE_KEY else 'resolution=ignore-duplicates,return=minimal')}, method='POST')
+def abbruch(text):
+    print(f'\n❌ {text}')
+    raise SystemExit(1)
+
+
+def db_ruf(pfad, method='GET', daten=None, prefer='return=minimal', tries=3):
+    """Eine Abfrage an unsere Datenbank, bei kurzen Aussetzern mit Wiederholung."""
+    for n in range(1, tries + 1):
+        req = urllib.request.Request(f'{SU}/rest/v1/{EF_TABLE}{pfad}', method=method,
+            data=json.dumps(daten).encode('utf-8') if daten is not None else None,
+            headers={'apikey': SK, 'Authorization': 'Bearer ' + SK, 'Content-Type': 'application/json', 'Prefer': prefer})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                txt = r.read()
+                return json.loads(txt) if txt else None
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or n == tries:
+                raise RuntimeError(f'HTTP {e.code}: {e.read().decode()[:200]}')
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if n == tries:
+                raise RuntimeError(str(e))
+        time.sleep(3 * n)
+
+
+def db_events():
+    """Alle Eventfrog-Events aus unserer Datenbank, auch ausgeblendete (seitenweise)."""
+    out, letzte = {}, ''
+    while True:
+        rows = db_ruf('?select=ef_id,titel,datum_start,datum_ende,uhrzeit_start,venue_name,aktiv&ef_id=not.is.null'
+                      + (f'&ef_id=gt.{letzte}' if letzte else '') + '&order=ef_id&limit=1000')
+        for x in rows:
+            out[str(x['ef_id'])] = x
+        if len(rows) < 1000:
+            return out
+        letzte = str(rows[-1]['ef_id'])
+
+
+def speichern(rows):
+    """Speichern in Paketen. Scheitert ein Paket, wird es geteilt: ein kaputtes Event hält die anderen nicht auf."""
+    if not rows:
+        return 0, []
     try:
-        urllib.request.urlopen(req, timeout=20)
-        return len(rows)
-    except urllib.error.HTTPError as e:
-        print(f'  HTTP {e.code}: {e.read().decode()[:160]}')
-        return 0
-    except Exception as e:
-        print(f'  FEHLER: {e}')
-        return 0
+        db_ruf('?on_conflict=ef_id', 'POST', rows, 'resolution=merge-duplicates,return=minimal')
+        return len(rows), []
+    except RuntimeError as e:
+        if len(rows) == 1 or 'HTTP 401' in str(e) or 'HTTP 403' in str(e):
+            print(f'  ⚠ nicht gespeichert ({len(rows)}): {e}')
+            return 0, [r['ef_id'] for r in rows]
+        m = len(rows) // 2
+        a, fa = speichern(rows[:m])
+        b, fb = speichern(rows[m:])
+        return a + b, fa + fb
+
+
+def pakete(rows):
+    """Die Datenbank verlangt pro Paket überall dieselben Felder."""
+    gruppen = {}
+    for r in rows:
+        gruppen.setdefault(tuple(sorted(r)), []).append(r)
+    for g in gruppen.values():
+        for i in range(0, len(g), 200):
+            yield g[i:i + 200]
+
+
+def nachfragen(ids, kontrolle):
+    """Fragt Events über ihre Nummer ab (so empfiehlt es Eventfrog). In jedem Paket ist ein sicher vorhandenes
+    Event als Kontrolle dabei: Kommt es nicht zurück, gilt die Antwort als ungültig."""
+    da, geprueft, fehler = {}, set(), 0
+    for i in range(0, len(ids), LOC_CHUNK - 1):
+        chunk = ids[i:i + LOC_CHUNK - 1]
+        try:
+            d = ef_get(EF_URL + '?' + '&'.join('id=' + urllib.parse.quote(x) for x in chunk + [kontrolle]) + f'&perPage={LOC_CHUNK}')
+            treffer = {str(it.get('id') or ''): it for it in d['events']}
+            if kontrolle not in treffer:
+                raise ValueError('Kontroll-Event fehlt in der Antwort')
+            da.update({x: treffer[x] for x in chunk if x in treffer})
+            geprueft.update(chunk)
+        except Exception as e:
+            fehler += 1
+            print(f'  ⚠ Nachfrage, Paket {i // (LOC_CHUNK - 1) + 1}: {e}')
+        time.sleep(PAUSE)
+    return da, geprueft, fehler
+
+
+def text_laenge(html):
+    return len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|&nbsp;', ' ', html or '')).strip())
+
+
+def doppel_key(r):
+    return (slugify(r.get('titel') or ''), r.get('datum_start'), (r.get('uhrzeit_start') or '')[:5], slugify(r.get('venue_name') or ''))
 
 
 def cleanup_old():
-    print(f'\n→ Cleanup: vergangene Events (datum_ende < {HEUTE}) entfernen …')
+    print(f'\n→ Vergangene Eventfrog-Events (Ende vor {HEUTE}) entfernen …')
     if DRY:
-        print('  [DRY-RUN] würde löschen, macht aber nichts')
         return
-    if not HAS_SERVICE_KEY:
-        print('  ⚠ übersprungen — kein service_role-Key (SUPABASE_KEY) gesetzt. Inserts liefen trotzdem.')
-        return
-    url = f'{SU}/rest/v1/{EF_TABLE}?datum_ende=lt.{HEUTE}'
-    req = urllib.request.Request(url, headers={'apikey': SK, 'Authorization': 'Bearer ' + SK, 'Prefer': 'return=minimal'}, method='DELETE')
     try:
-        urllib.request.urlopen(req, timeout=20)
-        print('  ✓ alte Events entfernt')
-    except Exception as e:
-        print(f'  FEHLER beim Löschen: {e}')
-
-
-def db_kommende():
-    """Kommende, sichtbare Eventfrog-Events in unserer Datenbank (seitenweise, höchstens 1000 aufs Mal).
-    Nur Events, die erst nach heute enden: heute schon beendete liefert Eventfrog nicht mehr, die sind nicht «weg»."""
-    out, off = {}, 0
-    while True:
-        url = (f'{SU}/rest/v1/{EF_TABLE}?select=ef_id,titel,datum_start&ef_id=not.is.null&aktiv=eq.true&datum_ende=gt.{HEUTE}'
-               f'&order=ef_id&limit=1000&offset={off}')
-        req = urllib.request.Request(url, headers={'apikey': SK, 'Authorization': 'Bearer ' + SK})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            rows = json.loads(r.read())
-        out.update({str(x['ef_id']): x for x in rows if x.get('ef_id')})
-        if len(rows) < 1000:
-            return out
-        off += 1000
-
-
-def pruefen(raw, bericht):
-    """SP_PRUEFUNG v1 (28.12.2026): NUR LESEN. Events, die bei uns stehen, aber in der Liste von Eventfrog fehlen,
-    über ihre Nummer abfragen (so empfiehlt es Eventfrog) und zählen, was mit ihnen ist.
-    Ändert, versteckt und löscht nichts. Das Ergebnis steht in sync-bericht.json."""
-    db = db_kommende()
-    geliefert = {str(x.get('id') or '') for x in raw}
-    fehlt = sorted(set(db) - geliefert)
-    da, fehler = {}, 0
-    for i in range(0, len(fehlt), LOC_CHUNK):
-        chunk = fehlt[i:i + LOC_CHUNK]
-        try:
-            d = ef_get(EF_URL + '?' + '&'.join('id=' + urllib.parse.quote(x) for x in chunk) + f'&perPage={LOC_CHUNK}', tries=3)
-            da.update({str(it['id']): it for it in d['events'] if str(it.get('id') or '') in chunk})
-        except Exception as e:
-            fehler += 1
-            print(f'  ⚠ Prüfung, Paket {i // LOC_CHUNK + 1}: {e}')
-        time.sleep(PAUSE)
-    orte = ef_fetch_locations({x for it in da.values() for x in (it.get('locationIds') or [])}) if da else {}
-    g = {'bei_eventfrog_weg': [], 'abgesagt': [], 'lebt_in_zuerich': [], 'lebt_ausserhalb': [], 'lebt_ohne_ort': []}
-    for x in fehlt:
-        it = da.get(x)
-        kurz = {'id': x, 'titel': (db[x].get('titel') or '')[:60], 'datum': db[x].get('datum_start')}
-        if it is None:
-            g['bei_eventfrog_weg'].append(kurz)
-            continue
-        plz = [str((orte.get(str(l)) or {}).get('zip') or '') for l in (it.get('locationIds') or [])]
-        kurz['plz'] = plz
-        kurz['sprachen'] = sorted(k for k, v in (it.get('descriptionAsHTML') or {}).items() if v) if isinstance(it.get('descriptionAsHTML'), dict) else []
-        if it.get('cancelled'):
-            g['abgesagt'].append(kurz)
-        elif any(z in PLZ_KREIS for z in plz):
-            g['lebt_in_zuerich'].append(kurz)
-        elif any(plz):
-            g['lebt_ausserhalb'].append(kurz)
-        else:
-            g['lebt_ohne_ort'].append(kurz)
-    bericht['pruefung'] = {'sichtbar_in_db': len(db), 'nicht_in_liste': len(fehlt), 'fehlerhafte_abfragen': fehler,
-                           'anzahl': {k: len(v) for k, v in g.items()}, 'beispiele': {k: v[:25] for k, v in g.items()}}
-    print('  Prüfung (nur gelesen):', bericht['pruefung']['anzahl'], '· Fehler:', fehler)
+        db_ruf(f'?datum_ende=lt.{HEUTE}&ef_id=not.is.null', 'DELETE')
+        print('  ✓ erledigt')
+    except RuntimeError as e:
+        print(f'  ⚠ {e}')
 
 
 def main():
-    mode = '🟡 DRY-RUN' if DRY else ('🟢 WRITE (+ Cleanup)' if HAS_SERVICE_KEY else '🟢 WRITE (nur Insert)')
-    print(f'\n EVENTFROG SYNC — {mode} — ab {HEUTE}\n')
+    print(f'\n EVENTFROG SYNC — {"🟡 TESTLAUF, schreibt nichts" if DRY else "🟢 SCHREIBT"} — ab {HEUTE}\n')
+    if not HAS_SERVICE_KEY:
+        abbruch('Der Schlüssel zur Datenbank fehlt. GitHub → Settings → Secrets and variables → Actions → SUPABASE_SERVICE_KEY.')
+    try:
+        db = db_events()
+    except RuntimeError as e:
+        abbruch(f'Datenbank nicht lesbar: {e}')
+    print(f'  bei uns gespeichert: {len(db)}')
 
-    have = existing_efids()
-    print(f'  bereits in DB: {len(have)} Events')
-
-    raw = []
-    total = None
+    # Liste holen, nach Nummer gesammelt (Seiten können sich während des Ladens verschieben)
+    liste, total, voll = {}, 0, False
     for page in range(1, MAX_PAGES + 1):
         try:
             items, total = ef_fetch_page(page)
         except Exception as e:
-            print(f'  Seite {page}: FEHLER {e} — stop')
+            print(f'  Seite {page}: FEHLER {e}')
             break
-        if not items:
-            break
-        raw.extend(items)
-        print(f'\r  geladen: {len(raw)}' + (f' / {total}' if total else ''), end='')
-        if total and len(raw) >= total:
+        for it in items:
+            if it.get('id'):
+                liste[str(it['id'])] = it
+        if len(items) < PER_PAGE:
+            voll = True
             break
         time.sleep(PAUSE)
-    print()
-    bericht = {'datum': HEUTE, 'liste_geladen': len(raw), 'liste_total': total}
+    print(f'  von Eventfrog geladen: {len(liste)} / {total}')
+    if not liste:
+        abbruch('Eventfrog hat keine Events geliefert. Es wurde nichts geändert.')
 
-    # SP_LOC_FIX v1: alle eindeutigen locationIds sammeln und einmalig batch-weise aufloesen
-    all_loc_ids = set()
-    for it in raw:
-        for lid in (it.get('locationIds') or []):
-            if lid:
-                all_loc_ids.add(str(lid))
-    print(f'  eindeutige Location-IDs: {len(all_loc_ids)}')
-    loc_lookup = ef_fetch_locations(all_loc_ids)
-    print(f'  Locations aufgelöst: {len(loc_lookup)} / {len(all_loc_ids)}')
+    # Was wir noch zeigen, aber nicht in der Liste steht: einzeln nachfragen.
+    # Heute endende lassen wir in Ruhe: fertige Events liefert Eventfrog nicht mehr, das ist normal.
+    sichtbar = {x for x, r in db.items() if r.get('aktiv') and str(r.get('datum_ende') or '') > HEUTE}
+    da, geprueft, fehler = nachfragen(sorted(sichtbar - set(liste)), next(reversed(liste)))
+    alle = {**da, **liste}
+    orte = ef_fetch_locations({x for it in alle.values() for x in (it.get('locationIds') or [])})
+    if not orte:
+        abbruch('Eventfrog hat keine Orte geliefert. Es wurde nichts geändert.')
 
-    mapped = [m for m in (map_item(it, loc_lookup) for it in raw) if m]
-    # nur neue (ef_id noch nicht in DB) + Duplikate innerhalb des Laufs raus
-    seen, neu = set(), []
-    for r in mapped:
-        if r['ef_id'] in seen or (r['ef_id'] in have and not HAS_SERVICE_KEY):
+    auffrischen, aufnehmen = [], []
+    nicht = {'zu_weit_weg': 0, 'ohne_text': 0, 'ohne_adresse_oder_kreis': 0, 'doppelt': 0}
+    bis = datetime.fromordinal(datetime.now().toordinal() + VORSCHAU_TAGE).strftime('%Y-%m-%d')
+    vorhanden = {doppel_key(r) for r in db.values() if r.get('aktiv')}
+    for x, it in alle.items():
+        r = map_item(it, orte)
+        if not r:
             continue
-        seen.add(r['ef_id'])
-        neu.append(r)
+        if x in db:
+            hat_ort = r['adresse'] or r['kreis']
+            auffrischen.append({k: v for k, v in r.items() if k not in NIE_AENDERN
+                                and (k not in ORT or hat_ort) and v not in (None, '')})
+            continue
+        if r['datum_start'] > bis:
+            nicht['zu_weit_weg'] += 1
+        elif text_laenge(r['beschreibung']) < MIN_TEXT:
+            nicht['ohne_text'] += 1
+        elif not (r['adresse'] and r['kreis']):
+            nicht['ohne_adresse_oder_kreis'] += 1
+        elif doppel_key(r) in vorhanden:
+            nicht['doppelt'] += 1
+        else:
+            vorhanden.add(doppel_key(r))
+            aufnehmen.append(r)
 
-    popup = sum(1 for r in neu if r['popup'])
-    mit_adresse = sum(1 for r in neu if r['adresse'])
-    print(f'  geholt: {len(raw)} · gültig (kommend): {len(mapped)} · davon NEU: {len(neu)} · Popups: {popup} · mit Adresse: {mit_adresse}/{len(neu)}')
-    if neu:
-        print(f'  Beispiel neu: {neu[0]["titel"][:50]} ({neu[0]["datum_start"]}) — Adresse: {neu[0]["adresse"] or "(keine)"}')
+    # Tote Events: auf Nachfrage unbekannt, abgesagt oder nicht (mehr) in der Stadt Zürich
+    def ausserhalb(it):
+        plz = [str((orte.get(str(l)) or {}).get('zip') or '') for l in (it.get('locationIds') or [])]
+        return bool(plz) and all(plz) and not any(z in PLZ_KREIS for z in plz)
+    weg = sorted(x for x in geprueft if x not in da)
+    abgesagt = sorted(x for x in sichtbar if x in alle and alle[x].get('cancelled'))
+    fremd = sorted(x for x in sichtbar if x in da and not da[x].get('cancelled') and ausserhalb(da[x]))
+    tot = sorted(set(weg + abgesagt + fremd))
+    zu_viele = len(tot) > max(50, len(sichtbar) * MAX_AUSBLENDEN)
 
-    # SP_ORT_FIX v1: Events, deren Ort heute nicht geladen werden konnte, schreiben wir OHNE Ortsfelder.
-    # So bleibt ein früher gespeicherter Ort erhalten und wird nicht mit «leer» überschrieben.
-    ORT = ('venue_name', 'adresse', 'plz', 'kreis')
-    mit_ort = [r for r in neu if r['venue_name'] or r['adresse'] or r['kreis']]
-    ohne_ort = [{k: v for k, v in r.items() if k not in ORT} for r in neu if not (r['venue_name'] or r['adresse'] or r['kreis'])]
-    print(f'  mit Ort: {len(mit_ort)} · ohne Ort: {len(ohne_ort)} · ohne Kreis: {sum(1 for r in neu if not r["kreis"])} · gratis: {sum(1 for r in neu if r["eintritt_typ"] == "kostenlos")}')
-    written = 0
-    for gruppe in (mit_ort, ohne_ort):
-        for i in range(0, len(gruppe), 200):
-            written += insert_batch(gruppe[i:i + 200])
+    print(f'  auffrischen: {len(auffrischen)} · neu: {len(aufnehmen)} · nicht aufgenommen: {nicht}')
+    print(f'  tot: {len(tot)} (weg {len(weg)}, abgesagt {len(abgesagt)}, ausserhalb {len(fremd)}) · Nachfragen mit Fehler: {fehler}')
+    bericht = {'datum': HEUTE, 'liste_vollstaendig': voll, 'liste_geladen': len(liste), 'liste_total': total,
+               'bei_uns_vorher': len(db), 'nicht_aufgenommen': nicht, 'nachfragen_fehler': fehler,
+               'tot': {'weg': len(weg), 'abgesagt': len(abgesagt), 'ausserhalb': len(fremd), 'gestoppt_weil_zu_viele': zu_viele}}
+    if DRY:
+        print(json.dumps(bericht, ensure_ascii=False, indent=1))
+        return
 
-    # Kurzer Bericht im Repository, damit man sieht, ob der Abruf vollständig war
-    bericht.update(geschrieben=written, erwartet=len(neu), ohne_text=sum(1 for r in neu if not r['beschreibung']), ohne_ort=len(ohne_ort))
-    if raw and not DRY:
-        try:
-            pruefen(raw, bericht)
-        except Exception as e:      # die Prüfung darf den täglichen Lauf nie stoppen
-            bericht['pruefung_fehler'] = str(e)[:200]
-            print(f'  ⚠ Prüfung übersprungen: {e}')
-        with open('sync-bericht.json', 'w', encoding='utf-8') as f:
-            json.dump(bericht, f, ensure_ascii=False, indent=1)
+    erg = {}
+    kaputt = []
+    for name, rows in (('aufgefrischt', auffrischen), ('neu', aufnehmen)):
+        erg[name] = 0
+        for p in pakete(rows):
+            n, f = speichern(p)
+            erg[name] += n
+            kaputt += f
+    soll = len(auffrischen) + len(aufnehmen)
+    gespeichert = erg['aufgefrischt'] + erg['neu']
+    if soll and gespeichert < soll * 0.9:
+        abbruch(f'Nur {gespeichert} von {soll} Events gespeichert. Ausgeblendet oder gelöscht wurde nichts.')
 
+    erg['ausgeblendet'] = 0
+    if zu_viele:
+        print(f'  ⚠ {len(tot)} tote Events auf einmal sind verdächtig viele. Es wird nichts ausgeblendet.')
+    else:
+        for i in range(0, len(tot), 100):
+            teil = tot[i:i + 100]
+            try:
+                db_ruf(f'?ef_id=in.({",".join(teil)})', 'PATCH', {'aktiv': False})
+                erg['ausgeblendet'] += len(teil)
+            except RuntimeError as e:
+                print(f'  ⚠ Ausblenden: {e}')
     cleanup_old()
-    print(f'\nFERTIG — NEU geschrieben: {written if not DRY else str(len(neu)) + " (DRY, nichts geschrieben)"}')
-    print()
+
+    bericht.update(gespeichert=erg, nicht_gespeichert=kaputt[:20],
+                   ausgeblendet_beispiele=[{'id': x, 'titel': (db[x].get('titel') or '')[:60], 'datum': db[x].get('datum_start')} for x in tot[:25]],
+                   neu_beispiele=[{'id': r['ef_id'], 'titel': r['titel'][:60], 'datum': r['datum_start']} for r in aufnehmen[:25]])
+    with open('sync-bericht.json', 'w', encoding='utf-8') as f:
+        json.dump(bericht, f, ensure_ascii=False, indent=1)
+    print(f'\nFERTIG — aufgefrischt {erg["aufgefrischt"]} · neu {erg["neu"]} · ausgeblendet {erg["ausgeblendet"]}\n')
 
 
 if __name__ == '__main__':
