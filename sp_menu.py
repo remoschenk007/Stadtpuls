@@ -344,7 +344,40 @@ def process(path, rel):
     return "gliich"
 
 
+# SP_SCHLUESSEL v1 (28.12.2026): Supabase schaltet die alten «anon»-Schlüssel Anfang 2027 ab.
+# Ersetzt den alten öffentlichen Schlüssel überall durch den neuen (Publishable key, darf öffentlich sein).
+# Läuft vor jedem Veröffentlichen und im täglichen Sync. Auch später hochgeladene Dateien werden so umgestellt.
+ALT_SCHLUESSEL = re.compile(r'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' + r'\.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24i'
+                            r'[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{20,}')
+NEU_SCHLUESSEL = 'sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH'
+
+
+def schluessel_wechsel(root="."):
+    n = 0
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in {".git", ".github", "node_modules", "supabase"}]
+        for f in files:
+            if not f.endswith((".html", ".js", ".py")):
+                continue
+            p = os.path.join(d, f)
+            with open(p, "rb") as fh:
+                b = fh.read()
+            if b"InBueW5renJxbmZvc2hvanFmcXhuIiwicm9sZSI6ImFub24i" not in b:
+                continue
+            try:
+                t = b.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+            neu = ALT_SCHLUESSEL.sub(NEU_SCHLUESSEL, t)
+            if neu != t:
+                with open(p, "wb") as fh:
+                    fh.write(neu.encode("utf-8"))
+                n += 1
+    print("SP_SCHLUESSEL:", n, "Dateien auf den neuen Schlüssel umgestellt")
+
+
 def main(root="."):
+    schluessel_wechsel(root)
     stats, missing = {}, []
     for d, dirs, files in os.walk(root):
         dirs[:] = [x for x in dirs if x not in SKIP_DIRS]

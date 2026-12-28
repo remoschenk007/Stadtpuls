@@ -467,6 +467,62 @@ footer{{padding:20px 22px;border-top:1px solid #14141f;font-size:12px;color:#8a8
     return len(nav_alle)
 
 
+# Einmalig: Events, wo am 28.12.2026 bim grosse Uffrische en neue Titel übercho händ (alt -> neu)
+UMZUG_2812 = {
+    "3-day-course-global-development-with-local-impact-ae83ceee": "3-day-course-global-cooperation-with-local-impact-d709ade9",
+    "30-jan-mike-casa-show-uf-schwiizerdutsch-robin-s-zurich-d246b38c": "30-jan-mike-casa-uf-schwiizerdutsch-tryout-robin-s-zurich-bed3d946",
+    "ableton-live-female-producer-advanced-kurs-7866f6f8": "djkids-schnuppertermin-dj-kurs-fur-kinder-1014-5f29eca4",
+    "afro-culture-mix-new-year-party-ba7c3d83": "new-year-party-cdd96d0c",
+    "banger-new-year-89ff18ec": "silvester-dance-c57b3e38",
+    "befreie-deine-naturliche-stimme-cb30c208": "die-naturliche-stimme-befreien-77311f62",
+    "bergmal-presents-hubris-ch-support-tba-3aa54870": "bergmal-presents-hubris-ch-alles-club-br-ch-d4c43f13",
+    "bernhard-comedy-mixed-show-af3b70d4": "bernhard-comedy-mixed-show-mit-charles-nguela-uvm-af8a9366",
+    "bitcoin-verwahren-dein-sicherheitskonzept-fur-die-zukunft-d6366ba4": "der-bitcoin-sicherheitscheck-wie-sicher-ist-dein-bitcoin-5b43c011",
+    "christmas-card-watercolor-workshop-7de61d9d": "landscape-watercolor-workshop-4ef5f78e",
+    "conscious-dating-cacao-ceremony-new-years-edition-2b241349": "conscious-dating-cacao-ceremony-05-02-singles-gathering-0b76a728",
+    "das-wilde-in-uns-die-welt-der-grizzlys-und-unsere-menschli-501e250e": "das-wilde-in-uns-495a9b90",
+    "deutschschweizer-redemeisterschaften-division-e-conference-0dfa3009": "division-e-conference-deutschschweizer-redemeisterschafte-84a41c68",
+    "die-arzte-9789effc": "die-arzte-sold-out-37416338",
+    "dirk-steffens-hoffnungslos-optimistisch-a17eaca2": "sabine-und-dirk-steffens-hoffnungslos-optimistisch-a82b19bc",
+    "foodtour-28-10-26-18h-neu-17-3-27-18h-a12e773e": "foodtour-17-3-27-18h-86a020d8",
+    "free-friends-longevity-speed-friending-social-jam-5c504591": "friends-longevity-speed-friending-social-jam-free-cf53d558",
+    "free-real-longevity-vs-hype-new-friends-5561abfa": "real-longevity-vs-hype-new-friends-free-8beb587c",
+    "free-social-jam-music-new-friends-connection-721da568": "social-jam-music-new-friends-connection-free-85ed3efc",
+    "free-speed-friending-meet-new-friends-in-zurich-c30e35df": "speed-friending-meet-new-friends-in-zurich-free-e0c1d912",
+    "gesangskurs-circlesongs-ac92a4fb": "gesangskurs-singkreis-84fafb6c",
+    "gigi-moto-und-jp-von-dach-duo-konzert-musikclub-roslischu-b1538870": "duo-konzert-gigi-moto-und-jp-von-dach-musikclub-roslischuur-ea3893ab",
+    "glaube-liebe-hoffnung-ect-7bf0e40d": "glaube-liebe-hoffnung-etc-b576498e",
+    "gratis-freunde-longevity-speed-friending-social-jam-edb6fcf8": "freunde-longevity-speed-friending-social-jam-gratis-e1276926",
+    "gratis-langlebigkeit-fakten-statt-hype-neue-freunde-16ad652c": "langlebigkeit-fakten-statt-hype-neue-freunde-gratis-edbea604",
+    "gratis-social-jam-musik-neue-freunde-70dcc7af": "social-jam-musik-neue-freunde-gratis-3c28e913",
+    "gratis-speed-friending-neue-freunde-in-zurich-a5c676de": "speed-friending-neue-freunde-in-zurich-gratis-73cd665e",
+    "heaven-haven-962568d7": "heaven-haven-a-spiritual-pilgrimage-6c17d9b7",
+    "heaven-haven-a7278970": "heaven-haven-a-spiritual-pilgrimage-471e3b5a",
+    "heimweh-8bf3ac8c": "heimweh-auf-grosser-frundschaft-jubilaumstournee-0ab80373",
+    "https-zko-ch-events-zuerich-barock-mit-rachel-podger-8bd5624b": "zurich-barock-mit-rachel-podger-3354b640",
+    "irina-sings-arleta-a-greek-night-kastrinidis-bakalidis-d6da07ed": "a-tribute-to-arleta-irina-kastrinidis-georgios-bakalidis-25cdc1a7",
+    "jugendsinfonieorchester-aargau-illusion-043a3c27": "jugend-sinfonieorchester-aargau-illusion-2ee6d0d6",
+    "laurel-bloom-tba-f9746828": "laurel-bloom-lezaam-beets-9486e626",
+    "lover-s-only-sundays-for-singles-0a3d8f4d": "lovers-only-sundays-for-singles-60cd249b",
+    "mandora-x-move-infinity-poltergst-mdze-bc833e37": "abstract-w-charleen-herzig-michael-klotz-kntrlvrlst-fa0ba05a",
+    "martin-rutter-schluss-aus-9b94ec05": "martin-rutter-mit-schluss-aus-im-hallenstadion-zurich-693d393c",
+    "meetbychance-singles-treffen-zufallig-singles-f91cf294": "meetbychance-ch-zufallig-singles-begegnen-96dea40f",
+    "millennials-7998d2c7": "millennial-party-21f5f9dd",
+    "palais54-2027-looks-good-on-you-d48dd6c5": "palais54-new-year-s-eve-2027-looks-good-on-you-98dd4ad7",
+    "prison-break-vs-reality-mit-jens-soring-1f43ee24": "buck-dich-nicht-mit-jens-soring-b75817d9",
+    "salsa-bachata-event-eb2fe797": "25-jahre-salsa-people-salsa-bachata-in-zurich-ed039fb0",
+    "salsa-cubana-einsteiger-kurs-sc1c-kurstag-donnerstag-0da9cab6": "salsa-cubana-einsteiger-sc1c-8864c376",
+    "sextiae-social-club-studio-bellerive-a5202349": "sextiae-social-club-x-studio-bellerive-d719ccc9",
+    "silvester-brewdaz-deluxe-edition-c098493a": "silvester-brewdaz-open-bar-f69991e7",
+    "society-live-katharina-amalia-at-flamingo-club-zurich-bcd5076f": "society-live-katharina-amalia-flamingo-club-zurich-8b43b732",
+    "start-2027-with-colour-abstract-painting-workshop-in-zurich-41b1d81b": "start-2027-with-colour-intuitive-painting-workshop-9810b208",
+    "women-in-retail-friends-x-personal-finance-with-nadine-53c450b9": "women-in-retail-x-personal-finance-with-nadine-83038fe3",
+    "zuri-4-zurcher-13-3-27-16-uhr-3bb05a67": "zuri-4-zurcher-11-3-27-18-uhr-bd087eb7",
+    "zurich-mamma-mia-the-ultimative-abba-night-4a1b3df6": "zurich-gimme-gimme-party-mitsing-show-abba-hits-7a529572",
+    "zurich-mamma-mia-the-ultimative-abba-night-bcffa6d8": "zurich-gimme-gimme-party-mitsing-show-abba-hits-52fdcf73"
+}
+
+
 def main():
     base = (f"/rest/v1/eventfrog_events?select=id,ef_id,titel,beschreibung,datum_start,datum_ende,"
             f"uhrzeit_start,uhrzeit_ende,veranstalter,bild_credit,venue_name,adresse,plz,kreis,eintritt_typ,ticket_url,bild_url,aktiv,sp_kat"
@@ -526,6 +582,22 @@ def main():
                 valid.add(old)
                 stubs += 1
 
+    # SP_UMZUG v2 (28.12.2026): Het en Event en neue Titel, findet me en über sini Nummere vom letschte Lauf.
+    try:
+        with open('event-links.json', encoding='utf-8') as f:
+            letscht = json.load(f)
+    except (OSError, ValueError):
+        letscht = {}
+    neu_titel = {}
+    for _id, _u in letscht.items():
+        if _id in links and links[_id] != _u:
+            neu_titel.setdefault(_u.strip('/').split('/')[-1], links[_id].strip('/').split('/')[-1])
+    for _alt, _neu in UMZUG_2812.items():
+        if _alt not in valid and _neu in valid and not os.path.exists(os.path.join(OUT_DIR, _alt)):
+            os.makedirs(os.path.join(OUT_DIR, _alt))
+            with open(os.path.join(OUT_DIR, _alt, 'index.html'), 'w', encoding='utf-8') as f:
+                f.write(redirect_stub(f'/{OUT_DIR}/{_neu}/', 'Event'))
+
     removed = behalten = umzogen = 0
     # SP_UMZUG v1 (25.12.2026): Het e Serie en neue Ort (oder zum erste Mal eine), änderet d Adrässe.
     # Di alt Adrässe zeigt denn uf di neu, statt dass Google es 404 überchunnt.
@@ -536,6 +608,8 @@ def main():
     def umzug(alt_name, alt_html):
         m = re.fullmatch(r'(.+)-[0-9a-f]{8}', alt_name)
         ziel = haupt.get(m.group(1)) if m else None
+        if neu_titel.get(alt_name) in valid:
+            return neu_titel[alt_name]
         if not ziel:
             return None
         ohne_ort = bool(re.search(r' · Zürich</p>', alt_html))
