@@ -416,10 +416,6 @@ body.np-spo .np-ph{border-color:#ff2d0066;background:linear-gradient(135deg,#ff2
 
 <div id="main-content"><div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;font-family:'DM Mono',monospace;color:#e8e4d9"><h1 style="font-size:22px;margin-bottom:8px">Höfner Markt Wollerau</h1><img src="https://www.zuerich.com/sites/default/files/image/2024/web-rzst-freitagsmarkt-08.jpg" alt="Höfner Markt Wollerau: Markt in Zürich" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 16px" onerror="this.remove()"><h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">Markt · Kreis ? · Hauptstrasse 15</h2><p style="font-size:13px;line-height:1.6;margin:0 0 10px">Frische Hofprodukte aus der Region Höfe: Am Höfner Markt in Wollerau verkaufen Bauernfamilien und Kleinproduzent:innen ihre Spezialitäten.</p><p style="font-size:13px;line-height:1.6;margin:0 0 10px">Am Höfner Markt in Wollerau treffen regionale Produkte auf persönliche Begegnungen. Bauernfamilien und Kleinproduzent:innen aus der Region Höfe bieten frisches Gemüse, Früchte und Lagerobst an. Dazu kommen Blumendekorationen, eingemachte Spezialitäten, frisch gebackenes Brot und Zopf sowie Fleisch vom Bauernhof. Beim Rundgang über den Markt lernen Besucherinnen und Besucher die Produzenten persönlich kennen und erfahren mehr über die Herkunft der Lebensmittel. Der Höfner Markt zeigt die Vielfalt der regionalen Landwirtschaft rund um den Zürichsee.</p><p style="font-size:13px;line-height:1.6;margin:0 0 10px">Wer möchte, kann beim Marktbesuch eine kurze Pause einlegen und die Atmosphäre des Marktes bei einem Kaffee geniessen.</p><p style="font-size:13px;line-height:1.6;margin:0 0 10px">Neben dem Grundangebot an frischen und eingemachten Hofprodukten sorgen je nach Markttag zusätzliche Angebote für Abwechslung. Dazu gehören zum Beispiel exotische Spezialitäten oder Naturkosmetik aus dem Ybrig.</p><p style="font-size:11px;opacity:.6;margin:0 0 14px">Beschreibung: Zürich Tourismus</p><h3 style="font-size:13px;margin:18px 0 6px">Öffnungszeiten Höfner Markt Wollerau</h3><ul style="font-size:13px;line-height:1.6;margin:0 0 14px;padding-left:18px"><li>Sa: 08:00–12:00</li></ul><p style="font-size:13px;margin:0 0 14px">Website: <a href="https://www.höfner-markt.ch" rel="nofollow noopener" style="color:#c8ff00">höfner-markt.ch</a></p><h3 style="font-size:13px;margin:18px 0 6px">Mehr Läden im Kreis ?</h3><ul style="font-size:13px;line-height:1.6;margin:0;padding-left:18px"><li><a href="/shopping/wochenmarkt-uster-2e8cf366/" style="color:#e8e4d9">Wochenmarkt Uster</a> · Markt</li><li><a href="/shopping/wochenmarkt-meilen-50b28365/" style="color:#e8e4d9">Wochenmarkt Meilen</a> · Markt</li><li><a href="/shopping/dorfmarkt-lachen-e3a0e4ce/" style="color:#e8e4d9">Dorfmarkt Lachen</a> · Markt</li><li><a href="/shopping/wochenmarkt-stafa-c3e556ed/" style="color:#e8e4d9">Wochenmarkt Stäfa</a> · Markt</li><li><a href="/shopping/wochenmarkte-zug-e005f3cb/" style="color:#e8e4d9">Wochenmärkte Zug</a> · Markt</li><li><a href="/shopping/fallander-mart-markt-in-fallanden-e2d1b914/" style="color:#e8e4d9">«Fällander Märt» – Markt in Fällanden</a> · Markt</li></ul></div></div>
 
-<div class="btw">
-  <div class="tr"><div class="tick l" id="ta"></div></div>
-  <div class="tr"><div class="tick r" id="tb"></div></div>
-</div>
 
 
 <script>
@@ -440,7 +436,7 @@ function spClaim(id,typ,name,kreis){try{
         <li><a href="/gastro.html">Gastro & Bars</a></li>
         <li><a href="/nachtleben.html">Nachtleben</a></li>
         <li><a href="/shopping.html">Shopping</a></li>
-        <li><a href="/kultur.html">Kultur</a></li>
+        <li><a href="/kultur.html">Kultur</a></li><li><a href="/wellness-sport.html">Wellness &amp; Sport</a></li>
         <li><a href="/events.html">Events</a></li>
         <li><a href="/mobilitaet.html">Mobilität</a></li>
       </ul>
@@ -875,14 +871,11 @@ function jnyResolve(uLat,uLng,dLat,dLng,btn,result){
 const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
 document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur2.style.left=e.clientX+'px';cur2.style.top=e.clientY+'px';});
 
-const TI=['ZÜRI SHOPPT','BAHNHOFSTRASSE','LANGSTRASSE STYLE','CONCEPT STORES','KREIS 4 FINDS'];
-const TIG=['FASHION ZÜRI','DESIGN OBJECTS','VINTAGE ZÜRICH','BY RAIMONDO','STADTPULS'];
-['ta','tb'].forEach((id,i)=>{const t=document.getElementById(id);if(!t)return;const items=i===0?TI:TIG;t.innerHTML=[...items,...items].map(x=>`<span class="ti"><b>●</b> ${x}</span>`).join('');});
 
 loadProfil();
 </script>
-<!-- SP_MENU v9 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html" class="on">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/wohnungstausch/">Wohnungstausch</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
+<!-- SP_MENU v11 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html">Events</a><a href="/shopping.html" class="on">Shopping</a><a href="/wellness-sport.html">Wellness &amp; Sport</a><a href="/tuuschi.html">Tuuschi</a><a href="/wohnungstausch/">Wohnungstausch</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -915,6 +908,7 @@ function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.cla
 document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
 window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
 </script>
+<script src="/sp-konto.js"></script>
 <!-- /SP_MENU -->
 </body>
 </html>

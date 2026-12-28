@@ -276,7 +276,7 @@ img.np-hero-img{display:block;width:100%;height:100%;object-fit:cover;object-pos
 <script id="event-schema" type="application/ld+json">[{"@context": "https://schema.org", "@type": "Event", "name": "Achtsamer Silentwalk am Abend - Be touched by Nature", "description": "Dieser  abendliche Waldbaden - Kurs  ist wie ein  Kurzurlaub und Balsam für Körper, Geist &amp; Seele  und eignet sich sehr gut für Menschen, die  Shinrin…", "url": "https://depuls.ch/events/achtsamer-silentwalk-am-abend-be-touched-by-nature-968fafba/", "startDate": "2027-03-24T16:00", "endDate": "2027-03-24", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "inLanguage": "de-CH", "isAccessibleForFree": false, "location": {"@type": "Place", "name": "Grillplatz Vitaparcours Entlisbergwald", "address": {"@type": "PostalAddress", "streetAddress": "Paradiesstrasse 45", "postalCode": "8038", "addressLocality": "Zürich", "addressCountry": "CH"}}, "image": "https://res.eventfrog.net/img-e8268-TO5YH412-HVZU6A07.webp", "organizer": {"@type": "Organization", "name": "Waldinspiration Sandra Zimmermann"}, "offers": {"@type": "Offer", "url": "https://eventfrog.ch/de/p/gesundheit-spiritualitaet/gesundheit-wohlbefinden/achtsamer-silentwalk-am-abend-be-touched-by-nature-zuerich-7533203247395276975.html", "availability": "https://schema.org/InStock"}}, {"@context": "https://schema.org", "@type": "Event", "name": "Achtsamer Silentwalk am Abend - Be touched by Nature", "description": "Dieser  abendliche Waldbaden - Kurs  ist wie ein  Kurzurlaub und Balsam für Körper, Geist &amp; Seele  und eignet sich sehr gut für Menschen, die  Shinrin…", "url": "https://depuls.ch/events/achtsamer-silentwalk-am-abend-be-touched-by-nature-968fafba/", "startDate": "2027-03-31T16:00", "endDate": "2027-03-31", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "inLanguage": "de-CH", "isAccessibleForFree": false, "location": {"@type": "Place", "name": "Grillplatz Vitaparcours Entlisbergwald", "address": {"@type": "PostalAddress", "streetAddress": "Paradiesstrasse 45", "postalCode": "8038", "addressLocality": "Zürich", "addressCountry": "CH"}}, "image": "https://res.eventfrog.net/img-e8268-TO5YH412-HVZU6A07.webp", "organizer": {"@type": "Organization", "name": "Waldinspiration Sandra Zimmermann"}, "offers": {"@type": "Offer", "url": "https://eventfrog.ch/de/p/gesundheit-spiritualitaet/gesundheit-wohlbefinden/achtsamer-silentwalk-am-abend-be-touched-by-nature-zuerich-7533203869544775149.html", "availability": "https://schema.org/InStock"}}, {"@context": "https://schema.org", "@type": "Event", "name": "Achtsamer Silentwalk am Abend - Be touched by Nature", "description": "Dieser  abendliche Waldbaden - Kurs  ist wie ein  Kurzurlaub und Balsam für Körper, Geist &amp; Seele  und eignet sich sehr gut für Menschen, die  Shinrin…", "url": "https://depuls.ch/events/achtsamer-silentwalk-am-abend-be-touched-by-nature-968fafba/", "startDate": "2027-04-14T16:00", "endDate": "2027-04-14", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "inLanguage": "de-CH", "isAccessibleForFree": false, "location": {"@type": "Place", "name": "Grillplatz Vitaparcours Entlisbergwald", "address": {"@type": "PostalAddress", "streetAddress": "Paradiesstrasse 45", "postalCode": "8038", "addressLocality": "Zürich", "addressCountry": "CH"}}, "image": "https://res.eventfrog.net/img-e8268-TO5YH412-HVZU6A07.webp", "organizer": {"@type": "Organization", "name": "Waldinspiration Sandra Zimmermann"}, "offers": {"@type": "Offer", "url": "https://eventfrog.ch/de/p/gesundheit-spiritualitaet/gesundheit-wohlbefinden/achtsamer-silentwalk-am-abend-be-touched-by-nature-zuerich-7533204414275784728.html", "availability": "https://schema.org/InStock"}}]</script>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
-<body data-event-id="126a181d-b266-4bca-9fd1-b097cb4e3be2">
+<body data-event-id="126a181d-b266-4bca-9fd1-b097cb4e3be2" data-termine="126a181d-b266-4bca-9fd1-b097cb4e3be2,75bc098a-3acc-4d0c-a60c-0665e5270f67,3213617c-0ba7-420a-88e6-236421289db1">
 
 <nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startseite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffnen" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
@@ -361,7 +361,13 @@ async function load(){
       r=await fetch(SU+'/rest/v1/eventfrog_events?id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
       data=await r.json();
     }
-    if(!data.length)return showErr('Event nicht gefunden');
+    /* SP_NAECHSTER v1: erster Termin der Serie ist vorbei → der nächste, der noch kommt */
+    const serie=(document.body.dataset.termine||'').split(',').filter(Boolean);
+    if(!data.length&&serie.length>1){
+      r=await fetch(SU+'/rest/v1/eventfrog_events?id=in.('+serie.map(encodeURIComponent).join(',')+')&aktiv=eq.true&order=datum_start.asc,uhrzeit_start.asc&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+      if(r.ok)data=await r.json();
+    }
+    if(!data.length)return showErr(document.body.dataset.eventId?'Dieses Event ist vorbei.':'Event nicht gefunden',document.body.dataset.eventId?'Vorbei':'404');
     const ev=data[0];ev._k=gk(ev);
     if(!document.body.dataset.eventId && window.SP_EVENT_LINKS && window.SP_EVENT_LINKS[ev.id]){
       location.replace(window.SP_EVENT_LINKS[ev.id]); return; // SP_PRETTY v1 — alte URL -> huebsche URL
@@ -565,10 +571,10 @@ function render(ev,similar,venueEvs=[]){
   // SP_MAP_MATCH v1: initMap() nicht mehr noetig (Google-Maps-Embed statt Leaflet)
 }
 
-function showErr(msg){
+function showErr(msg,titel){
   document.getElementById('page').innerHTML=`
     <div class="error-wrap">
-      <div class="error-title">404</div>
+      <div class="error-title">${titel||'404'}</div>
       <div class="error-sub">${msg}</div>
       <a class="error-back" href="/events.html">← ZURÜCK ZU DEN EVENTS</a>
     </div>`;
@@ -598,7 +604,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
 .fbot{max-width:1320px;margin:0 auto;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,0.05)}
 .fbot p{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:rgba(232,228,217,0.25);text-transform:uppercase;margin:0}
 </style>
-<!-- SP_MEHR v1 --><section style="max-width:900px;margin:40px auto;padding:0 20px;font-family:'DM Mono',monospace;font-size:13px;line-height:1.6;color:#e8e4d9"><h2 style="font-size:16px;font-weight:500;margin:0 0 12px">Weitere Events: Sport &amp; Gesundheit</h2><ul style="list-style:none;margin:0 0 14px;padding:0"><li style="margin:0 0 8px"><a href="/events/ochsner-sport-zurich-marathon-21e3e403/" style="color:#e8e4d9">OCHSNER SPORT Zürich Marathon</a> <span style="color:#999">· So, 11. Apr 2027</span></li><li style="margin:0 0 8px"><a href="/events/im-rhytmus-der-4-jahreszeiten-wandel-im-innen-aussen-02efdf07/" style="color:#e8e4d9">Im Rhytmus der 4 Jahreszeiten - Wandel im Innen &amp; Aussen</a> <span style="color:#999">· So, 11. Apr 2027</span></li><li style="margin:0 0 8px"><a href="/events/elysium-full-moon-cacao-breathwork-ceremony-c6b96a56/" style="color:#e8e4d9">Elysium Full Moon Cacao &amp; Breathwork Ceremony</a> <span style="color:#999">· So, 18. Apr 2027</span></li><li style="margin:0 0 8px"><a href="/events/shift-18-kids-pond-hockey-5cec9aeb/" style="color:#e8e4d9">SHIFT 18 - Kids Pond Hockey</a> <span style="color:#999">· So, 27. Dez 2026</span></li><li style="margin:0 0 8px"><a href="/events/klangmassage-1h-private-session-4dcfbda8/" style="color:#e8e4d9">Klangmassage 1h, private Session</a> <span style="color:#999">· So, 27. Dez 2026</span></li><li style="margin:0 0 8px"><a href="/events/power-yoga-strong-in-the-weekend-457bd18e/" style="color:#e8e4d9">Power Yoga - Strong in the weekend</a> <span style="color:#999">· Sa, 12. Dez 2026</span></li></ul><a href="/events/sport-gesundheit/" style="color:#c8ff00">Alle Sport &amp; Gesundheit in Zürich →</a></section>
+<!-- SP_MEHR v1 --><section style="max-width:900px;margin:40px auto;padding:0 20px;font-family:'DM Mono',monospace;font-size:13px;line-height:1.6;color:#e8e4d9"><h2 style="font-size:16px;font-weight:500;margin:0 0 12px">Weitere Events: Sport &amp; Gesundheit</h2><ul style="list-style:none;margin:0 0 14px;padding:0"><li style="margin:0 0 8px"><a href="/events/ochsner-sport-zurich-marathon-21e3e403/" style="color:#e8e4d9">OCHSNER SPORT Zürich Marathon</a> <span style="color:#999">· So, 11. Apr 2027</span></li><li style="margin:0 0 8px"><a href="/events/im-rhytmus-der-4-jahreszeiten-wandel-im-innen-aussen-02efdf07/" style="color:#e8e4d9">Im Rhytmus der 4 Jahreszeiten - Wandel im Innen &amp; Aussen</a> <span style="color:#999">· So, 11. Apr 2027</span></li><li style="margin:0 0 8px"><a href="/events/elysium-full-moon-cacao-breathwork-ceremony-c6b96a56/" style="color:#e8e4d9">Elysium Full Moon Cacao &amp; Breathwork Ceremony</a> <span style="color:#999">· So, 18. Apr 2027</span></li><li style="margin:0 0 8px"><a href="/events/stark-in-die-woche-power-yoga-montagmorgen-f7fa9654/" style="color:#e8e4d9">Stark in die Woche - Power Yoga Montagmorgen</a> <span style="color:#999">· Mo, 28. Dez 2026</span></li><li style="margin:0 0 8px"><a href="/events/zuri-meditiert-und-du-e1811a73/" style="color:#e8e4d9">Züri meditiert. und du?</a> <span style="color:#999">· Mo, 28. Dez 2026</span></li><li style="margin:0 0 8px"><a href="/events/power-yoga-strong-in-the-weekend-457bd18e/" style="color:#e8e4d9">Power Yoga - Strong in the weekend</a> <span style="color:#999">· läuft bereits</span></li></ul><a href="/events/sport-gesundheit/" style="color:#c8ff00">Alle Sport &amp; Gesundheit in Zürich →</a></section>
 <footer>
   <div class="fg">
     <div class="footer-brand"><div class="fbl"><div class="fbdot"></div>STADTPULS</div><p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle & City Guide für Zürich. Social Media & Marktplattform.<br><br>© 2026 <a href="https://www.byraimondo.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">by raimondo</a> — Zürich</p></div>
@@ -610,7 +616,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
         <li><a href="/shopping.html">Shopping</a></li>
         <li><a href="/events.html">Events</a></li>
         <li><a href="/mobilitaet.html">Mobilität</a></li>
-        <li><a href="/kultur.html">Kultur</a></li>
+        <li><a href="/kultur.html">Kultur</a></li><li><a href="/wellness-sport.html">Wellness &amp; Sport</a></li>
       </ul>
     </div>
     <div class="fc">
@@ -636,8 +642,8 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
   </div>
 </footer>
 
-<!-- SP_MENU v9 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/wohnungstausch/">Wohnungstausch</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
+<!-- SP_MENU v11 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/wellness-sport.html">Wellness &amp; Sport</a><a href="/tuuschi.html">Tuuschi</a><a href="/wohnungstausch/">Wohnungstausch</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -670,6 +676,7 @@ function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.cla
 document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
 window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
 </script>
+<script src="/sp-konto.js"></script>
 <!-- /SP_MENU -->
 </body>
 </html>

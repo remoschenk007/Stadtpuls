@@ -276,7 +276,7 @@ img.np-hero-img{display:block;width:100%;height:100%;object-fit:cover;object-pos
 <script id="event-schema" type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Brainf*ck - Impro trifft Wissenschaft", "description": "An diesem Abend wagt anundpfirsich ein Experiment! «BRAINF*CK» folgt den Lebensgeschichten mehr oder weniger bekannter Wissenschaftler*innen, die unsere Welt…", "url": "https://depuls.ch/events/brainf-ck-impro-trifft-wissenschaft-f340416f/", "startDate": "2027-01-20T19:30", "endDate": "2027-01-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "inLanguage": "de-CH", "isAccessibleForFree": false, "location": {"@type": "Place", "name": "Theater im Zollhaus", "address": {"@type": "PostalAddress", "streetAddress": "Zollstrasse 121", "postalCode": "8005", "addressLocality": "Zürich", "addressCountry": "CH"}}, "image": "https://res.eventfrog.net/brainfuck-text-LDRR5PA4.webp?_=1789049172000", "organizer": {"@type": "Organization", "name": "anundpfirsich"}, "offers": {"@type": "Offer", "url": "https://eventfrog.ch/de/p/theater-buehne/theater/brainf-ck-impro-trifft-wissenschaft-zuerich-7503816537704298108.html", "availability": "https://schema.org/InStock"}}</script>
 <!-- SP_ICON --><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- /SP_ICON -->
 </head>
-<body data-event-id="4ee66f44-7821-4218-9cfe-d8c775022718">
+<body data-event-id="4ee66f44-7821-4218-9cfe-d8c775022718" data-termine="4ee66f44-7821-4218-9cfe-d8c775022718">
 
 <nav class="spm-nav"><a class="spm-logo" href="/" aria-label="Stadtpuls Startseite"><span class="spm-dot"></span><span class="spm-brand">STADTPULS</span></a><div class="spm-right"><a class="spm-cta" href="/login.html">MITMACHE</a><button class="spm-burger" type="button" onclick="spmToggle(true)" aria-label="Menü öffnen" aria-controls="spm-ov"><span></span><span></span><span></span></button></div></nav>
 
@@ -361,7 +361,13 @@ async function load(){
       r=await fetch(SU+'/rest/v1/eventfrog_events?id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
       data=await r.json();
     }
-    if(!data.length)return showErr('Event nicht gefunden');
+    /* SP_NAECHSTER v1: erster Termin der Serie ist vorbei → der nächste, der noch kommt */
+    const serie=(document.body.dataset.termine||'').split(',').filter(Boolean);
+    if(!data.length&&serie.length>1){
+      r=await fetch(SU+'/rest/v1/eventfrog_events?id=in.('+serie.map(encodeURIComponent).join(',')+')&aktiv=eq.true&order=datum_start.asc,uhrzeit_start.asc&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+      if(r.ok)data=await r.json();
+    }
+    if(!data.length)return showErr(document.body.dataset.eventId?'Dieses Event ist vorbei.':'Event nicht gefunden',document.body.dataset.eventId?'Vorbei':'404');
     const ev=data[0];ev._k=gk(ev);
     if(!document.body.dataset.eventId && window.SP_EVENT_LINKS && window.SP_EVENT_LINKS[ev.id]){
       location.replace(window.SP_EVENT_LINKS[ev.id]); return; // SP_PRETTY v1 — alte URL -> huebsche URL
@@ -565,10 +571,10 @@ function render(ev,similar,venueEvs=[]){
   // SP_MAP_MATCH v1: initMap() nicht mehr noetig (Google-Maps-Embed statt Leaflet)
 }
 
-function showErr(msg){
+function showErr(msg,titel){
   document.getElementById('page').innerHTML=`
     <div class="error-wrap">
-      <div class="error-title">404</div>
+      <div class="error-title">${titel||'404'}</div>
       <div class="error-sub">${msg}</div>
       <a class="error-back" href="/events.html">← ZURÜCK ZU DEN EVENTS</a>
     </div>`;
@@ -610,7 +616,7 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
         <li><a href="/shopping.html">Shopping</a></li>
         <li><a href="/events.html">Events</a></li>
         <li><a href="/mobilitaet.html">Mobilität</a></li>
-        <li><a href="/kultur.html">Kultur</a></li>
+        <li><a href="/kultur.html">Kultur</a></li><li><a href="/wellness-sport.html">Wellness &amp; Sport</a></li>
       </ul>
     </div>
     <div class="fc">
@@ -636,8 +642,8 @@ footer{background:#04040a;border-top:1px solid rgba(255,45,0,0.1)}
   </div>
 </footer>
 
-<!-- SP_MENU v9 -->
-<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/tuuschi.html">Tuuschi</a><a href="/wohnungstausch/">Wohnungstausch</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
+<!-- SP_MENU v11 -->
+<div class="spm-ov" id="spm-ov" role="navigation" aria-label="Hauptmenü"><button class="spm-x" type="button" onclick="spmToggle(false)" aria-label="Menü schliessen">×</button><div class="spm-in"><a href="/">Dihei</a><a href="/gastro.html">Gastro</a><a href="/kultur.html">Kultur</a><a href="/nachtleben.html">Nachtlebe</a><a href="/events.html" class="on">Events</a><a href="/shopping.html">Shopping</a><a href="/wellness-sport.html">Wellness &amp; Sport</a><a href="/tuuschi.html">Tuuschi</a><a href="/wohnungstausch/">Wohnungstausch</a><a href="/news/">News &amp; Storys</a><a href="/login.html" class="spm-octa">Mitmache →</a><a href="/partners.html" class="spm-lok"><b>Hesch es Lokal?</b><span>Profil gratis · mehr Sichtbarkeit →</span></a></div></div>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@500&display=swap">
 <style id="spm-css">
 .spm-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:nowrap!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-sizing:border-box}
@@ -670,6 +676,7 @@ function spmToggle(o){var e=document.getElementById('spm-ov');if(!e)return;e.cla
 document.addEventListener('keydown',function(e){if(e.key==='Escape')spmToggle(false);});
 window.spNavToggle=window.spToggleMenu=function(){spmToggle(true);};
 </script>
+<script src="/sp-konto.js"></script>
 <!-- /SP_MENU -->
 </body>
 </html>
