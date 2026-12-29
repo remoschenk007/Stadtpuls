@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Ihre Vorschau auf Stadtpuls</title>
+<meta property="og:title" content="Ihre Vorschau auf Stadtpuls">
+<meta property="og:image" content="https://depuls.ch/og-image.png">
+<meta property="og:description" content="So könnte Ihr Profil im Stadtführer für Zürich aussehen.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/sp-vorschau.js?v=1"></script>
+<style>
+/* SP_VORSCHAU_SEITE v1 (29.12.2026): der Link, den der Kunde bekommt */
+.oben{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1040px;margin:0 auto;padding:16px 16px 0;font-size:14px;color:var(--g)}.oben .bc{font-size:26px;color:var(--w)}.oben .bc span{color:var(--rot)}
+.selbst{background:var(--cy);color:var(--k);padding:9px 16px;font-weight:500;font-size:14px;text-align:center}
+#halt{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}#halt .bc{font-size:54px}#halt .bc span{color:var(--rot)}#halt p{max-width:36ch;color:#d8d5cc}#halt a{color:var(--k);background:var(--w);text-decoration:none}
+</style>
+</head>
+<body>
+<div id="halt"><b class="bc">STADT<span>PULS</span></b><p id="halt-t">Ihre Vorschau wird geladen …</p><a class="b" id="halt-k" href="/kontakt.html" hidden>Kontakt aufnehmen</a></div>
+<div id="kv" hidden></div>
+<script>
+(function(){
+var SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
+var code=(new URLSearchParams(location.search).get('k')||'').replace(/[^a-z0-9]/gi,''),selbst=false;
+try{selbst=localStorage.getItem('sp_akq')==='1';}catch(e){}
+function rpc(n,b){return fetch(SU+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json();});}
+function halt(t){document.getElementById('halt-t').textContent=t;document.getElementById('halt-k').hidden=false;}
+var ZU='Diese Vorschau ist im Moment nicht offen. Melden Sie sich kurz, dann schalte ich sie wieder frei.';
+if(code.length<20)return halt(ZU);
+rpc('sp_vorschau',{p_code:code}).then(function(k){
+ if(!k||!k.name)return halt(ZU);
+ document.title=k.name+' auf Stadtpuls: Ihre Vorschau';document.getElementById('halt').hidden=true;var el=document.getElementById('kv');el.hidden=false;
+ SPV.seite(el,k,{oben:(selbst?'<div class="selbst">Du schaust deinen eigenen Link an. Öffnen und Bestellen zählt auf diesem Gerät nicht.</div>':'')+'<div class="oben"><b class="bc">STADT<span>PULS</span></b><span>Private Vorschau</span></div>',
+  ruf:function(a){return selbst?Promise.resolve(true):rpc('sp_vorschau_antwort',{p_code:code,p_antwort:a}).then(function(r){return r===true;},function(){return false;});}});
+ /* Erst nach 4 Sekunden zählen. Vorschau-Roboter von WhatsApp oder Mail führen das nicht aus. */
+ if(!selbst)setTimeout(function(){if(!document.hidden)rpc('sp_vorschau_offen',{p_code:code}).catch(function(){});},4000);
+}).catch(function(){halt('Die Vorschau lässt sich gerade nicht laden. Bitte versuchen Sie es in einem Moment nochmals.');});
+})();
+</script>
+</body>
+</html>

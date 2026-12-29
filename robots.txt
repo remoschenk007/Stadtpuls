@@ -5,6 +5,7 @@
 User-agent: *
 Disallow: /master.html
 Disallow: /mindmap.html
+Disallow: /akquise.html
 Disallow: /import.html
 Disallow: /admin.html
 Disallow: /zentrale.html
@@ -37,6 +38,7 @@ User-agent: Applebot
 User-agent: Applebot-Extended
 Disallow: /master.html
 Disallow: /mindmap.html
+Disallow: /akquise.html
 Disallow: /import.html
 Disallow: /admin.html
 Disallow: /zentrale.html

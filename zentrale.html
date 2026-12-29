@@ -330,6 +330,7 @@ button.urow{width:100%;text-align:left;background:none;border:0;border-bottom:1p
 <div class="grp">
 <div class="tab" data-s="ov" role="button" tabindex="0" onclick="go('ov')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg><span class="lbl">Heute</span><span class="cnt zero" id="t-hut"></span></div>
 <div class="tab" data-s="mindmap" role="button" tabindex="0" onclick="go('mindmap')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9.5 10.3L6 7M14.5 10.3L18 7M9.5 13.7L6 17M14.5 13.7L18 17M5 4.5v3M19 4.5v3M5 16.5v3M19 16.5v3"/></svg><span class="lbl">Mindmap</span></div>
+<div class="tab" data-s="akquise" role="button" tabindex="0" onclick="go('akquise')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1 4-2 2a14 14 0 0 0 6 6l2-2 4 1a2 2 0 0 1 2 2z"/></svg><span class="lbl">Akquise</span><span class="cnt zero" id="t-akq"></span></div>
 </div>
 <div class="grp"><div class="grp-h">LEUTE</div>
 <div class="tab" data-s="usr" role="button" tabindex="0" onclick="go('usr')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c6be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span class="lbl">User</span><span class="cnt zero" id="t-usr"></span></div>
@@ -377,6 +378,7 @@ button.urow{width:100%;text-align:left;background:none;border:0;border-bottom:1p
   <div class="card"><h2>KOMMT NOCH <span class="mini">TERMINE UND ERINNERUNGEN</span></h2>
     <form class="j-form" onsubmit="aufgForm(event)"><input id="j-neu" class="suche" style="margin:0" autocomplete="off" maxlength="300" placeholder="Erinnere mich an …" aria-label="Neue Erinnerung" oninput="aufgVor()"><button class="btn btn-ok" type="submit">Merken</button></form><div class="note" id="j-vor">Schreib einfach, wie du redest: «Freitag Stripe anmelden» oder «am 15.2. Flyer drucken».</div>
     <div id="ov-termine" style="margin-top:8px"></div></div>
+  <div class="card"><h2>AKQUISE <span class="mini">ANRUFE, LINKS UND ZUSAGEN</span></h2><div id="ov-akq"><div class="loading">Lade …</div></div></div>
   <div class="card"><h2>VERKAUFS-RADAR <span class="mini">WEN DU ANSPRECHEN SOLLST</span></h2><div id="ov-radar"><div class="loading">Lade …</div></div></div>
   <div class="card"><h2>DIESE WOCHE <span class="mini">VERGLICHEN MIT DEN 7 TAGEN DAVOR</span></h2><div id="ov-woche"><div class="loading">Lade …</div></div></div>
   <details class="j-mehr" id="j-mehr" ontoggle="lsS('sp_mehr',this.open?'1':'')"><summary>Mehr: Zahlen, Sponsoren, Protokoll, Mega-Kalender</summary>
@@ -661,6 +663,7 @@ function renderSub(){const s=CUR_S;const sn=document.getElementById('subnav');if
   sn.innerHTML=g.length>1?g.map(k=>{const t=document.querySelector('aside .tab[data-s="'+k+'"]');return t?t.outerHTML.replace(' active','').replace('class="tab','class="tab'+(k===s?' active':'')).replace(/ id="[^"]*"/g,''):'';}).join(''):'';}
 function go(s){
   if(s==='mindmap'){location.href='/mindmap.html';return;}
+  if(s==='akquise'){location.href='/akquise.html';return;}
   if(!document.getElementById('s-'+s))s='ov';
   document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='s-'+s));
   document.querySelectorAll('aside .tab').forEach(t=>t.classList.toggle('active',t.dataset.s===s));
@@ -677,7 +680,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){renderHut();jStart();await loadBoosts();ladePro().then(()=>{renderAttention();document.getElementById('kp-kunden').textContent=kunden().filter(k=>k.aktiv).length;});loadOverview();Promise.race([Promise.allSettled([loadModeration(),loadAnfragen(),loadVerkauf(),loadInbox(),loadFree(),loadNewsMod(),tqCount(),loadUsers(),loadMeld(),ladePro(),loadAufgaben()]),new Promise(f=>setTimeout(f,9000))]).then(()=>{JB=true;renderAttention();});loadMomaentLive();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
+async function boot(){renderHut();jStart();await loadBoosts();ladePro().then(()=>{renderAttention();document.getElementById('kp-kunden').textContent=kunden().filter(k=>k.aktiv).length;});loadOverview();Promise.race([Promise.allSettled([loadModeration(),loadAnfragen(),loadVerkauf(),loadInbox(),loadFree(),loadNewsMod(),tqCount(),loadUsers(),loadMeld(),ladePro(),loadAufgaben(),loadAkq()]),new Promise(f=>setTimeout(f,9000))]).then(()=>{JB=true;renderAttention();});loadMomaentLive();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -692,6 +695,17 @@ async function loadOverview(){
 let _attT;function renderAttention(){clearTimeout(_attT);_attT=setTimeout(renderAttentionNow,150);}
 const ICO={shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',coins:'M9 6a6 3 0 1 0 12 0 6 3 0 1 0-12 0M9 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 12a6 3 0 1 0 12 0M3 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3',check:'M20 6L9 17l-5-5',cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',news:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5',mail:'M4 6h16v12H4zM4 7l8 6 8-6',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',hand:'M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4c0 4-3 8-7 8s-6-2-8-6l-1-2c-.6-1.2 1-2.2 2-1.2L7 14',rocket:'M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12zM14 9.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0'};
 function ico(n,c){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICO[n]+'"/></svg>';}
+/* AKQUISE v1 (29.12.2026): Übersicht und Geld hier, die Arbeit auf akquise.html */
+let AKQ=null;const AKP={gratis:['Gratis-Profil',0],pro:['Pro',249],featured:['Featured',348],boost:['Boost',900],premium:['Sponsor',2388]};
+const akHeiss=x=>x.stufe===2&&Math.max(new Date(x.geoeffnet_am||0),new Date(x.antwort_am||0))>new Date(x.gesehen_am||0);
+async function loadAkq(){try{AKQ=await sget('sp_akquise?select=id,name,kreis,stufe,ziel,paket,anruf_am,location_id,geoeffnet_am,gesehen_am,antwort,antwort_am&stufe=neq.9&order=name&limit=1000');}catch(e){AKQ=false;}renderAkq();setCnt('t-akq',akDran().length+(AKQ||[]).filter(akHeiss).length);renderAttention();}
+const akDran=()=>(AKQ||[]).filter(x=>x.stufe<3&&!akHeiss(x)&&x.anruf_am&&x.anruf_am<=tagIso(new Date()));
+function renderAkq(){const el=document.getElementById('ov-akq');if(!el)return;if(!AKQ){el.innerHTML='<div class="note">Die Tabelle für die Akquise fehlt noch. Führe «1_akquise.sql» in Supabase aus.</div>';return;}
+  const z=AKQ.filter(x=>x.stufe===3),n=i=>AKQ.filter(x=>x.stufe===i).length;
+  el.innerHTML='<div class="note" style="font-size:15px;line-height:1.6">'+(AKQ.length?['<b>'+(akDran().length+AKQ.filter(akHeiss).length)+'</b> heute anrufen','<b>'+n(1)+'</b> bereit','<b>'+n(2)+'</b> mit Link','<b>'+z.length+'</b> zugesagt','<b>'+n(4)+'</b> bezahlt'].join(' · '):'Noch kein Kunde aufgenommen.')+'</div>'
+   +z.map(x=>'<div class="mrow" style="margin-top:12px"><div class="mrow-top"><div><div class="mrow-src">ZUSAGE'+(x.kreis?' · Kreis '+x.kreis:'')+'</div><div class="mrow-meta"><b>'+esc(x.name)+'</b>, '+(x.ziel==='gratis'?'Gratis-Profil':x.paket==='premium'&&x.antwort==='sponsor'?'Sponsor, CHF 720 für 3 Monate':AKP[x.paket][0]+', '+chf(AKP[x.paket][1])+' für 1 Jahr')+'</div></div></div><div class="ac" style="margin-top:10px"><button class="btn btn-ok" onclick="akGeld(\''+x.id+'\')">'+(x.ziel==='gratis'?'Ist erledigt':'Geld ist da')+'</button></div></div>').join('')
+   +'<div class="ac" style="margin-top:12px"><button class="btn btn-ok" onclick="go(\'akquise\')">Akquise öffnen</button></div>';}
+async function akGeld(id){const x=(AKQ||[]).find(a=>a.id===id);if(!x)return;if(!confirm(x.ziel==='gratis'?x.name+' abhaken?':'Ist das Geld von '+x.name+' wirklich auf dem Konto?'))return;if(await spatch('sp_akquise',id,{stufe:4,geaendert_am:new Date().toISOString()})){x.stufe=4;renderAkq();renderAttention();toast(x.ziel==='gratis'?'Erledigt':'Bezahlt. Jetzt das Profil aufschalten.','ok');audit('akquise bezahlt','sp_akquise',id,x.name+' '+x.paket);}else toast('Fehler');}
 function renderAttentionNow(){
   const R={bg:'#2a0d06',fg:'#ff2d00'},V={bg:'#1f2606',fg:'#c8ff00'},C={bg:'#06222a',fg:'#00e0ff'},G={bg:'#2a2406',fg:'#ffb020'};
   const items=[];
@@ -723,6 +737,9 @@ function renderAttentionNow(){
   if(tqg)add(1,R,'shield','MELDUNGEN','ZETTEL',tqg+(tqg===1?' Zettel gemeldet':' Zettel gemeldet'),'Verstecken, löschen oder so lassen','meld','Prüfen');
   if(tqv)add(2,G,'shield','MELDUNGEN','AUTOMATISCH',tqv+' Zettel automatisch versteckt','Nach 3 Meldungen. Freigeben oder löschen?','meld','Ansehen');
   const bots=USR.filter(istBot).length;if(bots)add(2,G,'hand','USER','VERDÄCHTIG',bots+(bots===1?' Konto sieht':' Konten sehen')+' nach einem Bot aus','Kurz anschauen und wenn nötig löschen','usr','Ansehen');
+  if(AKQ){AKQ.filter(akHeiss).slice(0,3).forEach(x=>add(1,C,'rocket','AKQUISE',x.antwort==='bieten'?'BIETET MIT':'VORSCHAU GEÖFFNET',x.name+(x.antwort==='bieten'?' möchte im Kreis '+x.kreis+' mitbieten':' hat die Vorschau angeschaut'),'Der beste Moment für einen Anruf','akquise','Anrufen'));
+    const zu=AKQ.filter(x=>x.stufe===3&&x.antwort_am&&(x.antwort==='pro'||x.antwort==='sponsor'));if(zu.length)add(1,V,'coins','AKQUISE','ZUSAGE',zu.length===1?zu[0].name+' hat in der Vorschau bestellt':zu.length+' Kunden haben in der Vorschau bestellt','Rechnung schicken. Ist das Geld da, unten bei Akquise abhaken.','akquise','Ansehen');
+    const an=akDran().length;if(an)add(2,C,'rocket','AKQUISE','HEUTE',an+(an===1?' Kunde anrufen':' Kunden anrufen'),akDran().slice(0,3).map(x=>x.name).join(', '),'akquise','Öffnen');}
   items.sort((a,b)=>a.prio-b.prio);ITEMS=items;
   const n=items.filter(i=>i.prio<3).length+(offeneZahlungen().length&&lsG('sp_geld')!==tagIso(new Date())?1:0)+termine().filter(x=>x.n<=0).length;
   setCnt('t-hut',n,n?'alert':'');

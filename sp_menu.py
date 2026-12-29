@@ -36,6 +36,7 @@ ITEMS = [
     ("/news/", "News &amp; Storys", ("news",)),
 ]
 SKIP_FILES = {"admin.html", "master.html", "zentrale.html", "kommandozentrale.html", "mindmap.html",
+              "akquise.html", "vorschau.html",
               "onboarding_preview.html", "dashboard.html", "login.html", "google", "404.html"}
 SKIP_DIRS = {".git", ".github", "node_modules", "supabase", "css", "js", "immobilien"}
 
