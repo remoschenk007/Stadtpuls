@@ -376,6 +376,39 @@ def schluessel_wechsel(root="."):
     print("SP_SCHLUESSEL:", n, "Dateien auf den neuen Schlüssel umgestellt")
 
 
+# SP_JAHR v1 (29.12.2026): Das Copyright-Jahr stellt sich am 1. Januar selbst um (Zürcher Zeit).
+# Nur unser eigener Vermerk (depuls.ch / Stadtpuls / by raimondo). Bildnachweise, Event-Daten und «Stand: …» bleiben unberührt.
+JAHR_RE = re.compile(r'((?:©|&copy;|&#169;)(?:\s|&nbsp;)*)(20\d\d)(?=(?:\s|&nbsp;)*(?:<a\b[^>]*byraimondo\.com[^>]*>\s*)?(?:depuls\.ch|stadtpuls|by raimondo))', re.I)
+
+
+def jahr_jetzt():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Zurich")).year
+
+
+def copyright_jahr(root=".", jahr=None):
+    jahr = jahr or jahr_jetzt()
+    n = 0
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in {".git", ".github", "node_modules", "supabase"}]
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            p = os.path.join(d, f)
+            try:
+                with open(p, encoding="utf-8", newline="") as fh:
+                    t = fh.read()
+            except UnicodeDecodeError:
+                continue
+            neu = JAHR_RE.sub(lambda m: m.group(1) + str(max(jahr, int(m.group(2)))), t)
+            if neu != t:
+                with open(p, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(neu)
+                n += 1
+    print("SP_JAHR:", n, "Seiten auf ©", jahr, "gestellt")
+
+
 def main(root="."):
     schluessel_wechsel(root)
     stats, missing = {}, []
@@ -391,6 +424,7 @@ def main(root="."):
             stats[r] = stats.get(r, 0) + 1
             if r == "kein-kopf":
                 missing.append(rel)
+    copyright_jahr(root)
     print("SP_MENU:", stats)
     for x in missing[:40]:
         print("  ohni Kopf:", x)
