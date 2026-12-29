@@ -1,19 +1,58 @@
 name: Stadtpuls Daten-Sync (Eventfrog + Zürich Tourismus)
 
+# Ziel: Die Daten sind am Morgen frisch (Zürcher Zeit).
+# GitHub startet geplante Läufe oft 6 bis 9 Stunden zu spät. Darum drei Startzeiten in der Nacht (Angaben in UTC).
+# Der erste Lauf nach Mitternacht macht die Arbeit, die anderen merken das und hören gleich wieder auf.
+# «Run workflow» von Hand läuft immer.
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '7 22 * * *'
+    - cron: '37 23 * * *'
+    - cron: '7 2 * * *'
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
+# Nie zwei Läufe gleichzeitig
+concurrency:
+  group: "daten-sync"
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Zurich
+
 jobs:
+  pruefen:
+    name: Heute schon gelaufen?
+    runs-on: ubuntu-latest
+    outputs:
+      los: ${{ steps.frage.outputs.los }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 100
+      - id: frage
+        run: |
+          heute=$(date +%F)
+          letzter=$(git log -1 --author="Stadtpuls Bot" --date=format-local:%F --format=%cd || true)
+          echo "Heute: $heute · letzter Daten-Sync: ${letzter:-unbekannt}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$letzter" = "$heute" ]; then
+            echo "Heute schon erledigt."
+            echo "los=nein" >> "$GITHUB_OUTPUT"
+          else
+            echo "los=ja" >> "$GITHUB_OUTPUT"
+          fi
+
   sync:
+    needs: pruefen
+    if: needs.pruefen.outputs.los == 'ja'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
