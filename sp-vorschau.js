@@ -147,5 +147,5 @@ function seite(el,k,o){o=o||{};k.profil=sauber(k.profil);var p=k.profil,spo=hatS
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)zieh(34);else{var t0=performance.now();laeuft=true;requestAnimationFrame(function lauf(t){if(!laeuft||!$('.vn'))return;var q=Math.min(1,Math.max(0,(t-t0-700)/1700));zieh(92-58*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(lauf);else laeuft=false;});}
  return {weg:function(){laeuft=false;window.removeEventListener('resize',gleit);el.innerHTML='';el.onscroll=el.onclick=el.onpointerdown=el.onpointermove=el.onpointerup=el.onpointercancel=el.onkeydown=null;}};}
 
-window.SPV={E:E,url:url,BR:BR,br:br,sauber:sauber,profil:profil,seite:seite,hatSponsor:hatSponsor,FA:FA};
+window.SPV={google:google,E:E,url:url,BR:BR,br:br,sauber:sauber,profil:profil,seite:seite,hatSponsor:hatSponsor,FA:FA};
 })();
