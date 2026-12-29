@@ -34,10 +34,10 @@ KATEGORIEN = {
                     faqv='kauft man ein', faqv_de='kauft man ein'),
  'kultur':     dict(pfad='kultur',     h1='Museen, Galerien und Kultur im', slo='ERLÄBE IM', wort='Museen, Galerien, Theater und Konzertorte', titel='Kultur', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/kultur-profil.html?id={l['id']}",
                     faqv='findet man Kultur', faqv_de='findet man Kultur'),
- 'wellness-sport': dict(pfad='wellness-sport', h1='Wellness und Sport im', slo='BEWEG DI IM', wort='Spas, Saunen, Bäder und Sportangebote', titel='Wellness und Sport', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/wellness-sport-profil.html?id={l['id']}",
-                    faqv='findet man Wellness und Sport', faqv_de='findet man Wellness und Sport', kats=('wellness', 'sport')),
- 'gewerbe':    dict(pfad='gewerbe',    h1='Coiffeure, Kosmetik und Service im', slo='SERVICE IM', wort='Coiffeure, Kosmetik und Handwerk', titel='Gewerbe und Service', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/gewerbe-profil.html?id={l['id']}",
-                    faqv='findet man Coiffeure und Kosmetik', faqv_de='findet man Coiffeure und Kosmetik'),
+ 'wellness-sport': dict(pfad='wellness-sport', h1='Beauty, Wellness und Sport im', slo='BEWEG DI IM', wort='Spas, Saunen, Bäder und Sportangebote', titel='Beauty, Wellness und Sport', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/wellness-sport-profil.html?id={l['id']}",
+                    faqv='findet man Beauty, Wellness und Sport', faqv_de='findet man Beauty, Wellness und Sport', kats=('wellness', 'sport')),
+ 'gewerbe':    dict(pfad='gewerbe',    h1='Handwerk und Service im', slo='SERVICE IM', wort='Handwerk und Dienstleistungen', titel='Gewerbe und Service', profil=lambda l: _LOC_LINKS.get(l['id']) or f"/gewerbe-profil.html?id={l['id']}",
+                    faqv='findet man Handwerker und Service', faqv_de='findet man Handwerker und Service'),
 }
 # SP_WS v1 (28.12.2026): Wellness und Sport auf einer Seite; nur Betriebe, die eine eigene Seite haben
 def _kf(kat):
@@ -239,7 +239,7 @@ for kat, K in KATEGORIEN.items():
     grid = '\n'.join(f'    <a href="/{K["pfad"]}/kreis-{k}/">KREIS {k}</a>' for k in KREIS if k != n and k in _DA)
     out = TPL.format(N=n, QNAME=esc(qname), QNAME_DE=esc(qde), INTRO=esc(intro), D=D,
                      LD=json.dumps(ld, ensure_ascii=False), LOCS='\n'.join(rows),
-                     FAQ=faq_html, GRID=grid, SLO=K['slo'], H1=K['h1'], LISTE={'gastro':'Restaurants &amp; Bars','nachtleben':'Bars &amp; Clubs','shopping':'Läden','kultur':'Kultur-Orte','wellness-sport':'Wellness und Sport','gewerbe':'Betriebe'}[kat])
+                     FAQ=faq_html, GRID=grid, SLO=K['slo'], H1=K['h1'], LISTE={'gastro':'Restaurants &amp; Bars','nachtleben':'Bars &amp; Clubs','shopping':'Läden','kultur':'Kultur-Orte','wellness-sport':'Beauty, Wellness und Sport','gewerbe':'Betriebe'}[kat])
     out = out.replace('Restaurants Kreis', f"{K['titel']} Kreis").replace('content="Restaurants, Cafés und Bars', f'content="{K["wort"]}')
     out = out.replace('/gastro.html?kreis=', f"/{K['pfad']}.html?kreis=").replace('href="/gastro.html"', f'href="/{K["pfad"]}.html"')
     out = out.replace('/gastro/kreis-', f"/{K['pfad']}/kreis-")

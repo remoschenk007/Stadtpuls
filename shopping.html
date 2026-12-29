@@ -511,7 +511,7 @@ const PLZ={8001:[47.3717,8.5410],8002:[47.3610,8.5310],8003:[47.3740,8.5130],800
 const KZ={1:[47.3717,8.5410],2:[47.3500,8.5300],3:[47.3700,8.5100],4:[47.3780,8.5240],5:[47.3870,8.5200],6:[47.3900,8.5450],7:[47.3700,8.5750],8:[47.3570,8.5560],9:[47.3830,8.4850],10:[47.3990,8.5100],11:[47.4170,8.5330],12:[47.4050,8.5780]};
 const DK=['Su','Mo','Tu','We','Th','Fr','Sa'],WT=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 /* Suechi verstaht wiiterhin Züritüütsch */
-const DIA={markt:'märt',lade:'lade läde',buech:'büecher platte',schmuck:'uhre',mall:'warehus'};
+const DIA={schneider:'schneider schneiderin mass änderung atelier',musik:'instrument gitarre klavier piano',markt:'märt',lade:'lade läde',buech:'büecher platte',schmuck:'uhre',mall:'warehus'};
 const PAGE=24;
 let ALL=[],EV=[],POS=null,shown=PAGE,ROUTE=null,RT_NOLOC=false,lastPick=null;
 let S={art:null,kreis:null,q:'',offe:false,naehe:false,top:false,x:false,vibe:null,sort:'empf'};
@@ -716,18 +716,20 @@ const XRX=/weihnacht|wienacht|christkind|advent|christmas|xmas|winterzauber|lich
 const CFG={kat:'shopping',profil:'/shopping-profil.html?id=',noun:['Laden','Läden'],xName:'Offen bis 20 Uhr+',
  ART:[['vintage','Vintage & Secondhand','leaf',[],/vintage|second.?hand|brocki|brocken|antik|occasion|flohmarkt|retro/,true],
   ['optik','Optik & Brille','star',[],/optik|optiker|brille|eyewear|sunglass|kontaktlinse|mykita|fielmann|visilab/,true],
+  ['schneider','Schneiderei','bag',[],/^schneiderei/,true],
+  ['musik','Musik & Instrumente','music',[],/^musik & instrumente/,true],
   ['mode','Mode','bag',[127],/\bmode\b|fashion|boutique|kleider|schuh|shoes|denim|jeans|streetwear/],
   ['design','Design & Swiss Made','star',[128],/design|concept.?store|interior|möbel|swiss made/],
   ['schmuck','Uhren & Schmuck','star',[129],/\buhren?\b|watch|schmuck|juwel|bijou|jewel/],
   ['food','Food & Deli','fork',[131],/deli|feinkost|käse|schoko|chocolat|confiserie|wein|\btee\b|kaffee|gewürz|bäckerei/],
-  ['buech','Bücher & Platten','frame',[],/buch|bücher|books|records|platten|vinyl|comic/],
+  ['buech','Bücher & Platten','frame',[],/buch|buech|bücher|books|records|platten|vinyl|comic/],
   ['velo','Velo & Sport','walk',[1090],/velo|bike|cycle|sport/],
   ['markt','Märkte','pin',[132,418],/markt|märt|market/],
   ['mall','Warenhaus & Mall','building',[416,417],/warenhaus|\bmall\b|shopping.?center|globus|jelmoli|manor/],
   ['souvenir','Souvenirs','globe',[130],/souvenir/],
   ['lade','Laden','bag',[95],null]],
- VIB:[['gschenk','Gschänk-Idee',['design','schmuck','food','souvenir','buech']],['stoebere','Stöbere',['vintage','markt','buech']],
-  ['nachhaltig','Nachhaltig',['vintage','markt','velo']],['style','Style',['mode','vintage','schmuck']],['genuss','Genuss',['food','markt']],['alles','Alles under eim Dach',['mall']]],
+ VIB:[['gschenk','Gschänk-Idee',['design','schmuck','food','souvenir','buech']],['stoebere','Stöbere',['vintage','markt','buech','musik']],
+  ['nachhaltig','Nachhaltig',['vintage','markt','velo']],['style','Style',['mode','schneider','vintage','schmuck']],['genuss','Genuss',['food','markt']],['alles','Alles under eim Dach',['mall']]],
  ROUTE:[['Stöbere',['vintage','mode','buech']],['Entdecke',['design','schmuck','souvenir','mode','lade','buech']],['Gönn dir',['food','markt','design']]],
  routeSub:'Drei Läden zu Fuss: zuerst stöbern, dann etwas Besonderes entdecken und zum Schluss etwas Feines.',
  evKeep:true,

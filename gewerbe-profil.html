@@ -481,7 +481,7 @@ function spLocPath(id){return (window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINK
 
 // Art des Betriebs: steht als Text in subkategorie (gleiche Liste wie Formular und Übersicht)
 const SUBDE={'Handwärch':'Handwerk','Dienstleistig':'Dienstleistung'};
-const SUBI={'Coiffeur':'star','Beauty & Kosmetik':'star','Handwärch':'building','Dienstleistig':'globe'};
+const SUBI={'Schreiner & Holzbau':'building','Sanitär & Spengler':'building','Elektriker':'star','Maler & Gipser':'frame','Druckerei & Grafik':'frame','Reparatur & Schneiderei':'star','Reinigung & Umzug':'leaf','Andere Dienstleistung':'globe'};
 function subOf(l){const e=String(l.subkategorie||'').split(',')[0].trim(),n=(!e||/^(alle|sport)$/i.test(e))?'Gewerbe & Service':(SUBDE[e]||e);return {e:'<i class=spi-'+(SUBI[e]||'bag')+'></i>',n:npEsc(n)};}
 
 

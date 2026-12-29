@@ -20,7 +20,7 @@ Uusgnoh: interni Siite (Zentrale, Admin …) und Wiiterleitige.
 """
 import os, re, sys
 
-VERSION = "v11"
+VERSION = "v12"
 ITEMS = [
     ("/", "Dihei", ("index",)),
     ("/gastro.html", "Gastro", ("gastro",)),
@@ -28,7 +28,7 @@ ITEMS = [
     ("/nachtleben.html", "Nachtlebe", ("nachtleben",)),
     ("/events.html", "Events", ("events", "event-profil")),
     ("/shopping.html", "Shopping", ("shopping",)),
-    ("/wellness-sport.html", "Wellness &amp; Sport", ("wellness-sport",)),
+    ("/wellness-sport.html", "Beauty, Wellness&nbsp;&amp;&nbsp;Sport", ("wellness-sport",)),
     # Gewerbe & Service ist gebaut, aber noch versteckt. Sobald etwa 10 Profile drin sind, hier einschalten:
     # ("/gewerbe.html", "Gewerbe", ("gewerbe",)),
     ("/tuuschi.html", "Tuuschi", ("tuuschi", "marktplatz")),
@@ -233,7 +233,7 @@ def gross_fuss():
     return ('<footer class="spf"><!-- SP_GROSSFUSS v1 -->' + GF_CSS + '<div class="spf-g"><div class="spf-b"><div class="spf-l"><i></i>STADTPULS</div>'
             '<p>dä puls vo dä stadt<br><br>Interaktiver Lifestyle &amp; City Guide für Zürich. Social Media &amp; Marktplattform.</p></div>'
             + spalte('Entdecken', [('/gastro.html', 'Gastro &amp; Bars'), ('/nachtleben.html', 'Nachtleben'), ('/shopping.html', 'Shopping'),
-                                   ('/events.html', 'Events'), ('/mobilitaet.html', 'Mobilität'), ('/kultur.html', 'Kultur'), ('/wellness-sport.html', 'Wellness &amp; Sport')])
+                                   ('/events.html', 'Events'), ('/mobilitaet.html', 'Mobilität'), ('/kultur.html', 'Kultur'), ('/wellness-sport.html', 'Beauty, Wellness &amp; Sport')])
             + spalte('Community', [('/news/', 'News &amp; Storys')])
             + spalte('Mitmachen', [('/login.html', 'Anmelden'), ('/login.html', 'Profil anlegen'), ('/tuuschi.html', 'Tauschbörse Tuuschi'),
                                    ('/wohnungstausch/', 'Wohnungstausch'), ('/partners.html', 'Preise'), ('/kontakt.html', 'Kontakt')])
@@ -277,9 +277,10 @@ def clean_footer(s):
     # SP_FOOTER v15 (26.12.2026): Wohnungstausch steht direkt unter Tuuschi (nur einmal)
     s = re.sub(r'(<li><a href="/tuuschi\.html">Tauschbörse Tuuschi</a></li>)(?!\s*<li><a href="/wohnungstausch/">)',
                r'\1<li><a href="/wohnungstausch/">Wohnungstausch</a></li>', s)
-    # SP_FOOTER v16 (28.12.2026): Wellness & Sport unter Kultur (nur einmal)
-    if '<a href="/wellness-sport.html">Wellness &amp; Sport</a></li>' not in s:
-        s = re.sub(r'(<li><a href="/kultur\.html">Kultur</a></li>)', r'\1<li><a href="/wellness-sport.html">Wellness &amp; Sport</a></li>', s, count=1)
+    # SP_FOOTER v17 (29.12.2026): «Wellness & Sport» heisst jetzt «Beauty, Wellness & Sport» (nur einmal, unter Kultur)
+    s = s.replace('<a href="/wellness-sport.html">Wellness &amp; Sport</a></li>', '<a href="/wellness-sport.html">Beauty, Wellness &amp; Sport</a></li>')
+    if '<a href="/wellness-sport.html">Beauty, Wellness &amp; Sport</a></li>' not in s:
+        s = re.sub(r'(<li><a href="/kultur\.html">Kultur</a></li>)', r'\1<li><a href="/wellness-sport.html">Beauty, Wellness &amp; Sport</a></li>', s, count=1)
     # SP_FOOTER v13 (23.12.2026): «Kooperatione» weg — zeigt uf di gliich Siite wie «Priise»
     s = re.sub(r'\s*<li><a href="/?partners\.html">Kooperatione</a></li>', '', s)
     # SP_FOOTER v12 (18.12.2026): Rechts-Links absolut (au i Unterordner) + AGB-Link

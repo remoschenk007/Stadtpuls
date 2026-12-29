@@ -313,7 +313,7 @@ select.inp{appearance:none}
         <button class="tab" data-t="nachtleben" onclick="favTab('nachtleben')">NACHTLEBE<span class="n" id="fn-nachtleben"></span></button>
         <button class="tab" data-t="shopping" onclick="favTab('shopping')">SHOPPING<span class="n" id="fn-shopping"></span></button>
         <button class="tab" data-t="kultur" onclick="favTab('kultur')">KULTUR<span class="n" id="fn-kultur"></span></button>
-        <button class="tab" data-t="wellness-sport" onclick="favTab('wellness-sport')">WELLNESS &amp; SPORT<span class="n" id="fn-wellness-sport"></span></button>
+        <button class="tab" data-t="wellness-sport" onclick="favTab('wellness-sport')">BEAUTY, WELLNESS &amp; SPORT<span class="n" id="fn-wellness-sport"></span></button>
         <button class="tab" data-t="events" onclick="favTab('events')">EVENTS<span class="n" id="fn-events"></span></button>
         <button class="tab" data-t="storys" onclick="favTab('storys')">STORYS<span class="n" id="fn-storys"></span></button>
       </div>
@@ -809,7 +809,7 @@ window.deleteAccount=async function(){
 const esc2=s=>(s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PROFIL_URL={gastro:'/gastro-profil.html?id=',nachtleben:'/nachtleben-profil.html?id=',shopping:'/shopping-profil.html?id=',kultur:'/kultur-profil.html?id=',wellness:'/wellness-sport-profil.html?id=',sport:'/wellness-sport-profil.html?id=',gewerbe:'/gewerbe-profil.html?id='};
 const FAV_TABS=['gastro','nachtleben','shopping','kultur'];
-const HUB={gastro:['gastro.html','GASTRO'],nachtleben:['nachtleben.html','NACHTLEBE'],shopping:['shopping.html','SHOPPING'],kultur:['kultur.html','KULTUR'],'wellness-sport':['wellness-sport.html','WELLNESS & SPORT'],events:['events.html','EVENTS'],storys:['/news/','STORYS']};
+const HUB={gastro:['gastro.html','GASTRO'],nachtleben:['nachtleben.html','NACHTLEBE'],shopping:['shopping.html','SHOPPING'],kultur:['kultur.html','KULTUR'],'wellness-sport':['wellness-sport.html','BEAUTY, WELLNESS & SPORT'],events:['events.html','EVENTS'],storys:['/news/','STORYS']};
 const TG=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const isUuid=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||''));
 function isoDay(off){const d=new Date(Date.now()+(off||0)*864e5);return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});}

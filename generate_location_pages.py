@@ -105,7 +105,7 @@ def _plain_paras(txt, limit=2500):
     paras = [re.sub(r'[ \t]+', ' ', x).strip() for x in re.split(r'\n\s*\n|\n', t)]
     return [_html.escape(x) for x in paras if len(x) > 2]
 
-_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Bars und Clubs', 'shopping': 'Läden', 'kultur': 'Kultur', 'wellness-sport': 'Wellness und Sport', 'gewerbe': 'Gewerbe und Service'}
+_NB_LABEL = {'gastro': 'Gastro', 'nachtleben': 'Bars und Clubs', 'shopping': 'Läden', 'kultur': 'Kultur', 'wellness-sport': 'Beauty, Wellness und Sport', 'gewerbe': 'Gewerbe und Service'}
 NEARBY = {}   # (cat_key, kreis) -> [(id, name, url_path, sub)]
 
 
@@ -154,14 +154,15 @@ CATEGORIES = {
 # Zürich Tourismus führt unter Sport und Wellness auch Velotouren, Parks und Berge. Gezeigt wird nur,
 # was selbst eingetragen ist oder eine dieser Arten hat. Gleiche Liste wie in wellness-sport.html.
 ARTEN = {
-    'wellness-sport': ['Spa & Bad', 'Sauna & Hammam', 'Massage & Erholung', 'Yoga & Pilates', 'Fitness', 'Klettern & Bouldern', 'Tanz', 'Schwimmbad', 'Wassersport', 'Eisbahn & Sportanlage', 'Velo & Bike', 'Sportschule & Kurse'],
-    'gewerbe': ['Coiffeur', 'Beauty & Kosmetik', 'Handwerk', 'Dienstleistung', 'Handwärch', 'Dienstleistig'],
+    'wellness-sport': ['Coiffeur', 'Kosmetik & Make-up', 'Nagelstudio', 'Massage & Erholung', 'Spa & Bad', 'Sauna & Hammam', 'Yoga & Pilates', 'Fitness', 'Klettern & Bouldern', 'Tanz', 'Schwimmbad', 'Wassersport', 'Eisbahn & Sportanlage', 'Velo & Bike', 'Sportschule & Kurse'],
+    'gewerbe': ['Schreiner & Holzbau', 'Sanitär & Spengler', 'Elektriker', 'Maler & Gipser', 'Druckerei & Grafik', 'Reparatur & Schneiderei', 'Reinigung & Umzug', 'Andere Dienstleistung'],
 }
 WS_SCHEMA = {'Spa & Bad': 'DaySpa', 'Sauna & Hammam': 'DaySpa', 'Massage & Erholung': 'HealthAndBeautyBusiness',
              'Yoga & Pilates': 'ExerciseGym', 'Fitness': 'ExerciseGym', 'Klettern & Bouldern': 'SportsActivityLocation',
              'Tanz': 'SportsActivityLocation', 'Schwimmbad': 'PublicSwimmingPool', 'Wassersport': 'SportsActivityLocation',
              'Eisbahn & Sportanlage': 'SportsActivityLocation', 'Velo & Bike': 'SportsActivityLocation',
-             'Sportschule & Kurse': 'SportsActivityLocation', 'Coiffeur': 'HairSalon', 'Beauty & Kosmetik': 'BeautySalon'}
+             'Sportschule & Kurse': 'SportsActivityLocation', 'Coiffeur': 'HairSalon', 'Kosmetik & Make-up': 'BeautySalon', 'Nagelstudio': 'NailSalon',
+             'Schreiner & Holzbau': 'HomeAndConstructionBusiness', 'Sanitär & Spengler': 'Plumber', 'Elektriker': 'Electrician', 'Maler & Gipser': 'HousePainter'}
 
 def erste_art(loc):
     return str(loc.get('subkategorie') or '').split(',')[0].strip()
@@ -339,7 +340,7 @@ def render_page(template, loc, cat_key, cfg):
     name_esc = _html.escape(name)
     kreis = loc.get('kreis') or '?'
     sub_defaults = {'gastro': 'Restaurant', 'shopping': 'Laden', 'nachtleben': 'Club', 'kultur': 'Kultur-Ort',
-                    'wellness-sport': 'Sport' if loc.get('kategorie') == 'sport' else 'Wellness', 'gewerbe': 'Gewerbe & Service'}
+                    'wellness-sport': 'Sport' if loc.get('kategorie') == 'sport' else 'Beauty & Wellness', 'gewerbe': 'Gewerbe & Service'}
     sub = typ_name(loc.get('subkategorie'), sub_defaults.get(cat_key, 'Lokal'))
     sub_esc = _html.escape(sub)
     title = f"{name_esc}: {sub_esc} in Zürich, Kreis {kreis} | Stadtpuls" if str(kreis) != '?' else f"{name_esc}: {sub_esc} in Zürich | Stadtpuls"
@@ -492,7 +493,7 @@ def render_page(template, loc, cat_key, cfg):
                           + ''.join(f'<li><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> · {_html.escape(x[3])}</li>' for x in _uniq) + '</ul>')
         _ff = out.rfind('<footer>')
         if _ff > 0:  # SP_MEHR v1: feschti Links (bliibed au, wenn s JS s Profil ufbaut)
-            _nl = {'gastro': 'Gastro', 'nachtleben': 'Nachtleben', 'shopping': 'Shopping', 'kultur': 'Kultur', 'wellness-sport': 'Wellness und Sport', 'gewerbe': 'Gewerbe und Service'}.get(cat_key, 'Lokale')
+            _nl = {'gastro': 'Gastro', 'nachtleben': 'Nachtleben', 'shopping': 'Shopping', 'kultur': 'Kultur', 'wellness-sport': 'Beauty, Wellness und Sport', 'gewerbe': 'Gewerbe und Service'}.get(cat_key, 'Lokale')
             _li = ''.join(f'<li style="margin:0 0 8px"><a href="{x[2]}" style="color:#e8e4d9">{_html.escape(x[1])}</a> <span style="color:#999">· {_html.escape(x[3])}</span></li>' for x in (_uniq if _nb else []))
             _kr = f'/{cat_key}/kreis-{kreis}/'
             _ue = f'<a href="{_kr}" style="color:#c8ff00">{_nl} im Kreis {kreis} →</a> &nbsp; ' if os.path.exists(_kr.strip('/') + '/index.html') else ''

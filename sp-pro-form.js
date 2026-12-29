@@ -10,9 +10,9 @@ var CHIPS={
   'Nachtleben':['Cocktails','Wein','Bier','Apéro','Afterwork','Live-Musig','DJ','Party','Terrasse','Spät offen','Gruppen'],
   'Shopping':['Mode','Vintage','Design','Schmuck','Deli','Wein','Bücher','Geschenke','Bio','Lokal gemacht'],
   'Kultur':['Ausstellung','Zeitgenössische Kunst','Fotografie','Konzert','Theater','Kino','Lesung','Kurs'],
-  'Wellness':['Massage','Sauna','Hammam','Day Spa','Yoga','Für Paare','Gutscheine'],
+  'Wellness':['Haarschnitt','Make-up','Nägel','Massage','Sauna','Hammam','Day Spa','Yoga','Für Paare','Gutscheine'],
   'Sport':['Probetraining','Kurse','Personal Training','Für Anfänger','Für Kinder','Gruppen'],
-  'Gwärb & Service':[]
+  'Gwärb & Service':['Beratung','Offerte gratis','Notfalldienst','Reparatur','Massarbeit']
 };
 var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) */
   'Restaurant':['Mittagessen','Abendessen','Mittagsmenü','Saisonal','Terrasse','Gruppen'],
@@ -73,14 +73,22 @@ var SUBCHIPS={ /* SP_BK_SUB v1: Chips pro Unterkategorie (Labels wie sp_subkat) 
   'Eisbahn & Sportanlage':['Eislaufen','Schlittschuh-Miete','Platz mieten','Familie','Gruppen'],
   'Velo & Bike':['Velo-Miete','E-Bike','Touren','Reparatur'],
   'Sportschule & Kurse':['Kampfsport','Boxen','Selbstverteidigung','Tennis','Für Kinder','Probelektion'],
-  'Coiffeur':['Herrenschnitt','Damenschnitt','Farbe','Barber','Bart'],
-  'Beauty & Kosmetik':['Gesichtsbehandlung','Manicure','Massage','Wimpern','Naturkosmetik'],
-  'Studio & Fitness':['Yoga','Pilates','Personal Training','Probelektion'],
-  'Handwärch':['Reparatur','Massarbeit','Handgemacht','Restaurierung'],
-  'Dienstleistig':['Beratung','Termin online','Schnell']
+  'Coiffeur':['Herrenschnitt','Damenschnitt','Kinderschnitt','Farbe','Balayage','Barber','Bart','Hochsteckfrisur'],
+  'Kosmetik & Make-up':['Gesichtsbehandlung','Make-up','Braut-Make-up','Wimpern','Augenbrauen','Permanent Make-up','Naturkosmetik'],
+  'Nagelstudio':['Manicure','Pedicure','Gelnägel','Shellac','Nail Art'],
+  'Schneiderei':['Änderungen','Massanzug','Massarbeit','Leder','Brautkleider','Reparatur'],
+  'Musik & Instrumente':['Gitarren','Klaviere','Blasinstrumente','Schallplatten','Noten','Miete','Reparatur'],
+  'Schreiner & Holzbau':['Möbel nach Mass','Küchen','Türen','Fenster','Innenausbau','Reparatur'],
+  'Sanitär & Spengler':['Notfalldienst','Badumbau','Boiler','Heizung','Dach','Reparatur'],
+  'Elektriker':['Notfalldienst','Installationen','Beleuchtung','Smart Home','Ladestation','Reparatur'],
+  'Maler & Gipser':['Innenanstrich','Fassade','Tapeten','Gipserarbeiten','Offerte gratis'],
+  'Druckerei & Grafik':['Visitenkarten','Flyer','Plakate','Textildruck','Beschriftungen','Grafik'],
+  'Reparatur & Schneiderei':['Änderungen','Massarbeit','Schuhe','Handy','Haushaltgeräte','Restaurierung'],
+  'Reinigung & Umzug':['Umzugsreinigung','Büroreinigung','Umzüge','Räumungen','Textilreinigung'],
+  'Andere Dienstleistung':['Beratung','Termin online','Offerte gratis']
 };
-var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgemachte Lederjacke','Kultur':'z.B. Fotografie','Wellness':'z.B. Hammam für zwei','Sport':'z.B. Boxen für Anfänger','Gwärb & Service':'z.B. Herrenschnitt'};
-var PHSUB={'Optik & Brille':'z.B. Handgemachte Titanbrille','Uhre & Schmuck':'z.B. Silberring nach Mass','Mode':'z.B. Lederjacke nach Mass','Food & Deli':'z.B. Alpkäse','Café':'z.B. Flat White','Italienisch':'z.B. Pizza Napoletana','Coiffeur':'z.B. Fade-Cut','Galerie':'z.B. Schwarz-Weiss-Fotografie','Velo':'z.B. Gravel-Bikes'};
+var PH={'Gastro':'z.B. Wurst-Käsesalat','Nachtleben':'z.B. Espresso Martini','Shopping':'z.B. Handgemachte Lederjacke','Kultur':'z.B. Fotografie','Wellness':'z.B. Hammam für zwei','Sport':'z.B. Boxen für Anfänger','Gwärb & Service':'z.B. Möbel nach Mass'};
+var PHSUB={'Optik & Brille':'z.B. Handgemachte Titanbrille','Uhre & Schmuck':'z.B. Silberring nach Mass','Mode':'z.B. Lederjacke nach Mass','Food & Deli':'z.B. Alpkäse','Café':'z.B. Flat White','Italienisch':'z.B. Pizza Napoletana','Coiffeur':'z.B. Fade-Cut','Kosmetik & Make-up':'z.B. Braut-Make-up','Nagelstudio':'z.B. Gelnägel','Schneiderei':'z.B. Lederjacke nach Mass','Musik & Instrumente':'z.B. Gitarrenbau','Elektriker':'z.B. Notfalldienst rund um die Uhr','Druckerei & Grafik':'z.B. Siebdruck auf T-Shirts','Galerie':'z.B. Schwarz-Weiss-Fotografie','Velo':'z.B. Gravel-Bikes'};
 function subs(){var e=$('f-sub');return String((e&&e.value)||'').split(/[,·\/]+/).map(function(x){return x.trim();}).filter(Boolean);}
 function chipList(){var sp=sparte(),out=[];subs().forEach(function(u){(SUBCHIPS[u]||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});});
   if(!out.length)out=(CHIPS[sp]||[]).slice();

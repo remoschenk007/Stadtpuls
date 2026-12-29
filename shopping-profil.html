@@ -640,7 +640,10 @@ function npHours(arr,offe){
 }
 function renderProfil(l){
   const sid=parseInt(l.zt_subkategorie_id)||164;
-  const sub=SUBKAT[sid]||{e:'<i class=spi-bag></i>',n:'SHOPPING'};
+  /* SP_LADENART v1 (29.12.2026): selbst eingetragene Läden zeigen ihre gewählte Art statt nur «SHOPPING» */
+  const art=l.zt_subkategorie_id?'':String(l.subkategorie||'').split(',')[0].trim();
+  const ARTDE={'Uhre & Schmuck':'Uhren & Schmuck','Optik & Brille':'Optik & Brillen','Buech & Papeterie':'Buch & Papeterie'};
+  const sub=art?{e:'<i class=spi-bag></i>',n:npEsc((ARTDE[art]||art).toUpperCase())}:SUBKAT[sid]||{e:'<i class=spi-bag></i>',n:'SHOPPING'};
   const offeStatus=isOffe(l.oeffnungszeiten);
   const rating=l.rating||0; /* SP_NO_FAKE_RATING v1: nur echti Werte */
   const jnyLatArg=(typeof l.lat==='number')?l.lat:'null';
