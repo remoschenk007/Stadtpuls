@@ -1,14 +1,14 @@
 {
- "datum": "2026-12-28",
+ "datum": "2026-12-29",
  "liste_vollstaendig": true,
- "liste_geladen": 6334,
- "liste_total": 6334,
- "bei_uns_vorher": 5520,
+ "liste_geladen": 6328,
+ "liste_total": 6328,
+ "bei_uns_vorher": 5484,
  "nicht_aufgenommen": {
-  "zu_weit_weg": 1008,
+  "zu_weit_weg": 1001,
   "ohne_text": 4,
   "ohne_adresse_oder_kreis": 21,
-  "doppelt": 9
+  "doppelt": 8
  },
  "nachfragen_fehler": 0,
  "tot": {
@@ -18,27 +18,137 @@
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5242,
-  "neu": 3,
+  "aufgefrischt": 5217,
+  "neu": 32,
   "ausgeblendet": 0
  },
  "nicht_gespeichert": [],
  "ausgeblendet_beispiele": [],
  "neu_beispiele": [
   {
-   "id": "7543347949784272066",
-   "titel": "Quiz Night at Bridge",
-   "datum": "2027-02-01"
+   "id": "7543441633812941600",
+   "titel": "New Year's RE:BACK",
+   "datum": "2026-12-31"
   },
   {
-   "id": "7542675152317751042",
-   "titel": "Der tolle Tag oder Figaros Hochzeit - Premiere",
-   "datum": "2027-02-27"
+   "id": "7543371645269878728",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-01-11"
   },
   {
-   "id": "7539067422399057225",
-   "titel": "Buchbinden mit Buchmann",
-   "datum": "2027-03-28"
+   "id": "7543387231827835025",
+   "titel": "Ecstaticdance@Altstetten",
+   "datum": "2027-01-12"
+  },
+  {
+   "id": "7543420419841239247",
+   "titel": "Breathwork, Yoga Nidra & Sound Bath Zürich  Breathe&Nourish",
+   "datum": "2027-01-23"
+  },
+  {
+   "id": "7543576827211577735",
+   "titel": "CASA AMIGOZ",
+   "datum": "2027-01-23"
+  },
+  {
+   "id": "7543371737502629307",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-01-25"
+  },
+  {
+   "id": "7541148993331456218",
+   "titel": "TV Veranda: Improtheater mit Fernbedienung",
+   "datum": "2027-01-30"
+  },
+  {
+   "id": "7543356774918679975",
+   "titel": "NOITE BRASILEIRA @ CARNAVAL EDITION",
+   "datum": "2027-01-30"
+  },
+  {
+   "id": "7543352821128655979",
+   "titel": "80s Forever",
+   "datum": "2027-02-06"
+  },
+  {
+   "id": "7543549151138559613",
+   "titel": "The Long Game: Forma x OLYMPO",
+   "datum": "2027-02-21"
+  },
+  {
+   "id": "7543371737578126780",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-02-22"
+  },
+  {
+   "id": "7543371737645235645",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-03-08"
+  },
+  {
+   "id": "7543371737716538814",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-03-22"
+  },
+  {
+   "id": "7543371737783647679",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-04-12"
+  },
+  {
+   "id": "7543385782565739687",
+   "titel": "Himmelweit",
+   "datum": "2027-05-05"
+  },
+  {
+   "id": "7543371737854950848",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-05-24"
+  },
+  {
+   "id": "7543371737980780232",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-06-14"
+  },
+  {
+   "id": "7543371738119192527",
+   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
+   "datum": "2027-06-28"
+  },
+  {
+   "id": "7538333652071021484",
+   "titel": "Rettet Zauberschüler Elian! Das magische Kinder-Abenteuer",
+   "datum": "2027-06-30"
+  },
+  {
+   "id": "7508213216889070304",
+   "titel": "Rise & Shine - Breathwork für Early Birds mit Samira",
+   "datum": "2027-06-30"
+  },
+  {
+   "id": "7543243072924087165",
+   "titel": "Harry Potter: The Exhibition",
+   "datum": "2027-06-30"
+  },
+  {
+   "id": "7492802288118955669",
+   "titel": "Die Sammlung",
+   "datum": "2027-06-30"
+  },
+  {
+   "id": "7492801904767938329",
+   "titel": "Geschichte Schweiz",
+   "datum": "2027-06-30"
+  },
+  {
+   "id": "7492801445852412551",
+   "titel": "Archäologie Schweiz",
+   "datum": "2027-06-30"
+  },
+  {
+   "id": "7492800974844625380",
+   "titel": "Einfach Zürich",
+   "datum": "2027-06-30"
   }
  ]
 }
