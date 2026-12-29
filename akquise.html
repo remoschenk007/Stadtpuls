@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/sp-vorschau.js?v=1"></script>
+<script src="/sp-vorschau.js?v=2"></script>
 <style>
 /* SP_AKQUISE v1 (29.12.2026) */
 #rahmen{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:100%}
@@ -96,6 +96,8 @@ input,select{color-scheme:dark}select{font:inherit;color:inherit;min-height:44px
 #fe .er a{border-radius:14px;padding:16px;min-height:92px;font-size:14px;line-height:1.35;text-decoration:none}
 .ziel .zk .b.gut{width:auto;height:auto;min-height:48px;font-size:16px;line-height:1.25;background:var(--gut);color:var(--k)}
 
+#goo .gt{font-size:34px;margin:30px 0 12px}#goo .g1{font-size:14px;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -108,7 +110,7 @@ input,select{color-scheme:dark}select{font:inherit;color:inherit;min-height:44px
 <script>
 (function(){
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
-const $=s=>document.querySelector(s),{E,BR,br,sauber,profil,hatSponsor}=SPV;
+const $=s=>document.querySelector(s),{E,BR,br,sauber,profil,hatSponsor}=SPV,goo=x=>SPV.google?SPV.google(x):'';
 const P={tel:'<path d="M22 17v3a2 2 0 01-2 2A18 18 0 012 4a2 2 0 012-2h3a2 2 0 012 2l1 4-2 2a14 14 0 006 6l2-2 4 1a2 2 0 012 2z"/>',leute:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-4M16 3a4 4 0 010 8"/>',spal:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/>',auge:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',zen:'<path d="M4 18a9 9 0 1116 0"/><path d="M12 14l4-5"/>',ok:'<path d="M20 6L9 17l-5-5"/>',aus:'<rect x="6" y="6" width="12" height="12" rx="2"/>'};
 const I=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';
 const ST=['Vorbereiten','Bereit','Link geschickt','Zusage','Bezahlt'],SF=['#a8a59c','#ffb020','#00e0ff','#c8ff00','#c8ff00'],SN={9:'Kein Interesse'};
@@ -211,7 +213,7 @@ vor(){const w=K.filter(x=>x.ziel!=='gratis'&&x.stufe<4).sort((a,b)=>a.stufe-b.st
  +'<div><h3>Bilder</h3><p>Antippen und Foto wählen. Bei den Bildern gehen mehrere auf einmal.</p><div class="bi">'+slot(x,'titelbild','Titelbild',p.titelbild)+slot(x,'logo','Logo',p.logo)+p.bilder.map((b,i)=>slot(x,'b'+i,b.t||'Bild '+(i+1),b.u)).join('')+(p.bilder.length<6?slot(x,'b+','Mehr Bilder',''):'')+(p.neu.titel?slot(x,'neu',p.neu.titel,p.neu.bild):'')+'</div></div>'
  +(p.offen.length?'<div class="offen"><h3>Das fragst du am Telefon</h3>'+p.offen.map((q,i)=>'<button data-q="'+i+'" data-qk="'+x.id+'" aria-pressed="'+q[1]+'"'+(q[1]?' style="opacity:.55"':'')+'><b>'+(q[1]?I('ok'):'')+'</b><span>'+E(q[0])+'</span></button>').join('')+'</div>':'')
  +'<div><h3>Was da ist</h3><div class="pruef">'+c.map(a=>'<div class="'+(a.ok?'':'f')+'">'+(a.ok?I('ok'):'')+'<span>'+E(a.t)+'</span></div>').join('')+'</div></div>'+(leer?'':'<div><h3>Etwas anpassen</h3><p>Texte im Profil antippen und ändern. Für einen grösseren Umbau: Auftrag nochmals kopieren und dazuschreiben, was anders werden soll.</p><button class="b" data-a="kopie">Auftrag kopieren</button></div>')
- +'</div><div><div class="sch">'+['Heute','Pro','Sponsor'].map((t,i)=>i===2&&!sp?'':'<button data-zst="'+i+'" class="'+(st===i?'on':'')+'">'+(i===0&&!p.heute.da?'Gratis-Eintrag':t)+'</button>').join('')+'</div><div class="han" style="margin:0 auto"><div id="scr">'+profil(x,st,st>0)+'</div></div><p class="g s">Was hier grau ist, sieht der Kunde nicht.</p></div></div>';}};
+ +'</div><div><div class="sch">'+['Heute','Pro','Sponsor'].map((t,i)=>i===2&&!sp?'':'<button data-zst="'+i+'" class="'+(st===i?'on':'')+'">'+(i===0&&!p.heute.da?'Gratis-Eintrag':t)+'</button>').join('')+'</div><div class="han" style="margin:0 auto"><div id="scr">'+profil(x,st,st>0)+'</div></div><p class="g s">Was hier grau ist, sieht der Kunde nicht.</p><div id="goo">'+goo(x)+'</div></div></div>';}};
 const kliste=()=>{const el=$('#kli');if(!el)return;const q=S.such.trim().toLowerCase(),r=K.filter(x=>(S.st<0?x.stufe!==9:x.stufe===S.st)&&(!S.kr||x.kreis===S.kr)&&(!q||(x.name+' '+(x.art||'')+' '+br(x).n+' '+(x.person||'')).toLowerCase().includes(q)));
  el.innerHTML=r.map(x=>'<button class="ze" data-k="'+x.id+'"><span class="bc">'+E(x.name)+'</span><span>'+E(x.art||br(x).n)+(x.kreis?', Kreis '+x.kreis:'')+'</span><span class="pu" style="--c:'+(SF[x.stufe]||'#5b5968')+'">'+(ST[x.stufe]||SN[x.stufe])+'</span><span class="g">'+E(grundT(x))+'</span></button>').join('')||'<p class="g" style="padding:20px 10px">'+(K.length?'Nichts gefunden.':'Noch kein Kunde drin.')+'</p>';};
 const uhr=()=>{const u=$('#uhr');if(u){const s=Math.floor((Date.now()-S.t0)/1000);u.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}};
@@ -310,7 +312,7 @@ document.addEventListener('input',e=>{const t=e.target,x=k(S.id),D=t.dataset||{}
  else if(D.ed){const y=k(S.vid),w=D.ed.split('.');let o=y.profil;while(w.length>1)o=o[w.shift()];o[w[0]]=t.textContent.trim();spaeter(y,'profil',()=>({profil:sauber(y.profil)}));}
  else if(t.id==='such'){S.such=t.value;kliste();}
  else if(t.id==='suche'){clearTimeout(trt);trt=setTimeout(()=>treffer(t.value.trim()),300);}});
-document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.ed)setTimeout(()=>{if(S.v==='vor'&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.ed)&&$('#fe').hidden){const s=$('.stan');if(s){const y=k(S.vid);s.querySelector('b').textContent=pruef(y).filter(a=>a.ok).length+' von 10';}}},50);});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.ed)setTimeout(()=>{if(S.v==='vor'&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.ed)&&$('#fe').hidden){const s=$('.stan');if(s){const y=k(S.vid);if($('#goo'))$('#goo').innerHTML=goo(y);s.querySelector('b').textContent=pruef(y).filter(a=>a.ok).length+' von 10';}}},50);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(seite)kvZu();else zu();}});
 
 /* Alle 30 Sekunden schauen, ob ein Kunde seinen Link geöffnet oder geantwortet hat */
