@@ -1,280 +1,200 @@
 {
  "datum": "2026-12-30",
  "liste_vollstaendig": true,
- "liste_geladen": 6687,
- "liste_total": 6687,
- "bei_uns_vorher": 5516,
+ "liste_geladen": 6686,
+ "liste_total": 6686,
+ "bei_uns_vorher": 5566,
  "nicht_aufgenommen": {
-  "zu_weit_weg": 1312,
+  "zu_weit_weg": 1319,
   "ohne_text": 4,
   "ohne_adresse_oder_kreis": 21,
-  "doppelt": 227
+  "doppelt": 9
  },
  "nachfragen_fehler": 0,
  "tot": {
-  "weg": 225,
+  "weg": 9,
   "abgesagt": 0,
   "ausserhalb": 0,
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 4976,
-  "neu": 102,
-  "ausgeblendet": 225
+  "aufgefrischt": 5047,
+  "neu": 241,
+  "ausgeblendet": 9
  },
  "nicht_gespeichert": [],
  "ausgeblendet_beispiele": [
   {
-   "id": "7492798938270988150",
-   "titel": "Wir und der Krieg",
-   "datum": "2026-12-31"
+   "id": "7505450961919298861",
+   "titel": "Orchester-Lunchkonzert mit Tugan Sokhiev",
+   "datum": "2027-02-03"
   },
   {
-   "id": "7492798938350679928",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-01"
+   "id": "7505450962883988788",
+   "titel": "Orchester-Lunchkonzert mit Paavo Järvi",
+   "datum": "2027-03-17"
   },
   {
-   "id": "7492798938392622970",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-02"
+   "id": "7505450963018206517",
+   "titel": "tonhalleLATE – classic meets electronic",
+   "datum": "2027-03-17"
   },
   {
-   "id": "7492798938434566012",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-03"
+   "id": "7505450963416665400",
+   "titel": "Schulkonzert: Das magische Tor",
+   "datum": "2027-04-04"
   },
   {
-   "id": "7492798938476509054",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-05"
+   "id": "7505450963823512891",
+   "titel": "Kosmos Kammermusik: Quatuor Ébène",
+   "datum": "2027-05-06"
   },
   {
-   "id": "7492798938518452096",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-07"
+   "id": "7505450964079365437",
+   "titel": "Paavo Järvi mit Beethovens Missa Solemnis",
+   "datum": "2027-05-21"
   },
   {
-   "id": "7492798938560395138",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-08"
+   "id": "7505450964339412287",
+   "titel": "Schulkonzert: Silberbüx – Mit Knall und Tätsch",
+   "datum": "2027-05-30"
   },
   {
-   "id": "7492798938602338180",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7492798938644281222",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-10"
-  },
-  {
-   "id": "7492798938686224264",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-12"
-  },
-  {
-   "id": "7492798938728167306",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-14"
-  },
-  {
-   "id": "7492798938770110348",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-15"
-  },
-  {
-   "id": "7492798938812053390",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-16"
-  },
-  {
-   "id": "7492798938853996432",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-17"
-  },
-  {
-   "id": "7492799910254797374",
-   "titel": "Ideen Schweiz",
-   "datum": "2026-12-31"
-  },
-  {
-   "id": "7492799910296740418",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-01"
-  },
-  {
-   "id": "7492799910338683460",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-02"
-  },
-  {
-   "id": "7492799910376432198",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-03"
-  },
-  {
-   "id": "7492799910418375240",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-05"
-  },
-  {
-   "id": "7492799910464512586",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-06"
-  },
-  {
-   "id": "7492799910506455628",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-07"
-  },
-  {
-   "id": "7492799910548398690",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-08"
-  },
-  {
-   "id": "7492799910590341732",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7492799910628090470",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-10"
-  },
-  {
-   "id": "7492799910674227816",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-12"
-  }
- ],
- "neu_beispiele": [
-  {
-   "id": "7543657729329492833",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2026-12-30"
-  },
-  {
-   "id": "7543703649089805054",
-   "titel": "Manga trifft Fussball – Werde zum Mangaka*!",
-   "datum": "2026-12-30"
-  },
-  {
-   "id": "7543703966967724114",
-   "titel": "Manga trifft Fussball – Werde zum Mangaka*!",
-   "datum": "2026-12-30"
-  },
-  {
-   "id": "7543657729417573219",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2026-12-31"
-  },
-  {
-   "id": "7543700971282548562",
-   "titel": "Silvester 2026/2027 im Hungry Duck Zürich",
-   "datum": "2026-12-31"
-  },
-  {
-   "id": "7543657729501459301",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2027-01-01"
-  },
-  {
-   "id": "7543613382714257397",
-   "titel": "Mike Ständer Band",
-   "datum": "2027-01-01"
-  },
-  {
-   "id": "7543657729589539702",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2027-01-02"
-  },
-  {
-   "id": "7543657729719563128",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2027-01-03"
-  },
-  {
-   "id": "7543657729820226426",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2027-01-04"
-  },
-  {
-   "id": "7543667911530936858",
-   "titel": "Open Week: Gratis Tanzklassen für Frauen in Zürich",
-   "datum": "2027-01-04"
-  },
-  {
-   "id": "7543657729925084042",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2027-01-05"
-  },
-  {
-   "id": "7543657730017358831",
-   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
-   "datum": "2027-01-06"
-  },
-  {
-   "id": "7543720125217653383",
-   "titel": "Tempo Meets at Kunsthaus Zürich",
-   "datum": "2027-01-07"
-  },
-  {
-   "id": "7543653607041669290",
-   "titel": "GARTEN-STRAUSS GEDRUCKT",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7543630828460357466",
-   "titel": "New Moon Singing Circle",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7543727038928043071",
-   "titel": "OPEN TO CLOSE: KAYYAK",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7543631654490741733",
-   "titel": "aftercare",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7543673598075994190",
-   "titel": "Matcha & Manifest with Jamilah Joseph",
-   "datum": "2027-01-10"
-  },
-  {
-   "id": "7543589387436601969",
-   "titel": "Geschichte Schweiz - Frauen im Fokus",
-   "datum": "2027-01-10"
-  },
-  {
-   "id": "7543664679727402733",
-   "titel": "Dance course for women: belly dance for beginners",
-   "datum": "2027-01-11"
-  },
-  {
-   "id": "7543649618430589081",
-   "titel": "Life Drawing (Aktzeichnen) in Zürich, Kreiss 4",
-   "datum": "2027-01-12"
-  },
-  {
-   "id": "7543660355395839238",
-   "titel": "Tanzkurs für Frauen: Bauchtanz für Anfängerinnen",
-   "datum": "2027-01-13"
+   "id": "7539610671656237159",
+   "titel": "Face Workout Match & Mochi",
+   "datum": "2027-02-27"
   },
   {
    "id": "7543775493444637787",
    "titel": "PALAIS 54: MS HYDE  CJRO",
    "datum": "2027-01-15"
+  }
+ ],
+ "neu_beispiele": [
+  {
+   "id": "7543594858578971437",
+   "titel": "Wir und der Krieg",
+   "datum": "2026-12-31"
   },
   {
-   "id": "7543773707589706469",
-   "titel": "Soli-party",
-   "datum": "2027-01-15"
+   "id": "7543948342067259740",
+   "titel": "Happy New Flux mit LNC – Silvesterparty in Zürich",
+   "datum": "2026-12-31"
+  },
+  {
+   "id": "7543996357784124644",
+   "titel": "SILVESTER 2027",
+   "datum": "2026-12-31"
+  },
+  {
+   "id": "7543594858696412543",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-01"
+  },
+  {
+   "id": "7543596259241677173",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "7543595383491936780",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "7543594858776104320",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "7543596259367506554",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-03"
+  },
+  {
+   "id": "7543595383592600337",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-03"
+  },
+  {
+   "id": "7543594858851601793",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-03"
+  },
+  {
+   "id": "7543596259459781588",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-05"
+  },
+  {
+   "id": "7543595383722624354",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-05"
+  },
+  {
+   "id": "7543594858931293570",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-05"
+  },
+  {
+   "id": "7543596259573028044",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-06"
+  },
+  {
+   "id": "7543595383793927523",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-06"
+  },
+  {
+   "id": "7543594858998402435",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-06"
+  },
+  {
+   "id": "7543948488125449221",
+   "titel": "Single Rundlauf",
+   "datum": "2027-01-06"
+  },
+  {
+   "id": "7543596259686274253",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-07"
+  },
+  {
+   "id": "7543595383856842084",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-07"
+  },
+  {
+   "id": "7543594859065511300",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-07"
+  },
+  {
+   "id": "7543596259765966030",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-08"
+  },
+  {
+   "id": "7543595383919756645",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-08"
+  },
+  {
+   "id": "7543594859132620165",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-08"
+  },
+  {
+   "id": "7543596259837269199",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-01-09"
+  },
+  {
+   "id": "7543595383982671206",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-09"
   }
  ]
 }
