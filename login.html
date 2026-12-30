@@ -1,226 +1,119 @@
 <!DOCTYPE html>
-<!-- SP_LOGIN_CLEAN v1 (18.12.2026): Apple/Google-«BALD» entfernt -->
+<!-- SP_LOGIN v3 (30.12.2026): Das Formular ist ein Zettel am Brett. Neue Leute sehen zuerst «Mitmache», wer schon da war, sieht «Anmelden». -->
 <html lang="de-CH">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anmelden oder registrieren | Stadtpuls</title>
+<title>Mitmachen oder anmelden | Stadtpuls</title>
   <meta name="robots" content="noindex,follow">
-<meta name="description" content="Bei Stadtpuls anmelden oder gratis registrieren.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,900;1,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Bei Stadtpuls gratis mitmachen oder anmelden.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#04040a;color:#e8e4d9;font-family:'DM Mono',monospace;cursor:none;overflow-x:hidden}
-#dot{position:fixed;width:8px;height:8px;background:#ff2d00;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
-#ring{position:fixed;width:30px;height:30px;border:1px solid rgba(255,45,0,0.55);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .07s,top .07s}
-@media(hover:none){#dot,#ring{display:none}body{cursor:auto}}
-
-.scan{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,45,0,0.012) 3px,rgba(255,45,0,0.012) 4px);pointer-events:none;z-index:3}
-.gridl{position:fixed;inset:0;background-image:linear-gradient(rgba(255,45,0,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,0,0.035) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;z-index:2}
-.cn{position:fixed;width:20px;height:20px;border-color:rgba(255,45,0,0.4);border-style:solid;z-index:20;pointer-events:none}
-.tl{top:12px;left:12px;border-width:2px 0 0 2px}
-.tr{top:12px;right:12px;border-width:2px 2px 0 0}
-.bl{bottom:12px;left:12px;border-width:0 0 2px 2px}
-.br{bottom:12px;right:12px;border-width:0 2px 2px 0}
-
-.nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:15px 24px;border-bottom:1px solid rgba(255,45,0,0.12);background:rgba(4,4,10,0.93);backdrop-filter:blur(12px)}
-.logo{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;letter-spacing:4px;font-size:20px;display:flex;align-items:center;gap:8px;color:#e8e4d9;text-decoration:none}
-.ldot{width:7px;height:7px;border-radius:50%;background:#ff2d00;animation:blink 2s infinite}
-@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(255,45,0,0.6)}50%{box-shadow:0 0 0 7px transparent}}
-.nav-back{font-size:9px;letter-spacing:2px;color:rgba(232,228,217,0.3);text-decoration:none;text-transform:uppercase;transition:color .2s}
-.nav-back:hover{color:#ff2d00}
-
-.page{padding-top:57px;min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
-
-/* AMBIENT GLOW BLOBS */
-.glow{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:1;opacity:.35}
-.glow1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,45,0,0.5),transparent 70%);top:-150px;right:-150px;animation:drift1 14s ease-in-out infinite}
-.glow2{width:420px;height:420px;background:radial-gradient(circle,rgba(200,255,0,0.35),transparent 70%);bottom:-120px;left:-120px;animation:drift2 18s ease-in-out infinite}
-@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
-@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
-
-.bgtxt{position:fixed;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:160px;color:rgba(255,45,0,0.028);top:50%;transform:translateY(-50%);white-space:nowrap;text-transform:uppercase;letter-spacing:-6px;animation:zbg 20s linear infinite;pointer-events:none;z-index:1}
-@keyframes zbg{from{left:5%}to{left:-200%}}
-
-.wrap{width:100%;max-width:440px;padding:32px 24px;position:relative;z-index:5}
-
-/* GLASS CARD */
-.card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,45,0,0.14);border-radius:14px;padding:30px 26px;backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.04);position:relative;overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,45,0,0.5),transparent)}
-
-.tabs{display:flex;border:1px solid rgba(255,45,0,0.18);border-radius:8px;overflow:hidden;margin-bottom:26px;position:relative;background:rgba(0,0,0,0.3)}
-.tab{flex:1;padding:13px;font-size:9px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;text-align:center;color:rgba(232,228,217,0.28);transition:all .3s cubic-bezier(.16,1,.3,1);background:transparent;border:none;font-family:'DM Mono',monospace;position:relative;z-index:2}
-.tab.red-on{background:#ff2d00;color:#04040a;font-weight:500;box-shadow:0 0 20px rgba(255,45,0,0.4)}
-.tab.volt-on{background:#c8ff00;color:#04040a;font-weight:500;box-shadow:0 0 20px rgba(200,255,0,0.3)}
-
-.form{display:none}
-.form.on{display:block;animation:fadeup .45s cubic-bezier(.16,1,.3,1)}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-.eye{font-size:8px;letter-spacing:5px;color:#ff2d00;margin-bottom:5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
-.eye::before{content:'';width:4px;height:4px;background:#ff2d00;border-radius:50%;animation:blink 2s infinite}
-.BH{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:54px;line-height:.86;text-transform:uppercase;color:#e8e4d9;margin-bottom:8px}
-.BH .r{color:#ff2d00}.BH .v{color:#c8ff00}
-.stxt{font-size:10px;color:rgba(232,228,217,0.32);margin-bottom:22px;letter-spacing:.3px}
-
-.inp-wrap{position:relative;margin-bottom:9px}
-.inp{width:100%;background:rgba(255,255,255,0.02);border:1px solid rgba(255,45,0,0.16);border-radius:8px;color:#e8e4d9;padding:15px 16px;font-family:'DM Mono',monospace;font-size:13px;outline:none;transition:all .25s;-webkit-appearance:none}
-.inp:focus{border-color:#ff2d00;background:rgba(255,45,0,0.07);box-shadow:0 0 0 3px rgba(255,45,0,0.1),0 4px 20px rgba(255,45,0,0.15)}
-.inp::placeholder{color:rgba(232,228,217,0.16)}
-.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
-.inp-row .inp-wrap{margin:0}
-
-.BTN{width:100%;border:none;border-radius:8px;padding:17px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;letter-spacing:3px;cursor:pointer;text-transform:uppercase;margin-top:10px;transition:all .22s;position:relative;overflow:hidden}
-.BTN.red{background:linear-gradient(135deg,#ff2d00,#e02800);color:#fff;box-shadow:0 8px 28px rgba(255,45,0,0.32)}
-.BTN.red:hover{box-shadow:0 12px 44px rgba(255,45,0,0.55);transform:translateY(-2px)}
-.BTN.volt{background:linear-gradient(135deg,#c8ff00,#a8e000);color:#04040a;box-shadow:0 8px 28px rgba(200,255,0,0.2)}
-.BTN.volt:hover{box-shadow:0 12px 44px rgba(200,255,0,0.4);transform:translateY(-2px)}
-.BTN:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
-.BTN:active{transform:translateY(0) scale(.98)}
-
-.divr{display:flex;align-items:center;gap:12px;margin:18px 0}
-.dl{flex:1;height:1px;background:rgba(255,45,0,0.12)}
-.dt{font-size:8px;letter-spacing:3px;color:rgba(232,228,217,0.2)}
-.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sb{padding:13px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:rgba(232,228,217,0.45);font-size:10px;cursor:pointer;text-align:center;background:rgba(255,255,255,0.015);font-family:'DM Mono',monospace;transition:all .22s;letter-spacing:1px}
-.sb:hover{border-color:rgba(255,255,255,0.25);color:#e8e4d9;background:rgba(255,255,255,0.04);transform:translateY(-1px)}
-.sb.soon{cursor:default;opacity:.45;position:relative}
-.sb.soon:hover{border-color:rgba(255,255,255,0.08);color:rgba(232,228,217,0.45);background:rgba(255,255,255,0.015);transform:none}
-.soon-badge{display:inline-block;margin-left:8px;padding:1px 6px;border-radius:6px;background:rgba(200,255,0,0.12);color:#c8ff00;font-size:8px;letter-spacing:1px;vertical-align:middle}
-.micro{font-size:8px;color:rgba(232,228,217,0.15);text-align:center;margin-top:14px;letter-spacing:1px;line-height:1.9}
-.micro a{color:rgba(255,45,0,0.55);text-decoration:none}
-.micro a:hover{color:#ff2d00}
-
-.msg{padding:11px 14px;border-radius:6px;font-size:9.5px;letter-spacing:1px;margin-bottom:10px;display:none;text-transform:uppercase;animation:msgIn .3s}
-@keyframes msgIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.msg.err{background:rgba(255,45,0,0.1);border:1px solid rgba(255,45,0,0.3);color:#ff6b4a;display:flex;align-items:center;gap:8px}
-.msg.err::before{content:'⚠';font-size:11px}
-.msg.ok{background:rgba(200,255,0,0.07);border:1px solid rgba(200,255,0,0.25);color:#c8ff00;display:flex;align-items:center;gap:8px}
-.msg.ok::before{content:'✓';font-size:11px}
-
-.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,0.25);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.pw-toggle{position:relative}
-.pw-toggle .inp{padding-right:44px}
-.pw-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:rgba(232,228,217,0.25);font-size:13px;transition:color .2s;background:none;border:none}
-.pw-eye:hover{color:rgba(232,228,217,0.7)}
-
-.strength{display:flex;gap:3px;margin-top:2px;margin-bottom:9px;padding:0 2px}
-.s-seg{flex:1;height:2.5px;background:rgba(255,255,255,0.06);border-radius:2px;transition:all .35s}
-.s-seg.weak{background:#ff2d00;box-shadow:0 0 6px rgba(255,45,0,0.5)}
-.s-seg.mid{background:#ffd700;box-shadow:0 0 6px rgba(255,215,0,0.4)}
-.s-seg.strong{background:#c8ff00;box-shadow:0 0 6px rgba(200,255,0,0.5)}
-
-.forgot{font-size:8px;color:rgba(255,45,0,0.45);cursor:pointer;text-align:center;display:block;margin-top:12px;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
-.forgot:hover{color:#ff2d00}
-
-/* Trust badges */
-.trust{display:flex;justify-content:center;gap:18px;margin-top:20px}
-.trust-item{display:flex;align-items:center;gap:5px;font-size:7px;letter-spacing:1.5px;color:rgba(232,228,217,0.2);text-transform:uppercase}
-.trust-item span{color:rgba(200,255,0,0.5)}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:#04040a repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 14px);color:#e8e4d9;font:400 16px/1.55 'DM Mono',monospace;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #00e0ff;outline-offset:3px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc(50vw - 570px));height:68px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font:italic 900 24px/1 'Barlow Condensed',Impact,sans-serif;text-decoration:none;color:#fff}
+.ldot{width:10px;height:10px;border-radius:50%;background:#ff2d00}
+.nav-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#cfcabd;text-underline-offset:4px}.nav-back:hover{color:#fff}
+.buehne{max-width:1140px;margin:0 auto;padding:34px 0 70px;display:grid;grid-template-columns:minmax(0,1fr) 450px;gap:70px;align-items:center}
+.links h2{font:italic 900 clamp(64px,8.2vw,108px)/.88 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;color:#fff}
+.brett{display:flex;flex-wrap:wrap;gap:16px 10px;margin-top:40px;max-width:590px}
+.zz{position:relative;flex:0 0 calc(20% - 8px);padding:16px 8px 10px;background:var(--p);color:#0b0a10;text-align:center;transform:rotate(var(--r));box-shadow:0 14px 30px #00000099}.zz:nth-child(6){margin-left:10%}
+.zz::before,.zettel::before{content:'';position:absolute;left:50%;top:-9px;width:46px;height:17px;margin-left:-23px;background:#ffffff70;transform:rotate(-2deg)}
+.zz svg{display:block;width:100%;height:62px;fill:none;stroke:#0b0a10;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.zz .f{fill:#ffe600}.zz .b{fill:#0b0a10}
+.zz b{display:block;margin-top:8px;font:italic 900 22px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.zettel{--p:#c8ff00;position:relative;background:var(--p);color:#0b0a10;padding:40px 34px 24px;box-shadow:0 30px 80px #000000b3;transform:rotate(1.2deg);transition:background-color .35s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+.zettel::before{width:120px;height:32px;margin-left:-60px;top:-15px}
+.zettel[data-v=lf]{--p:#00e0ff;transform:rotate(-1.2deg)}.zettel[data-v=ff]{--p:#ff8fd0;transform:rotate(1deg)}.zettel[data-v=nf]{--p:#b79bff;transform:rotate(-1deg)}
+.zettel:focus-within{transform:none}
+.form{display:none}.form.on{display:block}
+h1{font:italic 900 66px/.88 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.sub{margin:12px 0 20px;font-size:15px}
+.feld{margin-bottom:14px}.feld label{display:block;margin-bottom:6px;font-size:15px;font-weight:500}.feld label span{font-weight:400}
+.box{position:relative}.box input{width:100%;height:54px;padding:0 14px;border:2px solid #0b0a10;border-radius:0;background:#ffffffd9;color:#0b0a10;font:400 17px/1 'DM Mono',monospace;-webkit-appearance:none;appearance:none}
+.box input:focus{outline:none;background:#fff;box-shadow:5px 5px 0 #0b0a10}
+.box input:-webkit-autofill{-webkit-text-fill-color:#0b0a10;box-shadow:0 0 0 60px #fff inset}
+.box .auge{position:absolute;right:2px;top:2px;height:50px;padding:0 12px;font-size:14px;text-decoration:underline;text-underline-offset:3px}.box:has(.auge) input{padding-right:104px}
+.los{display:block;width:100%;min-height:62px;margin-top:20px;background:#0b0a10;color:var(--p);font:italic 900 30px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;transition:transform .15s,color .35s}.los:hover{transform:translateY(-2px)}.los:active{transform:none}.los:disabled{opacity:.6;transform:none;cursor:default}
+.wechsel{margin-top:14px;padding-top:12px;border-top:2px dashed #0b0a1073;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.wechsel button{min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.klein{margin-top:14px;font-size:13px;line-height:1.5}
+.msg{display:none;margin:0 0 16px;padding:12px 14px;background:#0b0a10;color:#fff;font-size:15px;line-height:1.45}.msg.err,.msg.ok{display:block}.msg.err{border-left:6px solid #ff2d00}.msg.ok{border-left:6px solid #c8ff00}
+.post p{margin-top:14px}.post b{overflow-wrap:anywhere}
+@media(max-width:1180px){.nav{padding:0 24px}.buehne{padding:24px 24px 60px;grid-template-columns:minmax(0,1fr) 430px;gap:44px}.zz b{font-size:20px}}
+@media(max-width:900px){.buehne{display:block;max-width:500px;padding:4px 20px 50px}.links h2{font-size:clamp(38px,11.6vw,58px)}.links h2 br{display:none}
+ .brett{gap:8px 6px;margin:20px 0 0;max-width:none}.zz{flex-basis:calc(20% - 5px);padding:9px 6px;box-shadow:none}.zz svg{height:38px}.zz b,.zz::before{display:none}
+ .zettel{padding:30px 22px 18px;margin-top:-4px;transform:none!important}h1{font-size:54px}.zettel::before{display:none}.los{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1B1HL5W61"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-R1B1HL5W61');
-</script>
 </head>
 <body>
-<div id="dot"></div><div id="ring"></div>
-<div class="scan"></div><div class="gridl"></div>
-<div class="glow glow1"></div><div class="glow glow2"></div>
-<div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
-<div class="bgtxt">ZÜRICH·ZÜRICH·ZÜRICH·ZÜRICH·ZÜRICH·ZÜRICH·</div>
-
 <div class="nav">
-  <a href="/" class="logo"><div class="ldot"></div>STADTPULS</a>
-  <a href="/" class="nav-back">← ZURÜCK</a>
+  <a href="/" class="logo"><span class="ldot"></span>STADTPULS</a>
+  <a href="/" class="nav-back">Zur Startseite</a>
 </div>
+<main class="buehne">
+  <div class="links"><h2>Ganz Züri<br> uf eim<br> Bildschirm</h2><div class="brett" aria-hidden="true"><div class="zz" style="--p:#ff4a22;--r:-4deg"><svg viewBox="0 0 64 64"><path class="f" d="M10 28h44v20c0 5-4 8-8 8H18c-4 0-8-3-8-8z"/><path d="M4 34h6M54 34h6M8 28h48M24 20c-4-5 4-7 0-13M40 20c-4-5 4-7 0-13"/></svg><b>Gastro</b></div><div class="zz" style="--p:#b79bff;--r:3deg"><svg viewBox="0 0 64 64"><path d="M23 48V12l28-6v36"/><path d="M23 22l28-6"/><ellipse class="f" cx="15" cy="49" rx="9" ry="7"/><ellipse class="f" cx="43" cy="43" rx="9" ry="7"/></svg><b>Events</b></div><div class="zz" style="--p:#00e0ff;--r:-2deg"><svg viewBox="0 0 64 64"><path class="f" d="M9 12h46L32 36z"/><path d="M32 36v20M20 57h24M40 20L52 4"/><circle class="b" cx="28" cy="20" r="4"/></svg><b>Nachtlebe</b></div><div class="zz" style="--p:#ff8fd0;--r:4deg"><svg viewBox="0 0 64 64"><path class="f" d="M6 14h52v42H6z"/><path d="M13 21h38v28H13zM22 14l10-9 10 9M14 47l11-14 8 9 6-6 11 11"/><circle class="b" cx="42" cy="28" r="3"/></svg><b>Kultur</b></div><div class="zz" style="--p:#c8ff00;--r:-3deg"><svg viewBox="0 0 64 64"><path class="f" d="M9 22h46l4 35H5z"/><path d="M21 28V16c0-14 22-14 22 0v12"/></svg><b>Shopping</b></div><div class="zz" style="--p:#ff8fd0;--r:3deg"><svg viewBox="0 0 64 64"><path class="f" d="M10 17h9v30h-9zM45 17h9v30h-9z"/><path d="M19 32h26M4 25v14M60 25v14"/></svg><b>Sport</b></div><div class="zz" style="--p:#efe9d8;--r:-3deg"><svg viewBox="0 0 64 64"><path class="f" d="M6 10h40v44H12c-4 0-6-2-6-6z"/><path d="M46 22h12v26c0 4-2 6-6 6s-6-2-6-6M14 34h24M14 43h24"/><path class="b" d="M14 18h24v8H14z"/></svg><b>News</b></div><div class="zz" style="--p:#ff4a22;--r:2deg"><svg viewBox="0 0 64 64"><circle cx="16" cy="43" r="12"/><circle cx="48" cy="43" r="12"/><path d="M16 43l9-20h16l7 20M25 23l7 20h-16M41 23l-9 20M21 18h8M38 16h7v5"/><circle class="f" cx="32" cy="43" r="4"/></svg><b>Tuuschi</b></div><div class="zz" style="--p:#b79bff;--r:-4deg"><svg viewBox="0 0 64 64"><path class="f" d="M12 28v28h40V28L32 9z"/><path d="M4 33L32 7l28 26"/><path class="b" d="M26 38h12v18H26z"/></svg><b>Wohnig</b></div></div></div>
+  <div class="zettel" id="zettel" data-v="rf">
 
-<div class="page">
-  <div class="wrap">
-    <div class="card">
-      <div class="tabs">
-        <button class="tab red-on" id="t0" onclick="swTab(0)">ANMELDEN</button>
-        <button class="tab" id="t1" onclick="swTab(1)">REGISTRIEREN</button>
-      </div>
+    <form class="form on" id="rf" novalidate onsubmit="event.preventDefault();doRegister()">
+      <h1>Mitmache</h1>
+      <p class="sub">Ein Konto für alles: Lokale und Events merken, News schreiben, tauschen. Gratis.</p>
+      <div id="r-msg" class="msg" role="alert"></div>
+      <div class="feld"><label for="r-nick">Dein Name <span>(so sehen dich andere)</span></label><div class="box"><input id="r-nick" name="nickname" type="text" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="nickname" oninput="checkNick(this)"></div></div><div class="feld"><label for="r-email">E-Mail</label><div class="box"><input id="r-email" name="username" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></div></div><div class="feld"><label for="r-pw">Passwort <span>(mindestens 8 Zeichen)</span></label><div class="box"><input id="r-pw" name="new-password" type="password" autocomplete="new-password"><button class="auge" type="button" onclick="togglePw('r-pw',this)" aria-label="Passwort zeigen">Zeigen</button></div></div>
+      <button class="los" id="r-btn" type="submit">Konto erstellen</button>
+      <p class="klein">Damit akzeptierst du die <a href="/agb.html">AGB</a> und die <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+      <div class="wechsel">Schon ein Konto? <button type="button" onclick="swTab(0)">Anmelden</button></div>
+    </form>
 
-      <!-- LOGIN FORM -->
-      <form class="form on" id="lf" novalidate onsubmit="event.preventDefault();doLogin()">
-        <div class="eye">ZÜRI-ACCOUNT</div>
-        <div class="BH">WILLKUMME<br><span class="r">ZURÜCK.</span></div>
-        <div class="stxt">Dein Stadtpuls-Konto</div>
-        <div id="l-msg" class="msg"></div>
-        <div class="inp-wrap"><input class="inp" id="l-email" name="username" placeholder="E-Mail" aria-label="E-Mail" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"/></div>
-        <div class="pw-toggle">
-          <input class="inp" id="l-pw" name="password" placeholder="Passwort" aria-label="Passwort" type="password" autocomplete="current-password"/>
-          <button class="pw-eye" onclick="togglePw('l-pw',this)" type="button">👁</button>
-        </div>
-        <button class="BTN red" id="l-btn" type="submit">ANMELDEN →</button>
-        <span class="forgot" onclick="showForgot()">PASSWORT VERGESSEN?</span>
-      </form>
+    <form class="form" id="lf" novalidate onsubmit="event.preventDefault();doLogin()">
+      <h1>Willkomme zrugg</h1>
+      <p class="sub">Ganz Züri wartet schon auf dich.</p>
+      <div id="l-msg" class="msg" role="alert"></div>
+      <div class="feld"><label for="l-email">E-Mail</label><div class="box"><input id="l-email" name="username" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></div></div><div class="feld"><label for="l-pw">Passwort</label><div class="box"><input id="l-pw" name="password" type="password" autocomplete="current-password"><button class="auge" type="button" onclick="togglePw('l-pw',this)" aria-label="Passwort zeigen">Zeigen</button></div></div>
+      <button class="los" id="l-btn" type="submit">Anmelden</button>
+      <div class="wechsel">Noch kein Konto? <button type="button" onclick="swTab(1)">Gratis mitmachen</button><button type="button" onclick="showForgot()">Passwort vergessen</button></div>
+    </form>
 
-      <!-- PASSWORT-VERGESSE VIEW (nur E-Mail!) -->
-      <form class="form" id="ff" novalidate onsubmit="event.preventDefault();doForgot()">
-        <div class="eye">KEI STRESS</div>
-        <div class="BH">PASSWORT<br><span class="r">VERGESSEN?</span></div>
-        <div class="stxt">Gib deine E-Mail an, wir schicken dir einen Link zum Zurücksetzen.</div>
-        <div id="f-msg" class="msg"></div>
-        <div class="inp-wrap"><input class="inp" id="f-email" name="email" placeholder="E-Mail" aria-label="E-Mail" type="email" autocomplete="username"/></div>
-        <button class="BTN red" id="f-btn" type="submit">LINK SCHICKEN →</button>
-        <span class="forgot" onclick="backToLogin()">← ZURÜCK ZUR ANMELDUNG</span>
-      </form>
+    <form class="form" id="ff" novalidate onsubmit="event.preventDefault();doForgot()">
+      <h1>Kei Stress</h1>
+      <p class="sub">Gib deine E-Mail an. Wir schicken dir einen Link für ein neues Passwort.</p>
+      <div id="f-msg" class="msg" role="alert"></div>
+      <div class="feld"><label for="f-email">E-Mail</label><div class="box"><input id="f-email" name="username" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></div></div>
+      <button class="los" id="f-btn" type="submit">Link schicken</button>
+      <div class="wechsel"><button type="button" onclick="backToLogin()">Zurück zur Anmeldung</button></div>
+    </form>
 
-      <!-- NÖIS-PASSWORT VIEW (nach Mail-Klick, automatisch) -->
-      <form class="form" id="nf" novalidate onsubmit="event.preventDefault();doNewPw()">
-        <div class="eye">FASCHT GSCHAFFT</div>
-        <div class="BH">NEUES<br><span class="r">PASSWORT.</span></div>
-        <div class="stxt">Wähle ein neues Passwort für dein Konto.</div>
-        <div id="n-msg" class="msg"></div>
-        <div class="pw-toggle">
-          <input class="inp" id="n-pw" name="new-password" placeholder="Neues Passwort (mind. 6 Zeichen)" type="password" autocomplete="new-password"/>
-          <button class="pw-eye" onclick="togglePw('n-pw',this)" type="button">👁</button>
-        </div>
-        <button class="BTN red" id="n-btn" type="submit">PASSWORT SPEICHERN →</button>
-      </form>
+    <form class="form" id="nf" novalidate onsubmit="event.preventDefault();doNewPw()">
+      <h1>Neus Passwort</h1>
+      <p class="sub">Wähle ein neues Passwort für dein Konto.</p>
+      <div id="n-msg" class="msg" role="alert"></div>
+      <div class="feld"><label for="n-pw">Neues Passwort <span>(mindestens 8 Zeichen)</span></label><div class="box"><input id="n-pw" name="new-password" type="password" autocomplete="new-password"><button class="auge" type="button" onclick="togglePw('n-pw',this)" aria-label="Passwort zeigen">Zeigen</button></div></div>
+      <button class="los" id="n-btn" type="submit">Passwort speichern</button>
+    </form>
 
-      <!-- REGISTER FORM -->
-      <form class="form" id="rf" novalidate onsubmit="event.preventDefault();doRegister()">
-        <div class="eye">NEU IN ZÜRI?</div>
-        <div class="BH">MITMACHE<br><span class="v">IN ZÜRI.</span></div>
-        <div class="stxt">Gratis und in 2 Minuten erledigt.</div>
-        <div id="r-msg" class="msg"></div>
-        <div class="inp-row">
-          <div class="inp-wrap"><input class="inp" id="r-nick" name="nickname" placeholder="@deinname" aria-label="Dein Name auf Stadtpuls" autocapitalize="none" spellcheck="false" autocomplete="nickname" oninput="checkNick(this)"/></div>
-          <div class="inp-wrap"><input class="inp" id="r-email" name="username" placeholder="E-Mail" aria-label="E-Mail" type="email" autocomplete="username"/></div>
-        </div>
-        <div class="pw-toggle">
-          <input class="inp" id="r-pw" name="new-password" placeholder="Passwort — mind. 8 Zeichen" type="password" autocomplete="new-password" oninput="checkStrength(this)"/>
-          <button class="pw-eye" onclick="togglePw('r-pw',this)" type="button">👁</button>
-        </div>
-        <div class="strength">
-          <div class="s-seg" id="ss0"></div><div class="s-seg" id="ss1"></div>
-          <div class="s-seg" id="ss2"></div><div class="s-seg" id="ss3"></div>
-        </div>
-        <button class="BTN volt" id="r-btn" type="submit">KONTO ERSTELLEN →</button>
-        <div class="micro">Mit der Registrierung akzeptierst du die <a href="/agb.html">AGB</a> und die <a href="/datenschutz.html">Datenschutzerklärung</a></div>
-      </form>
-
-      <div class="trust">
-        <div class="trust-item"><span>●</span> GRATIS FÜR IMMER</div>
-        <div class="trust-item"><span>●</span> KEIN SPAM</div>
-      </div>
+    <div class="form post" id="mf" tabindex="-1">
+      <h1>Lueg i dis Postfach</h1>
+      <p>Wir haben dir eine E-Mail geschickt: <b id="m-an"></b></p>
+      <p>Tippe dort auf den Knopf, dann bist du dabei.</p>
+      <p>Nichts da? Schau im Spam-Ordner nach.</p>
+      <div class="wechsel" style="margin-top:22px">Falsche Adresse? <button type="button" onclick="nochmals()">Nochmals eingeben</button></div>
     </div>
-  </div>
-</div>
 
+  </div>
+</main>
+<script>
+/* Welche Seite des Zettels? Neue Leute: Mitmachen. Wer auf diesem Gerät schon angemeldet war oder über «Anmelden» kommt: Anmelden. */
+function allForms(on){['lf','rf','ff','nf','mf'].forEach(function(i){document.getElementById(i).classList.toggle('on',i===on);});document.getElementById('zettel').setAttribute('data-v',on);}
+function merkDa(){try{localStorage.setItem('sp_war_da','1');}catch(e){}}
+function warDa(){try{return !!(localStorage.getItem('sp_war_da')||localStorage.getItem('sp_tausch_name'));}catch(e){return false;}}
+function startSeite(){var h=location.hash;if(h==='#anmelden')allForms('lf');else if(h==='#registrieren')allForms('rf');else if(/type=recovery/.test(h))allForms('nf');else allForms(warDa()?'lf':'rf');}
+startSeite();window.addEventListener('hashchange',startSeite);
+</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
 const SU = 'https://pnynkzrqnfoshojqfqxn.supabase.co';
 const SK = 'sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
 const sb = createClient(SU, SK);
@@ -228,60 +121,47 @@ const sb = createClient(SU, SK);
 const NEXT=(function(){try{const n=new URLSearchParams(location.search).get('next')||sessionStorage.getItem('sp_next')||'';if(/^\/(?!\/)[\w\-./?=&%]*$/.test(n)){sessionStorage.setItem('sp_next',n);return n;}}catch(e){}return 'dashboard.html';})();
 const goNext=()=>{try{sessionStorage.removeItem('sp_next');}catch(e){}window.location.href=NEXT;};
 
-const dot=document.getElementById('dot'),ring=document.getElementById('ring');
-document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
-
-window.swTab = function(n){
-  document.getElementById('t0').className='tab'+(n===0?' red-on':'');
-  document.getElementById('t1').className='tab'+(n===1?' volt-on':'');
-  document.getElementById('lf').classList.toggle('on',n===0);
-  document.getElementById('rf').classList.toggle('on',n===1);
+window.swTab=function(n){
+  const von=document.getElementById(n?'l-email':'r-email').value,ziel=document.getElementById(n?'r-email':'l-email');if(von&&!ziel.value)ziel.value=von;
+  allForms(n?'rf':'lf');document.getElementById(n?'r-nick':'l-email').focus({preventScroll:true});
 };
-
+/* Meldungen von Supabase in klarem Deutsch */
+const klar=e=>{const m=String(e&&e.message||'');
+  if(/rate limit|too many|security purposes/i.test(m))return 'Das waren viele Versuche. Warte bitte eine Minute und probier es nochmals.';
+  if(/valid.*email|email.*invalid/i.test(m))return 'Diese E-Mail-Adresse stimmt nicht ganz. Schau nochmals hin.';
+  if(/different from the old/i.test(m))return 'Nimm bitte ein anderes Passwort als vorher.';
+  if(/expired|session missing/i.test(m))return 'Der Link ist abgelaufen. Fordere bitte einen neuen an.';
+  if(/fetch|network|load failed/i.test(m))return 'Keine Verbindung. Probier es bitte nochmals.';
+  return 'Das hat nicht geklappt. Probier es bitte nochmals.';};
 function showMsg(id,type,txt){
   const el=document.getElementById(id);
   el.className='msg '+type;
   el.textContent=txt;
 }
 
-window.togglePw = function(id,btn){
-  const inp=document.getElementById(id);
-  inp.type=inp.type==='password'?'text':'password';
-  btn.style.opacity=inp.type==='text'?'0.8':'0.25';
+window.togglePw=function(id,btn){
+  const i=document.getElementById(id),auf=i.type==='password';i.type=auf?'text':'password';
+  btn.textContent=auf?'Verbergen':'Zeigen';btn.setAttribute('aria-label',auf?'Passwort verbergen':'Passwort zeigen');
 };
-
-window.checkStrength = function(inp){
-  const v=inp.value;
-  ['ss0','ss1','ss2','ss3'].forEach(id=>{document.getElementById(id).className='s-seg';});
-  if(v.length===0)return;
-  let score=0;
-  if(v.length>=8)score++;
-  if(/[A-Z]/.test(v))score++;
-  if(/[0-9]/.test(v))score++;
-  if(/[^A-Za-z0-9]/.test(v))score++;
-  const cls=['weak','weak','mid','strong'];
-  for(let i=0;i<score;i++) document.getElementById('ss'+i).className='s-seg '+cls[score-1];
-};
-
 window.checkNick = function(inp){
-  inp.value=inp.value.replace(/[^a-z0-9_]/gi,'').toLowerCase();
+  inp.value=inp.value.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9_]/g,'');
 };
 
 // LOGIN
 window.doLogin = async function(){
   const email=document.getElementById('l-email').value.trim();
   const pw=document.getElementById('l-pw').value;
-  if(!email||!pw){showMsg('l-msg','err','E-MAIL UND PASSWORT PFLICHTIG');return;}
+  if(!email||!pw){showMsg('l-msg','err','Gib deine E-Mail und dein Passwort ein.');return;}
   const btn=document.getElementById('l-btn');
   btn.disabled=true;
-  btn.innerHTML='<span class="spin"></span>ANMELDEN...';
+  btn.textContent='Einen Moment …';
   const {error}=await sb.auth.signInWithPassword({email,password:pw});
   if(error){
-    showMsg('l-msg','err',error.message.includes('Invalid')?'FALSCHES PASSWORT ODER E-MAIL':error.message);
-    btn.disabled=false;btn.textContent='ANMELDEN →';
+    showMsg('l-msg','err',error.message.includes('Invalid')?'E-Mail oder Passwort stimmt nicht.':/confirm/i.test(error.message)?'Du musst zuerst deine E-Mail bestätigen. Der Link liegt in deinem Postfach, vielleicht im Spam.':klar(error));
+    btn.disabled=false;btn.textContent='Anmelden';
   }else{
-    showMsg('l-msg','ok','WILLKOMMEN ZURÜCK! DU WIRST WEITERGELEITET...');
-    setTimeout(goNext,1100);
+    merkDa();btn.textContent='Hoi!';
+    setTimeout(goNext,500);
   }
 };
 
@@ -290,13 +170,13 @@ window.doRegister = async function(){
   const nickname=document.getElementById('r-nick').value.trim().replace('@','');
   const email=document.getElementById('r-email').value.trim();
   const pw=document.getElementById('r-pw').value;
-  if(!nickname||!email||!pw){showMsg('r-msg','err','ALLE FELDER SIND PFLICHT');return;}
-  if(pw.length<8){showMsg('r-msg','err','PASSWORT MIND. 8 ZEICHEN');return;}
-  if(nickname.length<3){showMsg('r-msg','err','NICKNAME MIND. 3 ZEICHEN');return;}
+  if(!nickname||!email||!pw){showMsg('r-msg','err','Füll bitte alle drei Felder aus.');return;}
+  if(pw.length<8){showMsg('r-msg','err','Das Passwort braucht mindestens 8 Zeichen.');return;}
+  if(nickname.length<3){showMsg('r-msg','err','Dein Name braucht mindestens 3 Zeichen.');return;}
 
   const btn=document.getElementById('r-btn');
   btn.disabled=true;
-  btn.innerHTML='<span class="spin"></span>ACCOUNT WIRD ERSTELLT...';
+  btn.textContent='Einen Moment …';
 
   const {data,error}=await sb.auth.signUp({
     email,password:pw,
@@ -307,15 +187,15 @@ window.doRegister = async function(){
   });
 
   if(error){
-    showMsg('r-msg','err',error.message.includes('already')?'E-MAIL BEREITS REGISTRIERT':/database error|sp_email_gesperrt/i.test(error.message)?'MIT DIESER E-MAIL GEHT ES NICHT. FRAGEN? R@BYRAIMONDO.COM':error.message);
-    btn.disabled=false;btn.textContent='KONTO ERSTELLEN →';
+    showMsg('r-msg','err',error.message.includes('already')?'Mit dieser E-Mail gibt es schon ein Konto. Tippe unten auf «Anmelden».':/database error|sp_email_gesperrt/i.test(error.message)?'Mit dieser E-Mail geht es nicht. Fragen? r@byraimondo.com':klar(error));
+    btn.disabled=false;btn.textContent='Konto erstellen';
     return;
   }
 
   // Supabase verschleiert Doppel-Registrierige: user kommt zurück, aber ohni identities
   if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
-    showMsg('r-msg','err','E-MAIL BEREITS REGISTRIERT, bitte anmelden');
-    btn.disabled=false;btn.textContent='KONTO ERSTELLEN →';
+    showMsg('r-msg','err','Mit dieser E-Mail gibt es schon ein Konto. Tippe unten auf «Anmelden».');
+    btn.disabled=false;btn.textContent='Konto erstellen';
     return;
   }
 
@@ -323,47 +203,43 @@ window.doRegister = async function(){
 
   if(data.session){
     // E-Mail-Bestätigung isch us -> direkt is Onboarding
-    showMsg('r-msg','ok','ACCOUNT ERSTELLT! AB ZUM ONBOARDING...');
-    setTimeout(()=>window.location.href='onboarding.html',1100);
+    merkDa();btn.textContent='Willkomme!';
+    setTimeout(()=>window.location.href='onboarding.html',500);
   }else{
     // E-Mail-Bestätigung isch aa -> zerscht Mail bestätige (Link füehrt is Onboarding)
-    btn.textContent='✉ E-MAIL VERSCHICKT';
-    showMsg('r-msg','ok','FAST GESCHAFFT! ÖFFNE DEIN POSTFACH UND BESTÄTIGE DEINE E-MAIL.');
+    merkDa();btn.disabled=false;btn.textContent='Konto erstellen';document.getElementById('m-an').textContent=email;
+    allForms('mf');document.getElementById('mf').focus({preventScroll:true});window.scrollTo(0,0);
   }
 };
 
-function allForms(on){
-  ['lf','rf','ff','nf'].forEach(id=>document.getElementById(id).classList.toggle('on',id===on));
-  document.querySelector('.tabs').style.display=(on==='lf'||on==='rf')?'':'none';
-}
+window.nochmals=function(){allForms('rf');document.getElementById('r-email').focus();};
 window.showForgot = function(){
   document.getElementById('f-email').value=document.getElementById('l-email').value.trim();
   allForms('ff');
 };
-window.backToLogin = function(){ allForms('lf'); swTab(0); };
+window.backToLogin = function(){ allForms('lf'); };
 
 window.doForgot = async function(){
   const email=document.getElementById('f-email').value.trim();
-  if(!email){showMsg('f-msg','err','GIB DEINE E-MAIL AN');return;}
-  const btn=document.getElementById('f-btn');btn.disabled=true;btn.textContent='WIRD GESCHICKT...';
+  if(!email){showMsg('f-msg','err','Gib deine E-Mail an.');return;}
+  const btn=document.getElementById('f-btn');btn.disabled=true;btn.textContent='Einen Moment …';
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/login.html'});
   btn.disabled=false;
-  if(error){btn.textContent='LINK SCHICKEN →';showMsg('f-msg','err',error.message);}
-  else{btn.textContent='✉ E-MAIL VERSCHICKT';showMsg('f-msg','ok','DIE E-MAIL IST UNTERWEGS. Öffne dein Postfach und klicke auf den roten Knopf.');}
+  if(error){btn.textContent='Link schicken';showMsg('f-msg','err',klar(error));}
+  else{btn.textContent='Nochmals schicken';showMsg('f-msg','ok','Die E-Mail ist unterwegs. Öffne dein Postfach und tippe auf den Knopf. Nichts da? Schau im Spam-Ordner nach.');}
 };
 
 // Nach em Mail-Klick: Supabase setzt d Session (type=recovery) -> nöis Passwort abfrage
 window.doNewPw = async function(){
   const pw=document.getElementById('n-pw').value;
-  if(!pw||pw.length<6){showMsg('n-msg','err','MIN. 6 ZEICHE');return;}
-  const btn=document.getElementById('n-btn');btn.disabled=true;btn.textContent='SPEICHERN...';
+  if(!pw||pw.length<8){showMsg('n-msg','err','Das Passwort braucht mindestens 8 Zeichen.');return;}
+  const btn=document.getElementById('n-btn');btn.disabled=true;btn.textContent='Einen Moment …';
   const {error}=await sb.auth.updateUser({password:pw});
-  if(error){btn.disabled=false;btn.textContent='PASSWORT SPEICHERN →';showMsg('n-msg','err',error.message);return;}
-  showMsg('n-msg','ok','PASSWORT GSETZT! AB IS DASHBOARD...');
+  if(error){btn.disabled=false;btn.textContent='Passwort speichern';showMsg('n-msg','err',klar(error));return;}
+  merkDa();showMsg('n-msg','ok','Gespeichert. Du wirst angemeldet.');
   setTimeout(goNext,1000);
 };
 sb.auth.onAuthStateChange((event)=>{ if(event==='PASSWORD_RECOVERY') allForms('nf'); });
-if(window.location.hash.includes('type=recovery')) allForms('nf');
 
 window.doApple = async function(){
   await sb.auth.signInWithOAuth({provider:'apple',options:{redirectTo:window.location.origin+'/dashboard.html'}});
@@ -372,16 +248,16 @@ window.doGoogle = async function(){
   await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/dashboard.html'}});
 };
 
-/* SP_LOGIN_FOKUS v1 (30.12.2026): zuerst die E-Mail, dann das Passwort. Springt der Browser beim Laden von selbst ins leere Passwortfeld, geht es zurück zur E-Mail. Tippt der User selber etwas an, greifen wir nicht ein. */
+/* SP_LOGIN_FOKUS v2: Der Cursor steht im ersten Feld. Springt der Browser beim Laden von selbst ins leere Passwortfeld, geht es zurück. Tippt der User selber etwas an, greifen wir nicht ein. */
 (function(){
-  const m=document.getElementById('l-email'),p=document.getElementById('l-pw'),lf=document.getElementById('lf');let selber=false;
+  const g=i=>document.getElementById(i),erstes=()=>g('lf').classList.contains('on')?g('l-email'):g('rf').classList.contains('on')?g('r-nick'):null;let selber=false;
   ['pointerdown','keydown','touchstart'].forEach(t=>document.addEventListener(t,()=>{selber=true;},{capture:true,once:true}));
-  const hin=()=>{if(!selber&&lf.classList.contains('on')&&!m.value&&!p.value)m.focus({preventScroll:true});};
-  if(document.activeElement===p||matchMedia('(any-hover:hover)').matches)hin();
-  p.addEventListener('focus',()=>setTimeout(hin,0));
+  const hin=()=>{const e=erstes();if(!selber&&e&&!e.value&&!g('l-pw').value&&!g('r-pw').value)e.focus({preventScroll:true});},pw=['l-pw','r-pw'].map(g);
+  if(pw.includes(document.activeElement)||matchMedia('(any-hover:hover)').matches)hin();
+  pw.forEach(p=>p.addEventListener('focus',()=>setTimeout(hin,0)));
 })();
 const {data:{session}}=await sb.auth.getSession();
-if(session && !window.location.hash.includes('type=recovery')) goNext();
+if(session && !window.location.hash.includes('type=recovery')){merkDa();goNext();}
 </script>
 </body>
 </html>

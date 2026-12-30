@@ -343,6 +343,9 @@ def process(path, rel):
                           '<meta property="og:image" content="https://depuls.ch/og-wohnungstausch.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:alt" content="Wohnungstausch Zürich: anonym und gratis">', 1)
     s = clean_footer(s)
     s = grosse_fusszeile(s, rel)
+    # SP_LOGIN v3 (30.12.2026): «Anmelden» öffnet die Anmeldung, «Mitmache» das neue Konto
+    s = s.replace('<a href="/login.html">Anmelden</a>', '<a href="/login.html#anmelden">Anmelden</a>')
+    s = s.replace('href="/login.html?next=/tuuschi.html">Anmelden', 'href="/login.html?next=/tuuschi.html#anmelden">Anmelden')
     s = fix_links(s)
     i = s.lower().rfind("</body>")
     s = s[:i] + overlay(rel) + "\n" + s[i:]
