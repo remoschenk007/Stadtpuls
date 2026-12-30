@@ -1,6 +1,6 @@
 /* SP_SPONSOR v1 (24.12.2026) — Aafrag-Chnöpf (Pro: 1, Sponsor: alli) + Sponsor-Blöck
    Date chömed us locations.sponsor (jsonb), alli Felder freiwillig:
-   { "aktuell":{"art","titel","zeilen":[],"bis":"JJJJ-MM-TT","bild"},
+   { "aktuell":{"rubrik","art","titel","zeilen":[],"bis":"JJJJ-MM-TT","bild"},
      "knoepfe":[{"t","typ"}], "angebote":[{"t","s","cta","typ"}],
      "satz","satz_name","satz_rolle", "zeitleiste":[{"jahr","t"}], "instagram" }
    Profil-Vorlage rüefed: spS.hero / top / bottom / info */
@@ -74,7 +74,7 @@ window.spS={
   hero:function(l,kat){if(!pro(l))return '';var b=buttons(l,kat);return b.length?'<div class="sps-a">'+b.join('')+'</div>':'';},
   top:function(l,kat){if(!spo(l))return '';var d=D(l),h='',a=d.aktuell;
     if(a&&a.titel&&!(a.bis&&String(a.bis)<heute())){var u=img(a.bild),p=String(a.bis||'').split('-');
-      h+=sec(T[kat]||'Aktuell','<div class="sps-n'+(u?'':' ni')+'">'+(u?'<div class="sps-ni" style="background-image:url(\''+E(u)+'\')"></div>':'')+'<div class="sps-nt">'
+      h+=sec(a.rubrik?E(a.rubrik):T[kat]||'Aktuell','<div class="sps-n'+(u?'':' ni')+'">'+(u?'<div class="sps-ni" style="background-image:url(\''+E(u)+'\')"></div>':'')+'<div class="sps-nt">'
         +(a.art?'<div class="sps-k">'+E(a.art)+'</div>':'')+'<div class="sps-h">'+E(a.titel)+'</div>'
         +(A(a.zeilen).length?'<ul>'+A(a.zeilen).slice(0,8).map(function(z){return '<li>'+E(z)+'</li>';}).join('')+'</ul>':'')
         +(p.length===3?'<span class="sps-e">Bis '+(+p[2])+'. '+MO[p[1]-1]+'</span>':'')+'</div></div>');}
