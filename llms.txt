@@ -12,6 +12,7 @@
 
 ## Kernseiten
 - https://depuls.ch/ : Startseite — was heute läuft, Partner pro Kreis, Kategorien, Quartier-News
+- https://depuls.ch/?q=pizza+kreis+4 : Suche «Was suechsch?» — durchsucht alle Lokale, Läden und Events; versteht Wörter, Kreise und Quartiere (z. B. ?q=jazz, ?q=sushi+seefeld, ?q=vintage). Zeigt die Treffer als Liste oder auf einer gezeichneten Karte der 12 Kreise, passend zur Tageszeit, mit Zufallsvorschlag «Überrasch mi» (nie bezahlt). Die Suche läuft im Browser; für Programme ohne JavaScript sind die Kategorie- und Kreis-Seiten unten die richtige Quelle
 - https://depuls.ch/events.html : Events heute und die nächsten 7 Tage; Filter nach Tag, Tageszeit, Kategorie, Kreis, gratis; Events merken und als Kalender-Datei (.ics) exportieren
 - https://depuls.ch/events/konzerte/ : Konzerte und Live-Musik in Zürich — alle kommenden Termine mit Datum, Ort und Kreis
 - https://depuls.ch/events/party/ : Partys und Clubnächte in Zürich — alle kommenden Termine mit Datum, Ort und Kreis
