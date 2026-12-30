@@ -980,7 +980,7 @@ function propose(id,ring){
   if(!ME)return needLogin('Damit dir die Person antworten kann, brauchst du ein Stadtpuls-Konto.','?id='+id);
   const l=ALL.find(x=>x.id===id),o=N.find(x=>x.id===id);if(!l||!o)return;
   const drei=ring&&ring.length===2?ring:null,opts=MINE.filter(m=>m.status==='live'&&!m.verschaenke);
-  const nm=localStorage.getItem('sp_tausch_name')||(ME.user_metadata&&ME.user_metadata.nickname)||'',p=PC[farbe(o)];
+  const nm=meinName(),p=PC[farbe(o)];
   const mt=MATCH.list.find(x=>x.o.id===id);let g=drei?(opts.find(m=>m.titel===S.h.t)||{}).id||'':mt?mt.m.id:'',eig=g?opts.find(m=>m.id===g)?.titel||'':S.touched||drei?S.h.t:'',frei=false;
   const text=()=>l.verschaenke?'Hoi '+l.name+', ist «'+l.titel+'» noch zu haben? Ich würde es gern abholen.':drei?'Hoi '+drei[0].n+' und '+drei[1].n+', ich glaube, wir drei haben einen Tausch: Ich gebe '+drei[0].n+' «'+(eig||'…')+'», '+drei[0].n+' gibt '+drei[1].n+' «'+drei[0].h.t+'» und ich bekomme «'+drei[1].h.t+'». Seid ihr dabei?':'Hoi '+l.name+', ich hätte gern «'+l.titel+'». Dafür gebe ich dir «'+(eig||'…')+'». Passt das für dich?';
   md('<div class="md-b"><div class="g-lbl">'+(l.verschaenke?'Anfrage an ':'Vorschlag an ')+esc(drei?drei[0].n+' und '+drei[1].n:l.name)+'</div><div class="md-n">'+(drei?'Euer 3er-Ring':'Din Vorschlag')+'</div><div class="tz-nz"><div class="tz-vor"><div class="tz-p" style="--p:'+p+';--a:'+AC[p]+'"><div class="tz-zb" style="--h:104px"><span class="tz-zt"><span>'+esc(l.name)+'</span><span>Kreis '+l.kreis+'</span></span>'+dr(o.h)+'<span class="tz-c">'+esc(l.titel)+'</span></div></div></div><div>'
@@ -998,7 +998,7 @@ async function sendProposal(ids,g){
   if($('p-gi')&&darf($('p-gi').value+' '))return err(darf($('p-gi').value+' '));
   if(msg.length<5||msg.includes('«…»'))return err('Schreib ein paar Worte dazu.');
   if(name.length<2)return err('Bitte gib deinen Namen an (mind. 2 Zeichen).');
-  $('p-go').disabled=true;localStorage.setItem('sp_tausch_name',name);let erste=null,fehler=null;
+  $('p-go').disabled=true;merkName(name);let erste=null,fehler=null;
   for(const id of ids){const r=await sb.from('tausch_anfrage').insert({inserat_id:id,gegen_inserat_id:g||null,von_name:name}).select().single();
     if(r.error){fehler=fehler||r.error;continue;}
     const n=await sb.from('tausch_nachricht').insert({anfrage_id:r.data.id,text:msg});if(n.error)fehler=fehler||n.error;erste=erste||r.data.id;
@@ -1008,6 +1008,9 @@ async function sendProposal(ids,g){
 }
 
 /* ── MIS TUUSCHE ── */
+/* SP_NAME v1: Der Name gehört zum Konto, nicht zum Gerät. Sonst schreibt die zweite Person am gleichen iPad unter dem Namen der ersten. */
+function meinName(){if(!ME)return '';let n='';try{n=localStorage.getItem('sp_tausch_name:'+ME.id)||'';}catch(e){}return n||(MINE[0]&&MINE[0].name)||(ME.user_metadata&&ME.user_metadata.nickname)||'';}
+function merkName(n){if(ME)try{localStorage.setItem('sp_tausch_name:'+ME.id,n);localStorage.removeItem('sp_tausch_name');}catch(e){}}
 function openMine(tab){
   if(!ME)return needLogin('Für deine Tausche brauchst du ein Konto.');
   tab=tab||'anf';
@@ -1048,7 +1051,7 @@ async function openThread(id){
   if(a.status==='offe'&&inn)act='<button class="btn v" onclick="setAnf(\''+id+'\',\'aagnoh\')">Annehmen</button><button class="btn ghost" onclick="setAnf(\''+id+'\',\'abglehnt\')">Ablehnen</button>';
   if(a.status==='aagnoh')act='<button class="btn v" onclick="setAnf(\''+id+'\',\'erledigt\')">Tausch erledigt ✓</button>';
   if(!inn&&['offe','aagnoh'].includes(a.status))act+='<button class="btn ghost" onclick="setAnf(\''+id+'\',\'zrugzoge\')">Zurückziehen</button>';
-  const sys={offe:inn?'Neue Anfrage: Nimm an oder lehne ab.':'Warte auf die Antwort von '+esc(other)+'.',aagnoh:'Angenommen! Macht einen Treffpunkt ab, z.B. '+MEET[i.kreis||1]+' im Kreis '+(i.kreis||1)+'.',erledigt:'Getauscht. Danke, dass du mitmachst!',abglehnt:'Abgelehnt.',zrugzoge:'Zurückgezogen.'}[a.status];
+  const sys={offe:inn?'Passt es? Dann nimm an. Dein Zettel ist danach reserviert.':msgs.some(m=>m.von_user!==ME.id)?esc(other)+' hat geantwortet, aber noch nicht angenommen.':'Warte auf die Antwort von '+esc(other)+'.',aagnoh:'Angenommen! Macht einen Treffpunkt ab, z.B. '+MEET[i.kreis||1]+' im Kreis '+(i.kreis||1)+'.',erledigt:'Getauscht. Danke, dass du mitmachst!',abglehnt:'Abgelehnt.',zrugzoge:'Zurückgezogen.'}[a.status];
   const open=['offe','aagnoh','erledigt'].includes(a.status);
   md('<div class="md-b"><div class="g-lbl"><a href="#" onclick="openMine();return false" style="color:inherit">← Meine Tausche</a> · '+STN[a.status]+'</div><div class="md-n" style="font-size:26px">'+esc(i.titel||'Angebot')+'</div>'
    +'<div class="md-t" style="font-size:11.5px;color:rgba(232,228,217,.6)">'+(inn?esc(a.von_name)+' möchte dein Angebot':'Du hast '+esc(other)+' angefragt')+(g?' · im Tausch gegen «'+esc(g.titel)+'»':'')+'</div>'
@@ -1074,7 +1077,7 @@ const BSP=['Ich tausche ein Fahrrad gegen einen Grill','Ich han zwei Stunden Zei
 /* vor = {h,w} vorausgefüllt · editId = eigenen Zettel bearbeiten */
 function openNew(vor,editId){
   const e=editId?MINE.find(m=>m.id===editId):null,alt=!e&&!vor?entwurf():null;
-  const nm=e?e.name:(alt&&alt.name)||localStorage.getItem('sp_tausch_name')||(ME&&ME.user_metadata&&ME.user_metadata.nickname)||'';
+  const nm=e?e.name:(alt&&alt.name)||meinName();
   Z={id:null,satz:'',h:'',w:'',m:'kat',kr:S.kreis||0,kat:null,bild:null,foto:null,text:'',zustand:null,hand:{}};
   if(e){const n=zettelVon(e,0);Z={...Z,id:e.id,h:e.titel,w:e.suche_text||(e.suche_kat?katN(e.suche_kat):''),m:e.verschaenke?'gift':(e.suche_kat||e.suche_text)?'kat':'offe',kr:+e.kreis,kat:e.kat,foto:n.h.f,text:e.beschrieb||'',zustand:e.zustand,url:okImg(e.bild_url)?e.bild_url:null,wAlt:e.suche_text||(e.suche_kat?katN(e.suche_kat):''),skAlt:e.suche_kat,bild:e.bild_url&&!n.h.f?n.h.b:null,hand:{h:1,w:1}};}
   else if(alt)Z={...Z,...alt};
@@ -1130,7 +1133,7 @@ async function saveNew(){
   if(!Z.kr)return err('In welchem Kreis möchtest du dich treffen? Tippe auf die Zahl.');
   if(name.length<2)return err('Bitte gib deinen Namen an (mind. 2 Zeichen).');
   if(!$('zok').checked)return err('Bitte setz noch das Häkchen bei den Regeln.');
-  localStorage.setItem('sp_tausch_name',name);
+  merkName(name);
   if(!ME){merke({...Z,name,ok:1,d:null});return needLogin('Dein Zettel ist gespeichert. Nach dem Anmelden hängst du ihn mit einem Tipp auf.','?neu=1');}
   const go=$('zg'),lbl=go.textContent;go.disabled=true;go.textContent='Wird aufgehängt …';
   let bild=Z.url||null;
