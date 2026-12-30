@@ -335,6 +335,12 @@ def process(path, rel):
     # Footer: alte Marktplatz-Link → Tuuschi, «Stories» → «Storys» (idempotent)
     s = re.sub(r'<a href="/?marktplatz\.html">Inserat schalte</a>', '<a href="/tuuschi.html">Tauschbörse Tuuschi</a>', s)
     s = s.replace('>News &amp; Stories</a>', '>News &amp; Storys</a>').replace('>News & Stories</a>', '>News & Storys</a>')
+    # SP_VORSCHAU v1 (30.12.2026): eigenes Bild, wenn man den Wohnungstausch per WhatsApp verschickt
+    if rel.replace("\\", "/").strip("./") == "wohnungstausch/index.html":
+        s = s.replace("https://depuls.ch/og-image.png", "https://depuls.ch/og-wohnungstausch.jpg")
+        if 'property="og:image:width"' not in s:
+            s = s.replace('<meta property="og:image" content="https://depuls.ch/og-wohnungstausch.jpg">',
+                          '<meta property="og:image" content="https://depuls.ch/og-wohnungstausch.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:alt" content="Wohnungstausch Zürich: anonym und gratis">', 1)
     s = clean_footer(s)
     s = grosse_fusszeile(s, rel)
     s = fix_links(s)
