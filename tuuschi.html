@@ -9,16 +9,16 @@
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tuuschi: Tauschbörse Zürich ohne Geld">
-<meta property="og:description" content="Sachen, Können und Zeit tauschen, ohne Geld und im eigenen Kreis.">
+<meta property="og:description" content="Sachen, Können und Zeit tauschen. Ohne Geld, gratis, auch wenn du ausserhalb der Stadt wohnst.">
 <meta property="og:url" content="https://depuls.ch/tuuschi.html">
 <meta property="og:site_name" content="Stadtpuls">
 <meta property="og:locale" content="de_CH">
-<meta property="og:image" content="https://depuls.ch/og-tuuschi.jpg">
+<meta property="og:image" content="https://depuls.ch/og-tuuschi-zettel.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Tuuschi – Tauschbörse Zürich: tuusche statt chaufe">
-<meta name="twitter:image" content="https://depuls.ch/og-tuuschi.jpg">
+<meta name="twitter:image" content="https://depuls.ch/og-tuuschi-zettel.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CH-ZH"><meta name="geo.placename" content="Zürich">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tuuschi — Tauschbörse Zürich","url":"https://depuls.ch/tuuschi.html","inLanguage":"de-CH","description":"Tauschmarkt für Zürich ohne Geld: Sachen, Fähigkeiten und Zeit tauschen, sortiert nach den 12 Stadtkreisen.","isPartOf":{"@type":"WebSite","name":"Stadtpuls","url":"https://depuls.ch"},"about":{"@type":"City","name":"Zürich"}}</script>
@@ -346,6 +346,7 @@ body.lock{overflow:hidden}
 .tz-hg{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr);gap:26px;align-items:center}.tz-hg>div{min-width:0}
 .tz-hero h1{font-size:clamp(42px,6vw,72px);line-height:.95}.tz-hero h1 span{color:#ff2d00;display:block}.tz-hero h1 em{color:#c8ff00;font-style:inherit}
 .tz-hero h2{font-weight:400;font-size:14px;line-height:1.6;color:#a9a59b;margin:12px 0 30px;max-width:480px}
+.tz-auss{font-size:14px;line-height:1.55;color:#e8e4d9;margin:-14px 0 30px;padding-left:12px;border-left:3px solid #c8ff00;max-width:480px}.tz-auss b{color:#c8ff00;font-weight:500}
 .tz-slots{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;max-width:540px}
 .tz-slot{width:100%;padding:18px 14px 14px;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}.tz-slot:first-child{--p:#00e0ff;--a:#ffffff;transform:rotate(-3deg)}.tz-slot:last-child{--p:#ff8fd0;--a:#ffe600;transform:rotate(3deg)}.tz-slot:hover{transform:rotate(0) scale(1.03)}
 .tz-slot .tz-m{font-size:21px}.tz-slot .tz-d{width:100%;height:112px;margin:8px 0}.tz-slot .tz-c{font-size:27px;min-height:52px}.tz-slot small{font-size:13px;text-decoration:underline;text-underline-offset:3px}.tz-slot .tz-foto{height:112px}
@@ -407,7 +408,8 @@ body.lock{overflow:hidden}
 <!-- SP_BRETT v1 · Tuuschi als Anschlagbrett 25.12.2026 -->
 <section class="tz-hero"><div class="tz-w tz-hg"><div>
   <h1 class="tz-c">Tuusche <em>statt</em> chaufe. <span>Kei Gäld. Nur Züri.</span></h1>
-  <h2>Sag, was du hast und was du möchtest: eine Sache, etwas, das du kannst, oder deine Zeit. Ihr tauscht direkt, eins gegen eins. Und wenn es zu zweit nicht passt, suchen wir zu dritt. Ohne Geld, im eigenen Kreis.</h2>
+  <h2>Sag, was du hast und was du möchtest: eine Sache, etwas, das du kannst, oder deine Zeit. Ihr tauscht direkt, eins gegen eins. Und wenn es zu zweit nicht passt, suchen wir zu dritt. Ohne Geld.</h2>
+  <p class="tz-auss"><b>Du wohnst nicht in der Stadt?</b> Mach trotzdem mit. Wähle einfach den Kreis, in dem du dich treffen möchtest.</p>
   <div class="tz-slots"><button class="tz-slot tz-p" id="sl-h" onclick="slotWahl('h')"></button><button class="tz-sw" id="sl-t" onclick="slotTausch()" aria-label="Vertauschen"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button><button class="tz-slot tz-p" id="sl-w" style="--p:#c8ff00;--a:#fff" onclick="slotWahl('w')"></button></div>
   <div class="tz-act"><button class="tz-bt" onclick="openNew()">Zettel schreiben</button><button class="tz-bt g" id="btn-mine" onclick="openMine()" hidden>Meine Tausche <em id="mine-n" hidden>0</em></button><a class="tz-bt g" id="btn-login" href="/login.html?next=/tuuschi.html">Anmelden</a><button class="tz-bt g" onclick="zumBrett()">Zum Brett ↓</button></div>
 </div><div>
@@ -474,10 +476,11 @@ a,button{cursor:pointer}
 <section class="sp-faq"><div class="sp-faq-eye">Fragen &amp; Antworten · TUUSCHI</div>
   <details><summary>Wie funktioniert Tuuschi?</summary><div>Du erfasst, was du anbietest (eine Sache, etwas, das du kannst, oder Zeit) und was du dafür gern hättest. Andere schicken dir einen Tauschvorschlag, ihr schreibt euch direkt auf Stadtpuls und trefft euch im Kreis. Kein Geld, keine Gebühr.</div></details>
   <details><summary>Was ist ein 3er-Ring?</summary><div>Manchmal passt es nicht direkt: Du willst ein Velo, die Besitzerin will aber keine Bücher. Tuuschi sucht darum auch Ringe über drei Leute: Du gibst A etwas, A gibt B etwas, B gibt dir etwas, und alle haben, was sie wollen.</div></details>
+  <details><summary>Ich wohne nicht in der Stadt Zürich. Kann ich mitmachen?</summary><div>Ja. Du wählst einfach den Kreis, in dem du dich treffen möchtest, zum Beispiel dort, wo du arbeitest oder oft bist. Wo du wohnst, spielt keine Rolle.</div></details>
   <details><summary>Ist das sicher?</summary><div>Jede Person braucht ein Stadtpuls-Konto, die Nachrichten laufen über Stadtpuls, keine Telefonnummer oder Adresse nötig. Trefft euch an einem öffentlichen Ort (wir schlagen pro Kreis einen vor). Angebote, die drei Mal gemeldet werden, verschwinden automatisch.</div></details>
   <details><summary>Was darf ich nicht tauschen?</summary><div>Geld, Waffen, Medikamente, Tiere, Alkohol, Tabak, illegale Sachen und Werbung. Für Wohnungen gibt es den separaten, anonymen <a href="/wohnungstausch/" style="color:inherit">Wohnungstausch</a>.</div></details>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie funktioniert Tuuschi, die Tauschbörse Zürich auf Stadtpuls?","acceptedAnswer":{"@type":"Answer","text":"Man erfasst, was man anbietet (Sache, Fähigkeit oder Zeit) und was man dafür möchte. Andere senden einen Tauschvorschlag, man schreibt sich direkt auf Stadtpuls und trifft sich im Kreis. Ohne Geld, ohne Gebühren."}},{"@type":"Question","name":"Was ist ein 3er-Ring?","acceptedAnswer":{"@type":"Answer","text":"Ein Tausch über drei Personen: A gibt B etwas, B gibt C etwas, C gibt A etwas — so findet jeder, was er sucht, auch wenn ein direkter Tausch nicht passt."}},{"@type":"Question","name":"Ist Tauschen auf Stadtpuls sicher?","acceptedAnswer":{"@type":"Answer","text":"Jede Person braucht ein Stadtpuls-Konto, Nachrichten laufen über die Plattform, Treffpunkte an öffentlichen Orten werden pro Kreis vorgeschlagen. Dreimal gemeldete Angebote werden automatisch versteckt."}},{"@type":"Question","name":"Was darf man nicht tauschen?","acceptedAnswer":{"@type":"Answer","text":"Geld, Waffen, Medikamente, Tiere, Alkohol, Tabak, illegale Gegenstände und Werbung."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie funktioniert Tuuschi, die Tauschbörse Zürich auf Stadtpuls?","acceptedAnswer":{"@type":"Answer","text":"Man erfasst, was man anbietet (Sache, Fähigkeit oder Zeit) und was man dafür möchte. Andere senden einen Tauschvorschlag, man schreibt sich direkt auf Stadtpuls und trifft sich im Kreis. Ohne Geld, ohne Gebühren."}},{"@type":"Question","name":"Was ist ein 3er-Ring?","acceptedAnswer":{"@type":"Answer","text":"Ein Tausch über drei Personen: A gibt B etwas, B gibt C etwas, C gibt A etwas — so findet jeder, was er sucht, auch wenn ein direkter Tausch nicht passt."}},{"@type":"Question","name":"Kann man mitmachen, wenn man nicht in der Stadt Zürich wohnt?","acceptedAnswer":{"@type":"Answer","text":"Ja. Man wählt einfach den Kreis, in dem man sich treffen möchte, zum Beispiel dort, wo man arbeitet oder oft ist. Der Wohnort spielt keine Rolle."}},{"@type":"Question","name":"Ist Tauschen auf Stadtpuls sicher?","acceptedAnswer":{"@type":"Answer","text":"Jede Person braucht ein Stadtpuls-Konto, Nachrichten laufen über die Plattform, Treffpunkte an öffentlichen Orten werden pro Kreis vorgeschlagen. Dreimal gemeldete Angebote werden automatisch versteckt."}},{"@type":"Question","name":"Was darf man nicht tauschen?","acceptedAnswer":{"@type":"Answer","text":"Geld, Waffen, Medikamente, Tiere, Alkohol, Tabak, illegale Gegenstände und Werbung."}}]}</script>
 
 <footer>
   <div class="fg">
@@ -896,7 +899,7 @@ const KP={1:[203,122],2:[178,186],3:[128,140],4:[158,104],5:[150,68],6:[222,74],
 function karte(){const kc={};liste(true).forEach(o=>kc[o.k]=(kc[o.k]||0)+1);
   $('map').innerHTML='<path d="M206 140C196 168 204 200 188 250h86c-4-40-28-78-44-104z" fill="#00e0ff" opacity=".17"/><path d="M212 138C196 104 176 88 150 86S84 62 0 40" fill="none" stroke="#00e0ff" stroke-width="5" opacity=".32"/>'
    +Object.keys(KP).map(k=>{const n=kc[k]||0,on=S.kreis==k;return '<g class="k" data-k="'+k+'" tabindex="0" role="button" aria-label="Kreis '+k+', '+KN[k]+', '+n+' Zettel" aria-pressed="'+on+'"><circle cx="'+KP[k][0]+'" cy="'+KP[k][1]+'" r="'+(19+Math.min(n,6)*2.4)+'" fill="'+(on?'#c8ff00':'#ff2d00')+'" opacity="'+(on?1:n?.95:.42)+'"/><text x="'+KP[k][0]+'" y="'+(KP[k][1]+7)+'" fill="#0b0a10">'+k+'</text></g>';}).join('')
-   +'<text x="404" y="240" style="text-anchor:end;font:13px \'DM Mono\',monospace" fill="#a9a59b">Tippe auf deinen Kreis</text>';}
+   +'<text x="404" y="240" style="text-anchor:end;font:13px \'DM Mono\',monospace" fill="#a9a59b">Tippe auf einen Kreis</text>';}
 function more(){shown+=PAGE;render(true);}
 function setArt(a){S.art=S.art===a?'all':a;render();}
 function setKreis(k){S.kreis=S.kreis===k?null:k;render();}
@@ -958,7 +961,7 @@ async function openItem(id){
    +'<div class="md-n">'+esc(l.titel)+'</div>'+(l.beschrieb?'<div class="md-t">'+esc(l.beschrieb)+'</div>':'')
    +(mt?'<div class="md-meet" style="border-color:rgba(200,255,0,.4);background:rgba(200,255,0,.07)"><b style="color:#c8ff00">'+(mt.t==='ring'?'3er-Ring':'Match')+':</b> '+(mt.t==='ring'?'Du gibst '+esc(mt.c.n)+' «'+esc(mt.m.h.t)+'», '+esc(mt.c.n)+' gibt '+esc(l.name)+' «'+esc(mt.c.h.t)+'» und du bekommst das hier.':'passt zu deinem Zettel «'+esc(mt.m.h.t)+'».')+'</div>':'')
    +'<div class="md-box"><div><i>'+esc(l.name)+' bietet</i>'+esc(l.titel)+'</div><div><i>Sucht dafür</i>'+sucht+'</div></div>'
-   +'<div class="md-meet">Kreis '+l.kreis+' · '+KN[l.kreis]+' · erfasst '+age(l.created_at)+'<br><b>Sicher tauschen:</b> Trefft euch an einem öffentlichen Ort, im Kreis '+l.kreis+' zum Beispiel <b>'+MEET[l.kreis]+'</b>. Schick keine Adresse. Geld gibt es hier keins: Verlangt jemand welches, melde den Zettel.</div>'
+   +'<div class="md-meet">Treffpunkt im Kreis '+l.kreis+' · '+KN[l.kreis]+' · erfasst '+age(l.created_at)+'<br><b>Sicher tauschen:</b> Trefft euch an einem öffentlichen Ort, im Kreis '+l.kreis+' zum Beispiel <b>'+MEET[l.kreis]+'</b>. Schick keine Adresse. Geld gibt es hier keins: Verlangt jemand welches, melde den Zettel.</div>'
    +'<div class="md-a">'+act+'<button class="btn ghost" onclick="share(\''+l.id+'\')">Teilen</button></div>'
    +(mine?'':'<div class="md-small"><button onclick="report(\''+l.id+'\')">Angebot melden</button></div>')+'</div>');
 }
@@ -1082,7 +1085,7 @@ function openNew(vor,editId){
    +'<p class="tz-warn" id="zw1" role="status" hidden></p><div class="tz-zf"><label>Ich han<input type="text" id="zh" maxlength="60" value="'+esc(Z.h)+'"></label><label>Ich wett<input type="text" id="zi" maxlength="80" value="'+esc(Z.w)+'"></label></div>'
    +'<div class="tz-bl" id="zm" style="margin-top:0"><button type="button" data-m="offe">Offen für Vorschläge</button><button type="button" data-m="gift">Ich verschenke es</button></div>'
    +'<div class="tz-s">Das Bild kommt von selbst. Nicht das richtige?</div><div class="tz-bl"><button type="button" id="zb1">Anderes Bild</button><label>Eigenes Foto<input type="file" accept="image/*" id="zfo"></label><button type="button" id="zb0" hidden>Foto weg</button></div><div class="tz-wahl" id="wahl" hidden></div>'
-   +'<div class="tz-s">In welchem Kreis?</div><div class="tz-kr" id="zk">'+Array.from({length:12},(_,i)=>'<button type="button" data-n="'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>'
+   +'<div class="tz-s"><span style="color:#e8e4d9">In welchem Kreis möchtest du dich treffen?</span><br>Du kannst auch ausserhalb der Stadt wohnen.</div><div class="tz-kr" id="zk">'+Array.from({length:12},(_,i)=>'<button type="button" data-n="'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>'
    +'<label for="zn">Dein Name <span class="tz-s">(Vorname oder Spitzname, steht auf dem Zettel)</span></label><input type="text" id="zn" maxlength="30" value="'+esc(nm)+'">'
    +'<label for="zt">Noch etwas dazu? <span class="tz-s">(freiwillig: Zustand, Grösse, wann du Zeit hast)</span></label><textarea id="zt" maxlength="600" style="min-height:60px">'+esc(Z.text)+'</textarea>'
    +'<div class="fm"><label>Kommt in dieses Fach<select id="zc">'+['sach','skill','ziit'].map(a=>'<optgroup label="'+ARTN[a]+'">'+Object.keys(KAT).filter(k=>KAT[k][0]===a).map(k=>'<option value="'+k+'">'+KAT[k][1]+'</option>').join('')+'</optgroup>').join('')+'</select></label></div>'
@@ -1123,7 +1126,7 @@ async function saveNew(){
   if(titel.length<3)return err('Schreib zuerst, was du hast.');
   if(Z.m==='kat'&&w.length<2)return err('Was hättest du gern dafür? Oder tippe auf «Offen für Vorschläge» oder «Ich verschenke es».');
   const no=darf(titel+' ')||(Z.m==='kat'?darf(w+' '):'')||nein(text);if(no){err(no);clearTimeout(Z.uhr);$('zw1').textContent=no;$('zw1').hidden=false;return;}
-  if(!Z.kr)return err('In welchem Kreis bist du? Tippe auf die Zahl.');
+  if(!Z.kr)return err('In welchem Kreis möchtest du dich treffen? Tippe auf die Zahl.');
   if(name.length<2)return err('Bitte gib deinen Namen an (mind. 2 Zeichen).');
   if(!$('zok').checked)return err('Bitte setz noch das Häkchen bei den Regeln.');
   localStorage.setItem('sp_tausch_name',name);
