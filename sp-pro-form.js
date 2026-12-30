@@ -252,3 +252,54 @@ window.spPro={
   isPro:function(){return S.pro;}
 };
 })();
+
+/* SP_DOPPELT v1 (30.12.2026) — /mitmache/: erkennt Lokale, die es auf Stadtpuls schon gibt.
+   Schaut beim Tippen auf Name und Adresse und führt zum bestehenden Profil, statt ein zweites anzulegen. */
+(function(){
+if(!document.getElementById('f-street')||!document.getElementById('f-name'))return;
+var SU='https://pnynkzrqnfoshojqfqxn.supabase.co/rest/v1/',SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
+var ALLE=null,LADT=null,NEIN={},ZEIGT=[],T=0;
+var KAT={gastro:'Essen & Trinken',nachtleben:'Nachtleben',shopping:'Shopping',kultur:'Kultur',wellness:'Beauty & Wellness',sport:'Sport',gewerbe:'Gewerbe & Service'};
+var ALLG=/^(restaurant|ristorante|cafe|kafi|bar|bistro|galerie|gallery|shop|store|laden|boutique|hotel|club|pizzeria|gmbh|ag|zurich|zuri|the|der|die|das|zum|zur|la|le|il|am|im|und|by)$/;
+function el(i){return document.getElementById(i);}
+function v(i){var e=el(i);return e?e.value.trim():'';}
+function E(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+function platt(s){return String(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/&|\+/g,' und ').replace(/['’`´]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+/* der eigentliche Name, ohne «Restaurant», «Café», «GmbH» … */
+function kern(s){var w=platt(s).split(' ').filter(function(x){return x&&!ALLG.test(x);});return w.join('');}
+function adr(s){return platt(String(s||'').replace(/str\.(?=\s|\d|$)/gi,'strasse')).replace(/strasse/g,'str').replace(/ /g,'');}
+function abst(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var d=p[0];p[0]=i;for(j=1;j<=b.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t;}}return p[b.length];}
+function lade(ab,L){
+  return fetch(SU+'locations?select=id,name,kategorie,adresse,plz,kreis,bild_url&aktiv=eq.true&order=id&limit=1000&offset='+ab,{headers:{apikey:SK,Authorization:'Bearer '+SK}})
+    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){L=L.concat(d);return d.length===1000?lade(ab+1000,L):L;});}
+function start(){if(LADT)return;LADT=lade(0,[]).then(function(L){ALLE=L.map(function(l){l.k=kern(l.name);l.p=platt(l.name).replace(/ /g,'');l.a=adr(l.adresse);return l;});zeig();}).catch(function(){LADT=null;});}
+function treffer(){
+  if(!ALLE)return [];var n=v('f-name'),k=kern(n),p=platt(n).replace(/ /g,''),a=v('f-street')&&v('f-nr')?adr(v('f-street')+' '+v('f-nr')):v('f-street')&&/\d/.test(v('f-street'))?adr(v('f-street')):'',plz=v('f-plz');
+  return ALLE.map(function(l){var s=0,ga=!!(a&&l.a&&a===l.a&&(plz.length!==4||!l.plz||String(l.plz)===plz));
+    if(p.length>2&&(p===l.p||(k&&k===l.k)))s=100;
+    else if(k.length>2&&l.k){var m=Math.min(k.length,l.k.length),d=m>4?abst(k,l.k):9;
+      if(d<=(m>8?2:1))s=80;else if(l.k.indexOf(k)===0||(m>3&&k.indexOf(l.k)===0))s=70;else if(m>4&&(l.k.indexOf(k)>0||k.indexOf(l.k)>0))s=50;}
+    return {l:l,s:s,ga:ga,w:s+(ga?60:0)};})
+    .filter(function(x){return x.w>=50;}).sort(function(x,y){return y.w-x.w||x.l.name.localeCompare(y.l.name,'de');}).slice(0,4);}
+var css=document.createElement('style');css.textContent='.dp{margin-top:12px;border:2px solid #c8ff00;border-radius:12px;padding:16px;background:#0b0f04}.dp[hidden]{display:none}.dp-h{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:25px;line-height:1.05;color:#c8ff00}.dp-s{margin:6px 0 13px;font-size:14px;line-height:1.55;color:#e8e4d9}'
++'.dp-l{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid #ffffff24}.dp-b{width:64px;height:64px;border-radius:9px;background:#1b1b24 center/cover}.dp-n{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:21px;line-height:1.05;color:#ffffff;overflow-wrap:anywhere}.dp-a{font-size:13px;line-height:1.5;color:#bdb9ae;margin-top:3px}'
++'.dp a,.dp button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:9px;font:500 14px/1.2 "DM Mono",monospace;text-decoration:none;cursor:pointer;text-align:center}.dp a{background:#c8ff00;color:#04040a}.dp button{width:100%;margin-top:12px;background:none;border:1px solid #ffffff4d;color:#e8e4d9}.dp button:hover{border-color:#ffffff}.dp a:focus-visible,.dp button:focus-visible{outline:2px solid #00e0ff;outline-offset:3px}'
++'@media(max-width:560px){.dp-l{grid-template-columns:52px minmax(0,1fr)}.dp-b{width:52px;height:52px}.dp-l a{grid-column:1/-1}}';document.head.appendChild(css);
+var B=document.createElement('div');B.className='dp';B.hidden=true;B.setAttribute('role','status');el('f-name').parentNode.insertBefore(B,el('f-name').nextSibling);
+function zeig(){
+  var L=treffer().filter(function(x){return !NEIN[x.l.id]||(x.s>=80&&x.ga);});ZEIGT=L;
+  if(!L.length){B.hidden=true;B.innerHTML='';return;}
+  var sicher=L[0].s>=80&&L[0].ga,nurA=L.every(function(x){return x.ga&&x.s<50;});
+  B.innerHTML='<div class="dp-h">'+(sicher?'Dein Lokal gibt es schon bei uns':nurA?'An dieser Adresse kennen wir schon jemanden':'Gibt es dein Lokal schon?')+'</div><p class="dp-s">'+(sicher?'Super, dann sparst du dir die Arbeit. Übernimm das Profil und passe es an.':'Ist deines dabei? Dann übernimm das Profil und passe es an, statt ein zweites anzulegen.')+'</p>'
+    +L.map(function(x){var l=x.l,u=/^https:\/\/[^\s"'()<>]+$/.test(l.bild_url||'')?l.bild_url:'';return '<div class="dp-l"><div class="dp-b"'+(u?' style="background-image:url(\''+E(u)+'\')"':'')+'></div><div><div class="dp-n">'+E(l.name)+'</div><div class="dp-a">'+E([KAT[l.kategorie]||'',l.kreis?'Kreis '+l.kreis:''].filter(Boolean).join(', '))+'<br>'+E([l.adresse,l.plz].filter(Boolean).join(', '))+'</div></div><a href="/mein-lokal/?id='+encodeURIComponent(l.id)+'">Das ist meins</a></div>';}).join('')
+    +(sicher?'':'<button type="button">Nein, mein Lokal ist ein anderes</button>');
+  B.hidden=false;var b=B.querySelector('button');if(b)b.onclick=function(){ZEIGT.forEach(function(x){NEIN[x.l.id]=1;});zeig();el('f-street').focus({preventScroll:true});};}
+['f-name','f-street','f-nr','f-plz'].forEach(function(i){var e=el(i);if(!e)return;e.addEventListener('focus',start);e.addEventListener('input',function(){start();clearTimeout(T);T=setTimeout(zeig,250);});});
+if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:3000});else setTimeout(start,1200);
+/* Vor dem Absenden nochmals prüfen */
+var alt=window.spPro&&spPro.check;
+if(window.spPro)spPro.check=function(){clearTimeout(T);zeig();var x=ZEIGT[0];
+  if(x&&(x.s>=80||x.ga)){setTimeout(function(){B.scrollIntoView({behavior:'smooth',block:'center'});},60);
+    return x.s>=80&&x.ga?'«'+x.l.name+'» gibt es an dieser Adresse schon auf Stadtpuls. Tippe oben auf «Das ist meins», dann kannst du das Profil übernehmen.':'Schau bitte kurz beim Namen: Vielleicht gibt es dein Lokal schon. Tippe auf «Das ist meins» oder auf «Nein, mein Lokal ist ein anderes».';}
+  return alt?alt.apply(spPro,arguments):'';};
+})();
