@@ -1,154 +1,280 @@
 {
- "datum": "2026-12-29",
+ "datum": "2026-12-30",
  "liste_vollstaendig": true,
- "liste_geladen": 6328,
- "liste_total": 6328,
- "bei_uns_vorher": 5484,
+ "liste_geladen": 6687,
+ "liste_total": 6687,
+ "bei_uns_vorher": 5516,
  "nicht_aufgenommen": {
-  "zu_weit_weg": 1001,
+  "zu_weit_weg": 1312,
   "ohne_text": 4,
   "ohne_adresse_oder_kreis": 21,
-  "doppelt": 8
+  "doppelt": 227
  },
  "nachfragen_fehler": 0,
  "tot": {
-  "weg": 0,
+  "weg": 225,
   "abgesagt": 0,
   "ausserhalb": 0,
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5217,
-  "neu": 32,
-  "ausgeblendet": 0
+  "aufgefrischt": 4976,
+  "neu": 102,
+  "ausgeblendet": 225
  },
  "nicht_gespeichert": [],
- "ausgeblendet_beispiele": [],
- "neu_beispiele": [
+ "ausgeblendet_beispiele": [
   {
-   "id": "7543441633812941600",
-   "titel": "New Year's RE:BACK",
+   "id": "7492798938270988150",
+   "titel": "Wir und der Krieg",
    "datum": "2026-12-31"
   },
   {
-   "id": "7543371645269878728",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-01-11"
+   "id": "7492798938350679928",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-01"
   },
   {
-   "id": "7543387231827835025",
-   "titel": "Ecstaticdance@Altstetten",
+   "id": "7492798938392622970",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "7492798938434566012",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-03"
+  },
+  {
+   "id": "7492798938476509054",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-05"
+  },
+  {
+   "id": "7492798938518452096",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-07"
+  },
+  {
+   "id": "7492798938560395138",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-08"
+  },
+  {
+   "id": "7492798938602338180",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-09"
+  },
+  {
+   "id": "7492798938644281222",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-10"
+  },
+  {
+   "id": "7492798938686224264",
+   "titel": "Wir und der Krieg",
    "datum": "2027-01-12"
   },
   {
-   "id": "7543420419841239247",
-   "titel": "Breathwork, Yoga Nidra & Sound Bath Zürich  Breathe&Nourish",
-   "datum": "2027-01-23"
+   "id": "7492798938728167306",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-14"
   },
   {
-   "id": "7543576827211577735",
-   "titel": "CASA AMIGOZ",
-   "datum": "2027-01-23"
+   "id": "7492798938770110348",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-15"
   },
   {
-   "id": "7543371737502629307",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-01-25"
+   "id": "7492798938812053390",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-16"
   },
   {
-   "id": "7541148993331456218",
-   "titel": "TV Veranda: Improtheater mit Fernbedienung",
-   "datum": "2027-01-30"
+   "id": "7492798938853996432",
+   "titel": "Wir und der Krieg",
+   "datum": "2027-01-17"
   },
   {
-   "id": "7543356774918679975",
-   "titel": "NOITE BRASILEIRA @ CARNAVAL EDITION",
-   "datum": "2027-01-30"
+   "id": "7492799910254797374",
+   "titel": "Ideen Schweiz",
+   "datum": "2026-12-31"
   },
   {
-   "id": "7543352821128655979",
-   "titel": "80s Forever",
-   "datum": "2027-02-06"
+   "id": "7492799910296740418",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-01"
   },
   {
-   "id": "7543549151138559613",
-   "titel": "The Long Game: Forma x OLYMPO",
-   "datum": "2027-02-21"
+   "id": "7492799910338683460",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-02"
   },
   {
-   "id": "7543371737578126780",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-02-22"
+   "id": "7492799910376432198",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-03"
   },
   {
-   "id": "7543371737645235645",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-03-08"
+   "id": "7492799910418375240",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-05"
   },
   {
-   "id": "7543371737716538814",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-03-22"
+   "id": "7492799910464512586",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-06"
   },
   {
-   "id": "7543371737783647679",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-04-12"
+   "id": "7492799910506455628",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-07"
   },
   {
-   "id": "7543385782565739687",
-   "titel": "Himmelweit",
-   "datum": "2027-05-05"
+   "id": "7492799910548398690",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-08"
   },
   {
-   "id": "7543371737854950848",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-05-24"
+   "id": "7492799910590341732",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-09"
   },
   {
-   "id": "7543371737980780232",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-06-14"
+   "id": "7492799910628090470",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-10"
   },
   {
-   "id": "7543371738119192527",
-   "titel": "TaKeTiNa in Zürich: Rhythm am HB",
-   "datum": "2027-06-28"
+   "id": "7492799910674227816",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-01-12"
+  }
+ ],
+ "neu_beispiele": [
+  {
+   "id": "7543657729329492833",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2026-12-30"
   },
   {
-   "id": "7538333652071021484",
-   "titel": "Rettet Zauberschüler Elian! Das magische Kinder-Abenteuer",
-   "datum": "2027-06-30"
+   "id": "7543703649089805054",
+   "titel": "Manga trifft Fussball – Werde zum Mangaka*!",
+   "datum": "2026-12-30"
   },
   {
-   "id": "7508213216889070304",
-   "titel": "Rise & Shine - Breathwork für Early Birds mit Samira",
-   "datum": "2027-06-30"
+   "id": "7543703966967724114",
+   "titel": "Manga trifft Fussball – Werde zum Mangaka*!",
+   "datum": "2026-12-30"
   },
   {
-   "id": "7543243072924087165",
-   "titel": "Harry Potter: The Exhibition",
-   "datum": "2027-06-30"
+   "id": "7543657729417573219",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2026-12-31"
   },
   {
-   "id": "7492802288118955669",
-   "titel": "Die Sammlung",
-   "datum": "2027-06-30"
+   "id": "7543700971282548562",
+   "titel": "Silvester 2026/2027 im Hungry Duck Zürich",
+   "datum": "2026-12-31"
   },
   {
-   "id": "7492801904767938329",
-   "titel": "Geschichte Schweiz",
-   "datum": "2027-06-30"
+   "id": "7543657729501459301",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2027-01-01"
   },
   {
-   "id": "7492801445852412551",
-   "titel": "Archäologie Schweiz",
-   "datum": "2027-06-30"
+   "id": "7543613382714257397",
+   "titel": "Mike Ständer Band",
+   "datum": "2027-01-01"
   },
   {
-   "id": "7492800974844625380",
-   "titel": "Einfach Zürich",
-   "datum": "2027-06-30"
+   "id": "7543657729589539702",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "7543657729719563128",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2027-01-03"
+  },
+  {
+   "id": "7543657729820226426",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2027-01-04"
+  },
+  {
+   "id": "7543667911530936858",
+   "titel": "Open Week: Gratis Tanzklassen für Frauen in Zürich",
+   "datum": "2027-01-04"
+  },
+  {
+   "id": "7543657729925084042",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2027-01-05"
+  },
+  {
+   "id": "7543657730017358831",
+   "titel": "Romantisches Rätselspiel: Der Brief, der nie ankam",
+   "datum": "2027-01-06"
+  },
+  {
+   "id": "7543720125217653383",
+   "titel": "Tempo Meets at Kunsthaus Zürich",
+   "datum": "2027-01-07"
+  },
+  {
+   "id": "7543653607041669290",
+   "titel": "GARTEN-STRAUSS GEDRUCKT",
+   "datum": "2027-01-09"
+  },
+  {
+   "id": "7543630828460357466",
+   "titel": "New Moon Singing Circle",
+   "datum": "2027-01-09"
+  },
+  {
+   "id": "7543727038928043071",
+   "titel": "OPEN TO CLOSE: KAYYAK",
+   "datum": "2027-01-09"
+  },
+  {
+   "id": "7543631654490741733",
+   "titel": "aftercare",
+   "datum": "2027-01-09"
+  },
+  {
+   "id": "7543673598075994190",
+   "titel": "Matcha & Manifest with Jamilah Joseph",
+   "datum": "2027-01-10"
+  },
+  {
+   "id": "7543589387436601969",
+   "titel": "Geschichte Schweiz - Frauen im Fokus",
+   "datum": "2027-01-10"
+  },
+  {
+   "id": "7543664679727402733",
+   "titel": "Dance course for women: belly dance for beginners",
+   "datum": "2027-01-11"
+  },
+  {
+   "id": "7543649618430589081",
+   "titel": "Life Drawing (Aktzeichnen) in Zürich, Kreiss 4",
+   "datum": "2027-01-12"
+  },
+  {
+   "id": "7543660355395839238",
+   "titel": "Tanzkurs für Frauen: Bauchtanz für Anfängerinnen",
+   "datum": "2027-01-13"
+  },
+  {
+   "id": "7543775493444637787",
+   "titel": "PALAIS 54: MS HYDE  CJRO",
+   "datum": "2027-01-15"
+  },
+  {
+   "id": "7543773707589706469",
+   "titel": "Soli-party",
+   "datum": "2027-01-15"
   }
  ]
 }
