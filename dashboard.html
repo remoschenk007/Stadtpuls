@@ -95,6 +95,16 @@ h2{font:italic 900 46px/.92 'Barlow Condensed',Impact,sans-serif;text-transform:
 @media(max-width:420px){.modal-inner{padding:32px 18px 22px}.wahl button{font-size:14px}}
 @media(max-width:360px){.chip b{font-size:16px}.stn{font-size:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* SP_GRUSS v1 (30.12.2026): ein persönlicher Gruss, gross beim Öffnen, danach als Zettel */
+.gz{--p:#ff2d00;display:inline-block;margin:16px 0 0 4px;padding:14px 24px 12px;font:400 30px/1 'Permanent Marker','Marker Felt',cursive;color:#0b0a10;transform:rotate(-3deg);transition:transform .2s}.gz:hover{transform:rotate(0) scale(1.04)}.gz::before{width:50px;height:17px;margin-left:-25px;top:-9px}
+#gruss{position:fixed;inset:0;z-index:400;display:grid;place-items:center;align-content:center;gap:0;padding:24px 16px;background:#ff2d00;color:#fff;text-align:center;overflow:hidden;cursor:pointer;animation:gi .35s}
+#gruss.weg{opacity:0;transform:translateY(-6%);transition:.4s}
+#gruss .gk{position:relative;z-index:2;width:min(58vw,38vh,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid #0b0a10;animation:gk .7s cubic-bezier(.2,1.6,.4,1) both}#gruss .gk svg{display:block;width:100%;height:100%}#gruss .gk.wach{animation:gw .5s cubic-bezier(.2,1.8,.4,1)}
+#gruss .gt{position:relative;z-index:2;margin-top:-.16em;font:italic 900 min(31vw,34vh,330px)/.82 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;color:#fff;text-shadow:.035em .035em 0 #0b0a10;opacity:0}#gruss.da .gt{animation:gt .55s cubic-bezier(.2,1.5,.4,1) forwards}
+#gruss .gn{position:relative;z-index:2;margin-top:26px;font:400 clamp(24px,5vw,40px)/1.2 'Permanent Marker','Marker Felt',cursive;color:#0b0a10;opacity:0}#gruss.da .gn{opacity:1;transition:opacity .5s .7s}
+#gruss .gh{position:absolute;bottom:-90px;fill:#0b0a10;opacity:0}#gruss.da .gh{animation:gh var(--t) var(--d) linear infinite}#gruss .gh:nth-child(3n){fill:#fff}#gruss .gh:nth-child(3n+1){fill:#ff8fd0}
+@keyframes gi{from{opacity:0}}@keyframes gk{from{transform:translateY(-70vh) rotate(-30deg)}}@keyframes gw{40%{transform:scale(1.14) rotate(4deg)}}@keyframes gt{0%{opacity:0;transform:scale(2.6) rotate(-9deg)}60%{opacity:1}100%{opacity:1;transform:rotate(-4deg)}}@keyframes gh{0%{opacity:0;transform:translateY(0) rotate(-14deg)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(-115vh) rotate(16deg)}}
+@media(prefers-reduced-motion:reduce){#gruss .gt,#gruss .gn{opacity:1;transform:rotate(-4deg)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/sp-track.js"></script>
@@ -125,7 +135,7 @@ h2{font:italic 900 46px/.92 'Barlow Condensed',Impact,sans-serif;text-transform:
   <div class="hero">
     <div class="ich ze"><div class="av" id="av-big"></div><div class="hero-kreis" id="h-kreis">Lädt …</div><button class="wuerf" type="button" onclick="rerollAvatar()">Neus Gsicht würfle</button></div>
     <div>
-      <h1>Hoi <span id="h-handle">…</span></h1>
+      <h1>Hoi <span id="h-handle">…</span></h1><div id="gz-ort"></div>
       <div class="stats">
         <a class="stat ze" href="#fav" onclick="springe('gastro')" style="--p:#ff4a22;--r:-2deg"><span><b class="stn" id="st-bm">0</b><svg class="d" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M10 28h44v20c0 5-4 8-8 8H18c-4 0-8-3-8-8z"/><path d="M4 34h6M54 34h6M8 28h48M24 20c-4-5 4-7 0-13M40 20c-4-5 4-7 0-13"/></svg></span><span class="stl">Lokale gemerkt</span></a>
         <a class="stat ze" href="#fav" onclick="springe('events')" style="--p:#b79bff;--r:1.6deg"><span><b class="stn" id="st-ev">0</b><svg class="d" viewBox="0 0 64 64" aria-hidden="true"><path d="M23 48V12l28-6v36"/><path d="M23 22l28-6"/><ellipse class="f" cx="15" cy="49" rx="9" ry="7"/><ellipse class="f" cx="43" cy="43" rx="9" ry="7"/></svg></span><span class="stl">Events gemerkt</span></a>
@@ -283,6 +293,7 @@ async function loadDashboard(){
   loadNotifications();
   loadMyNews();
   loadFavs();
+  loadGruss();
 }
 
 // Echti Bookmark-Zahl pro User (Tabelle existiert; Merke-Button uf de Lokal-Syte chunnt separat)
@@ -418,7 +429,7 @@ window.toggleNotifTyp=async function(el){
 window.toggleNotifPanel=function(){
   const np=document.getElementById('notif-panel'),auf=np.classList.toggle('open');np.style.top=document.getElementById('bell').getBoundingClientRect().bottom+12+'px';
   // Geöffnet = gelesen. Tuuschi zählt weiter, bis man das Gespräch öffnet.
-  if(auf&&GLOCKE.n){sb.from('notifications').update({gelesen:true}).eq('user_id',PROFILE.id).eq('gelesen',false).then(r=>{if(!r.error){GLOCKE.n=0;glocke();}});}
+  if(auf&&GLOCKE.n){sb.from('notifications').update({gelesen:true}).eq('user_id',PROFILE.id).eq('gelesen',false).or('typ.is.null,typ.neq.gruss').then(r=>{if(!r.error){GLOCKE.n=0;glocke();}});}
 };
 document.addEventListener('click',e=>{if(!e.target.closest('#bell,#notif-panel'))document.getElementById('notif-panel').classList.remove('open');});
 const GLOCKE={n:0,t:0};
@@ -429,7 +440,7 @@ function glocke(){
   k.textContent=GLOCKE.t>9?'9+':GLOCKE.t||'';k.hidden=!GLOCKE.t;
 }
 async function loadNotifications(){
-  const {data}=await sb.from('notifications').select('*').eq('user_id',PROFILE.id).order('created_at',{ascending:false}).limit(10);
+  const {data}=await sb.from('notifications').select('*').eq('user_id',PROFILE.id).or('typ.is.null,typ.neq.gruss').order('created_at',{ascending:false}).limit(10);
   const c=document.getElementById('notif-panel-content');
   if(!data||!data.length){
     c.innerHTML='<div class="np-empty">Nichts Neues. Hier meldet sich Stadtpuls, wenn dir jemand schreibt.</div>';
@@ -445,6 +456,31 @@ async function loadNotifications(){
       <span class="np-dot"></span>
       <div><div class="np-title">${esc2(n.titel||'')}</div><div class="np-text">${esc2(n.inhalt||n.text||'')}</div></div>
     </div>`).join('');
+}
+
+// ── GRUSS (SP_GRUSS v1): gross beim ersten Öffnen am Tag, danach bleibt er als Zettel. Antippen zeigt ihn nochmals ──
+async function loadGruss(){
+  const {data}=await sb.from('notifications').select('*').eq('user_id',PROFILE.id).eq('typ','gruss').order('created_at',{ascending:false}).limit(1);
+  const g=data&&data[0];if(!g||g.typ!=='gruss'||!g.titel)return;
+  const z=document.createElement('button');z.type='button';z.className='gz ze';z.textContent=g.titel;z.onclick=()=>zeigGruss(g);
+  document.getElementById('gz-ort').replaceChildren(z);
+  let heute='';try{heute=localStorage.getItem('sp_gruss')||'';}catch(e){}
+  if(heute!==g.id+isoDay(0)){zeigGruss(g);try{localStorage.setItem('sp_gruss',g.id+isoDay(0));}catch(e){}}
+  if(!g.gelesen)sb.from('notifications').update({gelesen:true}).eq('id',g.id).then(()=>{});
+}
+function zeigGruss(g){
+  if(document.getElementById('gruss'))return;
+  const n=PROFILE.avatar_seed||0,kopf=i=>window.spAvatar?spAvatar(CURRENT_USER.id+':'+(n<0?-4000+i:n),PROFILE.vibe):'';
+  const d=document.createElement('div');d.id='gruss';d.setAttribute('role','dialog');d.setAttribute('aria-label',g.titel);d.tabIndex=-1;
+  d.innerHTML=Array.from({length:16},(_,i)=>'<svg class="gh" viewBox="0 0 64 64" style="left:'+(i*37%96)+'%;width:'+(26+i*23%46)+'px;--t:'+(5+i*7%5)+'s;--d:'+(i*13%23/10)+'s"><path d="M32 57S6 41 6 23C6 8 26 5 32 19 38 5 58 8 58 23 58 41 32 57 32 57z"/></svg>').join('')
+    +'<div class="gk">'+kopf(0)+'</div><div class="gt">'+esc2(g.titel)+'</div>'+(g.inhalt?'<div class="gn">'+esc2(g.inhalt)+'</div>':'');
+  document.body.appendChild(d);document.body.style.overflow='hidden';d.focus();
+  // Zuerst schläft sie, dann schiebt sie die Maske hoch, dann kommt der Text
+  setTimeout(()=>{const k=d.querySelector('.gk');k.innerHTML=kopf(2);k.classList.add('wach');},1500);
+  setTimeout(()=>d.classList.add('da'),2100);
+  setTimeout(()=>{d.querySelector('.gk').innerHTML=kopf(3);},3300);
+  const zu=()=>{d.classList.add('weg');document.body.style.overflow='';setTimeout(()=>d.remove(),400);};
+  d.onclick=()=>{if(d.classList.contains('da'))zu();};d.onkeydown=e=>{if(e.key==='Escape')zu();};
 }
 
 // MODALS
