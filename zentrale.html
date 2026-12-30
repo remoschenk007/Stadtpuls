@@ -380,7 +380,7 @@ button.urow{width:100%;text-align:left;background:none;border:0;border-bottom:1p
     <div id="ov-termine" style="margin-top:8px"></div></div>
   <div class="card"><h2>AKQUISE <span class="mini">ANRUFE, LINKS UND ZUSAGEN</span></h2><div id="ov-akq"><div class="loading">Lade …</div></div></div>
   <div class="card"><h2>VERKAUFS-RADAR <span class="mini">WEN DU ANSPRECHEN SOLLST</span></h2><div id="ov-radar"><div class="loading">Lade …</div></div></div>
-  <div class="card"><h2>UNSER INHALT <span class="mini">EIGENES UND VON ANDEREN QUELLEN</span></h2><div id="ov-inhalt"><div class="loading">Lade …</div></div></div>
+  <div class="card"><h2>UNSER INHALT <span class="mini">EIGENES UND VON ANDEREN QUELLEN</span></h2><div id="ov-inhalt"><div class="loading">Lade …</div></div><div id="ov-schutz"></div></div>
   <div class="card"><h2>DIESE WOCHE <span class="mini">VERGLICHEN MIT DEN 7 TAGEN DAVOR</span></h2><div id="ov-woche"><div class="loading">Lade …</div></div></div>
   <details class="j-mehr" id="j-mehr" ontoggle="lsS('sp_mehr',this.open?'1':'')"><summary>Mehr: Zahlen, Sponsoren, Protokoll, Mega-Kalender</summary>
   <div class="kgrid">
@@ -681,7 +681,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){renderHut();jStart();await loadBoosts();ladePro().then(()=>{renderAttention();document.getElementById('kp-kunden').textContent=kunden().filter(k=>k.aktiv).length;});loadOverview();Promise.race([Promise.allSettled([loadModeration(),loadAnfragen(),loadVerkauf(),loadInbox(),loadFree(),loadNewsMod(),tqCount(),loadUsers(),loadMeld(),ladePro(),loadAufgaben(),loadAkq(),loadInhalt()]),new Promise(f=>setTimeout(f,9000))]).then(()=>{JB=true;renderAttention();});loadMomaentLive();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
+async function boot(){renderHut();jStart();await loadBoosts();ladePro().then(()=>{renderAttention();document.getElementById('kp-kunden').textContent=kunden().filter(k=>k.aktiv).length;});loadOverview();Promise.race([Promise.allSettled([loadModeration(),loadAnfragen(),loadVerkauf(),loadInbox(),loadFree(),loadNewsMod(),tqCount(),loadUsers(),loadMeld(),ladePro(),loadAufgaben(),loadAkq(),loadInhalt(),loadSchutz()]),new Promise(f=>setTimeout(f,9000))]).then(()=>{JB=true;renderAttention();});loadMomaentLive();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -707,6 +707,34 @@ async function loadInhalt(){const el=document.getElementById('ov-inhalt');if(!el
     +reihe('News',nw,nw,'Hier ist alles von uns und unseren Leuten.')
     +'<div class="note" style="margin-top:14px">Je mehr Profile einen eigenen Text haben, desto besser für Google und die KI-Suche.</div>';}
 
+/* KUNDEN-SCHUTZ v1 (30.12.2026): Ist jeder gebuchte oder bezahlte Kunde wirklich noch da und online?
+   Verglichen wird, was gebucht ist (boosts, Protokoll «Pro bezahlt», Akquise «Bezahlt»), mit den echten Profilen. Ändert nichts, meldet nur */
+let SCHUTZ=null;
+async function loadSchutz(){const el=document.getElementById('ov-schutz'),jetzt=Date.now(),alt=d=>jetzt-new Date(d)>36*36e5;
+  try{
+    const [B,P,A,L]=await Promise.all([sget('boosts?status=eq.aktiv&select=ziel_id,ziel_name,ziel_typ,tier,start,ende&limit=1000'),
+      sget('audit_log?aktion=in.("Pro bezahlt","Pro gestoppt")&select=aktion,objekt_id,detail,created_at&order=created_at.desc&limit=1000'),
+      sget('sp_akquise?stufe=eq.4&select=name,location_id,geaendert_am&limit=1000'),
+      fetch('/location-links.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    const soll=[],da=new Set();
+    B.filter(b=>b.ziel_typ!=='event'&&new Date(b.ende)>new Date()).forEach(b=>soll.push({id:b.ziel_id,name:b.ziel_name,art:'boost',seit:b.start}));
+    P.forEach(p=>{const i=String(p.objekt_id);if(da.has(i))return;da.add(i);if(p.aktion!=='Pro bezahlt')return;const m=String(p.detail||'').match(/^(.*) bis (\d{4}-\d\d-\d\d)$/);if(m&&m[2]>tagIso(new Date()))soll.push({id:i,name:m[1],art:'pro',seit:p.created_at});});
+    A.forEach(a=>soll.push({id:a.location_id,name:a.name,art:'akq',seit:a.geaendert_am}));
+    const ids=[...new Set(soll.map(x=>x.id).filter(Boolean).map(String))],O={},N={};
+    for(let i=0;i<ids.length;i+=80)(await sget('locations?id=in.('+ids.slice(i,i+80).join(',')+')&select=id,name,aktiv,boost_until,pro_bis')).forEach(o=>O[o.id]=o);
+    for(const a of soll.filter(x=>!x.id&&x.art==='akq'))(await sget('locations?name=eq.'+encodeURIComponent(a.name)+'&aktiv=eq.true&select=id,name,aktiv,boost_until,pro_bis&limit=2')).forEach(o=>N[a.name]=o);
+    const F={};soll.forEach(x=>{const o=x.id?O[String(x.id)]:N[x.name],n=x.name||'Ohne Namen';let f=null;
+      if(!o)f=x.art==='akq'?(alt(x.seit)?'hat bezahlt, aber noch kein Profil auf Stadtpuls':null):'ist gebucht, aber das Profil fehlt in der Datenbank';
+      else if(!o.aktiv)f='ist gebucht, aber das Profil ist ausgeschaltet';
+      else if(x.art==='boost'&&!(o.boost_until&&new Date(o.boost_until)>new Date()))f='ist gebucht, aber das Paket läuft auf der Website nicht';
+      else if(x.art==='pro'&&!(o.pro_bis&&new Date(o.pro_bis)>new Date()))f='hat Pro bezahlt, aber Pro ist nicht aktiv';
+      else if(L&&alt(x.seit)&&!L[o.id])f='ist gebucht, aber die Seite ist nicht online';
+      const k=String(o?o.id:x.id||x.name);F[k]=F[k]||{name:n,f:null};if(f&&!F[k].f)F[k].f=f;});
+    const G=Object.values(F);SCHUTZ={fehler:G.filter(x=>x.f),n:G.length};
+    if(el)el.innerHTML='<div class="note" style="margin-top:14px">'+(SCHUTZ.fehler.length?'<b style="color:#ff2d00">'+SCHUTZ.fehler.length+' von '+SCHUTZ.n+' Kunden brauchen dich.</b> Mehr dazu ganz oben bei «Jetzt».':SCHUTZ.n?'Kunden-Kontrolle: '+(SCHUTZ.n===1?'1 Kunde geprüft, alles da und online.':SCHUTZ.n+' Kunden geprüft, alle da und online.'):'Kunden-Kontrolle: noch keine gebuchten Pakete.')+'</div>';
+  }catch(e){SCHUTZ=false;if(el)el.innerHTML='<div class="note" style="margin-top:14px">Kunden-Kontrolle: konnte nicht prüfen. Lade die Seite nochmals.</div>';}
+  renderAttention();}
+
 /* AKQUISE v1 (29.12.2026): Übersicht und Geld hier, die Arbeit auf akquise.html */
 let AKQ=null;const AKP={gratis:['Gratis-Profil',0],pro:['Pro',249],featured:['Featured',348],boost:['Boost',900],premium:['Sponsor',2388]};
 const akHeiss=x=>x.stufe===2&&Math.max(new Date(x.geoeffnet_am||0),new Date(x.antwort_am||0))>new Date(x.gesehen_am||0);
@@ -724,6 +752,8 @@ function renderAttentionNow(){
   const add=(prio,col,icon,kind,tag,title,sub,go_,btn)=>items.push({prio,col,icon,kind,tag,title,sub,go_,btn});
   const bad=MOD.filter(m=>m.verdict==='bad').length,warn=MOD.filter(m=>m.verdict==='warn').length,wait=MOD.filter(m=>m.verdict==='wait').length;
   if(bad)add(0,R,'shield','BEITRÄGE','SCHWER',bad+(bad>1?' schwere Meldungen':' schwere Meldung'),'Bitte anschauen und entscheiden','mod','Ansehen');
+  if(SCHUTZ===false)add(1,G,'shield','KUNDEN','NICHT GEPRÜFT','Die Kunden-Kontrolle konnte nicht laufen','Lade die Seite nochmals. Bleibt es so, schick Claude ein Foto.','ov','Verstanden');
+  if(SCHUTZ){SCHUTZ.fehler.slice(0,3).forEach(x=>add(0,R,'shield','KUNDEN','WICHTIG','«'+x.name+'» '+x.f,'Schick Claude ein Foto davon. Ist etwas verloren, holen wir es aus der Sicherung.','boost','Ansehen'));if(SCHUTZ.fehler.length>3)add(0,R,'shield','KUNDEN','WICHTIG',(SCHUTZ.fehler.length-3)+' weitere Kunden brauchen dich',SCHUTZ.fehler.slice(3,8).map(x=>x.name).join(', '),'boost','Ansehen');}
   const paidWait=(VERKAUF||[]).filter(x=>x.status==='bezahlt').length;
   if(paidWait)add(1,V,'coins','BESTELLUNG','BEZAHLT',paidWait+(paidWait>1?' bezahlte Pakete warten':' bezahltes Paket wartet'),'Das Geld ist da, jetzt freischalten','verk','Freischalten');
   const fp=(SSP||[]).length,fe=(SSE||[]).length,fx=(SSEDIT||[]).length;
