@@ -1,8 +1,10 @@
-/* SP_SPONSOR v1 (24.12.2026) — Aafrag-Chnöpf (Pro: 1, Sponsor: alli) + Sponsor-Blöck
+/* SP_SPONSOR v2 (30.12.2026) — Aafrag-Chnöpf (Pro: 1, Sponsor: alli) + Sponsor-Blöck
    Date chömed us locations.sponsor (jsonb), alli Felder freiwillig:
    { "aktuell":{"rubrik","art","titel","zeilen":[],"bis":"JJJJ-MM-TT","bild"},
      "knoepfe":[{"t","typ"}], "angebote":[{"t","s","cta","typ"}],
-     "satz","satz_name","satz_rolle", "zeitleiste":[{"jahr","t"}], "instagram" }
+     "satz","satz_name","satz_rolle", "zeitleiste":[{"jahr","t"}], "instagram",
+     "farbe":"gold" (susch rot), "kopf":true (Logo + Churztext im Bild), "ueber":"Über das Atelier",
+     "bildtexte":["…"], "schritte":{"titel","liste":[{"t","s"}]}, "kollektion":[{"t","namen":[]}] }
    Profil-Vorlage rüefed: spS.hero / top / bottom / info */
 (function(){
 function E(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -60,6 +62,12 @@ var CSS='.sps-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}'
 +'.sps-t{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:2px solid #ff2d00}.sps-t div{position:relative;padding:15px 12px 0 0;font-size:13px;line-height:1.5;color:#bdb9ae}.sps-t div:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#ff2d00}.sps-t .sps-h{display:block;font-size:28px;margin-bottom:4px}'
 +'.sps-n,.sps-g,.sps-t{margin-bottom:38px}'
 +'.np-pro .np-about{white-space:pre-line}.np-info a.sps-l{overflow-wrap:anywhere}'
++'body.np-spo.sps-gold .np-hero{border-bottom-color:#f2c14e}body.np-spo.sps-gold .np-sh .np-bar{background:#f2c14e}body.np-spo.sps-gold .np-info{border-color:#f2c14e59}body.np-spo.sps-gold .np-bk{border-color:#f2c14e59;background:linear-gradient(135deg,#f2c14e14,#f2c14e03)}body.np-spo.sps-gold .np-bk-l,body.np-spo.sps-gold .np-karte-th,body.np-spo.sps-gold .np-karte-a,body.np-spo.sps-gold .np-ph-t,body.np-spo.sps-gold .np-ph-l a,body.np-spo.sps-gold .np-irow .np-v a,body.np-spo.sps-gold .np-sub .np-pin,body.np-spo.sps-gold .sps-k,body.np-spo.sps-gold .sps-o span,body.np-spo.sps-gold .sps-q figcaption{color:#f2c14e}body.np-spo.sps-gold .np-bk-c span{border-color:#f2c14e66;color:#f2c14e}body.np-spo.sps-gold .np-ph{border-color:#f2c14e66;background:linear-gradient(135deg,#f2c14e14,#f2c14e03)}body.np-spo.sps-gold .np-chip.spo{background:#f2c14e;border-color:#f2c14e;color:#04040a}body.np-spo.sps-gold .np-chip.cat{background:#04040a99;border-color:#ffffff40;color:#e8e4d9}body.np-spo.sps-gold .np-cta.primary{background:#f2c14e;color:#04040a}body.np-spo.sps-gold .sps-b.p{background:#f2c14e;border-color:#f2c14e;color:#04040a}body.np-spo.sps-gold .sps-n{border-color:#f2c14e80}body.np-spo.sps-gold a.sps-o:hover{border-color:#f2c14e}body.np-spo.sps-gold .sps-q{border-left-color:#f2c14e}body.np-spo.sps-gold .sps-t{border-top-color:#f2c14e}body.np-spo.sps-gold .sps-t div:before{background:#f2c14e}body.np-spo.sps-gold .np-back:hover{color:#f2c14e}body.np-spo.sps-gold .np-mini a:hover{border-color:#f2c14e}'
++'.sps-lg{display:block;width:104px;height:auto;border-radius:10px;margin:0 0 14px}body.sps-kopf .np-hero{height:auto;min-height:clamp(300px,44vw,460px)}body.sps-kopf .np-hero-in{padding-top:96px}@media(max-width:760px){body.sps-kopf .np-hero-in{padding-top:120px}}.sps-ku{max-width:640px;margin:10px 0 0;font-size:15px;line-height:1.55;color:#e8e4d9}'
++'.np-gal button{position:relative}.sps-bt{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,#04040ae6,#04040a00);color:#ffffff;font:400 13px/1.3 "DM Mono",monospace;text-align:left}'
++'.sps-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sps-s li{background:#0b0b12;border:1px solid #ffffff1f;border-radius:14px;padding:17px 18px 19px}.sps-s .sps-h{display:block;font-size:36px;color:#ff5a36}.sps-s b{display:block;margin:9px 0 6px;font-weight:500;font-size:15px;color:#ffffff}.sps-s p{margin:0;font-size:13px;line-height:1.6;color:#bdb9ae}'
++'.sps-c h3{margin:18px 0 9px;font:500 13px/1.3 "DM Mono",monospace;color:#ff5a36}.sps-c h3:first-child{margin-top:0}.sps-c div{display:flex;flex-wrap:wrap;gap:7px}.sps-c span{padding:7px 13px;border:1px solid #ff5a3666;border-radius:30px;font-size:13px;line-height:1.2;color:#e8e4d9}.sps-c a{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:17px 18px;border:1px solid #ffffff2b;border-radius:13px;color:#e8e4d9;text-decoration:none;font-size:13px}.sps-c a .sps-h{padding:0;border:0;font-size:23px}'
++'body.sps-gold .sps-s .sps-h,body.sps-gold .sps-c h3{color:#f2c14e}body.sps-gold .sps-c div span{border-color:#f2c14e66;color:#f2c14e}body.sps-gold .sps-c a:hover{border-color:#f2c14e}@media(max-width:760px){.sps-s{grid-template-columns:1fr}.sps-lg{width:84px}.sps-ku{font-size:14px}}'
 +'.sps-bar{display:none}@media(max-width:760px){.sps-n,.sps-g{grid-template-columns:1fr}.sps-ni{min-height:210px}.sps-nt .sps-h{font-size:33px}.sps-q{padding-left:16px}.sps-q blockquote{font-size:16px}'
 +'.sps-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#04040af5;border-top:1px solid #ffffff26}.sps-bar .sps-b{flex:1;justify-content:center;font-size:17px;padding:13px 8px}body.sps-hasbar{padding-bottom:76px}body.sps-hasbar .sps-a{display:none}}';
 var st=document.createElement('style');st.id='sps-css';st.textContent=CSS;document.head.appendChild(st);
@@ -71,6 +79,12 @@ var T={gastro:'Jetzt auf der Karte',nachtleben:'Als Nächstes',shopping:'Neu im 
 
 window.spS={
   isSpo:spo,
+  /* Farbe setze, Logo über de Name, Churztext drunder */
+  farbe:function(l){document.body.classList.toggle('sps-gold',spo(l)&&D(l).farbe==='gold');document.body.classList.toggle('sps-kopf',spo(l)&&D(l).kopf===true);},
+  kopf:function(l){var u=spo(l)&&D(l).kopf===true?img(D(l).logo):'';return u?'<img class="sps-lg" src="'+E(u)+'" alt="Logo '+E(l.name)+'">':'';},
+  kurz:function(l){return spo(l)&&D(l).kopf===true&&l.beschreibung_kurz?'<p class="sps-ku">'+E(l.beschreibung_kurz)+'</p>':'';},
+  ueber:function(l){var t=spo(l)&&D(l).ueber;return t?E(t):'';},
+  bildtext:function(l,i){var t=spo(l)&&A(D(l).bildtexte)[i];return t?'<span class="sps-bt">'+E(t)+'</span>':'';},
   hero:function(l,kat){if(!pro(l))return '';var b=buttons(l,kat);return b.length?'<div class="sps-a">'+b.join('')+'</div>':'';},
   top:function(l,kat){if(!spo(l))return '';var d=D(l),h='',a=d.aktuell;
     if(a&&a.titel&&!(a.bis&&String(a.bis)<heute())){var u=img(a.bild),p=String(a.bis||'').split('-');
@@ -86,7 +100,11 @@ window.spS={
     if(d.satz)h+='<figure class="sps-q"><blockquote>«'+E(d.satz)+'»</blockquote>'+(d.satz_name?'<figcaption><span class="sps-h">'+E(d.satz_name)+'</span>'+E(d.satz_rolle||'')+'</figcaption>':'')+'</figure>';
     if(z.length)h+='<div class="sps-t">'+z.map(function(x){return '<div><span class="sps-h">'+E(x.jahr)+'</span>'+E(x.t)+'</div>';}).join('')+'</div>';
     var b=buttons(l,kat),bar='';if(b.length){document.body.classList.add('sps-hasbar');bar='<div class="sps-bar">'+(b.length>2?[b[0],b[b.length-1]]:b).join('')+'</div>';}
-    return (h?sec(d.satz?'Unsere Haltung':'Unsere Geschichte',h):'')+bar;},
+    var x='',S=d.schritte||{},sl=A(S.liste).filter(function(y){return y&&y.t;}).slice(0,3),K=A(d.kollektion).filter(function(y){return y&&y.t&&A(y.namen).length;}).slice(0,6);
+    if(sl.length)x+=sec(E(S.titel||'So läuft es ab'),'<ol class="sps-s">'+sl.map(function(y,i){return '<li><span class="sps-h">'+(i+1)+'</span><b>'+E(y.t)+'</b><p>'+E(y.s||'')+'</p></li>';}).join('')+'</ol>');
+    if(K.length){var w=/^https?:\/\/[^\s"'<>]+$/.test(l.website||'')?l.website:'';
+      x+=sec('Kollektion','<div class="sps-c">'+K.map(function(y){return '<h3>'+E(y.t)+'</h3><div>'+A(y.namen).slice(0,24).map(function(n){return '<span>'+E(n)+'</span>';}).join('')+'</div>';}).join('')+(w?'<a href="'+E(w)+'" target="_blank" rel="noopener"><span class="sps-h">Kollektion ansehen</span>'+E(w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+' →</a>':'')+'</div>');}
+    return x+(h?sec(d.satz?'Unsere Haltung':'Unsere Geschichte',h):'')+bar;},
   info:function(l){if(!pro(l))return '';var m=mail(l),i=String(D(l).instagram||'').replace(/^@/,'');
     return (m?'<div class="np-irow"><span class="np-k">E-Mail</span><span class="np-v"><a class="sps-l" href="mailto:'+E(m)+'">'+E(m)+'</a></span></div>':'')
       +(/^[\w.]{2,40}$/.test(i)?'<div class="np-irow"><span class="np-k">Instagram</span><span class="np-v"><a class="sps-l" href="https://www.instagram.com/'+E(i)+'/" target="_blank" rel="noopener">@'+E(i)+'</a></span></div>':'');}
