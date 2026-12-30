@@ -380,6 +380,7 @@ button.urow{width:100%;text-align:left;background:none;border:0;border-bottom:1p
     <div id="ov-termine" style="margin-top:8px"></div></div>
   <div class="card"><h2>AKQUISE <span class="mini">ANRUFE, LINKS UND ZUSAGEN</span></h2><div id="ov-akq"><div class="loading">Lade …</div></div></div>
   <div class="card"><h2>VERKAUFS-RADAR <span class="mini">WEN DU ANSPRECHEN SOLLST</span></h2><div id="ov-radar"><div class="loading">Lade …</div></div></div>
+  <div class="card"><h2>UNSER INHALT <span class="mini">EIGENES UND VON ANDEREN QUELLEN</span></h2><div id="ov-inhalt"><div class="loading">Lade …</div></div></div>
   <div class="card"><h2>DIESE WOCHE <span class="mini">VERGLICHEN MIT DEN 7 TAGEN DAVOR</span></h2><div id="ov-woche"><div class="loading">Lade …</div></div></div>
   <details class="j-mehr" id="j-mehr" ontoggle="lsS('sp_mehr',this.open?'1':'')"><summary>Mehr: Zahlen, Sponsoren, Protokoll, Mega-Kalender</summary>
   <div class="kgrid">
@@ -680,7 +681,7 @@ let MOD=[],ANF=[],BOOSTS=[],VERKAUF=[],TBL={};
 let modF='all',anfF='offen',boostF='aktiv',verkF='offen';
 
 /* BOOT */
-async function boot(){renderHut();jStart();await loadBoosts();ladePro().then(()=>{renderAttention();document.getElementById('kp-kunden').textContent=kunden().filter(k=>k.aktiv).length;});loadOverview();Promise.race([Promise.allSettled([loadModeration(),loadAnfragen(),loadVerkauf(),loadInbox(),loadFree(),loadNewsMod(),tqCount(),loadUsers(),loadMeld(),ladePro(),loadAufgaben(),loadAkq()]),new Promise(f=>setTimeout(f,9000))]).then(()=>{JB=true;renderAttention();});loadMomaentLive();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
+async function boot(){renderHut();jStart();await loadBoosts();ladePro().then(()=>{renderAttention();document.getElementById('kp-kunden').textContent=kunden().filter(k=>k.aktiv).length;});loadOverview();Promise.race([Promise.allSettled([loadModeration(),loadAnfragen(),loadVerkauf(),loadInbox(),loadFree(),loadNewsMod(),tqCount(),loadUsers(),loadMeld(),ladePro(),loadAufgaben(),loadAkq(),loadInhalt()]),new Promise(f=>setTimeout(f,9000))]).then(()=>{JB=true;renderAttention();});loadMomaentLive();loadGitHub();loadEvents7();loadSponsor();spTuuscheCount();loadMega();const h=(location.hash||'').slice(1);if(h&&h!=='ov')go(h);}
 
 /* OVERVIEW */
 async function loadOverview(){
@@ -695,6 +696,17 @@ async function loadOverview(){
 let _attT;function renderAttention(){clearTimeout(_attT);_attT=setTimeout(renderAttentionNow,150);}
 const ICO={shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',coins:'M9 6a6 3 0 1 0 12 0 6 3 0 1 0-12 0M9 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 12a6 3 0 1 0 12 0M3 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3',check:'M20 6L9 17l-5-5',cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',news:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5',mail:'M4 6h16v12H4zM4 7l8 6 8-6',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',hand:'M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4c0 4-3 8-7 8s-6-2-8-6l-1-2c-.6-1.2 1-2.2 2-1.2L7 14',rocket:'M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12zM14 9.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0'};
 function ico(n,c){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICO[n]+'"/></svg>';}
+/* UNSER INHALT v1 (29.12.2026): eigene Texte gegen die von Zürich Tourismus und Eventfrog. Gezählt werden Seiten, die Google sehen kann */
+async function loadInhalt(){const el=document.getElementById('ov-inhalt');if(!el)return;const still=p=>p.catch(()=>null),t=tagIso(new Date()),ab='or(datum_start.gte.'+t+',datum_ende.gte.'+t+')';
+  const [L,E,ev,evE,nw]=await Promise.all([still(fetch('/location-links.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)),still(sget('locations?quelle=eq.self-serve&aktiv=eq.true&select=id,name&order=name&limit=1000')),
+    scount('eventfrog_events?aktiv=eq.true&and=('+ab+')'),scount('eventfrog_events?aktiv=eq.true&and=('+ab+',or(ticket_url.is.null,ticket_url.not.ilike.*eventfrog*))'),scount('news_stories?status=eq.live')]);
+  const z=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'’'),reihe=(t,e,g,q)=>{const ok=e!==null&&g>0&&g>=e,p=ok?e/g*100:0;return '<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;line-height:1.4"><b>'+t+'</b><span>'+(ok?'<b>'+z(e)+'</b> eigene von '+z(g):'konnte nicht gezählt werden')+'</span></div><div role="img" aria-label="'+(ok?z(e)+' von '+z(g):'keine Zahl')+'" style="height:12px;border-radius:6px;background:#2a2a36;overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:6px;background:#c8ff00;width:'+(p?Math.max(1.5,p):0)+'%"></div></div><div class="note" style="margin:0">'+(ok?q:'Lade die Seite nochmals.')+'</div></div>';};
+  const g=L&&E?new Set(Object.keys(L).concat(E.map(x=>x.id))).size:null;
+  el.innerHTML=reihe('Profile',E?E.length:null,g,E&&E.length?'Eigene: '+E.slice(0,6).map(x=>esc(x.name)).join(', ')+(E.length>6?' und '+(E.length-6)+' weitere':'')+'. Der Rest kommt von Zürich Tourismus.':'Alle Texte kommen von Zürich Tourismus.')
+    +reihe('Kommende Events',evE,ev,'Eigene haben Veranstalter direkt bei uns eingetragen. Der Rest kommt von Eventfrog.')
+    +reihe('News',nw,nw,'Hier ist alles von uns und unseren Leuten.')
+    +'<div class="note" style="margin-top:14px">Je mehr Profile einen eigenen Text haben, desto besser für Google und die KI-Suche.</div>';}
+
 /* AKQUISE v1 (29.12.2026): Übersicht und Geld hier, die Arbeit auf akquise.html */
 let AKQ=null;const AKP={gratis:['Gratis-Profil',0],pro:['Pro',249],featured:['Featured',348],boost:['Boost',900],premium:['Sponsor',2388]};
 const akHeiss=x=>x.stufe===2&&Math.max(new Date(x.geoeffnet_am||0),new Date(x.antwort_am||0))>new Date(x.gesehen_am||0);
