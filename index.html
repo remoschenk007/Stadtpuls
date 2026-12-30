@@ -1465,7 +1465,7 @@ loadNewsTeaser();
   try{
     const now=new Date().toISOString();
     const r=await fetch(U+'/rest/v1/locations?select=id,name,slug,kategorie,kreis,bild_url,beschreibung_kurz,oeffnungszeiten&boost_tier=eq.premium&boost_until=gte.'+encodeURIComponent(now)+'&aktiv=eq.true&order=boost_until.desc&limit=60',{headers:HD});
-    if(r.ok){const j=await r.json();if(Array.isArray(j))j.forEach(l=>{const k=parseInt(l.kreis,10);if(k>=1&&k<=12&&!byK[k])byK[k]=l;});}
+    if(r.ok){const j=await r.json();if(Array.isArray(j))j.forEach(l=>{const k=parseInt(l.kreis,10);/* Teilen sich zwei einen Kreis, wechseln sie sich ab */if(k>=1&&k<=12&&(!byK[k]||Math.random()<.5))byK[k]=l;});}
   }catch(e){}
   const belegt=Object.keys(byK).length,frei=12-belegt;
   document.getElementById('ga-frei').textContent=frei?('NOCH '+frei+' VON 12 KREISEN FREI'):'ALLE 12 KREISE BESETZT';
