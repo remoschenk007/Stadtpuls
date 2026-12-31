@@ -17,7 +17,8 @@
 #   python3 import_eventfrog.py --dry     # holt + zeigt, schreibt NICHTS
 #   python3 import_eventfrog.py           # täglicher Lauf
 # ============================================================
-import urllib.request, urllib.parse, urllib.error, json, re, os, sys, time
+import urllib.request, urllib.parse, urllib.error, json, re, os, sys, time, html as _html
+from difflib import SequenceMatcher
 from datetime import datetime
 
 SU = 'https://pnynkzrqnfoshojqfqxn.supabase.co'
@@ -186,6 +187,21 @@ def ist_gratis(titel, text):
     return False
 
 
+# SP_GRATIS v2 (31.12.2026): Manche Veranstalter kreuzen bei Eventfrog «gratis» an, obwohl im Text ein Preis steht
+# (Silvestermenü CHF 165). Dann gilt der Text. Harmlos sind Depot, Standgebühr, Kollekte und Ähnliches.
+_KOSTET = re.compile(r'(?:\b(?:chf|sfr\.?|eur|fr\.)|€)\s*(\d+)(?!\d|\s*(?:-|–|bis)?\s*[\d:.]*\s*uhr)(?!\.\d\d?\.)|(?<![\d.:/])(\d+)(?:[.,]\d\d|\.[–-]+)?\s*(?:chf\b|franken\b|sfr\b|€|eur\b|fr\.(?!\s*\d))', re.I)
+_HARMLOS = re.compile(r'depot|pfand|standgeb|standmiete|standplatz|aussteller|austeller|kollekte|spende|freiwillig|donation|gutschein|garderobe|parkplatz|parking|preisgeld|gewinn', re.I)
+
+
+def kostet(titel, text):
+    t = _html.unescape(re.sub(r'<[^>]+>', ' ', (titel or '') + ' . ' + (text or '')))
+    t = re.sub(r'\s+', ' ', t)
+    for m in _KOSTET.finditer(t):
+        if int(m.group(1) or m.group(2)) and not _HARMLOS.search(t[max(0, m.start() - 45):m.end() + 15]):
+            return True
+    return False
+
+
 def _txt(d):
     """SP_SPRACHE v1 (28.12.2026): Text in der ersten vorhandenen Sprache. Manche Veranstalter tragen
     ihren deutschen Text bei Eventfrog unter Französisch ein, der fehlte bisher."""
@@ -269,7 +285,7 @@ def map_item(item, loc_lookup):
         'bild_credit': (item.get('emblemCredits') or '').strip(),
         'bild_url': bild,               # nur die URL (für <img>), nicht das ganze Objekt
         'ticket_url': item.get('url'),
-        'eintritt_typ': 'kostenlos' if (item.get('freeOfCharge') or ist_gratis(name, beschreibung)) else 'kostenpflichtig',
+        'eintritt_typ': 'kostenlos' if ((item.get('freeOfCharge') and not kostet(name, beschreibung)) or ist_gratis(name, beschreibung)) else 'kostenpflichtig',
         'popup': is_popup,
         'aktiv': True, 'featured': False,
         'seo_title': name + ' — Event Zürich | Stadtpuls'
@@ -321,7 +337,7 @@ def db_events():
     """Alle Eventfrog-Events aus unserer Datenbank, auch ausgeblendete (seitenweise)."""
     out, letzte = {}, ''
     while True:
-        rows = db_ruf('?select=ef_id,titel,datum_start,datum_ende,uhrzeit_start,venue_name,aktiv&ef_id=not.is.null'
+        rows = db_ruf('?select=ef_id,titel,datum_start,datum_ende,uhrzeit_start,venue_name,aktiv,featured,boost_tier,push_stufe&ef_id=not.is.null'
                       + (f'&ef_id=gt.{letzte}' if letzte else '') + '&order=ef_id&limit=1000')
         for x in rows:
             out[str(x['ef_id'])] = x
@@ -385,6 +401,40 @@ def doppel_key(r):
     return (slugify(r.get('titel') or ''), r.get('datum_start'), (r.get('uhrzeit_start') or '')[:5], slugify(r.get('venue_name') or ''))
 
 
+_ENGLISCH = re.compile(r'\b(the|and|new|free|meet|with|your|years?)\b', re.I)   # bei Doppelten bleibt die deutsche Fassung
+
+
+def bild_name(u):
+    return str(u or '').split('?')[0].rsplit('/', 1)[-1]
+
+
+def doppelte(rows, db):
+    """SP_DOPPELT v1 (31.12.2026): dasselbe Event zweimal bei Eventfrog erfasst. Eines bleibt, die anderen werden ausgeblendet.
+    Doppelt heisst: gleicher Tag, gleiche Zeit, gleicher Ort und gleicher Titel, oder gleicher Veranstalter, gleiches Ende,
+    gleiches Bild und fast gleicher Titel. Mit Push, Boost oder Hervorhebung wird nie etwas ausgeblendet."""
+    def fest(r):
+        d = db.get(r['ef_id']) or {}
+        return bool(d.get('featured') or d.get('boost_tier') or d.get('push_stufe'))
+    gruppen, weg = {}, []
+    for r in rows:
+        if r.get('venue_name') and (r.get('uhrzeit_start') or '00:00') != '00:00':
+            gruppen.setdefault((r['datum_start'], r['uhrzeit_start'], slugify(r['venue_name'])), []).append(r)
+    for g in gruppen.values():
+        bleibt = []
+        for r in sorted(g, key=lambda x: (not fest(x), bool(_ENGLISCH.search(x['titel'])), int(x['ef_id']) if x['ef_id'].isdigit() else 0)):
+            a = slugify(r['titel'])
+            gleich = any(a == slugify(b['titel']) or (
+                r['veranstalter'] and r['veranstalter'] == b['veranstalter'] and r['uhrzeit_ende'] == b['uhrzeit_ende']
+                and bild_name(r['bild_url']) and bild_name(r['bild_url']) == bild_name(b['bild_url'])
+                and re.findall(r'\d+', r['titel']) == re.findall(r'\d+', b['titel'])
+                and SequenceMatcher(None, a, slugify(b['titel'])).ratio() >= 0.75) for b in bleibt)
+            if gleich and not fest(r):
+                weg.append(r['ef_id'])
+            else:
+                bleibt.append(r)
+    return weg
+
+
 def cleanup_old():
     print(f'\n→ Vergangene Eventfrog-Events (Ende vor {HEUTE}) entfernen …')
     if DRY:
@@ -434,7 +484,7 @@ def main():
     if not orte:
         abbruch('Eventfrog hat keine Orte geliefert. Es wurde nichts geändert.')
 
-    auffrischen, aufnehmen = [], []
+    auffrischen, aufnehmen, gezeigt = [], [], []
     nicht = {'zu_weit_weg': 0, 'ohne_text': 0, 'ohne_adresse_oder_kreis': 0, 'doppelt': 0}
     bis = datetime.fromordinal(datetime.now().toordinal() + VORSCHAU_TAGE).strftime('%Y-%m-%d')
     vorhanden = {doppel_key(r) for r in db.values() if r.get('aktiv')}
@@ -444,6 +494,8 @@ def main():
             continue
         if x in db:
             hat_ort = r['adresse'] or r['kreis']
+            if db[x].get('aktiv') and not it.get('cancelled'):
+                gezeigt.append(r)
             auffrischen.append({k: v for k, v in r.items() if k not in NIE_AENDERN
                                 and (k not in ORT or hat_ort) and v not in (None, '')})
             continue
@@ -468,11 +520,17 @@ def main():
     fremd = sorted(x for x in sichtbar if x in da and not da[x].get('cancelled') and ausserhalb(da[x]))
     tot = sorted(set(weg + abgesagt + fremd))
     zu_viele = len(tot) > max(50, len(sichtbar) * MAX_AUSBLENDEN)
+    doppelt = sorted(set(doppelte([r for r in gezeigt if r['ef_id'] not in set(tot)], db)))
+    if len(doppelt) > max(50, len(sichtbar) * 0.05):
+        print(f'  ⚠ {len(doppelt)} Doppelte auf einmal sind verdächtig viele. Davon wird nichts ausgeblendet.')
+        doppelt = []
+    print(f'  doppelt erfasst: {len(doppelt)}')
 
     print(f'  auffrischen: {len(auffrischen)} · neu: {len(aufnehmen)} · nicht aufgenommen: {nicht}')
     print(f'  tot: {len(tot)} (weg {len(weg)}, abgesagt {len(abgesagt)}, ausserhalb {len(fremd)}) · Nachfragen mit Fehler: {fehler}')
     bericht = {'datum': HEUTE, 'liste_vollstaendig': voll, 'liste_geladen': len(liste), 'liste_total': total,
                'bei_uns_vorher': len(db), 'nicht_aufgenommen': nicht, 'nachfragen_fehler': fehler,
+               'doppelt_ausgeblendet': [{'id': x, 'titel': (db[x].get('titel') or '')[:60], 'datum': db[x].get('datum_start')} for x in doppelt[:50]],
                'tot': {'weg': len(weg), 'abgesagt': len(abgesagt), 'ausserhalb': len(fremd), 'gestoppt_weil_zu_viele': zu_viele}}
     if DRY:
         print(json.dumps(bericht, ensure_ascii=False, indent=1))
@@ -493,15 +551,15 @@ def main():
 
     erg['ausgeblendet'] = 0
     if zu_viele:
-        print(f'  ⚠ {len(tot)} tote Events auf einmal sind verdächtig viele. Es wird nichts ausgeblendet.')
-    else:
-        for i in range(0, len(tot), 100):
-            teil = tot[i:i + 100]
-            try:
-                db_ruf(f'?ef_id=in.({",".join(teil)})', 'PATCH', {'aktiv': False})
-                erg['ausgeblendet'] += len(teil)
-            except RuntimeError as e:
-                print(f'  ⚠ Ausblenden: {e}')
+        print(f'  ⚠ {len(tot)} tote Events auf einmal sind verdächtig viele. Sie werden nicht ausgeblendet.')
+    aus = doppelt + ([] if zu_viele else tot)
+    for i in range(0, len(aus), 100):
+        teil = aus[i:i + 100]
+        try:
+            db_ruf(f'?ef_id=in.({",".join(teil)})', 'PATCH', {'aktiv': False})
+            erg['ausgeblendet'] += len(teil)
+        except RuntimeError as e:
+            print(f'  ⚠ Ausblenden: {e}')
     cleanup_old()
 
     bericht.update(gespeichert=erg, nicht_gespeichert=kaputt[:20],
