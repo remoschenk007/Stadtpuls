@@ -3,7 +3,7 @@
  "liste_vollstaendig": true,
  "liste_geladen": 6754,
  "liste_total": 6754,
- "bei_uns_vorher": 5772,
+ "bei_uns_vorher": 5780,
  "nicht_aufgenommen": {
   "zu_weit_weg": 1312,
   "ohne_text": 4,
@@ -11,6 +11,103 @@
   "doppelt": 9
  },
  "nachfragen_fehler": 0,
+ "doppelt_ausgeblendet": [
+  {
+   "id": "7477696638003248008",
+   "titel": "«Frozen Venice» - Amandine Beyer & Gli Incogniti",
+   "datum": "2027-01-31"
+  },
+  {
+   "id": "7477697216506776430",
+   "titel": "Sir John Eliot Gardiner - Bach, Messe h-Moll",
+   "datum": "2027-02-15"
+  },
+  {
+   "id": "7477697805915565547",
+   "titel": "María Dueñas & Andrés Orozco-Estrada",
+   "datum": "2027-03-01"
+  },
+  {
+   "id": "7477698681325506160",
+   "titel": "Sol Gabetta & Bertrand Chamayou",
+   "datum": "2027-03-13"
+  },
+  {
+   "id": "7477699676734546171",
+   "titel": "300 Jahre Bachs Matthäus-Passion",
+   "datum": "2027-03-27"
+  },
+  {
+   "id": "7477700259767922996",
+   "titel": "Klavierrezital Grigory Sokolov",
+   "datum": "2027-04-02"
+  },
+  {
+   "id": "7477701391550575320",
+   "titel": "Regula Mühlemann: Arien von Rossini, Donizetti, Verdi…",
+   "datum": "2027-06-01"
+  },
+  {
+   "id": "7491473568531778066",
+   "titel": "28th NextGen Payments & RegTech Forum",
+   "datum": "2027-03-04"
+  },
+  {
+   "id": "7493672314061477244",
+   "titel": "WHY NOT – DER SEITENSPRUNG",
+   "datum": "2027-01-16"
+  },
+  {
+   "id": "7528658332657146253",
+   "titel": "Betwixt and between - Camerata Variabile",
+   "datum": "2027-02-07"
+  },
+  {
+   "id": "7532926097295441515",
+   "titel": "ARTIST/TATTOO - CollectorCon Vol. II in Zürich",
+   "datum": "2027-06-26"
+  },
+  {
+   "id": "7533090830828973066",
+   "titel": "SILVESTER DINNER & PARTY @TALACKER ZURICH BY HUNGRY KLUB",
+   "datum": "2026-12-31"
+  },
+  {
+   "id": "7533091084538239482",
+   "titel": "NEW YEARS EVE DINNER & PARTY @TALACKER ZURICH BY HUNGRY KLUB",
+   "datum": "2026-12-31"
+  },
+  {
+   "id": "7534940916471047598",
+   "titel": "Bachata Beginner Zürich – Erste Schritte / First Steps",
+   "datum": "2027-01-04"
+  },
+  {
+   "id": "7535995293612935005",
+   "titel": "Speed Friending: Meet New Friends in Zürich - FREE",
+   "datum": "2027-01-08"
+  },
+  {
+   "id": "7536080589692131798",
+   "titel": "Klangmassage",
+   "datum": "2027-01-11"
+  },
+  {
+   "id": "7536083142802730701",
+   "titel": "Hormonyoga für Frauen",
+   "datum": "2027-01-15"
+  },
+  {
+   "id": "7536339615986282055",
+   "titel": "Hormonyoga für Frauen",
+   "datum": "2027-01-20"
+  },
+  {
+   "id": "7536339721158394266",
+   "titel": "Hormonyoga für Frauen",
+   "datum": "2027-01-20"
+  }
+ ],
  "tot": {
   "weg": 0,
   "abgesagt": 0,
@@ -18,52 +115,11 @@
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5358,
-  "neu": 8,
-  "ausgeblendet": 0
+  "aufgefrischt": 5366,
+  "neu": 0,
+  "ausgeblendet": 19
  },
  "nicht_gespeichert": [],
  "ausgeblendet_beispiele": [],
- "neu_beispiele": [
-  {
-   "id": "7544241148912521126",
-   "titel": "Prélude: Künstlergespräch und Kammermusik",
-   "datum": "2027-01-14"
-  },
-  {
-   "id": "7544241008516578675",
-   "titel": "Paavo Järvi & Daniil Trifonov",
-   "datum": "2027-01-16"
-  },
-  {
-   "id": "7544241159540889374",
-   "titel": "Surprise mit Studierenden der ZHdK",
-   "datum": "2027-02-03"
-  },
-  {
-   "id": "7544241159721244447",
-   "titel": "Surprise mit Studierenden der ZHdK",
-   "datum": "2027-02-11"
-  },
-  {
-   "id": "7544241149088681896",
-   "titel": "Prélude: Künstlergespräch und Kammermusik",
-   "datum": "2027-02-26"
-  },
-  {
-   "id": "7544241159901599520",
-   "titel": "Surprise mit Studierenden der ZHdK",
-   "datum": "2027-03-17"
-  },
-  {
-   "id": "7544241149315174313",
-   "titel": "Prélude: Künstlergespräch und Kammermusik",
-   "datum": "2027-04-15"
-  },
-  {
-   "id": "7544241100250204268",
-   "titel": "14. Orchesterkooperation der Zürcher Hochschule der Künste u",
-   "datum": "2027-04-29"
-  }
- ]
+ "neu_beispiele": []
 }
