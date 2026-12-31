@@ -385,32 +385,39 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     </div>
   </div>
 
-  <!-- HÜT ABIG -->
-  <div class="section">
+  <!-- HÜT ABIG — SP_ABIG v2 (31.12.2026): erscheint nur, wenn ein Top- oder Mega-Event gebucht ist -->
+  <div class="section" id="abig-sec" style="display:none">
     <div class="section-head">
-      <div class="section-eye">WAS LAUFT GAD · KEI BULLSHIT</div>
-      <h2 class="section-title">HÜT <span class="v">ABIG</span></h2>
+      <div class="section-eye">TOP-EVENTS · BEZAHLTI PLATZIERIG</div>
+      <h2 class="section-title" id="abig-t">HÜT <span class="v">ABIG</span></h2>
     </div>
     <div class="tonight-wrap">
       <div id="mega-slot" style="display:none;margin-bottom:14px"></div>
-      <div class="tonight-tag">JETZT LIVE IN ZÜRICH</div>
-      <div class="tonight-list" id="tonight-list">
-        <div style="text-align:center;padding:20px;color:rgba(232,228,217,0.25);font-size:10px;letter-spacing:2px">LADED...</div>
-      </div>
+      <div class="tonight-list" id="tonight-list"></div>
     </div>
   </div>
 
 
-  <!-- SP_ROTATOR v2: GRAD ANGSAGT — 12 Kreis, je 3 pro Rundi, freii Kreis = "Platz frei" -->
+  <!-- SP_REIHE12 v1 (31.12.2026): GRAD ANGSAGT — Kreis 1 bis 12 zum Schieben, freier Kreis = "Platz frei" -->
   <style>
-  #ga{perspective:1000px}
-  #ga .ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-  @media(max-width:760px){#ga .ga-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:18px -20px 0;padding:0 20px 4px}#ga .ga-grid::-webkit-scrollbar{display:none}#ga .ga-card{flex:0 0 78%;scroll-snap-align:start}}
+  #ga .ga-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  #ga .ga-pf{display:flex;gap:8px;flex:none}
+  #ga .ga-pf button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(200,255,0,.5);background:none;color:#c8ff00;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+  #ga .ga-pf button:hover:not(:disabled){background:#c8ff00;color:#04040a}
+  #ga .ga-pf button:disabled{opacity:.25;cursor:default}
+  #ga .ga-grid{display:flex;gap:14px;margin-top:10px;padding:8px 0 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #ga .ga-grid::-webkit-scrollbar{display:none}
+  #ga .ga-card{flex:0 0 calc((100% - 42px)/3.2);scroll-snap-align:start}
+  #ga .ga-nr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:14px}
+  #ga .ga-nr button{height:44px;padding:0;border:0;border-top:3px solid rgba(255,255,255,.12);background:none;color:rgba(232,228,217,.6);font:italic 900 20px/1 'Barlow Condensed',sans-serif;cursor:pointer;transition:border-color .25s,color .25s}
+  #ga .ga-nr button.sp{color:#ff5a36}
+  #ga .ga-nr button.on{border-color:#c8ff00;color:#c8ff00}
+  #ga .ga-nr button:focus-visible,#ga .ga-pf button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media(max-width:760px){#ga .ga-grid{margin:10px -20px 0;padding:8px 20px 4px;scroll-padding:0 20px}#ga .ga-card{flex-basis:78%}#ga .ga-pf{display:none}#ga .ga-nr{gap:3px}#ga .ga-nr button{font-size:17px}}
   #ga .ga-card{position:relative;display:block;height:360px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0b12;text-decoration:none;color:#e8e4d9;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:pointer}
   #ga .ga-card:hover{transform:translateY(-6px)}
   #ga .ga-ph{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#14141d;transition:transform 6s linear}
   #ga .ga-ph.noimg{background:radial-gradient(120% 120% at 70% 15%,#2a2130,#14141d 40%,#05050b 80%)}
-  #ga .ga-kb .ga-ph{transform:scale(1.1)}
   #ga .ga-card:hover .ga-ph{transform:scale(1.15)}
   #ga .ga-shade{position:absolute;inset:0;background:linear-gradient(0deg,#04040a 4%,rgba(4,4,10,.72) 40%,rgba(4,4,10,.05) 78%)}
   #ga .ga-num{position:absolute;right:-6px;top:-26px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:200px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none}
@@ -432,33 +439,25 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
   #ga .ga-free{border-color:rgba(0,224,255,.35);animation:gaBreathe 2.6s ease-in-out infinite}
   #ga .ga-scan{position:absolute;left:0;right:0;height:40%;background:linear-gradient(180deg,rgba(0,224,255,0),rgba(0,224,255,.08),rgba(0,224,255,0));animation:gaScan 3.2s linear infinite}
   #ga .ga-cta{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:11px;background:#ff2d00;color:#fff;margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:17px;letter-spacing:1px;text-transform:uppercase}
-  #ga .ga-enter{animation:gaEnter .75s cubic-bezier(.2,.9,.2,1) both}
-  #ga .ga-leave{animation:gaLeave .45s cubic-bezier(.6,0,.8,.3) both}
-  #ga .ga-pip{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .4s,width .4s}
-  #ga .ga-pip.on{background:#c8ff00;width:30px}
   #ga .ga-search{display:none;margin-top:14px;border:1px solid rgba(0,224,255,.3);border-radius:12px;padding:16px;background:#07070f}
   #ga .ga-search.on{display:block}
   #ga .ga-search input{width:100%;background:#04040a;border:1px solid #1a1a2e;color:#e8e4d9;padding:12px 14px;font-family:'DM Mono',monospace;font-size:13px;border-radius:6px;outline:none}
   #ga .ga-search input:focus{border-color:#00e0ff}
   #ga .ga-res a{display:block;padding:10px 12px;border:1px solid #1a1a2e;border-radius:6px;margin-top:6px;text-decoration:none;font-family:'DM Mono',monospace;font-size:12px;color:#e8e4d9}
   #ga .ga-res a:hover{border-color:#00e0ff}
-  @keyframes gaEnter{from{opacity:0;transform:translateY(30px) rotateX(-14deg) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
-  @keyframes gaLeave{to{opacity:0;transform:translateY(-22px) rotateX(10deg) scale(.97);filter:blur(5px)}}
   @keyframes gaPulse{0%{box-shadow:0 0 0 0 rgba(200,255,0,.7)}100%{box-shadow:0 0 0 9px rgba(200,255,0,0)}}
   @keyframes gaBreathe{50%{border-color:rgba(0,224,255,.75)}}
   @keyframes gaScan{from{top:-40%}to{top:100%}}
   @media(prefers-reduced-motion:reduce){#ga *{animation:none!important;transition:none!important}#ga .ga-nm,#ga .ga-fade{transform:none;opacity:1}}
   </style>
   <div class="section" id="ga">
-    <div class="section-head">
+    <div class="ga-kopf"><div class="section-head">
       <div class="section-eye" style="color:rgba(232,228,217,.4)">PARTNER · BEZAHLTI PLATZIERIG · 1 PLATZ PRO KREIS</div>
       <h2 class="section-title"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff2d00;vertical-align:middle;margin-right:10px;animation:gaPulse 1.6s infinite"></span>GRAD <span style="color:#c8ff00">ANGSAGT</span></h2>
-    </div>
-    <div class="ga-grid" id="ga-grid"></div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px">
-      <div style="display:flex;align-items:center;gap:10px"><div style="display:flex;gap:5px" id="ga-pips"></div><span id="ga-lbl" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(232,228,217,.35)"></span></div>
-      <div id="ga-frei" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff"></div>
-    </div>
+    </div><div class="ga-pf"><button type="button" id="ga-l" aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="ga-r" aria-label="Weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="ga-grid" id="ga-grid" role="region" aria-label="Partner nach Kreis, seitlich schieben" tabindex="0"></div>
+    <div class="ga-nr" id="ga-nr" role="group" aria-label="Zu einem Kreis springen"></div>
+    <div id="ga-frei" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff;margin-top:12px"></div>
     <div class="ga-search" id="ga-search">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#00e0ff" id="ga-search-t">SUCHE DEIN LOKAL</div><button type="button" id="ga-x" aria-label="Schliessen" style="background:none;border:1px solid rgba(255,255,255,.15);color:#e8e4d9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1">×</button></div>
       <input id="ga-q" placeholder="Name deines Lokals …" autocomplete="off">
@@ -511,49 +510,19 @@ function spBadgeE(e){const t=spTier(e);if(t===3)return'<span class="ec sp-prem">
     </div>
   </div>
 
-  <!-- SP_KREISNEWS_TEASER v3: Kreis-News Gadget (Startsiite, SEO: 12 interni Links) -->
-<style>
-.knt{max-width:1320px;margin:0 auto;padding:64px 24px;border-top:1px solid rgba(200,255,0,.10)}
-.knt-head{text-align:center;max-width:660px;margin:0 auto 38px}
-.knt-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8ff00;display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
-.knt-eye .d{width:6px;height:6px;border-radius:50%;background:#c8ff00;box-shadow:0 0 8px #c8ff00}
-.knt-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(38px,6vw,64px);text-transform:uppercase;line-height:.9;color:#e8e4d9;margin-bottom:14px}
-.knt-title .v{color:#c8ff00}
-.knt-sub{font-family:'DM Mono',monospace;font-size:12.5px;color:rgba(232,228,217,.5);line-height:1.85;margin-bottom:24px}
-.knt-cta{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:#c8ff00;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:8px}
-.knt-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.knt-k{position:relative;border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 8px 18px;text-align:center;text-decoration:none;background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.008));overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.knt-k::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kc);opacity:.55}
-.knt-k .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 135%,var(--kc),transparent 62%);opacity:.15;transition:opacity .2s;pointer-events:none}
-.knt-k .bub{position:absolute;width:116px;height:116px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none;transition:opacity .2s,transform .2s;background:radial-gradient(circle at 50% 42%,var(--kc) 0%,transparent 64%);opacity:.13;box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
-.knt-k:hover .g{opacity:.30}
-.knt-k:hover .bub{opacity:.22;transform:translate(-50%,-60%) scale(1.06)}
-.knt-k .n{position:relative;z-index:1;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:46px;line-height:.9;color:var(--kc);text-shadow:0 0 22px var(--kc)}
-.knt-k .nm{position:relative;z-index:1;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#cfccc3;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-@media(max-width:900px){.knt-grid{grid-template-columns:repeat(4,1fr)}.knt{padding:44px 16px}}
-@media(max-width:560px){.knt-grid{grid-template-columns:repeat(3,1fr)}.knt-k{min-height:102px;padding:16px 6px 14px}.knt-k .n{font-size:34px}.knt-k .bub{width:92px;height:92px}}
-</style>
-<section class="knt" aria-label="Kreis-News nach Quartier">
-  <div class="knt-head">
-    <div class="knt-eye"><span class="d"></span>NEU · HYPERLOKAL · KREIS 1–12</div>
-    <h2 class="knt-title">DINI 12 QUARTIER,<br><span class="v">DINI NEWS</span></h2>
-    <p class="knt-sub">Neueröffnungen, Insider-Tipps und Quartier-Geschichten aus jedem Zürcher Kreis. Geschrieben von der Community, vor der Veröffentlichung geprüft. Tippe auf deinen Kreis:</p>
-    <a href="/news/" class="knt-cta">◉ ZU DEN KREIS-NEWS →</a>
-  </div>
-  <div class="knt-grid"><a href="/kreis-1/news/" class="knt-k" title="News Kreis 1 Zürich – Altstadt" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">1</span><span class="nm">Altstadt</span></a><a href="/kreis-2/news/" class="knt-k" title="News Kreis 2 Zürich – Enge" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">2</span><span class="nm">Enge</span></a><a href="/kreis-3/news/" class="knt-k" title="News Kreis 3 Zürich – Wiedikon" style="--kc:#9333ea"><span class="g"></span><span class="bub"></span><span class="n">3</span><span class="nm">Wiedikon</span></a><a href="/kreis-4/news/" class="knt-k" title="News Kreis 4 Zürich – Langstrasse" style="--kc:#ec4899"><span class="g"></span><span class="bub"></span><span class="n">4</span><span class="nm">Langstrasse</span></a><a href="/kreis-5/news/" class="knt-k" title="News Kreis 5 Zürich – Industrie" style="--kc:#c8ff00"><span class="g"></span><span class="bub"></span><span class="n">5</span><span class="nm">Industrie</span></a><a href="/kreis-6/news/" class="knt-k" title="News Kreis 6 Zürich – Unterstrass" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">6</span><span class="nm">Unterstrass</span></a><a href="/kreis-7/news/" class="knt-k" title="News Kreis 7 Zürich – Fluntern" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">7</span><span class="nm">Fluntern</span></a><a href="/kreis-8/news/" class="knt-k" title="News Kreis 8 Zürich – Seefeld" style="--kc:#9333ea"><span class="g"></span><span class="bub"></span><span class="n">8</span><span class="nm">Seefeld</span></a><a href="/kreis-9/news/" class="knt-k" title="News Kreis 9 Zürich – Altstetten" style="--kc:#ec4899"><span class="g"></span><span class="bub"></span><span class="n">9</span><span class="nm">Altstetten</span></a><a href="/kreis-10/news/" class="knt-k" title="News Kreis 10 Zürich – Höngg" style="--kc:#c8ff00"><span class="g"></span><span class="bub"></span><span class="n">10</span><span class="nm">Höngg</span></a><a href="/kreis-11/news/" class="knt-k" title="News Kreis 11 Zürich – Oerlikon" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">11</span><span class="nm">Oerlikon</span></a><a href="/kreis-12/news/" class="knt-k" title="News Kreis 12 Zürich – Schwamendingen" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">12</span><span class="nm">Schwamendingen</span></a></div>
-  <!-- SP_HOME_NEWS v1 (18.12.2026): Storys im Kreis-News-Block -->
-  <!-- NEWS & STORIES TEASER -->
-  <div id="newsteaser-sec" style="display:none;max-width:1320px;margin:34px auto 0">
-    <div class="section-head">
-      <div class="section-eye">US DE STADT</div>
-      <h3 class="section-title" style="font-size:clamp(24px,4vw,34px)">NEUSCHTI <span class="v">STORYS</span></h3>
+  <!-- SP_REIHE v1 (31.12.2026): Würfel, Tuusche, Radar, News, Essen, Momänt -->
+  <!-- ÜBERRASCH MI (People & Dates usegnoh 24.12.2026) -->
+  <div class="section">
+    <div class="wf" id="wf">
+      <div>
+        <h2>Überrasch <span>mi!</span></h2>
+        <p class="wf-s">Keine Idee, wohin? Würfle, und wir zeigen dir eines von <span id="dice-n">allen</span> Lokalen in Zürich.</p>
+        <div class="wf-c" id="wf-c" role="group" aria-label="Was soll der Würfel suchen?"><button type="button" aria-pressed="true" data-k="">Alles</button><button type="button" aria-pressed="false" data-k="gastro">Essen &amp; Trinken</button><button type="button" aria-pressed="false" data-k="nachtleben">Nachtleben</button><button type="button" aria-pressed="false" data-k="shopping">Shopping</button><button type="button" aria-pressed="false" data-k="kultur">Kultur</button></div>
+        <button type="button" class="wf-go" id="dice-cta" onclick="goRandomHome()">Würfle</button>
+      </div>
+      <div class="wf-r" id="wf-r" aria-live="polite"><button type="button" class="wf-d" onclick="goRandomHome()" aria-label="Würfle"><span class="wf-q"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/2"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:2/2"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/1"></b><b style="grid-area:2/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:2/2"></b></i></span></button></div>
     </div>
-    <div id="newsteaser-list" style="display:grid;gap:10px;margin-top:14px"></div>
-    <a href="/news/" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,45,0,.75);text-decoration:none;text-transform:uppercase">Alle Storys lesen →</a>
   </div>
-
-</section>
-
 
 
 <!-- SP_TAUSCH_START v1 (25.12.2026): Tuuschi + Wohnungstausch -->
@@ -833,54 +802,6 @@ new IntersectionObserver((x,ob)=>{if(x[0].isIntersecting){ob.disconnect();holen(
 })();
 </script>
 
-<!-- SP_KREIS_GASTRO_NAV v1 · statisch, crawlbar: Startseite -> Gastro-Kreis-Seiten -->
-<style>#sp-home-gastro-kreis a{border:1px solid #14141f;padding:11px 13px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-decoration:none;color:#e8e4d9;display:block;line-height:1.4;transition:border-color .15s,color .15s}#sp-home-gastro-kreis a:hover{border-color:#ff2d00;color:#ff2d00}</style>
-  <div class="section">
-    <div class="section-head">
-      <div class="section-eye">GASTRO · KREIS 1–11</div>
-      <h2 class="section-title">ESSEN NACH <span class="v">KREIS</span></h2>
-    </div>
-    <div id="sp-home-gastro-kreis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:14px">
-    <a href="/gastro/kreis-1/">Restaurants im Kreis 1 · Altstadt</a>
-    <a href="/gastro/kreis-2/">Gastro-Guide Kreis 2 · Enge</a>
-    <a href="/gastro/kreis-3/">Bars & Restaurants Kreis 3 · Wiedikon</a>
-    <a href="/gastro/kreis-4/">Essen im Kreis 4 · Langstrasse</a>
-    <a href="/gastro/kreis-5/">Restaurants im Kreis 5 · Industriequartier</a>
-    <a href="/gastro/kreis-6/">Gastro-Guide Kreis 6 · Unterstrass</a>
-    <a href="/gastro/kreis-7/">Bars & Restaurants Kreis 7 · Fluntern</a>
-    <a href="/gastro/kreis-8/">Essen im Kreis 8 · Seefeld</a>
-    <a href="/gastro/kreis-9/">Restaurants im Kreis 9 · Altstetten</a>
-    <a href="/gastro/kreis-10/">Gastro-Guide Kreis 10 · Wipkingen</a>
-    <a href="/gastro/kreis-11/">Bars & Restaurants Kreis 11 · Oerlikon</a>
-    </div>
-  </div>
-
-  <!-- COMMUNITY -->
-  <!-- ZÜRI MOMÄNT (freigschalteti Community-Momänt) -->
-  <div class="section" id="momaent-sec" style="display:none">
-    <div class="section-head">
-      <div class="section-eye" style="color:#ffd93d">◉ ECHT · UNGFILTERET</div>
-      <h2 class="section-title">ZÜRI <span style="color:#ffd93d">MOMÄNT</span></h2>
-    </div>
-    <div id="momaent-list" style="display:grid;gap:10px;margin-top:14px"></div>
-    <a href="/feedback.html" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,217,61,.7);text-decoration:none;text-transform:uppercase">◉ Din Momänt teile →</a>
-  </div>
-
-  <!-- ÜBERRASCH MI (People & Dates usegnoh 24.12.2026) -->
-  <div class="section">
-    <div class="wf" id="wf">
-      <div>
-        <h2>Überrasch <span>mi!</span></h2>
-        <p class="wf-s">Keine Idee, wohin? Würfle, und wir zeigen dir eines von <span id="dice-n">allen</span> Lokalen in Zürich.</p>
-        <div class="wf-c" id="wf-c" role="group" aria-label="Was soll der Würfel suchen?"><button type="button" aria-pressed="true" data-k="">Alles</button><button type="button" aria-pressed="false" data-k="gastro">Essen &amp; Trinken</button><button type="button" aria-pressed="false" data-k="nachtleben">Nachtleben</button><button type="button" aria-pressed="false" data-k="shopping">Shopping</button><button type="button" aria-pressed="false" data-k="kultur">Kultur</button></div>
-        <button type="button" class="wf-go" id="dice-cta" onclick="goRandomHome()">Würfle</button>
-      </div>
-      <div class="wf-r" id="wf-r" aria-live="polite"><button type="button" class="wf-d" onclick="goRandomHome()" aria-label="Würfle"><span class="wf-q"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/2"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:2/2"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/1"></b><b style="grid-area:2/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:2/2"></b></i></span></button></div>
-    </div>
-    </div>
-  </div>
-
-
 <!-- SP_GPS_TEASER v1: GPS-Radar Showcase auf Startseite -->
 <style>
 .gps-teaser-wrap{max-width:1320px;margin:0 auto;padding:60px 24px;border-top:1px solid rgba(255,45,0,.08)}
@@ -919,6 +840,86 @@ new IntersectionObserver((x,ob)=>{if(x[0].isIntersecting){ob.disconnect();holen(
     </div>
   </div>
 </section>
+
+  <!-- SP_KREISNEWS_TEASER v3: Kreis-News Gadget (Startsiite, SEO: 12 interni Links) -->
+<style>
+.knt{max-width:1320px;margin:0 auto;padding:64px 24px;border-top:1px solid rgba(200,255,0,.10)}
+.knt-head{text-align:center;max-width:660px;margin:0 auto 38px}
+.knt-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8ff00;display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
+.knt-eye .d{width:6px;height:6px;border-radius:50%;background:#c8ff00;box-shadow:0 0 8px #c8ff00}
+.knt-title{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(38px,6vw,64px);text-transform:uppercase;line-height:.9;color:#e8e4d9;margin-bottom:14px}
+.knt-title .v{color:#c8ff00}
+.knt-sub{font-family:'DM Mono',monospace;font-size:12.5px;color:rgba(232,228,217,.5);line-height:1.85;margin-bottom:24px}
+.knt-cta{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:#c8ff00;color:#04040a;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:8px}
+.knt-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.knt-k{position:relative;border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 8px 18px;text-align:center;text-decoration:none;background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.008));overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.knt-k::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kc);opacity:.55}
+.knt-k .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 135%,var(--kc),transparent 62%);opacity:.15;transition:opacity .2s;pointer-events:none}
+.knt-k .bub{position:absolute;width:116px;height:116px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none;transition:opacity .2s,transform .2s;background:radial-gradient(circle at 50% 42%,var(--kc) 0%,transparent 64%);opacity:.13;box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+.knt-k:hover .g{opacity:.30}
+.knt-k:hover .bub{opacity:.22;transform:translate(-50%,-60%) scale(1.06)}
+.knt-k .n{position:relative;z-index:1;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:46px;line-height:.9;color:var(--kc);text-shadow:0 0 22px var(--kc)}
+.knt-k .nm{position:relative;z-index:1;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#cfccc3;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:900px){.knt-grid{grid-template-columns:repeat(4,1fr)}.knt{padding:44px 16px}}
+@media(max-width:560px){.knt-grid{grid-template-columns:repeat(3,1fr)}.knt-k{min-height:102px;padding:16px 6px 14px}.knt-k .n{font-size:34px}.knt-k .bub{width:92px;height:92px}}
+</style>
+<section class="knt" aria-label="Kreis-News nach Quartier">
+  <div class="knt-head">
+    <div class="knt-eye"><span class="d"></span>NEU · HYPERLOKAL · KREIS 1–12</div>
+    <h2 class="knt-title">DINI 12 QUARTIER,<br><span class="v">DINI NEWS</span></h2>
+    <p class="knt-sub">Neueröffnungen, Insider-Tipps und Quartier-Geschichten aus jedem Zürcher Kreis. Geschrieben von der Community, vor der Veröffentlichung geprüft. Tippe auf deinen Kreis:</p>
+    <a href="/news/" class="knt-cta">◉ ZU DEN KREIS-NEWS →</a>
+  </div>
+  <div class="knt-grid"><a href="/kreis-1/news/" class="knt-k" title="News Kreis 1 Zürich – Altstadt" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">1</span><span class="nm">Altstadt</span></a><a href="/kreis-2/news/" class="knt-k" title="News Kreis 2 Zürich – Enge" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">2</span><span class="nm">Enge</span></a><a href="/kreis-3/news/" class="knt-k" title="News Kreis 3 Zürich – Wiedikon" style="--kc:#9333ea"><span class="g"></span><span class="bub"></span><span class="n">3</span><span class="nm">Wiedikon</span></a><a href="/kreis-4/news/" class="knt-k" title="News Kreis 4 Zürich – Langstrasse" style="--kc:#ec4899"><span class="g"></span><span class="bub"></span><span class="n">4</span><span class="nm">Langstrasse</span></a><a href="/kreis-5/news/" class="knt-k" title="News Kreis 5 Zürich – Industrie" style="--kc:#c8ff00"><span class="g"></span><span class="bub"></span><span class="n">5</span><span class="nm">Industrie</span></a><a href="/kreis-6/news/" class="knt-k" title="News Kreis 6 Zürich – Unterstrass" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">6</span><span class="nm">Unterstrass</span></a><a href="/kreis-7/news/" class="knt-k" title="News Kreis 7 Zürich – Fluntern" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">7</span><span class="nm">Fluntern</span></a><a href="/kreis-8/news/" class="knt-k" title="News Kreis 8 Zürich – Seefeld" style="--kc:#9333ea"><span class="g"></span><span class="bub"></span><span class="n">8</span><span class="nm">Seefeld</span></a><a href="/kreis-9/news/" class="knt-k" title="News Kreis 9 Zürich – Altstetten" style="--kc:#ec4899"><span class="g"></span><span class="bub"></span><span class="n">9</span><span class="nm">Altstetten</span></a><a href="/kreis-10/news/" class="knt-k" title="News Kreis 10 Zürich – Höngg" style="--kc:#c8ff00"><span class="g"></span><span class="bub"></span><span class="n">10</span><span class="nm">Höngg</span></a><a href="/kreis-11/news/" class="knt-k" title="News Kreis 11 Zürich – Oerlikon" style="--kc:#ff2d00"><span class="g"></span><span class="bub"></span><span class="n">11</span><span class="nm">Oerlikon</span></a><a href="/kreis-12/news/" class="knt-k" title="News Kreis 12 Zürich – Schwamendingen" style="--kc:#00f5ff"><span class="g"></span><span class="bub"></span><span class="n">12</span><span class="nm">Schwamendingen</span></a></div>
+  <!-- SP_HOME_NEWS v1 (18.12.2026): Storys im Kreis-News-Block -->
+  <!-- NEWS & STORIES TEASER -->
+  <div id="newsteaser-sec" style="display:none;max-width:1320px;margin:34px auto 0">
+    <div class="section-head">
+      <div class="section-eye">US DE STADT</div>
+      <h3 class="section-title" style="font-size:clamp(24px,4vw,34px)">NEUSCHTI <span class="v">STORYS</span></h3>
+    </div>
+    <div id="newsteaser-list" style="display:grid;gap:10px;margin-top:14px"></div>
+    <a href="/news/" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,45,0,.75);text-decoration:none;text-transform:uppercase">Alle Storys lesen →</a>
+  </div>
+
+</section>
+
+
+
+<!-- SP_KREIS_GASTRO_NAV v1 · statisch, crawlbar: Startseite -> Gastro-Kreis-Seiten -->
+<style>#sp-home-gastro-kreis a{border:1px solid #14141f;padding:11px 13px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-decoration:none;color:#e8e4d9;display:block;line-height:1.4;transition:border-color .15s,color .15s}#sp-home-gastro-kreis a:hover{border-color:#ff2d00;color:#ff2d00}</style>
+  <div class="section">
+    <div class="section-head">
+      <div class="section-eye">GASTRO · KREIS 1–11</div>
+      <h2 class="section-title">ESSEN NACH <span class="v">KREIS</span></h2>
+    </div>
+    <div id="sp-home-gastro-kreis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:14px">
+    <a href="/gastro/kreis-1/">Restaurants im Kreis 1 · Altstadt</a>
+    <a href="/gastro/kreis-2/">Gastro-Guide Kreis 2 · Enge</a>
+    <a href="/gastro/kreis-3/">Bars & Restaurants Kreis 3 · Wiedikon</a>
+    <a href="/gastro/kreis-4/">Essen im Kreis 4 · Langstrasse</a>
+    <a href="/gastro/kreis-5/">Restaurants im Kreis 5 · Industriequartier</a>
+    <a href="/gastro/kreis-6/">Gastro-Guide Kreis 6 · Unterstrass</a>
+    <a href="/gastro/kreis-7/">Bars & Restaurants Kreis 7 · Fluntern</a>
+    <a href="/gastro/kreis-8/">Essen im Kreis 8 · Seefeld</a>
+    <a href="/gastro/kreis-9/">Restaurants im Kreis 9 · Altstetten</a>
+    <a href="/gastro/kreis-10/">Gastro-Guide Kreis 10 · Wipkingen</a>
+    <a href="/gastro/kreis-11/">Bars & Restaurants Kreis 11 · Oerlikon</a>
+    </div>
+  </div>
+
+  <!-- COMMUNITY -->
+  <!-- ZÜRI MOMÄNT (freigschalteti Community-Momänt) -->
+  <div class="section" id="momaent-sec" style="display:none">
+    <div class="section-head">
+      <div class="section-eye" style="color:#ffd93d">◉ ECHT · UNGFILTERET</div>
+      <h2 class="section-title">ZÜRI <span style="color:#ffd93d">MOMÄNT</span></h2>
+    </div>
+    <div id="momaent-list" style="display:grid;gap:10px;margin-top:14px"></div>
+    <a href="/feedback.html" style="display:inline-block;margin-top:14px;font-size:9px;letter-spacing:2px;color:rgba(255,217,61,.7);text-decoration:none;text-transform:uppercase">◉ Din Momänt teile →</a>
+  </div>
+
+</div><!-- /page-wrap -->
 
   <!-- WEITERE -->
   <div class="section">
@@ -1119,6 +1120,12 @@ const GK_LABEL={party:'Party',konzert:'Konzert',klassik:'Klassik & Oper',comedy:
 const OLD2NEW={konzert:'konzert',party:'party',comedy:'comedy',kultur:'kunst',workshop:'kurs',sport:'sport',markt:'freiziit',food:'food',kinder:'familie',outdoor:'freiziit'};
 function spKat(e){if(e.sp_kat)return e.sp_kat;if(/eventfrog\.ch/.test(e.ticket_url||''))return null;return OLD2NEW[gk(e)]||null;}
 
+/* Block einblenden; Titel nur «Hüt Abig», wenn wirklich alles heute ist */
+function zeigAbig(L){
+  const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),s=document.getElementById('abig-sec');
+  if(L.some(e=>e.datum_start!==td))document.getElementById('abig-t').innerHTML='BALD Z’<span class="v">ZÜRI</span>';
+  s.style.display='';
+}
 async function loadTonight(){
   const tz={timeZone:'Europe/Zurich'};
   const td=new Date().toLocaleDateString('sv-SE',tz);
@@ -1126,9 +1133,6 @@ async function loadTonight(){
   const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const esc=v=>String(v||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
   const list=document.getElementById('tonight-list');
-  const live=e=>spTier(e)>=2?1:0; /* SP_PUSH v2: nur Top + Mega, ab Start-Datum */
-  // Abig zerscht: ab 17:00 > Nami > ohni Ziit
-  const rank=e=>{const t=String(e.uhrzeit_start||'').slice(0,5);if(!t||t==='00:00')return 2;return t>='17:00'?0:1;};
 
   async function holen(tag){
     const {data}=await sb.from('eventfrog_events')
@@ -1137,35 +1141,29 @@ async function loadTonight(){
     return (data||[]).map(e=>({...e,_k:spKat(e)})).filter(e=>!!e._k);
   }
 
-  let tag=td, rows=[];
+  /* Zahl «HEUTE LIVE»: sauber eingeteilte Events von heute, gleich wie auf events.html */
+  let rows=[];
   try{ rows=await holen(td); }catch(e){}
-  // HÜT LIVE = sauber klassifizierti Events vo hüt (gliich wie uf events.html)
   document.getElementById('ls-today').textContent=rows.length||'–';
 
-  // Fürs Abig-Programm kei Kinder-/Sport-Aktivitäte am Morge
-  let pick=rows.filter(e=>e._k!=='familie');
-  const jetzt=new Date().toLocaleTimeString('de-CH',{...tz,hour:'2-digit',minute:'2-digit'});
-  // scho verbi? (Start mehr als 2h her) -> usblände
-  pick=pick.filter(e=>{const t=String(e.uhrzeit_start||'').slice(0,5);if(!t||t==='00:00')return true;const [h,m]=t.split(':').map(Number);const [H,M]=jetzt.split(':').map(Number);return (h*60+m)>=(H*60+M)-120;});
-  if(pick.length<3){ try{ const morn=(await holen(tm)).filter(e=>e._k!=='familie'); pick=pick.concat(morn); if(!rows.length)tag=tm; }catch(e){} }
-
-  pick.sort((a,b)=>live(b)-live(a)||String(a.datum_start).localeCompare(String(b.datum_start))||rank(a)-rank(b)||String(a.uhrzeit_start||'').localeCompare(String(b.uhrzeit_start||'')));
-  // Abwechslig: max. 1 Event pro Kategorie, wenn möglich
-  const seen=new Set(),out=[];
-  for(const e of pick){if(out.length>=3)break;if(!seen.has(e._k)){seen.add(e._k);out.push(e);}}
-  for(const e of pick){if(out.length>=3)break;if(!out.includes(e))out.push(e);}
-
-  if(!out.length){
-    list.innerHTML=`<div style="text-align:center;padding:20px;color:rgba(232,228,217,0.25);font-size:10px;letter-spacing:2px">GERADE KEINE EVENTS GEFUNDEN</div>`;
-    return;
-  }
+  /* Gebuchte Top-Events, vom Start-Datum bis zum Event */
+  let out=[];
+  try{
+    const {data}=await sb.from('eventfrog_events')
+      .select('id,ef_id,titel,beschreibung,venue_name,uhrzeit_start,datum_start,kreis,boost_tier,boost_until,push_von,ticket_url,sp_kat')
+      .eq('aktiv',true).eq('boost_tier','boost').gt('boost_until',new Date().toISOString()).gte('datum_start',td)
+      .order('datum_start',{ascending:true}).order('uhrzeit_start',{ascending:true}).limit(20);
+    out=(data||[]).map(e=>({...e,_k:spKat(e)})).filter(e=>spTier(e)===2).slice(0,5);
+  }catch(e){}
+  if(!out.length)return;
+  zeigAbig(out);
   list.innerHTML=out.map((e,i)=>{
     const d=e.datum_start?new Date(e.datum_start+'T12:00:00'):null;
     const datum=e.datum_start===td?'Heute':(e.datum_start===tm?'Morgen':(d?DAYS[d.getDay()]:''));
     const t=e.uhrzeit_start?String(e.uhrzeit_start).slice(0,5):'';
     const zeit=(t&&t!=='00:00')?(' · '+t):'';
     const kreis=e.kreis?(' · Kreis '+e.kreis):'';
-    const meta=[GK_LABEL[e._k]||'', esc(e.venue_name), (datum+zeit).trim()].filter(Boolean).join(' · ')+kreis;
+    const meta=[GK_LABEL[e._k]||'', esc(e.venue_name), (datum+(datum==='Heute'||datum==='Morgen'?'':(d?' '+d.getDate()+'.'+(d.getMonth()+1)+'.':''))+zeit).trim()].filter(Boolean).join(' · ')+kreis;
     return `
     <a href="/event-profil.html?id=${encodeURIComponent(e.ef_id||e.id)}" class="tonight-item">
       <div class="tonight-num">0${i+1}</div>
@@ -1175,7 +1173,7 @@ async function loadTonight(){
       </div>
       <span class="tonight-arrow">→</span>
     </a>`;
-  }).join('')+`<a href="/events.html" class="tonight-item" style="justify-content:center;border-style:dashed"><div class="tonight-meta" style="font-size:9px;letter-spacing:2px;color:#c8ff00">ALLE ${rows.length||''} EVENTS VON ${tag===td?'HEUTE':'MORGEN'} →</div></a>`;
+  }).join('');
 }
 
 /* SP_MEGA v1: max. 2 Mega-Events gross uf de Startsite, vom Start-Datum bis Event-Ändi */
@@ -1200,7 +1198,7 @@ async function loadMega(){
         +'<div class="mega-body"'+(e.bild_url?'':' style="padding:16px"')+'><div class="mega-tag">MEGA-EVENT · GESPONSERT</div><div class="mega-tit">'+esc(e.titel)+'</div>'
         +'<div class="mega-meta">'+esc(wann+t)+(e.venue_name?' · '+esc(e.venue_name):'')+(e.kreis?' · Kreis '+e.kreis:'')+'</div><div class="mega-go">ZUM EVENT →</div></div></a>';
     }).join('');
-    el.style.display='';
+    el.style.display='';zeigAbig(rows);
   }catch(e){}
 }
 loadLiveData();
@@ -1427,16 +1425,15 @@ loadNewsTeaser();
 
 
 <script>
-/* SP_ROTATOR v2: GRAD ANGSAGT — 4 Rundene à 3 Kreis, Partner us DB, freii Kreis = Platz frei */
+/* SP_REIHE12 v1: GRAD ANGSAGT — Kreis 1 bis 12 zum Schieben, Partner aus der Datenbank */
 (async()=>{
   const U='https://pnynkzrqnfoshojqfqxn.supabase.co';
   const K='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
   const HD={'apikey':K,'Authorization':'Bearer '+K};
   const grid=document.getElementById('ga-grid');if(!grid)return;
-  const pips=document.getElementById('ga-pips'),sbox=document.getElementById('ga-search');
-  const ROUNDS=4,PER=3,MS=5200;
+  const nr=document.getElementById('ga-nr'),sbox=document.getElementById('ga-search');
   const Q={1:'Altstadt',2:'Enge',3:'Wiedikon',4:'Langstrasse',5:'Industriequartier',6:'Unterstrass',7:'Fluntern',8:'Seefeld',9:'Altstetten',10:'Wipkingen',11:'Oerlikon',12:'Schwamendinge'};
-  const CAT={gastro:'Gastro',nachtleben:'Nachtlebe',shopping:'Shopping',kultur:'Kultur'};
+  const CAT={gastro:'Gastro',nachtleben:'Nachtlebe',shopping:'Shopping',kultur:'Kultur',wellness:'Beauty & Wellness',sport:'Sport',gewerbe:'Handwerk & Service'};
   const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
   const PR={gastro:l=>'gastro-profil.html?id='+l.id,nachtleben:l=>'nachtleben-profil.html?slug='+encodeURIComponent(l.slug||l.id),shopping:l=>'shopping-profil.html?id='+l.id,kultur:l=>'kultur-profil.html?id='+l.id};
   const href=l=>(window.SP_LOCATION_LINKS&&window.SP_LOCATION_LINKS[l.id])||(PR[l.kategorie]||PR.gastro)(l);
@@ -1465,17 +1462,16 @@ loadNewsTeaser();
   try{
     const now=new Date().toISOString();
     const r=await fetch(U+'/rest/v1/locations?select=id,name,slug,kategorie,kreis,bild_url,beschreibung_kurz,oeffnungszeiten&boost_tier=eq.premium&boost_until=gte.'+encodeURIComponent(now)+'&aktiv=eq.true&order=boost_until.desc&limit=60',{headers:HD});
-    if(r.ok){const j=await r.json();if(Array.isArray(j))j.forEach(l=>{const k=parseInt(l.kreis,10);/* Teilen sich zwei einen Kreis, wechseln sie sich ab */if(k>=1&&k<=12&&(!byK[k]||Math.random()<.5))byK[k]=l;});}
+    if(r.ok){const j=await r.json();if(Array.isArray(j))j.forEach(l=>{const k=parseInt(l.kreis,10);/* Teilen sich zwei einen Kreis, stehen beide da; wer zuerst kommt, entscheidet der Zufall */if(k>=1&&k<=12){const a=byK[k]=byK[k]||[];Math.random()<.5?a.unshift(l):a.push(l);}});}
   }catch(e){}
   const belegt=Object.keys(byK).length,frei=12-belegt;
   document.getElementById('ga-frei').textContent=frei?('NOCH '+frei+' VON 12 KREISEN FREI'):'ALLE 12 KREISE BESETZT';
 
-  function card(k){
-    const l=byK[k];
+  function card(k,l){
     if(l){
       const st=offe(l.oeffnungszeiten);
       const stat=st===true?'<span class="ga-chip vo"><span class="ga-dot"></span>Offen</span>':(st===false?'<span class="ga-chip zu">Geschlossen</span>':'');
-      return '<a class="ga-card" href="'+href(l)+'">'+
+      return '<a class="ga-card" data-kr="'+k+'" href="'+href(l)+'">'+
         (l.bild_url?'<div class="ga-ph" style="background-image:url(\''+esc(l.bild_url).replace(/'/g,'%27')+'\')"></div>':'<div class="ga-ph noimg"></div><span class="ga-num">'+k+'</span>')+
         '<div class="ga-shade"></div>'+
         '<div class="ga-top"><span class="ga-chip cat">'+esc(CAT[l.kategorie]||l.kategorie||'Lokal')+'</span><span class="ga-chip vo">Gesponsert</span></div>'+
@@ -1484,40 +1480,29 @@ loadNewsTeaser();
         (l.beschreibung_kurz?'<div class="ga-txt">'+esc(l.beschreibung_kurz)+'</div>':'')+
         (stat?'<div style="margin-top:10px">'+stat+'</div>':'')+'</div></div></a>';
     }
-    return '<div class="ga-card ga-free" data-k="'+k+'" role="button" tabindex="0"><div class="ga-ph" style="background:#06060d"></div><div class="ga-scan"></div><span class="ga-num" style="color:rgba(0,224,255,.1)">'+k+'</span>'+
+    return '<div class="ga-card ga-free" data-kr="'+k+'" data-k="'+k+'" role="button" tabindex="0"><div class="ga-ph" style="background:#06060d"></div><div class="ga-scan"></div><span class="ga-num" style="color:rgba(0,224,255,.1)">'+k+'</span>'+
       '<div class="ga-top"><span class="ga-chip cy">Kreis '+k+' · frei</span></div>'+
       '<div class="ga-bot"><div class="ga-mask"><div class="ga-nm">Dieser Platz ist frei</div></div>'+
       '<div class="ga-fade"><div class="ga-txt">'+Q[k]+' sucht noch einen Partner. Nur 1 Platz pro Kreis.</div><div class="ga-cta">Platz sichern →</div></div></div></div>';
   }
 
-  for(let i=0;i<ROUNDS;i++){const s=document.createElement('span');s.className='ga-pip';pips.appendChild(s);}
-  /* SP_ROTATOR_START v1: immer mit ere Rundi starte, wo en Sponsor drin isch (mehreri: zuefällig, fair), denn d Kreis ufwärts */
-  const mitSp=[];for(let i=0;i<ROUNDS;i++)for(let j=1;j<=PER;j++)if(byK[i*PER+j]){mitSp.push(i);break;}
-  let r=mitSp.length?mitSp[Math.floor(Math.random()*mitSp.length)]:0,busy=false,hold=false;
-  function show(){
-    const ks=[];for(let i=1;i<=PER;i++)ks.push(r*PER+i);
-    grid.innerHTML=ks.map(card).join('');
-    if(grid.scrollLeft)grid.scrollLeft=0;
-    [...grid.children].forEach((el,i)=>{el.style.animationDelay=(i*110)+'ms';el.classList.add('ga-enter');
-      setTimeout(()=>el.classList.add('ga-in'),120+i*110);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ga-kb')));});
-    document.getElementById('ga-lbl').textContent='KREIS '+ks[0]+'–'+ks[PER-1];
-    [...pips.children].forEach((p,i)=>p.classList.toggle('on',i===r));
+  const ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,L=document.getElementById('ga-l'),R=document.getElementById('ga-r');
+  let h='';for(let k=1;k<=12;k++){h+=(byK[k]||[null]).map(l=>card(k,l)).join('');nr.insertAdjacentHTML('beforeend','<button type="button" data-n="'+k+'"'+(byK[k]?' class="sp"':'')+' aria-label="Kreis '+k+(byK[k]?', mit Partner':', noch frei')+'">'+k+'</button>');}
+  grid.innerHTML=h;
+  const K12=[...grid.children],links=el=>el.offsetLeft-K12[0].offsetLeft,geh=x=>grid.scrollTo({left:x,behavior:ruhig?'auto':'smooth'});
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ga-in');io.unobserve(e.target);}}),{threshold:.2});K12.forEach(c=>io.observe(c));}else K12.forEach(c=>c.classList.add('ga-in'));
+  /* Welche Kreise sind gerade zu sehen? */
+  function stand(){
+    const a=grid.scrollLeft,b=a+grid.clientWidth,V=new Set();
+    K12.forEach(c=>{const x=links(c),w=c.offsetWidth;if(x+w*.6>a&&x+w*.6<b+4)V.add(c.dataset.kr);});
+    [...nr.children].forEach(n=>n.classList.toggle('on',V.has(n.dataset.n)));
+    L.disabled=a<8;R.disabled=b>=grid.scrollWidth-8;
   }
-  function next(){if(busy)return;busy=true;
-    [...grid.children].forEach((el,i)=>{el.classList.remove('ga-enter');el.style.animationDelay=(i*80)+'ms';el.classList.add('ga-leave');});
-    setTimeout(()=>{r=(r+1)%ROUNDS;show();busy=false;},620);}
-  show();
-  /* Maus: Pause solang drüber (nur Geräte mit echtem Hover). Touch: kurz pausiere, denn wiiter */
-  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){
-    grid.addEventListener('mouseenter',()=>hold=true);grid.addEventListener('mouseleave',()=>hold=false);
-  }
-  let tHold;
-  const touchPause=()=>{hold=true;clearTimeout(tHold);tHold=setTimeout(()=>{hold=false;},4000);};
-  grid.addEventListener('touchstart',touchPause,{passive:true});
-  grid.addEventListener('touchend',touchPause,{passive:true});
-  grid.addEventListener('scroll',touchPause,{passive:true});
-  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce)setInterval(()=>{if(!hold&&!document.hidden&&!sbox.classList.contains('on'))next();},MS);
+  let raf=0;grid.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;stand();});},{passive:true});
+  addEventListener('resize',stand);stand();
+  const schritt=d=>{const w=K12[1].offsetWidth+14,n=Math.max(1,Math.floor((grid.clientWidth+14)/w));geh(Math.round((grid.scrollLeft+d*n*w)/w)*w);};
+  L.onclick=()=>schritt(-1);R.onclick=()=>schritt(1);
+  nr.onclick=e=>{const n=e.target.dataset.n;if(n)geh(links(K12.find(c=>c.dataset.kr===n)));};
 
   /* Platz frei -> Lokal sueche -> /mein-lokal/ (pflege) -> platzierung */
   function openSearch(k){
