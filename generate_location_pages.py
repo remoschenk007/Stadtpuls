@@ -503,16 +503,22 @@ def render_page(template, loc, cat_key, cfg):
             out = out[:_ff] + _mehr + out[_ff:]
         # SP_ALT v1 (25.12.2026): Titelbild mit Bildbeschriftig (Google-Bildersuche)
         _alt = _html.escape(f"{name}: {sub} in Zürich" + (f", Kreis {kreis}" if str(kreis) != '?' else ''))
-        _bild_html = (f'<img src="{_html.escape(loc["bild_url"])}" alt="{_alt}" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 16px" onerror="this.remove()">') if str(loc.get('bild_url') or '').startswith('http') else ''
+        # SP_SCHNELL v1 (31.12.2026): gleicher Kopf wie im fertigen Profil, damit das Bild sofort steht und nichts springt
+        _bild_ok = str(loc.get('bild_url') or '').startswith('http')
+        _bild_html = (f'<img class="np-hero-img" src="{_html.escape(loc["bild_url"])}" alt="{_alt}" fetchpriority="high" onerror="this.remove()">'
+                      if _bild_ok else '<div class="np-hero-img np-noimg"></div>')
+        _chip = '' if _spo.get('farbe') else ' cat'
+        _adr_voll = _html.escape(', '.join(x for x in (adresse, ' '.join(y for y in (str(loc.get('plz') or ''), 'Zürich') if y)) if x))
         fallback = (
-            f'<div class="ssr-fallback" style="max-width:640px;margin:30px auto;padding:0 20px;'
-            f'font-family:\'DM Mono\',monospace;color:#e8e4d9">'
-            f'<h1 style="font-size:22px;margin-bottom:8px">{name_esc}</h1>'
-            f'{_bild_html}'
+            f'<div class="ssr-fallback" style="color:#e8e4d9"><section class="np-hero">{_bild_html}<div class="np-hero-ov"></div>'
+            f'<div class="np-hero-in"><div class="np-chips"><span class="np-chip{_chip}">{sub_esc}</span>'
+            f'{f"<span class=np-chip>Kreis {kreis}</span>" if str(kreis) != "?" else ""}</div>'
+            f'<h1 class="np-name">{name_esc}</h1><div class="np-sub"><span class="np-pin">◉</span> {_adr_voll}</div></div></section>'
+            f'<div class="np-wrap" style="padding-top:36px;padding-bottom:50px;min-height:100vh">'
             f'<h2 style="color:#ff2d00;font-size:14px;font-weight:700;margin:0 0 14px">'
-            f'{sub_esc} · Kreis {kreis}{(" · " + adresse_esc) if adresse else ""}</h2>'
+            f'{sub_esc}{f" · Kreis {kreis}" if str(kreis) != "?" else ""}{(" · " + adresse_esc) if adresse else ""}</h2>'
             f'{rich_html}'
-            f'</div>'
+            f'</div></div>'
         )
         loading_block = (
             '<div id="main-content">\n'

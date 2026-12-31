@@ -203,9 +203,7 @@ def render_page(template, ev, termine):
     )
     out = out.replace('<div id="page">', f'<div id="page">{fallback}', 1)
 
-    out = out.replace(
-        '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>',
-        '<script src="/event-links.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', 1)
+    # SP_SCHNELL v1 (31.12.2026): event-links.js holt die Vorlage selber, erst wenn die Seite steht
 
     for name in ['index.html', 'gastro.html', 'nachtleben.html', 'events.html', 'shopping.html',
                  'dating.html', 'community.html', 'datenschutz.html', 'gps.html', 'marktplatz.html',

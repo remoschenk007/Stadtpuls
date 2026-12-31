@@ -31,6 +31,7 @@
 <meta name="geo.placename" content="Zürich">
 
 <!-- SP_MAP_MATCH v1: Leaflet ersetzt durch Google-Maps-Embed (wie gastro-profil.html) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://pnynkzrqnfoshojqfqxn.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -311,12 +312,22 @@ function spClaim(id,typ,name,kreis){try{
 }catch(e){}}
 </script>
 
-<script src="/event-links.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/sp-track.js"></script>
-<script src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="/sp-track.js"></script>
+<script defer src="/sp-herz.js"></script><!-- SP_HERZ v2 -->
 <script>
 const SU='https://pnynkzrqnfoshojqfqxn.supabase.co';
+// SP_SCHNELL v1 (31.12.2026): Skripte laden im Hintergrund (defer), gezeichnet wird erst, wenn sie da sind
+const spBereit=new Promise(function(r){if(document.readyState==='complete')r();else{document.addEventListener('DOMContentLoaded',function(){r();});window.addEventListener('load',function(){r();});}});
+// Die grosse Event-Liste kommt erst, wenn die Seite steht, und nur wenn es Event-Links gibt
+function spEvListe(){return window.SP_EVENT_LINKS?Promise.resolve():new Promise(function(r){var s=document.createElement('script');s.src='/event-links.js';s.async=true;s.onload=s.onerror=function(){r();};document.head.appendChild(s);});}
+function spEvLinks(){
+  var q='a[href^="/event-profil.html?id="]';
+  if(!document.querySelector(q))return;
+  var los=function(){setTimeout(function(){spEvListe().then(function(){var m=window.SP_EVENT_LINKS||{};
+    document.querySelectorAll(q).forEach(function(a){var u=m[decodeURIComponent(a.getAttribute('href').split('id=')[1]||'')];if(u)a.setAttribute('href',u);});});},1200);};
+  if(document.readyState==='complete')los();else window.addEventListener('load',los);
+}
 const SK='sb_publishable_T8XzRIhQymVgGn2sqZPdpA_LK0a_iyH';
 function spA(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');} // SP_ALT v1: Text für Attribut
 // SP_PRETTY v1 — huebsche URLs aus event-links.js (wird naechtlich generiert)
@@ -355,6 +366,7 @@ async function load(){
   try{
     let r=await fetch(SU+'/rest/v1/eventfrog_events?ef_id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
     let data=await r.json();
+    await spBereit;if(!document.body.dataset.eventId)await spEvListe();
     if(!data.length){
       r=await fetch(SU+'/rest/v1/eventfrog_events?id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
       data=await r.json();
@@ -383,7 +395,7 @@ async function load(){
       venueData=(await vr.json()).filter(e=>e.id!==ev.id).slice(0,4);
     }
 
-    render(ev,simData,venueData);
+    render(ev,simData,venueData);spEvLinks();
     initBookmark(ev);
   }catch(e){showErr('Verbindig fehlgschlage');}
 }
