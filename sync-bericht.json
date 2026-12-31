@@ -1,200 +1,84 @@
 {
- "datum": "2026-12-30",
+ "datum": "2026-12-31",
  "liste_vollstaendig": true,
- "liste_geladen": 6686,
- "liste_total": 6686,
- "bei_uns_vorher": 5566,
+ "liste_geladen": 6667,
+ "liste_total": 6667,
+ "bei_uns_vorher": 5807,
  "nicht_aufgenommen": {
-  "zu_weit_weg": 1319,
+  "zu_weit_weg": 1312,
   "ohne_text": 4,
   "ohne_adresse_oder_kreis": 21,
   "doppelt": 9
  },
  "nachfragen_fehler": 0,
  "tot": {
-  "weg": 9,
+  "weg": 0,
   "abgesagt": 0,
   "ausserhalb": 0,
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5047,
-  "neu": 241,
-  "ausgeblendet": 9
+  "aufgefrischt": 5267,
+  "neu": 11,
+  "ausgeblendet": 0
  },
  "nicht_gespeichert": [],
- "ausgeblendet_beispiele": [
-  {
-   "id": "7505450961919298861",
-   "titel": "Orchester-Lunchkonzert mit Tugan Sokhiev",
-   "datum": "2027-02-03"
-  },
-  {
-   "id": "7505450962883988788",
-   "titel": "Orchester-Lunchkonzert mit Paavo Järvi",
-   "datum": "2027-03-17"
-  },
-  {
-   "id": "7505450963018206517",
-   "titel": "tonhalleLATE – classic meets electronic",
-   "datum": "2027-03-17"
-  },
-  {
-   "id": "7505450963416665400",
-   "titel": "Schulkonzert: Das magische Tor",
-   "datum": "2027-04-04"
-  },
-  {
-   "id": "7505450963823512891",
-   "titel": "Kosmos Kammermusik: Quatuor Ébène",
-   "datum": "2027-05-06"
-  },
-  {
-   "id": "7505450964079365437",
-   "titel": "Paavo Järvi mit Beethovens Missa Solemnis",
-   "datum": "2027-05-21"
-  },
-  {
-   "id": "7505450964339412287",
-   "titel": "Schulkonzert: Silberbüx – Mit Knall und Tätsch",
-   "datum": "2027-05-30"
-  },
-  {
-   "id": "7539610671656237159",
-   "titel": "Face Workout Match & Mochi",
-   "datum": "2027-02-27"
-  },
-  {
-   "id": "7543775493444637787",
-   "titel": "PALAIS 54: MS HYDE  CJRO",
-   "datum": "2027-01-15"
-  }
- ],
+ "ausgeblendet_beispiele": [],
  "neu_beispiele": [
   {
-   "id": "7543594858578971437",
-   "titel": "Wir und der Krieg",
-   "datum": "2026-12-31"
+   "id": "7543243073137996689",
+   "titel": "Harry Potter: The Exhibition",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543948342067259740",
-   "titel": "Happy New Flux mit LNC – Silvesterparty in Zürich",
-   "datum": "2026-12-31"
+   "id": "7492802288207036057",
+   "titel": "Die Sammlung",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543996357784124644",
-   "titel": "SILVESTER 2027",
-   "datum": "2026-12-31"
+   "id": "7492801904851824413",
+   "titel": "Geschichte Schweiz",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543594858696412543",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-01"
+   "id": "7492801445932104331",
+   "titel": "Archäologie Schweiz",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543596259241677173",
+   "id": "7492800974932705768",
+   "titel": "Einfach Zürich",
+   "datum": "2027-07-02"
+  },
+  {
+   "id": "7492800472429909979",
    "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-02"
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543595383491936780",
+   "id": "7492799917250896868",
    "titel": "Ideen Schweiz",
-   "datum": "2027-01-02"
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543594858776104320",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-02"
+   "id": "7537623303613086152",
+   "titel": "UBE FIESTA SWITZERLAND",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543596259367506554",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-03"
+   "id": "7532122820756635712",
+   "titel": "Basic Pitches Musical Improv",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543595383592600337",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-03"
+   "id": "7522293249073000840",
+   "titel": "Comedy Kiss Outdoor Showcase",
+   "datum": "2027-07-02"
   },
   {
-   "id": "7543594858851601793",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-03"
-  },
-  {
-   "id": "7543596259459781588",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-05"
-  },
-  {
-   "id": "7543595383722624354",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-05"
-  },
-  {
-   "id": "7543594858931293570",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-05"
-  },
-  {
-   "id": "7543596259573028044",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-06"
-  },
-  {
-   "id": "7543595383793927523",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-06"
-  },
-  {
-   "id": "7543594858998402435",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-06"
-  },
-  {
-   "id": "7543948488125449221",
-   "titel": "Single Rundlauf",
-   "datum": "2027-01-06"
-  },
-  {
-   "id": "7543596259686274253",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-07"
-  },
-  {
-   "id": "7543595383856842084",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-07"
-  },
-  {
-   "id": "7543594859065511300",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-07"
-  },
-  {
-   "id": "7543596259765966030",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-08"
-  },
-  {
-   "id": "7543595383919756645",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-08"
-  },
-  {
-   "id": "7543594859132620165",
-   "titel": "Wir und der Krieg",
-   "datum": "2027-01-08"
-  },
-  {
-   "id": "7543596259837269199",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-01-09"
-  },
-  {
-   "id": "7543595383982671206",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-01-09"
+   "id": "7539030215940433160",
+   "titel": "Karaoke @ The Spot Bar Zürich",
+   "datum": "2027-07-02"
   }
  ]
 }
