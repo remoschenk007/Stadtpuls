@@ -1,8 +1,8 @@
 {
  "datum": "2026-12-31",
  "liste_vollstaendig": true,
- "liste_geladen": 6754,
- "liste_total": 6754,
+ "liste_geladen": 6752,
+ "liste_total": 6752,
  "bei_uns_vorher": 5780,
  "nicht_aufgenommen": {
   "zu_weit_weg": 1312,
@@ -19,7 +19,7 @@
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5366,
+  "aufgefrischt": 5364,
   "neu": 0,
   "ausgeblendet": 0
  },
