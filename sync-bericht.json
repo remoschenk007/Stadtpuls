@@ -1,9 +1,9 @@
 {
  "datum": "2026-12-31",
  "liste_vollstaendig": true,
- "liste_geladen": 6667,
- "liste_total": 6667,
- "bei_uns_vorher": 5807,
+ "liste_geladen": 6754,
+ "liste_total": 6754,
+ "bei_uns_vorher": 5772,
  "nicht_aufgenommen": {
   "zu_weit_weg": 1312,
   "ohne_text": 4,
@@ -18,67 +18,52 @@
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5267,
-  "neu": 11,
+  "aufgefrischt": 5358,
+  "neu": 8,
   "ausgeblendet": 0
  },
  "nicht_gespeichert": [],
  "ausgeblendet_beispiele": [],
  "neu_beispiele": [
   {
-   "id": "7543243073137996689",
-   "titel": "Harry Potter: The Exhibition",
-   "datum": "2027-07-02"
+   "id": "7544241148912521126",
+   "titel": "Prélude: Künstlergespräch und Kammermusik",
+   "datum": "2027-01-14"
   },
   {
-   "id": "7492802288207036057",
-   "titel": "Die Sammlung",
-   "datum": "2027-07-02"
+   "id": "7544241008516578675",
+   "titel": "Paavo Järvi & Daniil Trifonov",
+   "datum": "2027-01-16"
   },
   {
-   "id": "7492801904851824413",
-   "titel": "Geschichte Schweiz",
-   "datum": "2027-07-02"
+   "id": "7544241159540889374",
+   "titel": "Surprise mit Studierenden der ZHdK",
+   "datum": "2027-02-03"
   },
   {
-   "id": "7492801445932104331",
-   "titel": "Archäologie Schweiz",
-   "datum": "2027-07-02"
+   "id": "7544241159721244447",
+   "titel": "Surprise mit Studierenden der ZHdK",
+   "datum": "2027-02-11"
   },
   {
-   "id": "7492800974932705768",
-   "titel": "Einfach Zürich",
-   "datum": "2027-07-02"
+   "id": "7544241149088681896",
+   "titel": "Prélude: Künstlergespräch und Kammermusik",
+   "datum": "2027-02-26"
   },
   {
-   "id": "7492800472429909979",
-   "titel": "Mit fliegendem Teppich durch die Geschichte",
-   "datum": "2027-07-02"
+   "id": "7544241159901599520",
+   "titel": "Surprise mit Studierenden der ZHdK",
+   "datum": "2027-03-17"
   },
   {
-   "id": "7492799917250896868",
-   "titel": "Ideen Schweiz",
-   "datum": "2027-07-02"
+   "id": "7544241149315174313",
+   "titel": "Prélude: Künstlergespräch und Kammermusik",
+   "datum": "2027-04-15"
   },
   {
-   "id": "7537623303613086152",
-   "titel": "UBE FIESTA SWITZERLAND",
-   "datum": "2027-07-02"
-  },
-  {
-   "id": "7532122820756635712",
-   "titel": "Basic Pitches Musical Improv",
-   "datum": "2027-07-02"
-  },
-  {
-   "id": "7522293249073000840",
-   "titel": "Comedy Kiss Outdoor Showcase",
-   "datum": "2027-07-02"
-  },
-  {
-   "id": "7539030215940433160",
-   "titel": "Karaoke @ The Spot Bar Zürich",
-   "datum": "2027-07-02"
+   "id": "7544241100250204268",
+   "titel": "14. Orchesterkooperation der Zürcher Hochschule der Künste u",
+   "datum": "2027-04-29"
   }
  ]
 }
