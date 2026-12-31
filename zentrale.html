@@ -1108,13 +1108,19 @@ let USR=[],usrF='alle',usrOk=null,MELD=[],meldF='offen',CUR_A=null;
 async function rpc(n,b){const r=await fetch(SU+'/rest/v1/rpc/'+n,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(b||{})});let j=null;try{j=await r.json();}catch(e){}if(!r.ok)throw new Error((j&&j.message)||('Fehler '+r.status));return j;}
 const userName=id=>{const u=USR.find(x=>x.auth_id===id);return u?u.name:'';};
 const istBot=u=>!u.ich&&!u.sperre&&!u.zettel_total&&!u.nachrichten&&/^[a-z]{4,}[-_][a-z0-9]{6,}$/i.test(u.name||'');
-const vor=ts=>{if(!ts)return 'noch nie';const d=Math.floor((Date.now()-new Date(ts))/864e5);return d<1?'heute':d===1?'gestern':d<60?'vor '+d+' Tagen':'am '+new Date(ts).toLocaleDateString('de-CH');};
+/* SP_ZULETZT v1 (31.12.2026): nach Kalendertag in Zürich statt nach 24 Stunden, dazu die genaue Uhrzeit */
+const zhTag=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+const tageHer=ts=>Math.round((Date.parse(zhTag(Date.now()))-Date.parse(zhTag(ts)))/864e5);
+const vor=ts=>{if(!ts)return 'noch nie';const d=tageHer(ts);return d<1?'heute':d===1?'gestern':d<60?'vor '+d+' Tagen':'am '+new Date(ts).toLocaleDateString('de-CH');};
+const genau=ts=>{if(!ts)return 'noch nie';const d=tageHer(ts),u=new Date(ts).toLocaleTimeString('de-CH',{timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit'});return (d<1?'heute':d===1?'gestern':new Date(ts).toLocaleDateString('de-CH',{timeZone:'Europe/Zurich',day:'numeric',month:'long',year:zhTag(ts).slice(0,4)===zhTag(Date.now()).slice(0,4)?undefined:'numeric'}))+', '+u;};
+const da=u=>u.aktiv||u.last_sign_in_at;
 const seit=ts=>ts?new Date(ts).toLocaleDateString('de-CH'):'unbekannt';
 async function loadUsers(){
   try{USR=await rpc('sp_user_liste')||[];usrOk=true;}catch(e){usrOk=/404|not find|schema cache/i.test(e.message)?false:e.message;USR=[];}
   const neu=USR.filter(u=>Date.now()-new Date(u.created_at)<7*864e5).length,sp=USR.filter(u=>u.sperre).length;
   document.getElementById('kp-user').textContent=usrOk===true?USR.filter(u=>u.auth_id).length:'–';document.getElementById('kp-user-s').textContent=usrOk===true?neu+' neu in 7 Tagen'+(sp?' · '+sp+' gesperrt':''):'SQL fehlt noch';
   renderUsers();renderAttention();
+  if(usrOk===true)try{const Z={};(await rpc('sp_user_zeiten')||[]).forEach(z=>{Z[z.auth_id]=z;});USR.forEach(u=>{const z=Z[u.auth_id];if(z)u.aktiv=z.aktiv;});renderUsers();}catch(e){}
 }
 function uBadges(u){return (u.ich?'<span class="b blau">Du</span>':'')+(u.sperre?'<span class="b rot">Gesperrt'+(u.sperre.bis?' bis '+seit(u.sperre.bis):'')+'</span>':'')+(u.offene_meldungen?'<span class="b rot">'+u.offene_meldungen+' offene Meldung'+(u.offene_meldungen>1?'en':'')+'</span>':'')+(u.warnungen?'<span class="b gelb">'+u.warnungen+'× verwarnt</span>':'')+(u.bestellungen?'<span class="b gruen">Kunde</span>':'')+(!u.auth_id?'<span class="b">Altes Profil ohne Konto</span>':!u.bestaetigt?'<span class="b">E-Mail nicht bestätigt</span>':'')+(istBot(u)?'<span class="b gelb">Vielleicht ein Bot</span>':'');}
 const UF={alle:['Alle',()=>true],neu:['Neu',u=>Date.now()-new Date(u.created_at)<7*864e5],gemeldet:['Gemeldet',u=>+u.meldungen>0],gesperrt:['Gesperrt',u=>!!u.sperre],verdacht:['Verdächtig',u=>istBot(u)||!u.auth_id||!u.bestaetigt]};
@@ -1125,7 +1131,7 @@ function renderUsers(){
   const q=document.getElementById('usr-q').value.trim().toLowerCase(),L=USR.filter(UF[usrF][1]).filter(u=>!q||(u.name+' '+(u.email||'')+' kreis '+(u.kreis||'')).toLowerCase().includes(q));
   el.innerHTML=L.length?L.slice(0,300).map(uZeile).join('')+(L.length>300?'<div class="note">Es gibt noch '+(L.length-300)+' mehr. Nutze die Suche.</div>':''):'<div class="empty">Niemand gefunden.</div>';
 }
-const uZeile=u=>'<button class="urow" type="button" onclick="akte(\''+(u.auth_id||u.profil_id)+'\')"><span class="uava">'+esc((u.name||'?')[0].toUpperCase())+'</span><span class="uinfo"><span class="uname">'+esc(u.name)+uBadges(u)+'</span><span class="umeta" style="display:block">'+esc(u.email||'keine E-Mail')+' · zuletzt da '+vor(u.last_sign_in_at)+'<span class="weg"> · '+u.zettel+' Zettel · '+u.nachrichten+' Nachrichten</span></span></span><span class="pf">›</span></button>';
+const uZeile=u=>'<button class="urow" type="button" onclick="akte(\''+(u.auth_id||u.profil_id)+'\')"><span class="uava">'+esc((u.name||'?')[0].toUpperCase())+'</span><span class="uinfo"><span class="uname">'+esc(u.name)+uBadges(u)+'</span><span class="umeta" style="display:block">'+esc(u.email||'keine E-Mail')+' · zuletzt da '+genau(da(u))+'<span class="weg"> · '+u.zettel+' Zettel · '+u.nachrichten+' Nachrichten</span></span></span><span class="pf">›</span></button>';
 
 /* Akte: alles über eine Person */
 async function akte(id){
@@ -1134,7 +1140,8 @@ async function akte(id){
   const zeile=(t,k)=>'<div class="ak-l"><span>'+t+'</span>'+(k||'')+'</div>';
   const knopf=(kl,fn,t,sub)=>'<button class="btn '+kl+'" type="button" onclick="'+fn+'"><span>'+t+'<small>'+sub+'</small></span></button>';
   let h='<button class="blatt-x" type="button" aria-label="Schliessen" onclick="akteZu()">×</button><div class="ak-n bc">'+esc(u.name)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+uBadges(u)+'</div>'
-    +'<div class="note" style="font-size:15px">'+esc(u.email||'Keine E-Mail')+'<br>Dabei seit '+seit(u.created_at)+' · zuletzt da '+vor(u.last_sign_in_at)+(u.kreis?' · Kreis '+u.kreis:'')+'</div>'
+    +'<div class="note" style="font-size:15px">'+esc(u.email||'Keine E-Mail')+'<br>Dabei seit '+seit(u.created_at)+(u.kreis?' · Kreis '+u.kreis:'')+'</div>'
+    +(a?'<div class="ak-h">ZULETZT DA</div>'+zeile('Letzter Besuch','<b>'+genau(da(u))+'</b>')+zeile('Letztes Login','<b>'+genau(u.last_sign_in_at)+'</b>'):'')
     +(u.sperre?'<div class="hinweis"><b>Gesperrt '+(u.sperre.bis?'bis '+seit(u.sperre.bis):'ohne Ende')+'.</b> Grund: '+esc(u.sperre.grund)+'. Zettel sind unsichtbar, Schreiben geht nicht.</div>':'')
     +'<div class="ak-z"><div><b>'+u.zettel+'</b>Zettel am Brett</div><div><b>'+u.anfragen+'</b>Anfragen</div><div><b>'+u.getauscht+'</b>Getauscht</div><div><b>'+u.nachrichten+'</b>Nachrichten</div><div><b style="'+(+u.meldungen?'color:#ff2d00':'')+'">'+u.meldungen+'</b>Meldungen</div><div><b>'+u.warnungen+'</b>Verwarnungen</div></div>';
   h+='<div class="ak-h">WAS TUN?</div><div class="ak-k">';
