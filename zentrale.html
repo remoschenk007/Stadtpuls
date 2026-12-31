@@ -1114,13 +1114,16 @@ const tageHer=ts=>Math.round((Date.parse(zhTag(Date.now()))-Date.parse(zhTag(ts)
 const vor=ts=>{if(!ts)return 'noch nie';const d=tageHer(ts);return d<1?'heute':d===1?'gestern':d<60?'vor '+d+' Tagen':'am '+new Date(ts).toLocaleDateString('de-CH');};
 const genau=ts=>{if(!ts)return 'noch nie';const d=tageHer(ts),u=new Date(ts).toLocaleTimeString('de-CH',{timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit'});return (d<1?'heute':d===1?'gestern':new Date(ts).toLocaleDateString('de-CH',{timeZone:'Europe/Zurich',day:'numeric',month:'long',year:zhTag(ts).slice(0,4)===zhTag(Date.now()).slice(0,4)?undefined:'numeric'}))+', '+u;};
 const da=u=>u.aktiv||u.last_sign_in_at;
+/* SP_USERPROFIL v1 (31.12.2026): Typ, Interessen, Alter, Herzen, Profil komplett */
+const schoenW=v=>v?String(v).charAt(0).toUpperCase()+String(v).slice(1).toLowerCase():'';
+const fehltP=u=>[[u.kreis,'Kreis'],[u.mehr.typ,'Typ'],[u.mehr.int.length,'Interessen'],[u.mehr.jahr,'Geburtsjahr']].filter(x=>!x[0]).map(x=>x[1]);
 const seit=ts=>ts?new Date(ts).toLocaleDateString('de-CH'):'unbekannt';
 async function loadUsers(){
   try{USR=await rpc('sp_user_liste')||[];usrOk=true;}catch(e){usrOk=/404|not find|schema cache/i.test(e.message)?false:e.message;USR=[];}
   const neu=USR.filter(u=>Date.now()-new Date(u.created_at)<7*864e5).length,sp=USR.filter(u=>u.sperre).length;
   document.getElementById('kp-user').textContent=usrOk===true?USR.filter(u=>u.auth_id).length:'–';document.getElementById('kp-user-s').textContent=usrOk===true?neu+' neu in 7 Tagen'+(sp?' · '+sp+' gesperrt':''):'SQL fehlt noch';
   renderUsers();renderAttention();
-  if(usrOk===true)try{const Z={};(await rpc('sp_user_zeiten')||[]).forEach(z=>{Z[z.auth_id]=z;});USR.forEach(u=>{const z=Z[u.auth_id];if(z)u.aktiv=z.aktiv;});renderUsers();}catch(e){}
+  if(usrOk===true)try{const Z={};(await rpc('sp_user_zeiten')||[]).forEach(z=>{Z[z.auth_id]=z;});USR.forEach(u=>{const z=Z[u.auth_id];if(z){u.aktiv=z.aktiv;if('herzen' in z)u.mehr={typ:z.typ,int:(z.interessen||[]).map(x=>x==='MARKTPLATZ'?'TUUSCHI':x==='WELLNESS'?'BEAUTY':x).filter(x=>!['JOBS','WOHNE','DATES'].includes(x)),jahr:z.geburtsjahr,herzen:+z.herzen||0};}});renderUsers();}catch(e){}
 }
 function uBadges(u){return (u.ich?'<span class="b blau">Du</span>':'')+(u.sperre?'<span class="b rot">Gesperrt'+(u.sperre.bis?' bis '+seit(u.sperre.bis):'')+'</span>':'')+(u.offene_meldungen?'<span class="b rot">'+u.offene_meldungen+' offene Meldung'+(u.offene_meldungen>1?'en':'')+'</span>':'')+(u.warnungen?'<span class="b gelb">'+u.warnungen+'× verwarnt</span>':'')+(u.bestellungen?'<span class="b gruen">Kunde</span>':'')+(!u.auth_id?'<span class="b">Altes Profil ohne Konto</span>':!u.bestaetigt?'<span class="b">E-Mail nicht bestätigt</span>':'')+(istBot(u)?'<span class="b gelb">Vielleicht ein Bot</span>':'');}
 const UF={alle:['Alle',()=>true],neu:['Neu',u=>Date.now()-new Date(u.created_at)<7*864e5],gemeldet:['Gemeldet',u=>+u.meldungen>0],gesperrt:['Gesperrt',u=>!!u.sperre],verdacht:['Verdächtig',u=>istBot(u)||!u.auth_id||!u.bestaetigt]};
@@ -1142,6 +1145,7 @@ async function akte(id){
   let h='<button class="blatt-x" type="button" aria-label="Schliessen" onclick="akteZu()">×</button><div class="ak-n bc">'+esc(u.name)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+uBadges(u)+'</div>'
     +'<div class="note" style="font-size:15px">'+esc(u.email||'Keine E-Mail')+'<br>Dabei seit '+seit(u.created_at)+(u.kreis?' · Kreis '+u.kreis:'')+'</div>'
     +(a?'<div class="ak-h">ZULETZT DA</div>'+zeile('Letzter Besuch','<b>'+genau(da(u))+'</b>')+zeile('Letztes Login','<b>'+genau(u.last_sign_in_at)+'</b>'):'')
+    +(a&&u.mehr?profilTeil(u,zeile):'')
     +(u.sperre?'<div class="hinweis"><b>Gesperrt '+(u.sperre.bis?'bis '+seit(u.sperre.bis):'ohne Ende')+'.</b> Grund: '+esc(u.sperre.grund)+'. Zettel sind unsichtbar, Schreiben geht nicht.</div>':'')
     +'<div class="ak-z"><div><b>'+u.zettel+'</b>Zettel am Brett</div><div><b>'+u.anfragen+'</b>Anfragen</div><div><b>'+u.getauscht+'</b>Getauscht</div><div><b>'+u.nachrichten+'</b>Nachrichten</div><div><b style="'+(+u.meldungen?'color:#ff2d00':'')+'">'+u.meldungen+'</b>Meldungen</div><div><b>'+u.warnungen+'</b>Verwarnungen</div></div>';
   h+='<div class="ak-h">WAS TUN?</div><div class="ak-k">';
@@ -1156,10 +1160,24 @@ async function akte(id){
   h+='</div>';
   if(M.length)h+='<div class="ak-h">GEMELDETE CHATS</div>'+M.map(m=>zeile('<b>'+esc(m.grund)+'</b> · «'+esc(m.titel)+'»<br><span class="mut">'+(m.automatisch?'automatisch erkannt':'gemeldet von '+esc(m.von_name||'jemandem'))+' · '+vor(m.created_at)+(m.status==='erledigt'?' · erledigt':'')+'</span>','<button class="btn" onclick="akteZu();go(\'meld\')">Zeigen</button>')).join('');
   h+='<div class="ak-h">ZETTEL</div>'+(Z.length?Z.map(x=>zeile('<b>'+esc(x.titel)+'</b><br><span class="mut">Kreis '+x.kreis+' · '+({live:'am Brett',reserviert:'reserviert',tuuscht:'getauscht',versteckt:'versteckt'}[x.status]||x.status)+(x.meldige?' · '+x.meldige+'× gemeldet':'')+'</span>',(x.status==='versteckt'?'<button class="btn btn-ok" onclick="tqFree(\''+x.id+'\')">Freigeben</button>':'<button class="btn" onclick="tqHide(\''+x.id+'\')">Verstecken</button>')+'<button class="btn btn-block" onclick="tqDel(\''+x.id+'\')">Löschen</button>')).join(''):'<div class="note">Keine Zettel.</div>');
+  if(a&&u.mehr)h+='<div class="ak-h">HERZEN · '+u.mehr.herzen+'</div><div id="ak-herz"><div class="note">'+(u.mehr.herzen?'Lade …':'Noch nichts geliked.')+'</div></div>';
   h+='<div class="ak-h">VERLAUF</div><div id="ak-v"><div class="note">Lade …</div></div>';
   inn.innerHTML=h;if(el.hidden){el.hidden=false;document.body.style.overflow='hidden';inn.scrollTop=0;inn.querySelector('.blatt-x').focus();}
+  if(a&&u.mehr&&u.mehr.herzen)ladeHerzen(id,a);
   let V=[];if(a)try{V=await sget('user_sperren?user_id=eq.'+a+'&order=created_at.desc&limit=50');}catch(e){}
   if(CUR_A===id&&document.getElementById('ak-v'))document.getElementById('ak-v').innerHTML=V.length?V.map(v=>zeile('<b>'+(v.aktion==='gewarnt'?'Verwarnt':'Gesperrt'+(v.bis?' bis '+seit(v.bis):' ohne Ende'))+'</b> · '+esc(v.grund||'')+'<br><span class="mut">'+seit(v.created_at)+(v.aufgehoben_am?' · aufgehoben am '+seit(v.aufgehoben_am):'')+'</span>')).join(''):'<div class="note">Bisher keine Verwarnung und keine Sperre.</div>';
+}
+function profilTeil(u,zeile){
+  const f=fehltP(u),m=u.mehr,w=(l,v)=>zeile(l,'<b style="text-align:right;max-width:66%">'+(v||'<span class="mut" style="font-weight:400">keine Angabe</span>')+'</b>');
+  return '<div class="ak-h">PROFIL</div>'+w('Fertig ausgefüllt',f.length?'Nein, es fehlt: '+f.join(', '):'Ja')+w('Typ',esc(schoenW(m.typ)))+w('Interessen',m.int.map(x=>esc(schoenW(x))).join(', '))+w('Alter',m.jahr?'etwa '+(new Date().getFullYear()-m.jahr)+' (Jahrgang '+esc(m.jahr)+')':'');
+}
+async function ladeHerzen(id,a){
+  let L=null;try{L=await rpc('sp_user_herzen',{p_user:a});}catch(e){}
+  const el=document.getElementById('ak-herz');if(CUR_A!==id||!el)return;
+  if(!L){el.innerHTML='<div class="note">Die Herzen konnten nicht geladen werden. Öffne die Person noch einmal.</div>';return;}
+  const Z=n=>L.slice(0,n).map(x=>'<div class="ak-l"><span><b>'+esc(x.name||'Nicht mehr auf Stadtpuls')+'</b><br><span class="mut">'+esc(x.art)+(x.kreis?' · Kreis '+esc(x.kreis):'')+(x.datum?' · am '+new Date(x.datum+'T12:00').toLocaleDateString('de-CH'):'')+(x.am?' · geliked '+genau(x.am):'')+'</span></span></div>').join('');
+  el.innerHTML=Z(10)+(L.length>10?'<button class="btn" type="button" id="ak-herz-m" style="margin-top:10px">Alle '+L.length+' zeigen</button>':'');
+  const m=document.getElementById('ak-herz-m');if(m)m.onclick=()=>{el.innerHTML=Z(L.length);};
 }
 function akteZu(){CUR_A=null;document.getElementById('akte').hidden=true;document.body.style.overflow='';}
 document.getElementById('akte').addEventListener('click',e=>{if(e.target.id==='akte')akteZu();});
