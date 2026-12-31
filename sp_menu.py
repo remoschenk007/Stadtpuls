@@ -420,8 +420,30 @@ def copyright_jahr(root=".", jahr=None):
     print("SP_JAHR:", n, "Seiten auf ©", jahr, "gestellt")
 
 
+# SP_PLZ v1 (31.12.2026): 8051 ist Schwamendingen (Kreis 12), 8052 Seebach (Kreis 11), 8045 Sihlcity (Kreis 3),
+# 8041 Leimbach (Kreis 2), 8064 Altstetten (Kreis 9). In den Formularen war das vertauscht oder fehlte.
+PLZ_ALT = "{'8001':1,'8002':2,'8038':2,'8003':3,'8036':3,'8055':3,'8004':4,'8005':5,'8064':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8037':10,'8049':10,'8046':11,'8050':11,'8051':11,'8052':12}"
+PLZ_NEU = "{'8001':1,'8002':2,'8038':2,'8041':2,'8003':3,'8036':3,'8045':3,'8055':3,'8004':4,'8005':5,'8006':6,'8057':6,'8032':7,'8044':7,'8053':7,'8008':8,'8034':8,'8047':9,'8048':9,'8064':9,'8037':10,'8049':10,'8046':11,'8050':11,'8052':11,'8051':12}"
+
+
+def plz_kreis(root="."):
+    n = 0
+    for rel in ("mitmache/index.html", "mein-lokal/index.html", "events/iigeh/index.html"):
+        p = os.path.join(root, rel)
+        if not os.path.isfile(p):
+            continue
+        with open(p, encoding="utf-8", newline="") as fh:
+            t = fh.read()
+        if PLZ_ALT in t:
+            with open(p, "w", encoding="utf-8", newline="") as fh:
+                fh.write(t.replace(PLZ_ALT, PLZ_NEU))
+            n += 1
+    print("SP_PLZ:", n, "Formulare korrigiert")
+
+
 def main(root="."):
     schluessel_wechsel(root)
+    plz_kreis(root)
     stats, missing = {}, []
     for d, dirs, files in os.walk(root):
         dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
