@@ -1,4 +1,4 @@
-/* sp-finden.js — SP_FINDEN v11 (30.12.2026): «Was suechsch?» auf der Startseite.
+/* sp-finden.js — SP_FINDEN v12 (31.12.2026): «Was suechsch?» auf der Startseite.
    Sucht in allen Lokalen, Läden und Events, direkt im Browser. Was jemand tippt, wird nirgends hingeschickt.
    Mit Schalter Liste | Karte: 12 Kreise als farbige, einzelne Teile, gezeichnet statt gepunktet. Kein Kartendienst, alles selber gezeichnet.
    Knopf: <button type="button" data-sp-finden>  ·  Daten werden erst beim Öffnen geladen.
@@ -74,6 +74,7 @@ function stand(o){
     var rest=bis-j;return {o:true,r:rest,t:rest>=1440?'Offen, rund um die Uhr':rest<=30?'Schliesst um '+uhr(bis):'Offen bis '+uhr(bis+(bis%1440===1439?1:0))};}
   o.oz.forEach(function(z){var d=(z[0]-j+W)%W;if(d<auf)auf=d;});
   var tg=Math.floor((j+auf)/1440)-n.getDay();
+  var fd=new Date(n);fd.setDate(fd.getDate()+tg);var ft=window.spFTof?window.spFTof(fd):'';if(ft)return {o:false,r:auf,t:(tg===1?'Morgen ist '+ft:ft)+': Zeiten prüfen'};
   return {o:false,r:auf,t:'Öffnet '+(tg===0?'um':tg===1?'morgen um':DT[Math.floor((j+auf)/1440)%7]+' um')+' '+uhr(j+auf)};}
 var OFFEN=0,SEITE=['Offen<br>&amp; zu','Jetzt<br>offen','Jetzt<br>zu'];/* 0 = alles, 1 = nur offen, 2 = nur zu. Das Schild sagt immer, was man gerade sieht. */
 function dreh(z){if(+E.o.getAttribute('data-z')===z)return;E.o.setAttribute('data-z',z);var neu=function(){E.o.className='fi-tu z'+z;E.o.innerHTML='<span>'+SEITE[z]+'</span>';E.o.setAttribute('aria-label','Zeigt: '+['Offen und zu','Jetzt offen','Jetzt zu'][z]+'. Tippen zum Umdrehen.');};if(STILL||!E.o.animate||E.o.hidden)return neu();
@@ -96,7 +97,7 @@ function heute(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/
 function lade(){
   if(LADE)return LADE;
   var j=function(u){return fetch(u).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});};
-  LADE=(window.SP_FINDEN_DATEN?Promise.resolve(window.SP_FINDEN_DATEN):Promise.all([alleLokale(0,[]),j('/events-data.json'),j('/location-links.json')]).then(function(r){return {lokale:r[0],events:r[1].events||[],links:r[2]};}))
+  LADE=(window.SP_FINDEN_DATEN?Promise.resolve(window.SP_FINDEN_DATEN):Promise.all([alleLokale(0,[]),j('/events-data.json'),window.SP_LOCATION_LINKS||j('/location-links.json')]).then(function(r){return {lokale:r[0],events:r[1].events||[],links:r[2]};}))
   .then(function(d){
     var h=heute();
     DATEN=d.lokale.filter(function(l){return l.kreis||l.u||(d.links||{})[l.id];}).map(function(l){var art=l.art||SUB[l.zt_subkategorie_id]||l.subkategorie||'',sp0=art.toLowerCase(),sp=l.pro_spezialitaeten?JSON.stringify(l.pro_spezialitaeten):'';
@@ -215,7 +216,8 @@ var css=document.createElement('style');css.textContent=
 +'.fi-s{display:flex;margin-left:auto;border:3px solid #0b0a10}.fi-s button{min-height:44px;padding:0 18px;font-size:15px}.fi-s button[aria-pressed=true]{background:#0b0a10;color:#c8ff00}.fi :focus-visible{outline:3px solid #0b0a10;outline-offset:3px}.fi input:focus-visible{outline:none}'
 +'.fi-kr{stroke:#0b0a10;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .3s;outline:none}.fi-kr:focus-visible{stroke:#fff}.fi-z{font:italic 900 80px/1 "Barlow Condensed",sans-serif;text-anchor:middle;dominant-baseline:central;fill:#0b0a10;pointer-events:none;transition:opacity .3s;paint-order:stroke;stroke-width:9;stroke-linejoin:round}.fi-d{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}'
 +'.fi-t2{transition:transform .9s cubic-bezier(.2,1.5,.4,1),opacity .3s}.nah .fi-t2.leer,.nah .fi-see{opacity:0;pointer-events:none}.fi-see{transition:opacity .3s}.leer .fi-kr{fill:#0b0a10!important}.leer .fi-z{fill:#c8ff00;stroke:none!important}.fi-see path{fill:none;stroke:#0b0a10;stroke-width:5;stroke-linecap:round}'
-+'.fi-g{position:absolute;left:20px;top:18px;z-index:3;min-height:48px;padding:0 18px!important;background:#fff!important;border:3px solid #0b0a10!important}'
++'.fi-g{position:absolute;left:20px;top:18px;z-index:3;min-height:56px;padding:0 24px 2px 20px!important;background:#0b0a10!important;color:#c8ff00!important;font:italic 900 25px/1 "Barlow Condensed",sans-serif!important;text-transform:uppercase}.fi-g:hover{transform:translateX(-4px)}.fi-g{transition:transform .2s cubic-bezier(.2,1.5,.4,1)}'
++'.fi-kz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 16px}.fi-kz[hidden]{display:none}.fi-kz button{min-height:44px;padding:0!important;border:3px solid #0b0a10!important;background:none;font:italic 900 23px/1 "Barlow Condensed",sans-serif!important;text-align:center}.fi-kz button.an{background:#0b0a10!important;color:#c8ff00!important}.fi-kz button.leer{opacity:.38}.fi:not(.k) .fi-kz{display:none}@media(max-width:760px){.fi-kz{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px;margin:0 0 10px;position:relative}.fi-kz button{flex:0 0 46px}.fi-g{min-height:48px;font-size:21px!important;padding:0 18px 2px 14px!important}}'
 +'.fi.k{overflow:hidden;display:flex;flex-direction:column}.fi.k .fi-o{flex:none}.fi.k .fi-o .fi-i{display:flex;flex-direction:row-reverse;align-items:center;gap:20px;width:100%;max-width:none;padding:6px 20px}.fi.k .fi-f{flex:1;min-width:0}.fi.k .fi-k{flex:none}.fi.k .fi-k b,.fi.k .fi-v{display:none}'
 +'.fi.k .fi-c{flex:1;min-height:0;width:100%;max-width:none;padding:0;position:relative}.fi-p{position:absolute;inset:0}.fi-p>svg{display:block;width:100%;height:100%;touch-action:manipulation}.fi.k .fi-r{position:absolute;z-index:2;right:0;top:0;bottom:0;width:min(420px,40%);padding:18px 20px 30px;overflow-y:auto;-webkit-overflow-scrolling:touch}.fi.k .fi-n{margin:0 0 14px}.fi.k .fi-l{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.fi.k:not(.voll) .fi-n b{font-size:clamp(34px,4vw,54px);margin-bottom:8px}.fi.k.voll .fi-p{right:min(420px,40%)}.fi.k:not(.voll) .fi-r{top:auto;left:0;right:auto;width:min(300px,27vw);bottom:0;padding:0 0 22px 22px;pointer-events:none}'
 +'@media(max-width:760px){.fi.k .fi-o .fi-i{flex-direction:column;align-items:stretch;gap:0;padding:8px 16px}.fi.k .fi-k b{display:block}.fi-s button{padding:0 13px}.fi-k b{font-size:23px}.fi.k .fi-c{display:flex;flex-direction:column}.fi.k .fi-p,.fi.k.voll .fi-p{position:relative;inset:auto;flex:1;min-height:0}.fi-p>svg{position:absolute;inset:0}.fi.k .fi-r,.fi.k:not(.voll) .fi-r{position:static;flex:none;width:auto;padding:0 0 16px;overflow:visible}.fi.k .fi-n{padding:0 16px;margin:0 0 10px}.fi.k .fi-l:not(.fi-lw){display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px;scrollbar-width:none}.fi.k .fi-l>a{flex:0 0 min(300px,82vw);scroll-snap-align:center}.fi.k .fi-lw{padding:0 16px}.fi.k .fi-l .fi-w{margin:0}.fi.k .fi-m{display:none}.fi-g{left:16px;top:12px}.fi-l{grid-template-columns:minmax(0,1fr)}.fi-i{padding:10px 16px 14px}.fi input{height:64px}.fi-f svg{width:30px;height:30px}.fi-l a{grid-template-columns:96px minmax(0,1fr);min-height:96px}.fi-t b{font-size:23px}}@media(max-width:1000px){.fi-h{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:620px){.fi-h{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px;padding-top:24px}.fi-zu{right:14px;bottom:10px;min-height:54px;font-size:18px!important}.fi-zu .fi-q{width:34px;height:34px}.fi.k .fi-n b{display:inline;font-size:26px}.fi.k .fi-n em{display:inline;margin-left:10px;font-size:15px}.fi.k .fi-n u{display:block}.fi-zt{padding:0 16px;gap:6px}.fi-zt button{flex:1 1 auto;padding:0 8px;font-size:14px}.fi.k:not(.voll) .fi-n b{display:block;font-size:34px;margin-bottom:6px}}@media(prefers-reduced-motion:reduce){.fi *{transition:none!important;animation:none!important}}.fi-n u{text-decoration:none}';
@@ -262,7 +264,7 @@ function malZeit(an,pop){
   return L;
 }
 
-var IST=false,SEL=0,PICK=null,TREFF=[],BOX=[0,0,1000,1000],RAF=0,GANZ=[-22,-55,1082,1080];
+var ZR=0,ZT=0,IST=false,SEL=0,PICK=null,TREFF=[],BOX=[0,0,1000,1000],RAF=0,GANZ=[-22,-55,1082,1080];
 function ansicht(k){
   IST=k;F.classList.toggle('k',k);E.p.hidden=!k;E.s[0].setAttribute('aria-pressed',!k);E.s[1].setAttribute('aria-pressed',k);
   if(k&&!E.g){
@@ -270,13 +272,15 @@ function ansicht(k){
     for(var i in KR){var q=KR[i];h+='<g class="fi-t2" data-t="'+i+'"><g class="fi-hp"><path class="fi-kr" data-k="'+i+'" d="'+q[0]+'" fill="'+q[5]+'" role="button" tabindex="0"/><g class="fi-ma"></g><text class="fi-z" x="'+q[1]+'" y="'+q[2]+'" style="font-size:'+Math.min(96,q[3]*1.35)+'px;stroke:'+q[5]+'">'+i+'</text></g></g>';}
     E.p.innerHTML=h+'<g class="fi-y"></g></svg><button type="button" class="fi-g" hidden>← Alle Kreise</button><button type="button" class="fi-zu">'+bild('wuerfel')+'<span>Überrasch mi</span></button>';E.y=E.p.querySelector('.fi-y');E.w=E.p.querySelector('.fi-zu');E.w.onclick=zufall;
     E.g=E.p.querySelector('svg');E.z=E.p.querySelector('.fi-g');BOX=GANZ;
-    E.z.onclick=function(){SEL=0;PICK=null;zeigt=24;zeig();E.i.blur();};
+    E.z.onclick=function(){E.i.blur();var h=history.state;if(h&&h.fi&&h.fi.t){if(ZR)return;ZR=1;ZT=Date.now();setTimeout(function(){ZR=0;},600);history.back();return;}SEL=0;PICK=null;zeigt=24;zeig();};
+    E.kz=document.createElement('div');E.kz.className='fi-kz';E.kz.hidden=true;E.kz.setAttribute('role','group');E.kz.setAttribute('aria-label','In einen anderen Kreis wechseln');for(var kn=1;kn<13;kn++)E.kz.innerHTML+='<button type="button" data-z="'+kn+'" aria-label="Kreis '+kn+'">'+kn+'</button>';E.n.parentNode.insertBefore(E.kz,E.n.nextSibling);
+    E.kz.onclick=function(e){var z=+e.target.getAttribute('data-z');if(z&&z!==SEL)rein(z);};
     E.g.onclick=function(e){var p=e.target.getAttribute('data-k');E.i.blur();
       if(SEL){var R=E.g.getBoundingClientRect(),q=Math.min(R.width/BOX[2],R.height/BOX[3]),X=BOX[0]+BOX[2]/2+(e.clientX-R.left-R.width/2)/q,Y=BOX[1]+BOX[3]/2+(e.clientY-R.top-R.height/2)/q;
         var N=TREFF.filter(function(o){return o.x&&o.s&&+o.kr===SEL;}).map(function(o){return [Math.hypot((o.sx||o.x)-X,(o.sy||o.y)-Y)*q,o];}).filter(function(n){return n[0]<(n[1].lg?46:32);}).sort(function(a,b){return a[0]-b[0];});
         if(N.length){var o=N[0][1];PICK=[o].concat(o.g||[]);zeigt=24;return zeig();}}
-      if(!p){if(SEL)E.z.onclick();return;}{if(+p===SEL&&!PICK)return;SEL=+p;PICK=null;zeigt=24;zeig();}};
-    E.g.onkeydown=function(e){var p=e.target.getAttribute('data-k');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();SEL=+p;PICK=null;zeig();}};
+      if(!p){if(SEL)E.z.onclick();return;}{if(+p===SEL&&!PICK||Date.now()-ZT<450)return;rein(+p);}};
+    E.g.onkeydown=function(e){var p=e.target.getAttribute('data-k');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rein(+p);}};
   }
   PICK=null;if(!k)SEL=0;E.i.blur();if(k)FALL=STILL?1:750;zeig();F.scrollTop=0;
   if(k){teile(false);E.g.getBoundingClientRect();setTimeout(function(){teile(true);},120);}
@@ -328,7 +332,7 @@ function zufall(){
     var c=n>=ende?+k:+Object.keys(KR)[Math.floor(Math.random()*12)];if(n<ende&&c===war)c=c%12+1;war=c;
     A.forEach(function(t){t.firstChild.lastChild.style.opacity=1;var an=+t.getAttribute('data-t')===c;t.classList.toggle('leer',!an);var hp=t.firstChild;hp.classList.remove('hopp');if(an){hp.style.animationDelay='0ms';hp.getBoundingClientRect();hp.classList.add('hopp');}});
     if(n++<ende)return setTimeout(f,55+Math.pow(n/ende,3)*330);
-    setTimeout(function(){E.w.disabled=false;E.g.classList.remove('rolle');SEL=+k;PICK=[o];GLUECK=true;FALL=420;zeigt=24;zeig();},STILL?0:650);})();
+    setTimeout(function(){E.w.disabled=false;E.g.classList.remove('rolle');stufeRein(+k);SEL=+k;PICK=[o];GLUECK=true;FALL=420;zeigt=24;zeig();},STILL?0:650);})();
 }
 var GLUECK=false;
 /* zuerst liegen die Kreise wie die echte Stadt beisammen, dann rücken sie auseinander */
@@ -345,11 +349,12 @@ function male(alles){
   E.q.hidden=!ruhe;
   if(ruhe){[].forEach.call(E.q.children,function(b,i){b.setAttribute('aria-pressed',i===UHR);});
     E.n.innerHTML='<b>Züri '+ZEIT[UHR][1]+'</b><u>'+(L.n?(L.morn?'Morn':'Hüt')+(L.n===1?' lauft 1 Event.':' laufed '+L.n+' Events.')+' Je schnäller en Kreis chlopft, desto meh lauft.':'Tippe auf einen Kreis oder schreib, was du suchst.')+'</u>';}
-  E.g.classList.toggle('nah',!!SEL&&!!Z[SEL]);E.z.hidden=!SEL;flieg(ziel);
+  E.g.classList.toggle('nah',!!SEL&&!!Z[SEL]);E.z.hidden=!SEL;E.kz.hidden=!SEL;
+  if(SEL)[].forEach.call(E.kz.children,function(b){var k=+b.getAttribute('data-z');b.classList.toggle('an',k===SEL);b.classList.toggle('leer',!Z[k]);if(k===SEL){b.setAttribute('aria-current','true');E.kz.scrollLeft=b.offsetLeft-(E.kz.clientWidth-b.offsetWidth)/2;}else b.removeAttribute('aria-current');});flieg(ziel);
 }
 var POP=0;
 function neu(){zeigt=24;an=-1;PICK=null;SEL=0;FALL=60;
-  if(IST&&DATEN&&E.i.value.trim().length>1){var r=treffer(E.i.value.trim()),K={};r.L.forEach(function(o){if(KR[o.kr])K[o.kr]=1;});K=Object.keys(K);if(KR[r.kr]&&!r.weg)SEL=r.kr;else if(K.length===1)SEL=+K[0];}
+  if(IST&&DATEN&&E.i.value.trim().length>1){var r=treffer(E.i.value.trim()),K={};r.L.forEach(function(o){if(KR[o.kr])K[o.kr]=1;});K=Object.keys(K);if(KR[r.kr]&&!r.weg)SEL=r.kr;else if(K.length===1)SEL=+K[0];if(SEL){var se=SEL;SEL=0;stufeRein(se);SEL=se;}}
   zeig();F.scrollTop=0;}
 function wann(o){var d=new Date(o.d+'T12:00:00');return (o.d===heute()?'Heute':['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.')+(o.z&&!/^00:00/.test(o.z)?', '+String(o.z).slice(0,5):'');}
 function karte(o){var z=stand(o),f=feier(),st=o.tm?'<span class="st t">Nur auf Termin</span>':!z?'':f?'<span class="st">'+esc(f)+': Zeiten prüfen</span>':'<span class="st'+(z.o?z.r<=30?' g':' o':'')+'">'+esc(z.t)+'</span>';var K=KAT[o.k]||KAT.gewerbe;return '<a href="'+esc(o.u)+'" style="--c:'+K[1]+'"><div class="fi-b'+(o.lg?' lo':'')+'">'+(o.lg?'':bild(was(o)))+(o.lg||o.img?'<img src="'+esc(o.lg||o.img)+'"'+(o.lg?' style="object-fit:contain"':'')+' alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="fi-t">'+(o.lg?'<span class="pa">'+(o.rg===2?'Sponsor vom Kreis '+esc(o.kr):'Partner')+'</span>':'')+'<b>'+esc(o.t)+'</b><span><i>'+esc(o.art||K[0])+'</i>'+(o.kr?', Kreis '+esc(o.kr):'')+'<br>'+esc(o.k==='event'?wann(o)+(o.ort?', '+o.ort:''):o.ort||'')+'</span>'+st+'</div></a>';}
@@ -382,7 +387,9 @@ function ziehe(rein,dann){
 }
 function rest(an){[].forEach.call(document.body.children,function(x){if(x!==F&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE')x.inert=an;});}
 /* Merkt sich die Suche für die Zurück-Taste. Nur im Browser, die Adresse bleibt gleich. */
-function merke(){if(!F||F.hidden)return;try{var h=history.state;if(h&&h.fi)history.replaceState({fi:{q:E.i.value,k:IST,s:SEL,o:OFFEN}},'');}catch(e){}}
+function stufeRein(k){try{var h=history.state;if(!h||!h.fi||h.fi.t)return;var v=SEL;SEL=0;merke();SEL=v;history.pushState({fi:{q:E.i.value,k:IST,s:k,o:OFFEN,t:1}},'');}catch(e){}}
+function rein(k){stufeRein(k);SEL=k;PICK=null;zeigt=24;E.i.blur();zeig();F.scrollTop=0;var p=E.n.parentNode;if(p.scrollTop)p.scrollTop=0;}
+function merke(){if(!F||F.hidden)return;try{var h=history.state;if(h&&h.fi)history.replaceState({fi:{q:E.i.value,k:IST,s:SEL,o:OFFEN,t:h.fi.t}},'');}catch(e){}}
 function auf(text,karte,kreis,still,offen){
   if(!F)bau();if(!F.hidden)return;OFFEN=+offen||0;
   zurueck=document.activeElement;F.hidden=false;document.documentElement.style.overflow='hidden';rest(true);
@@ -395,8 +402,10 @@ function auf(text,karte,kreis,still,offen){
   lade().then(function(){if(F.hidden)return;if(karte){if(!IST)ansicht(true);if(kreis){SEL=kreis;zeig();}}else{if(IST)ansicht(false);neu();}}).catch(function(){E.n.textContent='Die Suche ist gerade nicht erreichbar. Schau hier:';E.l.innerHTML=wege();});
 }
 function weg(){if(!F||F.hidden)return;clearInterval(E.t);rest(false);ziehe(false,function(){F.hidden=true;document.documentElement.style.overflow='';});if(zurueck&&zurueck.focus)zurueck.focus({preventScroll:true});}
-function zu(){var h=history.state;if(h&&h.fi)history.back();else weg();}
-addEventListener('popstate',function(e){var f=e.state&&e.state.fi;if(f)auf(f.q,f.k,f.s,false,f.o);else weg();});
+function zu(){var h=history.state;if(h&&h.fi)history.go(h.fi.t?-2:-1);else weg();}
+addEventListener('popstate',function(e){var f=e.state&&e.state.fi;ZR=0;if(!f)return weg();if(!F||F.hidden)return auf(f.q,f.k,f.s,false,f.o);
+  /* die Suche ist offen: einen Schritt zurück, von einem Kreis zu allen Kreisen */
+  if(SEL===(+f.s||0)&&IST===!!f.k)return zu();if(IST!==!!f.k)ansicht(!!f.k);SEL=+f.s||0;PICK=null;zeigt=24;zeig();});
 spFinden.auf=auf;
 var RZ=0;addEventListener('resize',function(){clearTimeout(RZ);RZ=setTimeout(function(){if(F&&!F.hidden&&IST&&!E.w.disabled)zeig();},180);});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sp-finden]');if(b){e.preventDefault();KNOPF=b;auf(b.getAttribute('data-sp-finden')||'');}});

@@ -16,7 +16,7 @@
   var F=window.spFT();if(!F)return;
   var EN=['Su','Mo','Tu','We','Th','Fr','Sa'],DE=['So','Mo','Di','Mi','Do','Fr','Sa'],TAG=zh().getDay();
   function kurz(t){var m=/^(\d{1,2}):(\d{2})/.exec(t);return +m[1]+(m[2]==='00'?'':':'+m[2]);}
-  function text(P){return P.length?'sonst '+P.map(function(p){return kurz(p[0])+'–'+kurz(p[1]);}).join(', ')+' Uhr':'sonst zu';}
+  function text(P){return P.length?'sonst '+P.map(function(p){return kurz(p[0])+'–'+(/^(00:00|0:00|23:59)/.test(p[1])?'24':kurz(p[1]));}).join(', ')+' Uhr':'sonst zu';}
   /* aus der Datenbank: ["Mo,Tu 11:30:00-14:00:00", …] */
   function ausDaten(a){if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[a];}}if(!Array.isArray(a)||!a.length)return '';var P=[],ok=false;
     a.forEach(function(x){var m=/^([A-Za-z,]+)\s+(\d{1,2}:\d{2})(?::\d{2})?-(\d{1,2}:\d{2})/.exec(String(x));if(!m)return;ok=true;if(m[1].split(',').indexOf(EN[TAG])>=0)P.push([m[2],m[3]]);});
