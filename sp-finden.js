@@ -1,4 +1,4 @@
-/* sp-finden.js — SP_FINDEN v12 (31.12.2026): «Was suechsch?» auf der Startseite.
+/* sp-finden.js — SP_FINDEN v13 (31.12.2026): «Was suechsch?» auf der Startseite.
    Sucht in allen Lokalen, Läden und Events, direkt im Browser. Was jemand tippt, wird nirgends hingeschickt.
    Mit Schalter Liste | Karte: 12 Kreise als farbige, einzelne Teile, gezeichnet statt gepunktet. Kein Kartendienst, alles selber gezeichnet.
    Knopf: <button type="button" data-sp-finden>  ·  Daten werden erst beim Öffnen geladen.
@@ -13,8 +13,8 @@ var EVK={party:'Party',konzert:'Konzert',klassik:'Klassik & Oper',comedy:'Comedy
 /* Was Leute tippen → was in unseren Texten steht. Links genau das Wort, rechts gleichwertige Wörter. */
 var SYN=[
 ['avantgarde avantgard avantgardistisch avant extravagant ausgefallen edgy','avantgard|extravagan|ausgefallen|designer|concept store|unkonvention|einzigartig'],
-['mode kleider chleider fashion klamotten outfit','mode|fashion|kleider|boutique|designer|streetwear|denim|jeans'],
-['boutique butik buttique boutiquen','boutique'],
+['mode kleider chleider fashion klamotten outfit','mode|fashion|kleider|boutique|designer|streetwear|denim|jeans|schneider'],
+['boutique butik buttique boutiquen','boutique|mode|fashion'],
 ['schuhe schue schuh sneaker sneakers','schuh|sneaker|shoe'],
 ['leder lederjacke lederjacken','leder|avery'],
 ['designer design','design'],
@@ -46,6 +46,9 @@ function lev1(a,b){if(a===b)return true;var n=a.length,m=b.length;if(Math.abs(n-
 /* Kundenlogo: locations.sponsor.logo (https-Adresse, Format 3:2). Zeigt nur, solange bezahlt ist.
    rg 2 = Partner vom Kreis (klebt immer im Kreis), rg 1 = Pro (klebt am eigenen Ort) */
 function rang(l){var n=Date.now(),g=function(x){return x&&new Date(x).getTime()>n;};return l.boost_tier==='premium'&&g(l.boost_until)?2:g(l.pro_bis)||(l.boost_tier&&g(l.boost_until))?1:0;}
+/* Stufe: 0 Gratis, 1 Pro, 2 Featured, 3 Boost, 4 Sponsor. Zählt nur, solange bezahlt ist. */
+function stufe(l){var g=function(x){return x&&new Date(x).getTime()>Date.now();};return l.boost_tier&&g(l.boost_until)?({premium:4,boost:3}[l.boost_tier]||2):g(l.pro_bis)?1:0;}
+function fuer(l){var a=l.pro_spezialitaeten;if(typeof a==='string'){try{a=JSON.parse(a);}catch(e){a=[];}}return stufe(l)&&Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&x.trim();}).slice(0,6):[];}
 function logo(l){var d=l.sponsor;if(typeof d==='string'){try{d=JSON.parse(d);}catch(e){d=null;}}var u=d&&d.logo;return rang(l)&&typeof u==='string'&&/^https:\/\/[^\s"'()<>]+$/.test(u)?u:rang(l)===2?namensschild(l.name):'';}
 /* Sponsor ohne Logo: sein Name als Schild, bis das echte Logo da ist */
 function namensschild(n){var W=String(n||'').split(/\s+/).filter(Boolean),Z=[];W.forEach(function(w){var i=Z.length-1;if(i>=0&&(Z[i]+' '+w).length<=11)Z[i]+=' '+w;else Z.push(w);});Z=Z.slice(0,3);
@@ -102,7 +105,7 @@ function lade(){
     var h=heute();
     DATEN=d.lokale.filter(function(l){return l.kreis||l.u||(d.links||{})[l.id];}).map(function(l){var art=l.art||SUB[l.zt_subkategorie_id]||l.subkategorie||'',sp0=art.toLowerCase(),sp=l.pro_spezialitaeten?JSON.stringify(l.pro_spezialitaeten):'';
       if(sp0 in ART)art=ART[sp0];art=art.charAt(0).toUpperCase()+art.slice(1);
-      return fertig({t:l.name,k:l.kategorie,art:art,kr:l.kreis,ort:l.adresse,oz:zeiten(l),tm:termin(l),la:+l.lat,ln:+l.lng,img:l.bild_url,lg:logo(l),rg:rang(l),u:l.u||(d.links||{})[l.id]||(PROFIL[l.kategorie]||PROFIL.gastro)+encodeURIComponent(l.id),b:(l.beschreibung_kurz||'')+' '+(l.subkategorie||'')+' '+sp});})
+      return fertig({t:l.name,k:l.kategorie,art:art,kr:l.kreis,ort:l.adresse,oz:zeiten(l),tm:termin(l),la:+l.lat,ln:+l.lng,img:l.bild_url,lg:logo(l),rg:rang(l),st:stufe(l),bf:fuer(l),u:l.u||(d.links||{})[l.id]||(PROFIL[l.kategorie]||PROFIL.gastro)+encodeURIComponent(l.id),b:(l.beschreibung_kurz||'')+' '+(l.subkategorie||'')+' '+sp});})
      .concat(d.events.filter(function(e){return e.datum_start>=h;}).map(function(e){return fertig({t:e.titel,k:'event',art:EVK[e.sp_kat]||'Event',kr:e.kreis,ort:e.venue_name,img:e.bild_url,u:e.u||'/event-profil.html?id='+encodeURIComponent(e.id),d:e.datum_start,z:e.uhrzeit_start,b:e.venue_name||''});}));
     /* Punkte: Lokale haben eine genaue Lage, Events bekommen die Lage ihres Lokals */
     var V={};DATEN.forEach(function(o){if(o.k!=='event'&&o.la>47&&o.ln>8&&KR[o.kr]){var q=KR[o.kr];o.lx=q[6]+((o.ln-8.44)*5208.33-q[6])*.92;o.ly=q[7]+((47.442-o.la)*7692-q[7])*.92;V[o.T]=o;}});
@@ -124,24 +127,29 @@ function suche(txt,ohneKreis){
   if(!W.length&&!kr)return {w:[],kr:0,L:[],off:off};
   var wunsch=kr;if(ohneKreis)kr=0;
   var ganz=' '+s+' ',ws=W.map(function(w){var syn=[];SYN.forEach(function(x){if(x[0].some(function(y){return y===w||(w.length>3&&y.length>4&&lev1(y,w));}))syn=syn.concat(x[1]);});return {w:w,syn:syn};});
-  var R=[];
+  var R=[],art=ws.length&&ws.every(function(x){return x.syn.length||DATEN.some(function(o){return x.w.length>2&&o.A.indexOf(' '+x.w)>=0;});});
   DATEN.forEach(function(o){
     if(kr&&+o.kr!==kr)return;
-    var p=0,n=0,H=[];
+    var p=0,n=0,H=[],BF=0;
     ws.forEach(function(x,i){var w=x.w,q=0;
       if(o.T.indexOf(' '+w+' ')>=0)q=12;else if(o.T.indexOf(' '+w)>=0)q=9;else if(w.length>3&&o.T.indexOf(w)>=0)q=6;
       else if(w.length>4&&o.W.some(function(y){return y.length>3&&lev1(w,y);}))q=5;
       if(w.length>2){if(o.A.indexOf(' '+w)>=0)q=Math.max(q,7);if(o.B.indexOf(' '+w)>=0)q=Math.max(q,4);}
       x.syn.forEach(function(y){if(o.A.indexOf(y)>=0)q=Math.max(q,7);else if(o.T.indexOf(' '+y)>=0)q=Math.max(q,6);else if(o.B.indexOf(' '+y)>=0)q=Math.max(q,3);});
+      /* «Bekannt für» gilt wie die Art des Lokals: «Schmuck» findet auch «Silberschmuck» */
+      if(q<7&&o.bf&&o.bf.some(function(b){var f=' '+fold(b);return f.indexOf(' '+w)>=0||w.length>4&&f.indexOf(w)>=0;})){q=7;BF=1;}
       if(q)n++;H[i]=q;p+=q;});
     if(ws.length&&!n)return;
     if(ws.length&&ganz.trim().length>2&&o.T.indexOf(ganz)>=0)p+=15;
     if(ws.length>1&&n===ws.length)p+=8;
     if(o.img)p+=.5;if(o.k==='event')p-=1;
-    R.push({o:o,p:p,n:n,H:H});
+    var bf=o.bf&&ws.length&&o.bf.some(function(b){var f=' '+fold(b);return ws.every(function(x){return f.indexOf(' '+x.w)>=0||x.w.length>4&&f.indexOf(x.w)>=0;});});
+    /* Zuerst kommt, was passt. Bei gleich gutem Treffer kommen die Zahlenden zuerst. Wer einen Namen sucht, findet zuerst diesen Namen. */
+    var name=ws.length&&(o.T.trim()===s||!art&&o.T.indexOf(' '+s)>=0),gut=!ws.length||bf||BF&&n===ws.length||H.every(function(h,i){return h>=7&&(o.A.indexOf(' '+ws[i].w)>=0||ws[i].syn.some(function(y){return o.A.indexOf(y)>=0;}));});
+    R.push({o:o,p:p,n:n,H:H,a:name?9:gut?o.st||0:0});
   });
   var voll=R.filter(function(r){return r.n===ws.length;}),L=voll.length?voll:R;
-  L.sort(function(a,b){return b.n-a.n||b.p-a.p||(a.o.d||'').localeCompare(b.o.d||'')||a.o.t.localeCompare(b.o.t,'de');});
+  L.sort(function(a,b){return b.n-a.n||b.a-a.a||b.p-a.p||(a.o.d||'').localeCompare(b.o.d||'')||a.o.t.localeCompare(b.o.t,'de');});
   var da={};L=L.filter(function(r){var k=r.o.T+r.o.k;if(da[k])return false;return da[k]=1;});
   if(!L.length&&kr&&ws.length){var a=suche(txt,true);if(a.L.length){a.weg=wunsch;a.off=off;return a;}}
   /* «Café Bar Pizza»: nichts hat alles zusammen, also abwechselnd von jedem Wort das Beste */
@@ -366,7 +374,7 @@ function liste(){
   E.o.hidden=!!ft;dreh(r.an);E.leer=leer;E.h.hidden=!leer||IST;if(!IST)E.q.hidden=true;TREFF=L;F.classList.toggle('voll',IST&&(!leer||!!SEL));E.l.classList.toggle('fi-lw',!L.length);E.l.scrollLeft=0;
   if(leer&&!SEL){E.n.textContent=ft&&r.off?'Heute ist '+ft+'. Da gelten oft andere Zeiten, frag lieber kurz nach.':IST?'Tippe auf einen Kreis oder schreib, was du suchst.':'Tippe auf einen Zettel oder schreib, worauf du Lust hast. '+DATEN.length+' Lokale, Läden und Events warten.';E.l.innerHTML='';E.m.hidden=true;return;}
   if(!L.length){E.n.textContent='Dazu haben wir noch nichts'+(r.kr?' im Kreis '+r.kr:'')+(r.bald?' mit Öffnungszeiten':'')+'. Versuch ein anderes Wort oder schau hier:';E.l.innerHTML=wege();E.m.hidden=true;return;}
-  var G=L.length;if(IST&&SEL)L=L.filter(function(o){return +o.kr===SEL;});if(IST&&SEL&&leer)L=L.slice().sort(function(a,b){var z=function(o){return (o.lg?o.rg*4:0)+(ZEIT[UHR][4].split(' ').indexOf(was(o))>=0?2:0)+(o.img?1:0);};return z(b)-z(a);});if(IST&&PICK)L=PICK;
+  var G=L.length;if(IST&&SEL)L=L.filter(function(o){return +o.kr===SEL;});if(IST&&SEL&&leer)L=L.slice().sort(function(a,b){var z=function(o){return (o.st||0)*4+(ZEIT[UHR][4].split(' ').indexOf(was(o))>=0?2:0)+(o.img?1:0);};return z(b)-z(a);});if(IST&&PICK)L=PICK;
   var kopf=IST&&SEL?'<b>Kreis '+SEL+'</b> <em>'+QN[SEL]+'</em>':'';
   E.n.innerHTML=kopf+'<u>'+esc(IST&&GLUECK?'Züri hät entschide. Da gaasch hi:':IST&&PICK?(L.length>1?'Das da und '+(L.length-1)+(L.length===2?' Nachbar:':' Nachbarn:'):'Genau hier:'):IST&&SEL?(L.length?(r.bald?'Hier hat gerade nichts offen. '+(L.some(function(o){return o.tm;})?(L.length>1?'Auf Termin, oder was als Nächstes öffnet:':'Auf Termin geht es hier:'):'Als Nächstes öffnet:'):(r.an&&!r.wach?zahl(L,r.an).join(''):L.length+(leer?' Lokale, Läden und Events':' Treffer'))):'Im Kreis '+SEL+' gibt es dazu nichts. Schau in den farbigen Kreisen.')
     :r.wach?'Davon hat gerade nichts zu:':r.bald?(r.ter?(L.length>r.ter?'Gerade hat nichts davon offen. Auf Termin, oder was als Nächstes öffnet:':'Hier geht es auf Termin:'):'Gerade hat nichts davon offen. Als Nächstes öffnet:'):r.weg?'Im Kreis '+r.weg+' haben wir dazu noch nichts, in anderen Kreisen schon:':r.teil?(r.w.length>1?'Alles zusammen hat niemand. Hier ist von jedem etwas:':'Das hier kommt am nächsten:'):(r.an?zahl(L,r.an)[0]:G+' Treffer')+(r.kr?' im Kreis '+r.kr:'')+(r.an?zahl(L,r.an)[1]:''))+'</u>';
