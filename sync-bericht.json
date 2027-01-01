@@ -1,29 +1,131 @@
 {
- "datum": "2026-12-31",
+ "datum": "2027-01-01",
  "liste_vollstaendig": true,
- "liste_geladen": 6752,
- "liste_total": 6752,
+ "liste_geladen": 6696,
+ "liste_total": 6696,
  "bei_uns_vorher": 5780,
  "nicht_aufgenommen": {
-  "zu_weit_weg": 1312,
+  "zu_weit_weg": 1303,
   "ohne_text": 4,
-  "ohne_adresse_oder_kreis": 21,
-  "doppelt": 9
+  "ohne_adresse_oder_kreis": 20,
+  "doppelt": 8
  },
  "nachfragen_fehler": 0,
  "doppelt_ausgeblendet": [],
  "tot": {
-  "weg": 0,
+  "weg": 1,
   "abgesagt": 0,
   "ausserhalb": 0,
   "gestoppt_weil_zu_viele": false
  },
  "gespeichert": {
-  "aufgefrischt": 5364,
-  "neu": 0,
-  "ausgeblendet": 0
+  "aufgefrischt": 5267,
+  "neu": 19,
+  "ausgeblendet": 1
  },
  "nicht_gespeichert": [],
- "ausgeblendet_beispiele": [],
- "neu_beispiele": []
+ "ausgeblendet_beispiele": [
+  {
+   "id": "7541165232812467407",
+   "titel": "Healthy Rave",
+   "datum": "2027-01-02"
+  }
+ ],
+ "neu_beispiele": [
+  {
+   "id": "7525922078765108411",
+   "titel": "Transalpin 10 Jahre Fäscht",
+   "datum": "2027-01-17"
+  },
+  {
+   "id": "7544170926717299741",
+   "titel": "The Third House - Wir gehen in die nächste Runde!",
+   "datum": "2027-01-30"
+  },
+  {
+   "id": "7543688372633471679",
+   "titel": "PACE 2027",
+   "datum": "2027-03-06"
+  },
+  {
+   "id": "7544369002660775029",
+   "titel": "Social Dance Evening",
+   "datum": "2027-04-24"
+  },
+  {
+   "id": "7544480910457970553",
+   "titel": "Flamenco Dinner Show - LaDina Tanzcompagnie - Commihalle",
+   "datum": "2027-06-13"
+  },
+  {
+   "id": "7543243718674899482",
+   "titel": "Harry Potter: The Exhibition",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7539997894662714774",
+   "titel": "Kreiere deine persönliche Hautpflege",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7492802288248979099",
+   "titel": "Die Sammlung",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7492801904893767455",
+   "titel": "Geschichte Schweiz",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7492801445974047373",
+   "titel": "Archäologie Schweiz",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7492800974978843114",
+   "titel": "Einfach Zürich",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7492800472501213149",
+   "titel": "Mit fliegendem Teppich durch die Geschichte",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7492799917297034214",
+   "titel": "Ideen Schweiz",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7539544889488357756",
+   "titel": "Mosaiklampen-Workshop Zürich – Gestalte dein Kunstwerk",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7518373938147138207",
+   "titel": "Robotik und KI für Kinder (6–12 Jahre) – Samstagskurs in Zür",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7529516433501350979",
+   "titel": "Outdoor-Tanzen Beckihof: 5Rhythmen mit Andreas Tröndle",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7539466579894926747",
+   "titel": "Zenbu Kimi no Sei da",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7539030215990764810",
+   "titel": "Karaoke @ The Spot Bar Zürich",
+   "datum": "2027-07-03"
+  },
+  {
+   "id": "7535675929374288367",
+   "titel": "Disco Night",
+   "datum": "2027-07-03"
+  }
+ ]
 }
